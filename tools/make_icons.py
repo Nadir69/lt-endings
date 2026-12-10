@@ -11,20 +11,23 @@ import zlib
 BG = (0x1A, 0x5F, 0xB4)  # --accent in style.css
 FG = (0xFF, 0xFF, 0xFF)
 GLYPH = [
-    ".XXXX.",
-    "X...X.",
-    "X...X.",
-    "X...X.",
-    ".XXXX.",
-    "....X.",
-    "....XX",
+    ".XXXXX.",
+    "X.....X",
+    "......X",
+    ".XXXXXX",
+    "X.....X",
+    "X.....X",
+    ".XXXXXX",
+    "......X",
+    ".....X.",
+    "....XX.",
 ]
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "public", "icons")
 
 
 def render(size):
     rows, cols = len(GLYPH), len(GLYPH[0])
-    cell = int(size * 0.56) // rows  # glyph height ~62% of the icon, inside the 80% safe zone
+    cell = int(size * 0.60) // rows  # glyph height ~62% of the icon, inside the 80% safe zone
     x0 = (size - cell * cols) // 2
     y0 = (size - cell * rows) // 2
     raw = bytearray()
