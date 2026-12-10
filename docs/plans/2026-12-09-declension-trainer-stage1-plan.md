@@ -2,19 +2,24 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** рабочая PWA на 22 словах (17 сущ. + 5 прил.) по адресу `https://nadir69.github.io/lt-endings/`: явный режим,
-оба формата ответа, итог порции; данные из Викисловаря собраны скриптом и проверены ispell-lt.
+**Goal:** рабочая PWA на 39 словах (34 сущ. + 5 прил.) и 21 шаблоне предложений по адресу
+`https://nadir69.github.io/lt-endings/`: задания-предложения с 1–2 пропусками, оба формата ответа, итог порции;
+формы из Викисловаря собраны скриптом и проверены ispell-lt, примеры предложений просмотрены пользователем.
+
+> **Редакция 2026-12-10.** Задачи 2–12 переписаны под задания-предложения (проект, коммит 1c394f7: п. 3.1 `sem`,
+> `countable`, п. 3.3, FR-1–FR-4, FR-6, 6.2, приложение C). Задача 1 выполнена и не менялась.
 
 **Architecture:** репозиторий — папка `~/Downloads/lit/lt-endings/`. Генератор на Python (`tools/`) копирует списки
 слов из `~/Downloads/lit/wordlists/` в `data-src/wordlists/`, читает их и выборку выгрузки kaikki, пишет
-`public/data/{nouns,adjectives}.json` и `report.md`. Приложение — статические файлы `public/` на обычном JavaScript
-(ES-модули, без сборки); чистая логика (проверка ответа, задания, сессия, настройки) отделена от DOM и тестируется
+`public/data/{nouns,adjectives,templates}.json` и `report.md`. Приложение — статические файлы `public/` на обычном JavaScript
+(ES-модули, без сборки) собирает предложение из шаблона на лету; чистая логика (проверка ответа, подбор слов в
+шаблон, задания, сессия, настройки) отделена от DOM и тестируется
 `node --test`. GitHub Actions выкладывает `public/` на Pages.
 
 **Tech Stack:** Python 3.11 (`/opt/homebrew/bin/python3.11`), pytest, PyYAML; Hunspell + словарь ispell-lt 1.3.2;
 Node 24 (`node --test`, без npm-зависимостей); GitHub Pages через Actions.
 
-**Spec:** `docs/plans/2026-12-09-declension-trainer-design.md` (утверждён 2026-12-09). Исполнитель читает его
+**Spec:** `docs/plans/2026-12-09-declension-trainer-design.md` (утверждён 2026-12-09, дополнение 2026-12-10). Исполнитель читает его
 целиком; ссылки «п. N» ниже — на него.
 
 ## Global Constraints
@@ -32,6 +37,12 @@ Node 24 (`node --test`, без npm-зависимостей); GitHub Pages че�
 - Падежи этапа 1: `V K N G Į Vt` (Š — этап 2). Флажок «исключения и нерегулярные» по умолчанию выключен;
   `irregular: true` только у žmogus, šuo, mėnuo, sesuo, duktė, moteris, miegamasis, kitoks.
 - Проверка ответа строгая: диакритика обязательна; игнорируются регистр и пробелы по краям (FR-3).
+- Задание — предложение из шаблона (п. 3.3, FR-2): не больше двух пропущенных слов; у каждого пропуска — исходная
+  форма и число; название падежа скрыто, пока не включено «Показывать падеж»; перевод — по кнопке «Перевод» или
+  сразу при флажке «Показывать перевод сразу» (оба флажка по умолчанию выключены).
+- Части речи в настройках: «Существительные» и «Прил. + сущ.» (прилагательное отдельно не тренируется).
+- Анти-цель: бессмысленное предложение («esu šaukšte») хуже отсутствия задания; неизменяемые слова шаблонов
+  проходят ispell-lt; неисчисляемые (`countable: false`) в местах шаблонов — только ед. ч.
 - Интерфейс на русском, термины падежей на литовском; один столбец, тач-цели ≥ 48 px, тёмная тема по системе.
 - Пути в приложении, манифесте и service worker — только относительные (сайт живёт в `/lt-endings/`).
 - Атрибуция: строка «Формы слов: Викисловарь (en.wiktionary.org) через kaikki.org, CC BY-SA 4.0» в README и
@@ -40,15 +51,15 @@ Node 24 (`node --test`, без npm-зависимостей); GitHub Pages че�
 ## Review Focus
 
 1. **Ввод с Android-клавиатуры:** автозаглавная буква («Nakčiai»), пробел после автодополнения, `ė` как `e`+U+0307
-   → ответ засчитывается верным (тест в Task 5).
-2. **Кнопка диакритики** не уводит фокус и вставляет букву в позицию курсора, а не в конец (тест `insertAt` в Task 5,
-   ручная проверка в Task 11).
-3. **Совпадающие формы** (naktis: G мн. = V ед. = `naktis`; geras: G ед. м. = G ед. ж. = `gerą`) не появляются среди
-   неверных вариантов, варианты не повторяются (тест в Task 6).
-4. **Пустая выборка** (например, только «мн. ч.» + слова только ед. ч., или всё отфильтровано флажком) → понятное
-   сообщение, без падения (тест в Task 6, сообщение в Task 8).
+   → ответ засчитывается верным (тест в Task 6).
+2. **Кнопка диакритики** не уводит фокус и вставляет букву в позицию курсора, а не в конец (тест `insertAt` в Task 6,
+   ручная проверка в Task 12).
+3. **Совпадающие формы при одном и двух пропусках** (naktis: G мн. = V ед.; geras: G ед. м. = ж. `gerą`) не дают
+   второго «верного» варианта; варианты не повторяются (тест в Task 7).
+4. **Фильтры без подходящих шаблонов** (например, только Vt + только мн. ч.: все шаблоны Vt требуют ед. ч.) →
+   понятное сообщение, без падения и без бесконечного цикла подбора (тест в Task 7, сообщение в Task 9).
 5. **Устаревшая версия после выкладки:** service worker не должен навсегда отдавать старые файлы; офлайн при этом
-   работает (стратегия «сначала сеть» и ручная проверка в Task 9).
+   работает (стратегия «сначала сеть» и ручная проверка в Task 10).
 
 ---
 
@@ -57,25 +68,29 @@ Node 24 (`node --test`, без npm-зависимостей); GitHub Pages че�
 ```
 lt-endings/
   .gitignore  README.md  pytest.ini  requirements-dev.txt  package.json
-  .github/workflows/pages.yml         # Task 10
-  report.md                           # Task 4: отчёт генератора (коммитится)
+  .github/workflows/pages.yml         # Task 11
+  report.md                           # Task 4–5: отчёт генератора (коммитится)
   docs/plans/                         # проект и этот план
   data-src/wordlists/                 # Task 1 (копия), Task 4 (автообновление)
-  data-src/stage1-words.txt           # Task 2: 22 леммы среза
+  data-src/stage1-words.txt           # Task 2: 39 лемм среза
   data-src/overrides.yaml             # Task 4
+  data-src/templates.yaml             # Task 5: 21 шаблон среза
   data-src/kaikki-subset.jsonl, kaikki-subset.meta.json   # Task 2
   tools/lt_text.py                    # Task 1: снятие ударений, варианты
   tools/wordlists.py                  # Task 1: разбор md-списков
   tools/kaikki.py                     # Task 2: выборка и извлечение форм
   tools/patterns.py                   # Task 3: тип склонения, окончания, дистракторы, stem_prefix
   tools/spelling.py                   # Task 4: обёртка hunspell
-  tools/build_data.py                 # Task 4: копия списков, сборка JSON, отчёт
+  tools/build_data.py                 # Task 4–5: копия списков, сборка JSON, отчёт
+  tools/templates.py                  # Task 5: загрузка, проверка шаблонов, примеры предложений
   tools/tests/test_*.py, tools/tests/fixtures/kaikki-sample.jsonl
   public/index.html style.css manifest.json sw.js icons/icon-192.png icons/icon-512.png
-  public/js/rng.js answer.js tasks.js session.js storage.js app.js
-  public/data/nouns.json adjectives.json
+  public/js/rng.js answer.js fill.js tasks.js session.js storage.js app.js
+  public/data/nouns.json adjectives.json templates.json
   tests/*.test.js                     # node --test
   .cache/ (в git не попадает): kaikki-lt.jsonl, hunspell/
+```
+
 ```
 
 ---
@@ -217,7 +232,8 @@ def test_parse_adjectives():
   - `read_subset(path) -> dict[tuple[str, str], list[dict]]` — ключ `(word, pos)`.
   - `pick_entry(entries: list[dict]) -> tuple[dict | None, bool]` — первая статья с поддерживаемым шаблоном
     склонения; флаг `ambiguous`, если таких статей больше одной.
-  - `noun_forms(entry) -> NounForms(forms: dict, number: str, gender: str, template: str)`;
+  - `noun_forms(entry) -> NounForms(forms: dict, number: str, gender: str, template: str, countable: bool)`;
+    `countable = False` только для `lt-decl-noun-unc` без `pl` (неисчисляемое ед. ч.), иначе `True`;
     `forms = {"sg": {case: [variants]}, "pl": {...}}` — числа нет в словаре, если его нет у слова.
   - `adj_forms(entry) -> AdjForms(forms: dict, template: str)`; `forms = {"m": {"sg": …, "pl": …}, "f": …}`.
   - `CASES7 = ["V", "K", "N", "G", "Į", "Vt", "Š"]`.
@@ -237,7 +253,8 @@ def test_parse_adjectives():
 `pl_only`). `lt-decl-noun-unc` без `pl` → `sg_only`. Иначе `both`. Другие шаблоны (`lt-decl-žmogus` и т. п.) в
 этапе 1 не поддерживаются: `pick_entry` их пропускает.
 
-- [ ] **Step 1: Скачать выгрузку и словарь hunspell (в `.cache/`, не в git)**
+- [ ] **Step 1: Получить выгрузку (в `.cache/`, не в git)** — если контроллер указал локальную копию выгрузки,
+  скопировать её (`cp <путь> .cache/kaikki-lt.jsonl`) вместо скачивания; иначе:
 
 ```bash
 cd ~/Downloads/lit/lt-endings && mkdir -p .cache/hunspell
@@ -245,8 +262,8 @@ curl -sSL -o .cache/kaikki-lt.jsonl https://kaikki.org/dictionary/Lithuanian/kai
 wc -l .cache/kaikki-lt.jsonl        # ≈ 30 тыс. строк, ≈ 84 МБ
 ```
 
-- [ ] **Step 2: Собрать фикстуру** — строки статей `naktis`, `durys`, `dėdė`, `duktė`, `geras`, `didelis`,
-  `pavargęs` и **обе** статьи `sūnus` (одна без шаблона) из `.cache/kaikki-lt.jsonl` в
+- [ ] **Step 2: Собрать фикстуру** — строки статей `naktis`, `durys`, `dėdė`, `duktė`, `sveikata`, `geras`,
+  `didelis`, `pavargęs` и **обе** статьи `sūnus` (одна без шаблона) из `.cache/kaikki-lt.jsonl` в
   `tools/tests/fixtures/kaikki-sample.jsonl` (однострочный `grep`/python; поле `senses` можно оставить).
 
 - [ ] **Step 3: Написать падающие тесты**
@@ -264,6 +281,12 @@ def test_noun_durys_plural_only():
     nf = noun_forms(entry("durys", "noun"))
     assert nf.number == "pl_only" and "sg" not in nf.forms
     assert nf.forms["pl"]["K"] == ["durų"]
+
+def test_countable():
+    assert noun_forms(entry("naktis", "noun")).countable is True
+    assert noun_forms(entry("durys", "noun")).countable is True
+    s = noun_forms(entry("sveikata", "noun"))
+    assert s.countable is False and s.number == "sg_only"
 
 def test_noun_dede_masculine():
     assert noun_forms(entry("dėdė", "noun")).gender == "m"
@@ -298,10 +321,12 @@ def test_pick_entry_skips_entries_without_table():
 - [ ] **Step 5: Реализовать `kaikki.py`.**
 - [ ] **Step 6:** `.venv/bin/python -m pytest -q` → PASS.
 - [ ] **Step 7: Выборка для среза.** Создать `data-src/stage1-words.txt` (по одной лемме в строке):
-  `draugas kelias brolis medis vaisius sūnus akmuo mama kolega mergaitė dėdė katė naktis dantis duktė durys virtuvė`
-  `geras gražus medinis didelis pavargęs`. Запустить CLI `tools/kaikki.py` (см. Interfaces; `url` по умолчанию —
+  сущ. `draugas kelias brolis medis vaisius sūnus akmuo mama kolega mergaitė dėdė katė naktis dantis duktė durys
+  virtuvė stalas lova knyga dovana pamoka koncertas namas mokykla parduotuvė gėlė parkas miškas langas galva autobusas
+  traukinys diena` (34) и прил. `geras gražus medinis didelis pavargęs` (5); вторая группа сущ. нужна шаблонам
+  Task 5 (п. 6.2: срез расширен, чтобы у каждого места было ≥ 2 слов). Запустить CLI `tools/kaikki.py` (см. Interfaces; `url` по умолчанию —
   `https://kaikki.org/dictionary/Lithuanian/kaikki.org-dictionary-Lithuanian.jsonl`).
-  Expected: `data-src/kaikki-subset.jsonl` содержит ≥ 22 строк, у каждой из 22 лемм `pick_entry` находит статью.
+  Expected: у каждой из 39 лемм `pick_entry` находит статью (проверено при планировании: у всех есть таблица).
 - [ ] **Step 8: Commit** — `git add -A && git commit -m "feat(data): kaikki subset and form extraction"`.
 
 ---
@@ -353,7 +378,8 @@ def test_pick_entry_skips_entries_without_table():
     ("draugas","n_as"),("kelias","n_as"),("brolis","n_is"),("medis","n_is"),("vaisius","n_ius"),
     ("sūnus","n_us"),("akmuo","n_uo"),("duktė","n_er"),("mama","n_a"),("kolega","n_a"),
     ("mergaitė","n_e"),("dėdė","n_e"),("katė","n_e"),("virtuvė","n_e"),
-    ("naktis","n_is3"),("dantis","n_is3"),("durys","n_is3")])
+    ("naktis","n_is3"),("dantis","n_is3"),("durys","n_is3"),
+    ("traukinys","n_is"),("lova","n_a"),("parduotuvė","n_e"),("koncertas","n_as")])
 def test_noun_pattern(word, expected): ...
 
 def test_adj_pattern():
@@ -368,7 +394,7 @@ def test_distractors_examples():
     assert "mamės" in noun_distractors("mama","n_a",MAMA)["sg"]["K"]
     assert "gražo" in adj_distractors("gražus","a_us",GRAZUS)["m"]["sg"]["K"]
 
-def test_distractors_never_correct():   # все 22 слова среза
+def test_distractors_never_correct():   # все 39 слов среза
     for word in SLICE:
         correct = all_strings(forms_of(word))
         for cell in iter_cells(distractors_of(word)):
@@ -412,27 +438,63 @@ def test_stem_prefix():
     [--wordlists-src ../wordlists]` (по умолчанию `../wordlists`)
     (читает только `data-src/kaikki-subset.jsonl`; без `--hunspell-dict` проверка пропускается и это пишется в отчёт).
   - JSON-файлы: `{"version": 1, "built": "<ISO-дата>", "items": [...]}`. Запись сущ.: `id` (`n_<lemma>`), `lemma`, `ru`,
-    `gender`, `pattern`, `number`, `irregular`, `topic`, `sem`, `stem_prefix`, `forms`, `distractors`. Запись прил.:
+    `gender`, `pattern`, `number`, `countable`, `irregular`, `topic`, `sem`, `stem_prefix`, `forms`, `distractors`. Запись прил.:
     `id` (`a_<lemma_m>`), `lemma_m`, `lemma_f` (основная форма ж. ед. V), `ru`, `pattern`, `irregular`, `tags`,
     `stem_prefix`, `forms`, `distractors`. Ячейка с одним вариантом — строка, с несколькими — массив.
 
-`overrides.yaml` (этап 1):
+`overrides.yaml` (этап 1). Классы `sem` и теги прилагательных — из набора п. 3.1 (`CLASSES`, Task 5); теги
+прилагательных сверяются с `sem` существительных, не с разделами (п. 3.1):
 
 ```yaml
 irregular: [žmogus, šuo, mėnuo, sesuo, duktė, moteris, miegamasis, kitoks]
-sem:                     # заменяет автоматические метки слова
-  virtuvė: [place]
+countable: {}            # лемма: false — для неисчисляемых, если Викисловарь даёт им мн. ч.
+sem:                     # заменяет классы по разделу; для среза задано явно у всех 34 сущ.
+  draugas: [person]
+  brolis: [person]
+  sūnus: [person]
+  mama: [person]
+  kolega: [person]
+  mergaitė: [person]
+  dėdė: [person]
+  duktė: [person]
+  katė: [animal]
   kelias: [place]
+  parkas: [place]
+  miškas: [place]
+  namas: [building]
+  mokykla: [building]
+  parduotuvė: [building]
+  virtuvė: [room]
+  stalas: [furniture]
+  lova: [furniture]
+  durys: [opening]
+  langas: [opening]
+  medis: [plant]
+  gėlė: [plant]
+  vaisius: [food]
+  akmuo: [object]
+  knyga: [object]
+  dovana: [object]
+  pamoka: [event]
+  koncertas: [event]
+  naktis: [time]
+  diena: [time]
+  dantis: [body]
+  galva: [body]
+  autobusas: [transport]
+  traukinys: [transport]
 adjective_tags:
   geras: [any]
   didelis: [any]
   gražus: [any]
-  medinis: [home, nature]
-  pavargęs: [people, family, professions]
+  medinis: [furniture, building, opening, object]
+  pavargęs: [person, animal]
 ```
 
-Метки `sem` по умолчанию (п. 3.1): `people`, `family`, `professions` → `person`; `animals` → `animal`;
-`city` → `place`; `transport` → `transport`; остальные темы → `[]`.
+Классы `sem` по разделу (для слов без явной записи, п. 3.1): `people`, `family`, `professions` → `person`;
+`animals` → `animal`; `city` → `place`; `transport` → `transport`; `food` → `food`; `clothes` → `clothing`;
+`body` → `body`; `time` → `time`; остальные → `[]`. `countable` = значение из Task 2, `overrides.countable` его
+заменяет.
 
 - [ ] **Step 1: Словарь hunspell**
 
@@ -460,7 +522,8 @@ def test_build_noun_naktis():
     assert n["id"] == "n_naktis" and n["pattern"] == "n_is3" and n["gender"] == "f"
     assert n["forms"]["sg"]["N"] == "nakčiai"
     assert n["forms"]["pl"]["K"] == ["naktų", "nakčių"]
-    assert n["stem_prefix"] == "nak" and n["sem"] == [] and n["irregular"] is False
+    assert n["stem_prefix"] == "nak" and n["sem"] == ["time"] and n["irregular"] is False
+    assert n["countable"] is True
 
 def test_build_noun_flags():
     assert build_noun(NounRow("duktė","дочь","family"), ENTRY_DUKTE, OV)["irregular"] is True
@@ -502,7 +565,7 @@ def test_sync_wordlists_missing_source(tmp_path):
 - [ ] **Step 6: Собрать данные среза**
 
 Run: `.venv/bin/python tools/build_data.py --only data-src/stage1-words.txt --hunspell-dict .cache/hunspell/lt_LT`
-Expected: `public/data/nouns.json` — 17 записей, `adjectives.json` — 5; раздел «Не найдено» пуст.
+Expected: `public/data/nouns.json` — 34 записи, `adjectives.json` — 5; раздел «Не найдено» пуст.
 
 - [ ] **Step 7: Контрольная сверка (вручную, п. 2.3 и п. 8).** Сравнить в JSON: naktis (nakčiai, nakties, naktų/nakčių),
   didelis м. мн. (dideli, dideliems), pavargęs (pavargusio, pavargę, pavargusiems, ж. pavargusiai), dėdė `gender: m`,
@@ -513,7 +576,139 @@ Expected: `public/data/nouns.json` — 17 записей, `adjectives.json` — 
 
 ---
 
-### Task 5: Проверка ответа (JS)
+### Task 5: Шаблоны предложений: проверка, примеры, `templates.json`
+
+**Files:**
+- Create: `data-src/templates.yaml`, `tools/templates.py`
+- Modify: `tools/build_data.py` (шаг шаблонов + раздел отчёта), `report.md` (вывод)
+- Create (вывод): `public/data/templates.json`
+- Test: `tools/tests/test_templates.py`
+
+**Interfaces:**
+- Consumes: записи сущ. из Task 4 (`sem`, `number`, `countable`, `irregular`, `forms`), `check_spelling` (Task 4).
+- Produces (`tools/templates.py`):
+  - `CASES6 = ("V","K","N","G","Į","Vt")` (Š — этап 2); `CLASSES` — 19 классов п. 3.1 (`person`, `animal`, `place`,
+    `building`, `room`, `container`, `furniture`, `opening`, `plant`, `food`, `drink`, `clothing`, `body`,
+    `transport`, `object`, `document`, `time`, `event`, `topic`); `NUMBER_RULES = ("any","sg","pl","daug")`.
+  - `load_templates(path) -> list[dict]` — порядок слотов = порядок `{x}` в `lt`.
+  - `slot_numbers(slot: dict, noun: dict) -> list[str]` — **правило допуска числа** (то же в JS, Task 7):
+    доступные числа слова (`both` → `["sg","pl"]`, `sg_only` → `["sg"]`, `pl_only` → `["pl"]`), у
+    `countable: false` — только `"sg"`; затем по `slot.number`: `sg` → ∩ `["sg"]`, `pl` → ∩ `["pl"]`, `daug` →
+    `["pl"]` ∩ доступные у исчисляемых, `["sg"]` у неисчисляемых, `any` → доступные.
+  - `eligible_nouns(slot: dict, nouns: list[dict]) -> list[dict]` — `sem` пересекается с `slot.sem`, лемма не в
+    `slot.exclude`, `irregular` ложно, `slot_numbers` не пуст.
+  - `validate_templates(templates, nouns) -> list[str]` — список проблем (пустой = всё хорошо): неизвестные
+    `case`/класс/`number`; набор `{x}` в `lt` ≠ набору в `ru` ≠ ключам `slots`; пустой `rule`; больше 2 мест;
+    у места < 2 подходящих слов; повтор `id`.
+  - `fixed_words(template) -> list[str]` — слова `lt` без мест (для ispell-lt).
+  - `sample_sentences(template, nouns, rng: random.Random, n: int = 3) -> list[str]` — все места заполнены
+    разными подходящими словами, случайное допустимое число, основная форма; первая буква предложения заглавная.
+  - `templates.json`: `{"version": 1, "built": …, "items": [шаблоны как в YAML]}`.
+
+`data-src/templates.yaml` — **ровно этот текст** (неизменяемые слова и правила — решение проектировщика; формы
+проверены по смыслу при планировании, орфография — шагом ispell-lt):
+
+```yaml
+- {id: miega, lt: "{a} miega.", ru: "{a} спит.",
+   slots: {a: {case: V, sem: [person, animal], number: any, rule: "кто? → Vardininkas"}}}
+- {id: daug, lt: "Ten daug {a}.", ru: "Там много {a}.",
+   slots: {a: {case: K, sem: [person, animal, plant, object, food], number: daug, rule: "daug + Kilmininkas — много чего?"}}}
+- {id: padejau_ant, lt: "Padėjau {a} ant {b}.", ru: "Я положил {a} на {b}.",
+   slots: {a: {case: G, sem: [object, food], number: any, rule: "padėti ką? → Galininkas"},
+           b: {case: K, sem: [furniture], number: sg, rule: "ant + Kilmininkas — на чём?"}}}
+- {id: po_k, lt: "Po {a} einu namo.", ru: "После {a} иду домой.",
+   slots: {a: {case: K, sem: [event], number: any, rule: "po + Kilmininkas — после чего?"}}}
+- {id: uz_k, lt: "Sodas yra už {a}.", ru: "Сад находится за {a}.",
+   slots: {a: {case: K, sem: [building], number: sg, rule: "už + Kilmininkas — за чем? (позади)"}}}
+- {id: tarp, lt: "Namas yra tarp {a}.", ru: "Дом стоит между {a}.",
+   slots: {a: {case: K, sem: [plant], number: pl, rule: "tarp + Kilmininkas — между чем?"}}}
+- {id: is, lt: "Grįžau iš {a}.", ru: "Я вернулся из {a}.",
+   slots: {a: {case: K, sem: [building, room], number: sg, rule: "iš + Kilmininkas — откуда?"}}}
+- {id: padekojau, lt: "Padėkojau {a}.", ru: "Я поблагодарил {a}.",
+   slots: {a: {case: N, sem: [person], number: any, rule: "padėkoti kam? → Naudininkas"}}}
+- {id: ruosiuosi, lt: "Ruošiuosi {a}.", ru: "Я готовлюсь к {a}.",
+   slots: {a: {case: N, sem: [event], number: sg, rule: "ruoštis kam? → Naudininkas"}}}
+- {id: pas, lt: "Einu pas {a}.", ru: "Иду к {a}.",
+   slots: {a: {case: G, sem: [person], number: any, rule: "pas + Galininkas — к кому?"}}}
+- {id: i, lt: "Einu į {a}.", ru: "Иду в {a}.",
+   slots: {a: {case: G, sem: [building, room, event], number: any, rule: "į + Galininkas — куда?"}}}
+- {id: po_g, lt: "Vaikščiojome po {a}.", ru: "Мы гуляли по {a}.",
+   slots: {a: {case: G, sem: [place], number: sg, exclude: [kelias], rule: "po + Galininkas — по чему? (по разным местам)"}}}
+- {id: uz_g, lt: "Ačiū už {a}.", ru: "Спасибо за {a}.",
+   slots: {a: {case: G, sem: [object], number: any, exclude: [akmuo], rule: "už + Galininkas — за что?"}}}
+- {id: pro, lt: "Žiūriu pro {a}.", ru: "Смотрю через {a}.",
+   slots: {a: {case: G, sem: [opening], number: any, rule: "pro + Galininkas — через что?"}}}
+- {id: per, lt: "Per {a} lijo.", ru: "За {a} прошёл дождь.",
+   slots: {a: {case: G, sem: [time], number: sg, rule: "per + Galininkas — за какое время?"}}}
+- {id: skauda, lt: "Man skauda {a}.", ru: "У меня болит {a}.",
+   slots: {a: {case: G, sem: [body], number: any, rule: "skaudėti ką? → Galininkas"}}}
+- {id: miega_po, lt: "{a} miega po {b}.", ru: "{a} спит под {b}.",
+   slots: {a: {case: V, sem: [person, animal], number: any, rule: "кто? → Vardininkas"},
+           b: {case: Į, sem: [furniture, plant], number: sg, exclude: [gėlė], rule: "po + Įnagininkas — под чем?"}}}
+- {id: einu_su, lt: "Einu į {a} su {b}.", ru: "Иду в {a} с {b}.",
+   slots: {a: {case: G, sem: [building, place], number: sg, exclude: [kelias], rule: "į + Galininkas — куда?"},
+           b: {case: Į, sem: [person, animal], number: any, rule: "su + Įnagininkas — с кем?"}}}
+- {id: vaziuoju, lt: "Važiuoju {a}.", ru: "Еду на {a}.",
+   slots: {a: {case: Į, sem: [transport], number: sg, rule: "važiuoti kuo? → Įnagininkas"}}}
+- {id: esu, lt: "Esu {a}.", ru: "Я в {a}.",
+   slots: {a: {case: Vt, sem: [building, room], number: sg, rule: "kur? → Vietininkas"}}}
+- {id: zaidzia, lt: "Vaikai žaidžia {a}.", ru: "Дети играют в {a}.",
+   slots: {a: {case: Vt, sem: [place], number: sg, rule: "kur? → Vietininkas"}}}
+```
+
+- [ ] **Step 1: Написать падающие тесты** (сущ. — из собранного `public/data/nouns.json`, шаблоны — из YAML)
+
+```python
+def test_all_templates_valid():
+    assert validate_templates(TEMPLATES, NOUNS) == []
+
+def test_validation_catches_problems():
+    bad = {"id": "x", "lt": "Ant {a}.", "ru": "На {b}.",
+           "slots": {"a": {"case": "Š", "sem": ["chair"], "number": "few", "rule": ""}}}
+    problems = " ".join(validate_templates([bad], NOUNS))
+    for word in ("case", "sem", "number", "rule", "{b}"):
+        assert word in problems
+
+def test_slot_numbers():
+    slot = {"number": "any"}
+    assert slot_numbers(slot, noun("durys")) == ["pl"]
+    assert slot_numbers({"number": "sg"}, noun("durys")) == []
+    assert slot_numbers({"number": "daug"}, noun("knyga")) == ["pl"]
+    assert slot_numbers({"number": "daug"}, {**noun("knyga"), "countable": False}) == ["sg"]
+    assert slot_numbers({"number": "pl"}, {**noun("knyga"), "countable": False}) == []
+
+def test_eligible_respects_exclude_and_irregular():
+    po_g = template("po_g")["slots"]["a"]
+    assert "kelias" not in lemmas(eligible_nouns(po_g, NOUNS))
+    pas = template("pas")["slots"]["a"]
+    assert "duktė" not in lemmas(eligible_nouns(pas, NOUNS))      # irregular
+
+def test_samples_use_distinct_words_and_correct_case():
+    rng = random.Random(1)
+    for s in sample_sentences(template("padejau_ant"), NOUNS, rng, n=5):
+        assert s.startswith("Padėjau ") and " ant " in s and s.endswith(".")
+    for s in sample_sentences(template("miega"), NOUNS, rng, n=5):
+        assert s[0].isupper()
+
+def test_fixed_words():
+    assert fixed_words(template("einu_su")) == ["Einu", "į", "su"]
+```
+
+- [ ] **Step 2:** `.venv/bin/python -m pytest tools/tests/test_templates.py -q` → FAIL.
+- [ ] **Step 3: Реализовать `tools/templates.py`; в `build_data.py`** после сборки сущ.: загрузить шаблоны →
+  `validate_templates` (проблемы → ошибка сборки с их списком) → ispell-lt по `fixed_words` всех шаблонов (непрошедшее
+  слово → ошибка сборки: это неизменяемый текст) → записать `templates.json` → раздел отчёта «Шаблоны»: на каждый
+  шаблон `lt`, число подходящих слов по местам и 3 примера `sample_sentences` с `random.Random(<номер шаблона>)`.
+- [ ] **Step 4:** `.venv/bin/python -m pytest -q` → PASS; пересобрать данные командой Task 4 Step 6.
+  Expected: `templates.json` — 21 шаблон; в отчёте 63 примера; ошибок нет.
+- [ ] **Step 5: Commit** — `git add -A && git commit -m "feat(data): sentence templates with validation and samples"`.
+- [ ] **Step 6: Контрольная точка пользователя (п. 6.2).** Исполнитель останавливается и сообщает контроллеру:
+  пользователь просматривает раздел «Шаблоны» в `report.md`. Каждое бессмысленное предложение исправляется правкой
+  `sem`, `exclude` или текста шаблона, пересборкой и новым коммитом до перехода к Task 6.
+
+---
+
+### Task 6: Проверка ответа (JS)
 
 **Files:**
 - Create: `package.json`, `public/js/answer.js`
@@ -562,121 +757,165 @@ test("insertAt replaces selection and moves caret", () => {
 
 ---
 
-### Task 6: Задания и варианты ответа (JS)
+### Task 7: Подбор слов в шаблон, задания и варианты ответа (JS)
 
 **Files:**
-- Create: `public/js/rng.js`, `public/js/tasks.js`
-- Test: `tests/tasks.test.js` (данные — настоящие `public/data/*.json`, читаются через `fs`)
+- Create: `public/js/rng.js`, `public/js/fill.js`, `public/js/tasks.js`
+- Test: `tests/fill.test.js`, `tests/tasks.test.js` (данные — настоящие `public/data/*.json`, читаются через `fs`)
 
 **Interfaces:**
-- Consumes: `normalize`, `asList`, `isAccepted` (Task 5); JSON из Task 4.
+- Consumes: `normalize`, `asList`, `isAccepted` (Task 6); JSON из Tasks 4–5; правило допуска числа (Task 5,
+  `slot_numbers`) — JS повторяет его один в один.
 - Produces:
-  - `rng.js`: `mulberry32(seed: number): () => number`; `shuffle(arr, rng)`; `sample(arr, n, rng)` (без повторов).
+  - `rng.js`: `mulberry32(seed: number): () => number`; `shuffle(arr, rng)`; `pick(arr, rng)`; `sample(arr, n, rng)`.
+  - `fill.js`:
+    - `CASES = ["V","K","N","G","Į","Vt"]`; `CASE_NAMES = {V:"Vardininkas", K:"Kilmininkas", N:"Naudininkas",
+      G:"Galininkas", Į:"Įnagininkas", Vt:"Vietininkas"}`.
+    - `Settings = {kinds: ("noun"|"combo")[], cases: string[], number: "sg"|"pl"|"both", answerMode:
+      "choice"|"ending", size: 10|15|20, irregular: boolean, showCase: boolean, showTranslation: boolean}`.
+    - `index(raw: {nouns, adjectives, templates}): Data` — `Data = {nouns, adjectives, templates, byId: Map}`
+      (в тестах `D = index({nouns: …items, adjectives: …items, templates: …items})`).
+    - `slotNumbers(slot, noun): ("sg"|"pl")[]` — как `slot_numbers` (Task 5).
+    - `eligible(slot, data, settings): noun[]` — как `eligible_nouns`, но `irregular` слова допускаются при
+      `settings.irregular`.
+    - `adjectivesFor(noun, data, settings): adj[]` — `tags` содержит `"any"` или пересекается с `noun.sem`;
+      `irregular` — по флажку.
+    - `makeTask(template, kind, data, settings, rng): Spec | null`,
+      `Spec = {key, templateId, kind, blanks: string[], fills: {[slot]: {nounId, number, adjId?}}}`.
+    - `makeBatch(data, settings, size, rng): Spec[]` — до `size` заданий с разными `key`; `[]`, если ничего нельзя.
   - `tasks.js`:
-    - `CASES = ["V","K","N","G","Į","Vt"]`; `CASE_LABELS = {V:"Vardininkas (kas?)", K:"Kilmininkas (ko?)",
-      N:"Naudininkas (kam?)", G:"Galininkas (ką?)", Į:"Įnagininkas (kuo?)", Vt:"Vietininkas (kur?)"}`.
-    - `Settings = {kinds: ("noun"|"adj"|"combo")[], cases: string[], number: "sg"|"pl"|"both",
-      answerMode: "choice"|"ending", size: 10|15|20, irregular: boolean}`.
-    - `index(raw: {nouns: object[], adjectives: object[]}): Data`, `Data = {nouns, adjectives, byId: Map<string, object>}`
-      (массивы сохраняются; в тестах `D = index({nouns: nounsJson.items, adjectives: adjsJson.items})`).
-    - `pairs(data): {adjId, nounId}[]` — `adj.tags` содержит `"any"` или `noun.topic`.
-    - `buildPool(data, settings): Spec[]`, `Spec = {key, kind, case, number, gender?, nounId?, adjId?}`;
-      `key = [kind, adjId ?? "", nounId ?? "", case, number, gender ?? ""].join("|")`. Число берётся только из
-      доступных у слова; у прил. — оба рода; у сочетания род = род сущ.; `irregular` слова (любая часть пары)
-      исключаются, если флажок выключен.
-    - `makeBatch(pool: Spec[], size: number, rng): Spec[]` — `sample(pool, min(size, pool.length))`.
-    - `resolve(spec, data): Task`, `Task = {spec, label: string, base: string, ru: string,
-      parts: {prefix: string, accepted: string[], primary: string}[], acceptedFull: string[], primaryFull: string}`.
-      `label` = `CASE_LABELS[case] + " · ед. ч."/" · мн. ч."` (+ `" · м. р."/" · ж. р."` у прил.); `base` — форма V
-      в числе леммы (ед., если есть): сущ. `lemma`; прил. — лемма нужного рода; сочетание — `"geras dėdė"`
-      (прил. в роде сущ.). `ru` — сущ./прил. `ru`, у сочетания `"<прил.> + <сущ.>"`. Части: сочетание — [прил., сущ.];
-      `acceptedFull` — все сочетания вариантов через пробел.
-    - `makeChoices(task, data, rng): string[]` — `primaryFull` + до 3 неверных, перемешаны.
-    - `checkAnswer(task, response): {correct: boolean, partsCorrect: boolean[]}`;
-      `response = {mode: "choice", value: string} | {mode: "ending", values: string[]}` (окончания без префикса).
-      В режиме выбора у сочетания части сравниваются по словам.
+    - `resolve(spec, data): Task`, `Task = {spec, tokens: (string | {blank: number})[], hints: {base, number,
+      caseName}[], ru: string, parts: {slot, wordId, prefix, accepted: string[], primary}[], rules: string[],
+      acceptedFull: string[], primaryFull: string}`.
+    - `makeChoices(task, data, rng): string[]`; `checkAnswer(task, response): {correct, partsCorrect: boolean[]}`;
+      `response = {mode: "choice", value} | {mode: "ending", values: string[]}` (`values` — по одному на `parts`).
 
-Источники неверных вариантов (`makeChoices`), группы в порядке приоритета: (1) `distractors` ячейки;
-(2) другой род той же ячейки (прил. и сочетание — ловушка согласования dėdė); (3) другие падежи того же числа;
-(4) тот же падеж другого числа. У сочетания: (1) верное прил. + дистрактор сущ. и дистрактор прил. + верное сущ.;
-(2) прил. другого рода + верное сущ.; (3)–(4) обе части в другом падеже/числе. Каждая группа перемешивается; берётся
-по одному из групп по кругу, пока не наберётся 3; дубли (после `normalize`) и всё, что `isAccepted` для задания,
-отбрасываются. Если неверных набралось меньше 2 — всё равно возвращать то, что есть (минимум 2 варианта).
+Правила подбора (`makeTask`, решение проектировщика в рамках FR-2):
+- **kind `noun`:** кандидаты пропусков — каждое место по одному и (если мест два) оба сразу; годится набор, где у
+  каждого пропущенного места `case ∈ settings.cases` и есть подходящее слово с числом из `slotNumbers` ∩ фильтр
+  числа (`both` → оба); набор выбирается случайно.
+- **kind `combo`:** пропуск — одно место; у выбранного слова должно быть хоть одно прил. из `adjectivesFor`;
+  остальные места — заполненные.
+- Заполненные места: случайное подходящее слово, случайное число из `slotNumbers` (фильтр числа не действует).
+- Слова в разных местах различны. Если подобрать не удалось — `null`.
+- `makeBatch`: на каждое задание вид — случайный из `settings.kinds`, шаблон — случайный; повтор `key` или `null` —
+  новая попытка; не больше `20 × size` попыток всего.
+- `resolve`: `tokens` — текст шаблона, где заполненные места заменены основной формой, а пропущенные — `{blank: i}`
+  (`i` — номер в `hints`). `hints[i].base` — лемма сущ. (у сочетания — `"<прил. в роде сущ.> <лемма>"`, например
+  «geras dėdė»; у `pl_only` — V мн. прил. в роде сущ.: «medinės durys»); `number` — `"sg"`/`"pl"`; `caseName` — из `CASE_NAMES`. `parts` — по слову на пропуск в порядке
+  предложения (прил. перед сущ.); `prefix` — `stem_prefix` слова. `rules` — `rule` каждого пропущенного места.
+  `ru` — `template.ru`, где `{x}` → `(<русское слово>)`: первое значение `noun.ru` до `;` или `,` (у сочетания —
+  `(<прил.ru> <сущ.ru>)`), для заполненных мест тоже. `primaryFull` / `acceptedFull` — слова одного места через
+  пробел, разные места через `" … "`.
+- `makeChoices`: неверные варианты собираются по словам (группы приоритета, как в FR-3: `distractors` ячейки;
+  прил. другого рода; другие падежи того же числа; тот же падеж другого числа). При одном пропущенном слове — как
+  раньше; при двух — хотя бы один вариант, где неверно ровно одно слово, и хотя бы один, где неверны оба. Всего
+  3–4 варианта, ровно один верный (`isAccepted` против `acceptedFull`), без повторов после `normalize`.
+- `checkAnswer` в режиме выбора делит строку по `" … "` и пробелам на слова в порядке `parts`.
 
 - [ ] **Step 1: Написать падающие тесты**
 
 ```js
-const rng = () => mulberry32(42);
-test("pool respects number availability", () => {
-  const s = { ...DEF, kinds: ["noun"], number: "sg" };
-  assert.ok(buildPool(D, s).every(t => t.nounId !== "n_durys"));
+const DEF = { kinds: ["noun", "combo"], cases: ["V","K","N","G","Į","Vt"], number: "both",
+              answerMode: "choice", size: 10, irregular: false, showCase: false, showTranslation: false };
+const T = id => D.templates.find(t => t.id === id);
+
+test("slotNumbers mirrors python rule", () => {
+  assert.deepEqual(slotNumbers({ number: "any" }, N("durys")), ["pl"]);
+  assert.deepEqual(slotNumbers({ number: "daug" }, { ...N("knyga"), countable: false }), ["sg"]);
 });
-test("empty pool is not an error", () => {
-  const onlyDurys = { nouns: D.nouns.filter(n => n.id === "n_durys"), adjectives: [] };
-  const pool = buildPool(index(onlyDurys), { ...DEF, kinds: ["noun"], number: "sg" });
-  assert.deepEqual(pool, []);
-  assert.deepEqual(makeBatch(pool, 10, rng()), []);
+test("tasks respect case and number filters", () => {
+  const s = { ...DEF, cases: ["K"], number: "pl" };
+  for (const spec of makeBatch(D, s, 20, mulberry32(3)))
+    for (const slot of spec.blanks) {
+      assert.equal(T(spec.templateId).slots[slot].case, "K");
+      assert.equal(spec.fills[slot].number, "pl");
+    }
 });
-test("irregular hidden by default", () => {
-  assert.ok(buildPool(D, DEF).every(t => t.nounId !== "n_duktė"));
-  assert.ok(buildPool(D, { ...DEF, irregular: true }).some(t => t.nounId === "n_duktė"));
+test("no template fits → empty batch, terminates", () => {
+  assert.deepEqual(makeBatch(D, { ...DEF, cases: ["Vt"], number: "pl" }, 10, mulberry32(1)), []);
 });
-test("combo takes gender from noun", () => {
-  const t = resolve({ kind: "combo", adjId: "a_geras", nounId: "n_dėdė", case: "G", number: "sg", gender: "m" }, D);
-  assert.equal(t.base, "geras dėdė");
-  assert.equal(t.primaryFull, "gerą dėdę");
+test("irregular hidden by default everywhere", () => {
+  for (const spec of makeBatch(D, DEF, 20, mulberry32(5)))
+    for (const f of Object.values(spec.fills)) assert.notEqual(f.nounId, "n_duktė");
 });
-test("choices never contain another correct answer (syncretism)", () => {
-  for (const spec of [
-    { kind: "noun", nounId: "n_naktis", case: "G", number: "pl" },            // naktis = V ед.
-    { kind: "adj", adjId: "a_geras", case: "G", number: "sg", gender: "f" },  // gerą = м. р.
-  ]) for (let seed = 1; seed <= 50; seed++) {
-    const t = resolve(spec, D), ch = makeChoices(t, D, mulberry32(seed));
+test("distinct words in one sentence", () => {
+  for (let seed = 1; seed <= 30; seed++) {
+    const spec = makeTask(T("einu_su"), "noun", D, DEF, mulberry32(seed));
+    if (spec) assert.notEqual(spec.fills.a.nounId, spec.fills.b.nounId);
+  }
+});
+test("combo gender comes from noun", () => {
+  const t = resolve({ key: "k", templateId: "miega", kind: "combo", blanks: ["a"],
+                      fills: { a: { nounId: "n_dėdė", number: "sg", adjId: "a_geras" } } }, D);
+  assert.equal(t.hints[0].base, "geras dėdė");
+  assert.equal(t.primaryFull, "geras dėdė");
+});
+test("two blanks: tokens, hints, primaryFull", () => {
+  const t = resolve({ key: "k", templateId: "padejau_ant", kind: "noun", blanks: ["a", "b"],
+                      fills: { a: { nounId: "n_knyga", number: "sg" }, b: { nounId: "n_stalas", number: "sg" } } }, D);
+  assert.deepEqual(t.tokens, ["Padėjau ", { blank: 0 }, " ant ", { blank: 1 }, "."]);
+  assert.equal(t.primaryFull, "knygą … stalo");
+  assert.equal(t.ru, "Я положил (книга) на (стол).");
+  assert.deepEqual(t.rules, ["padėti ką? → Galininkas", "ant + Kilmininkas — на чём?"]);
+});
+test("choices: one correct, unique, syncretism safe", () => {
+  const specs = [
+    { templateId: "tarp", kind: "noun", blanks: ["a"], fills: { a: { nounId: "n_medis", number: "pl" } } },
+    { templateId: "miega", kind: "combo", blanks: ["a"], fills: { a: { nounId: "n_mama", number: "sg", adjId: "a_geras" } } },
+    { templateId: "padejau_ant", kind: "noun", blanks: ["a","b"],
+      fills: { a: { nounId: "n_knyga", number: "sg" }, b: { nounId: "n_stalas", number: "sg" } } },
+  ];
+  for (const sp of specs) for (let seed = 1; seed <= 40; seed++) {
+    const t = resolve({ key: "k", ...sp }, D), ch = makeChoices(t, D, mulberry32(seed));
     assert.equal(ch.filter(c => isAccepted(c, t.acceptedFull)).length, 1);
     assert.equal(new Set(ch.map(normalize)).size, ch.length);
     assert.ok(ch.length >= 3);
   }
 });
-test("dėdė combo offers feminine adjective as a trap", () => {
-  const t = resolve({ kind: "combo", adjId: "a_geras", nounId: "n_dėdė", case: "V", number: "sg", gender: "m" }, D);
-  const seen = new Set();
-  for (let s = 1; s <= 30; s++) makeChoices(t, D, mulberry32(s)).forEach(c => seen.add(c));
-  assert.ok(seen.has("gera dėdė"));
+test("two-blank choices include a one-wrong-word option", () => {
+  const t = resolve({ key: "k", templateId: "padejau_ant", kind: "noun", blanks: ["a","b"],
+    fills: { a: { nounId: "n_knyga", number: "sg" }, b: { nounId: "n_stalas", number: "sg" } } }, D);
+  const ch = makeChoices(t, D, mulberry32(7));
+  assert.ok(ch.some(c => c.startsWith("knygą … ") && c !== "knygą … stalo"
+                      || c.endsWith(" … stalo") && c !== "knygą … stalo"));
 });
-test("checkAnswer ending mode per part", () => {
-  const t = resolve({ kind: "combo", adjId: "a_geras", nounId: "n_naktis", case: "N", number: "sg", gender: "f" }, D);
-  assert.deepEqual(checkAnswer(t, { mode: "ending", values: ["ai", "čiai"] }), { correct: true, partsCorrect: [true, true] });
-  assert.deepEqual(checkAnswer(t, { mode: "ending", values: ["am", "čiai"] }), { correct: false, partsCorrect: [false, true] });
+test("checkAnswer per part", () => {
+  const t = resolve({ key: "k", templateId: "padejau_ant", kind: "noun", blanks: ["a","b"],
+    fills: { a: { nounId: "n_knyga", number: "sg" }, b: { nounId: "n_stalas", number: "sg" } } }, D);
+  assert.deepEqual(checkAnswer(t, { mode: "ending", values: ["gą", "lo"] }), { correct: true, partsCorrect: [true, true] });
+  assert.deepEqual(checkAnswer(t, { mode: "choice", value: "knygą … stalą" }), { correct: false, partsCorrect: [true, false] });
 });
 ```
 
-(`DEF` — настройки по умолчанию из Task 7 или локальная копия: `kinds ["noun","adj","combo"]`, все 6 падежей,
-`both`, `choice`, 10, `irregular: false`.)
+(`N(lemma)` — запись сущ. из `D` по лемме; префиксы `knyg`/`sta` берутся из данных — если `stem_prefix` окажется
+другим, тест подставляет окончания от фактического префикса.)
 
 - [ ] **Step 2:** `npm test` → FAIL.
-- [ ] **Step 3: Реализовать `rng.js`, `tasks.js`.**
+- [ ] **Step 3: Реализовать `rng.js`, `fill.js`, `tasks.js`.**
 - [ ] **Step 4:** `npm test` → PASS.
-- [ ] **Step 5: Commit** — `git commit -m "feat(app): task pool, batches, choices, answer check"` (с `git add`).
+- [ ] **Step 5: Commit** — `git add -A && git commit -m "feat(app): template filling, tasks, choices, answer check"`.
 
 ---
 
-### Task 7: Сессия порции и настройки (JS)
+### Task 8: Сессия порции и настройки (JS)
 
 **Files:**
 - Create: `public/js/session.js`, `public/js/storage.js`
 - Test: `tests/session.test.js`, `tests/storage.test.js`
 
 **Interfaces:**
-- Consumes: `Task`, `checkAnswer`, `Spec` (Task 6).
+- Consumes: `Task`, `checkAnswer`, `Spec` (Task 7).
 - Produces:
   - `session.js`: `createSession(tasks: Task[]): Session`; `answerCurrent(session, response) -> Result | null`,
     `Result = {correct, partsCorrect, given: string}` (повторный ответ на то же задание → `null`, ничего не меняет;
     `given` — выбранная строка в режиме выбора, `prefix + ввод` частей через пробел в режиме окончаний); `next(session): boolean` (false — порция кончилась);
-    `summary(session): {score: number, total: number, mistakes: {label, base, given: string, expected: string}[]}`;
+    `summary(session): {score: number, total: number, mistakes: {sentence: string, given: string, expected: string}[]}`
+    (`sentence` — `tokens` с `___` на месте пропусков; `given`/`expected` — слова пропусков через `" … "`);
     `mistakeSpecs(session): Spec[]`.
-  - `storage.js`: `DEFAULT_SETTINGS` (как `DEF` в Task 6); `loadSettings(store = localStorage): Settings` —
+  - `storage.js`: `DEFAULT_SETTINGS` (как `DEF` в Task 7); `loadSettings(store = localStorage): Settings` —
     битый JSON или недопустимые значения (неизвестный падеж, `size` вне 10/15/20, пустой `kinds`) заменяются
-    значениями по умолчанию по-полево; `saveSettings(settings, store = localStorage)`; ключ `"lt-endings:settings"`.
+    значениями по умолчанию по-полево (в том числе старые `kinds: ["adj"]` → по умолчанию, не-boolean флажки); `saveSettings(settings, store = localStorage)`; ключ `"lt-endings:settings"`.
 
 - [ ] **Step 1: Написать падающие тесты**
 
@@ -690,10 +929,11 @@ test("double answer is ignored", () => {
   assert.deepEqual(mistakeSpecs(s), [T1.spec]);
 });
 test("summary lists given and expected", () => {
-  // TG = resolve(geras, G ед. ж. р.) из Task 6: prefix "ger", primaryFull "gerą"
+  // TG = resolve(шаблон "pas", combo: mama + geras, G ед.) — части "gerą" (prefix "ger"), "mamą"
   const s = createSession([TG]);
-  answerCurrent(s, { mode: "ending", values: ["a"] });
-  assert.deepEqual(summary(s).mistakes, [{ label: TG.label, base: TG.base, given: "gera", expected: "gerą" }]);
+  answerCurrent(s, { mode: "ending", values: ["a", TG.parts[1].primary.slice(TG.parts[1].prefix.length)] });
+  assert.deepEqual(summary(s).mistakes,
+    [{ sentence: "Einu pas ___ ___.", given: "gera mamą", expected: "gerą mamą" }]);
 });
 test("settings fall back per field", () => {
   const store = fakeStore({ "lt-endings:settings": JSON.stringify({ cases: ["K", "Š"], size: 7, kinds: [] }) });
@@ -712,46 +952,56 @@ test("broken json gives defaults", () => {
 
 ---
 
-### Task 8: Интерфейс (настройки → задание → итог)
+### Task 9: Интерфейс (настройки → задание → итог)
 
 **Files:**
 - Create: `public/index.html`, `public/style.css`, `public/js/app.js`
 
 **Interfaces:**
-- Consumes: всё из Tasks 5–7; данные `data/nouns.json`, `data/adjectives.json` (`fetch`, относительные пути).
+- Consumes: всё из Tasks 6–8; данные `data/nouns.json`, `data/adjectives.json`, `data/templates.json` (`fetch`,
+  относительные пути).
 
 Экраны (одна страница, секции переключаются):
-- **Настройки** «Тренажёр окончаний»: «Что тренируем» — флажки Существительные / Прилагательные / Сочетания;
-  «Падежи» — 6 флажков + «все»; «Число» — ед. / мн. / оба; «Ответ» — Выбор / Ввод окончания; «Заданий» — 10/15/20;
-  флажок «Исключения и нерегулярные»; кнопка «Начать» (сохраняет настройки; при первом запуске вызывает
-  `navigator.storage.persist()`). Пустая выборка → текст «Под эти настройки нет заданий — расширьте падежи,
-  число или части речи.» вместо старта.
-- **Задание:** счётчик `3 / 10`; строка `task.label`; крупно `task.base`; мелко `task.ru`.
-  Выбор — кнопки вариантов во всю ширину. Ввод — для каждой части `prefix` + поле (`autocapitalize="off"
-  autocomplete="off" autocorrect="off" spellcheck="false" lang="lt"`), панель `ą č ę ė į š ų ū ž`
-  (обработчик на `pointerdown` с `preventDefault`, вставка через `insertAt` в последнее активное поле), кнопка
-  «Проверить» (и Enter).
-- **Обратная связь:** «Верно» (зелёный) / «Неверно» (красный); при ошибке — `primaryFull` с окончаниями в `<mark>`
-  (`splitEnding` по `prefix` каждой части); кнопка «Дальше». Кнопки ответа после ответа неактивны.
-- **Итог:** `8 / 10`; список ошибок «base · label — ваш ответ → правильный»; «Повторить ошибки» (скрыта, если ошибок
+- **Настройки** «Тренажёр окончаний»: «Что тренируем» — флажки «Существительные» / «Прил. + сущ.»; «Падежи» —
+  6 флажков + «все»; «Число» — ед. / мн. / оба; «Ответ» — Выбор / Ввод окончания; «Заданий» — 10/15/20; флажки
+  «Исключения и нерегулярные», «Показывать падеж», «Показывать перевод сразу»; кнопка «Начать» (сохраняет
+  настройки; при первом запуске вызывает `navigator.storage.persist()`). Пустой `makeBatch` → текст «Под эти
+  настройки нет заданий — расширьте падежи, число или части речи.» вместо старта.
+- **Задание:**
+  ```
+   3 / 10
+   Padėjau ___¹ ant ___² .
+   ¹ knyga · ед. ч.          ² stalas · ед. ч.        ← с «Показывать падеж»: «stalas · Kilmininkas · ед. ч.»
+   [Перевод]                                           ← по нажатию / сразу: «Я положил (книга) на (стол).»
+  ```
+  Предложение из `tokens`, первая видимая буква заглавная; пропуск — `___` с номером (номер только при двух
+  пропусках). Выбор — кнопки вариантов во всю ширину. Ввод — по строке на каждое слово из `parts`: номер пропуска,
+  `prefix` + поле (`autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" lang="lt"`); панель
+  `ą č ę ė į š ų ū ž` (обработчик на `pointerdown` с `preventDefault`, вставка через `insertAt` в последнее
+  активное поле); кнопка «Проверить» (и Enter).
+- **Обратная связь:** «Верно» (зелёный) / «Неверно» (красный); при ошибке — предложение с правильными словами,
+  окончания в `<mark>` (`splitEnding` по `prefix`), под ним `rules` неверных пропусков; кнопка «Дальше». Кнопки
+  ответа после ответа неактивны.
+- **Итог:** `8 / 10`; ошибки «предложение с ___ — ваш ответ → правильный»; «Повторить ошибки» (скрыта, если ошибок
   нет), «Новая порция», «Настройки».
 - Подвал на всех экранах: строка атрибуции (Global Constraints).
 
 - [ ] **Step 1: Сверстать и подключить** (`<script type="module" src="js/app.js">`), без новой логики — только
-  вызовы функций Tasks 5–7.
+  вызовы функций Tasks 6–8.
 - [ ] **Step 2: Проверка в браузере ПК.** `cd public && ../.venv/bin/python -m http.server 8000`, открыть
   `http://localhost:8000/` в Chrome с эмуляцией телефона (DevTools → Device toolbar, 360×800).
-  Expected: порция сущ. в режиме выбора; порция сочетаний в режиме ввода (два поля); ошибка показывает подсвеченное
-  окончание; «Повторить ошибки» даёт порцию только из ошибок; настройки переживают перезагрузку; тёмная тема при
+  Expected: порция «Существительные» в режиме выбора (встречаются задания с двумя пропусками); порция
+  «Прил. + сущ.» в режиме ввода (два поля); «Перевод» показывает перевод, флажки «Показывать падеж» / «перевод
+  сразу» работают; ошибка показывает подсвеченные окончания и правило места; «Повторить ошибки» даёт порцию только из ошибок; настройки переживают перезагрузку; тёмная тема при
   тёмной системной; если снять все падежи или все части речи, «Начать» показывает сообщение о пустой выборке
-  (на данных среза другие комбинации фильтров пустыми не бывают; случай пустого пула покрыт тестом Task 6).
+  (на данных среза другие комбинации фильтров пустыми не бывают; случай пустого пула покрыт тестом Task 7).
   В консоли нет ошибок.
 - [ ] **Step 3:** `npm test` → PASS (логика не сломана).
 - [ ] **Step 4: Commit** — `git commit -m "feat(app): settings, task and summary screens"`.
 
 ---
 
-### Task 9: PWA — манифест, service worker, иконки
+### Task 10: PWA — манифест, service worker, иконки
 
 **Files:**
 - Create: `public/manifest.json`, `public/sw.js`, `public/icons/icon-192.png`, `icon-512.png`
@@ -764,14 +1014,14 @@ test("broken json gives defaults", () => {
 Иконки — исполнитель рисует сам (п. 6.3), например, скриптом на Python без зависимостей.
 
 - [ ] **Step 1: Реализовать.**
-- [ ] **Step 2: Проверка в Chrome ПК** (`http.server` как в Task 8): DevTools → Application → Manifest без ошибок,
+- [ ] **Step 2: Проверка в Chrome ПК** (`http.server` как в Task 9): DevTools → Application → Manifest без ошибок,
   «Installable»; Service Workers — активен; Network → Offline + перезагрузка → приложение и данные загружаются,
   порция проходится. Снять Offline, изменить текст в `index.html`, перезагрузить → видна новая версия.
 - [ ] **Step 3: Commit** — `git commit -m "feat(app): PWA manifest, service worker, icons"`.
 
 ---
 
-### Task 10: Публикация на GitHub Pages
+### Task 11: Публикация на GitHub Pages
 
 **Files:**
 - Create: `.github/workflows/pages.yml`
@@ -783,6 +1033,8 @@ test("broken json gives defaults", () => {
 
 - [ ] **Step 1: Убедиться, что активен личный аккаунт:** `gh auth status` → активный `Nadir69`. Иначе
   `gh auth switch --user Nadir69`. `git log --format='%ae' | sort -u` → только noreply-адрес Nadir69.
+- [ ] **Step 0: Контрольная точка Task 5 пройдена:** в ledger есть запись, что пользователь одобрил примеры
+  предложений из `report.md`. Нет записи — стоп.
 - [ ] **Step 2: Финальная проверка состава:** `git ls-files` — нет `.venv/`, `.cache/`, `.superpowers/`, `__pycache__/`.
 - [ ] **Step 3: Создать репозиторий и выложить**
 
@@ -797,8 +1049,8 @@ gh workflow run pages.yml && gh run watch --exit-status
 - [ ] **Step 4: Проверить сайт**
 
 Run: `curl -s -o /dev/null -w '%{http_code}\n' https://nadir69.github.io/lt-endings/` и то же для
-`https://nadir69.github.io/lt-endings/data/nouns.json`
-Expected: `200` и `200`. Открыть адрес в Chrome ПК: порция проходится; Lighthouse/Manifest — «Installable».
+`https://nadir69.github.io/lt-endings/data/nouns.json` и `…/data/templates.json`
+Expected: три раза `200`. Открыть адрес в Chrome ПК: порция проходится; Lighthouse/Manifest — «Installable».
 - [ ] **Step 5: README и push.** Дописать в `README.md` раздел «Публикация»: перед `git push` —
   `gh auth switch --user Nadir69`, после — `gh auth switch --user <аккаунт>`. Затем
   `git commit -am "docs: publishing notes" && git push`.
@@ -806,7 +1058,7 @@ Expected: `200` и `200`. Открыть адрес в Chrome ПК: порция
 
 ---
 
-### Task 11: Проверка на телефоне (R4 + R5) и правки документа
+### Task 12: Проверка на телефоне (R4 + R5) и правки документа
 
 Действия пользователя по списку; исполнитель готовит список, собирает ответы и вносит их в проектный документ.
 
@@ -816,7 +1068,8 @@ Expected: `200` и `200`. Открыть адрес в Chrome ПК: порция
   2. Режим полёта → открыть с главного экрана → порция проходится.
   3. Режим ввода: литовская раскладка (если есть) и панель диакритики; кнопка панели не закрывает клавиатуру и
      вставляет букву у курсора; автозаглавная буква не ломает проверку.
-  4. Пройти 3–5 порций разных настроек (сущ., прил., сочетания; выбор и ввод). Сколько длится порция из 10?
+  4. Пройти 3–5 порций разных настроек («Существительные», «Прил. + сущ.»; выбор и ввод; с «Показывать падеж» и
+     без; кнопка «Перевод»). Сколько длится порция из 10? Попадались ли странные предложения — какие?
   5. Что неудобно, что хочется поменять (размеры, порядок, тексты).
 - [ ] **Step 2: Внести результаты** в `docs/plans/2026-12-09-declension-trainer-design.md`: в п. 7 отметить R4/R5
   выполненными с датой и итогом; ограничения PWA и правки UX — новым подразделом п. 7.2; правки требований — в
