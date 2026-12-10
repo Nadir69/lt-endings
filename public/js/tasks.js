@@ -66,7 +66,7 @@ export function resolve(spec, data) {
   });
 
   const ru = template.ru.replace(PLACEHOLDER, (_, name) =>
-    `(${slots[name].words.map((w) => firstMeaning(w.word.ru)).join(" ")})`);
+    `(${slots[name].words.map((w) => firstMeaning(w.word.ru)).join(" + ")})`);
 
   const parts = blanks.flatMap((name) => slots[name].words.map((w) => {
     const accepted = asList(w.cell);

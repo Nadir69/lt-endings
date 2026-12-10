@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { mulberry32 } from "../public/js/rng.js";
-import { index } from "../public/js/fill.js";
+import { CASES, index } from "../public/js/fill.js";
 import { resolve, makeChoices, checkAnswer } from "../public/js/tasks.js";
 import { normalize, isAccepted } from "../public/js/answer.js";
 
@@ -19,7 +19,7 @@ test("combo gender comes from noun", () => {
   assert.equal(t.primaryFull, "geras dėdė");
   assert.deepEqual(t.tokens, [{ blank: 0 }, " miega."]);
   assert.deepEqual(t.parts.map((p) => [p.wordId, p.prefix, p.primary]), [["a_geras", "ger", "geras"], ["n_dėdė", "dėd", "dėdė"]]);
-  assert.equal(t.ru, "(хороший дядя) спит.");
+  assert.equal(t.ru, "(хороший + дядя) спит.");
 });
 test("combo with pluralia tantum: hint is V pl of the adjective", () => {
   const t = resolve({ key: "k", templateId: "pro", kind: "combo", blanks: ["a"],
@@ -123,4 +123,20 @@ test("checkAnswer: combo parts and wrong word count", () => {
   assert.deepEqual(checkAnswer(t, { mode: "choice", value: "dėdė" }), { correct: false, partsCorrect: [false, false] });
   const two = resolve(KNYGA_STALAS, D);
   assert.deepEqual(checkAnswer(two, { mode: "choice", value: "knygą stalo" }), { correct: false, partsCorrect: [false, false] });
+});
+test("every noun × number × case: ≥3 options, exactly one accepted", () => {
+  const failures = [];
+  for (const noun of D.nouns) for (const number of Object.keys(noun.forms)) for (const caseId of CASES) {
+    const template = { id: "probe", lt: "{a}.", ru: "{a}.",
+                       slots: { a: { case: caseId, sem: noun.sem, number: "any", rule: "-" } } };
+    const data = { ...D, byId: new Map(D.byId).set("probe", template) };
+    const t = resolve({ key: "k", templateId: "probe", kind: "noun", blanks: ["a"],
+                        fills: { a: { nounId: noun.id, number } } }, data);
+    for (let seed = 1; seed <= 3; seed++) {
+      const ch = makeChoices(t, data, mulberry32(seed));
+      const ok = ch.length >= 3 && ch.filter((c) => isAccepted(c, t.acceptedFull)).length === 1;
+      if (!ok) failures.push(`${noun.id} ${number} ${caseId} seed ${seed}: ${ch.join(" | ")}`);
+    }
+  }
+  assert.deepEqual(failures, []);
 });
