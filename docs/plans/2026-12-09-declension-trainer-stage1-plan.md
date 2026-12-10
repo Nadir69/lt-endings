@@ -91,8 +91,6 @@ lt-endings/
   .cache/ (в git не попадает): kaikki-lt.jsonl, hunspell/
 ```
 
-```
-
 ---
 
 ### Task 1: Репозиторий, окружение Python, разбор списков слов
