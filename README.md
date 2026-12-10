@@ -33,3 +33,18 @@ https://github.com/ispell-lt/ispell-lt/releases/download/rel-1.3.2/myspell-lt-1.
 ## Источники
 
 Формы слов: Викисловарь (en.wiktionary.org) через kaikki.org, CC BY-SA 4.0
+
+## Публикация
+
+Приложение: https://nadir69.github.io/lt-endings/ — собирается из `public/` workflow `.github/workflows/pages.yml`
+при каждом push в `main` (сначала `npm test`, затем деплой на GitHub Pages).
+
+Публикуется только под личным аккаунтом:
+
+```bash
+gh auth switch --user Nadir69
+git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push
+gh auth switch --user <аккаунт>   # вернуть аккаунт по умолчанию
+```
+
+Перед push: `git log --format='%ae' | sort -u` — только noreply-адрес Nadir69.
