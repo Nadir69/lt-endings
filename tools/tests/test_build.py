@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 import yaml
-from build_data import WORDLIST_FILES, build_adj, build_noun, sync_wordlists
+from build_data import WORDLIST_FILES, build_adj, build_noun, check_duplicates, sync_wordlists
 from kaikki import pick_entry, read_subset
 from wordlists import AdjRow, NounRow
 
@@ -93,6 +93,11 @@ def test_sync_wordlists_missing_source(tmp_path):
 
 
 def test_duplicate_lemma_is_error():
-    from build_data import check_duplicates
     with pytest.raises(ValueError, match="naktis"):
         check_duplicates([NounRow("naktis", "a", "time"), NounRow("naktis", "b", "time")])
+
+
+def test_adj_without_tags_fails_closed():
+    a = build_adj(AdjRow("geras", "-a", "хороший"), ENTRY_GERAS, {"adjective_tags": {"didelis": ["any"]}})
+    assert a["tags"] == []
+    assert build_adj(AdjRow("geras", "-a", "хороший"), ENTRY_GERAS, {})["tags"] == []

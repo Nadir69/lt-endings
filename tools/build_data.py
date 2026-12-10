@@ -78,7 +78,7 @@ def build_adj(row, entry, ov):
         "ru": row.ru,
         "pattern": pattern,
         "irregular": row.lemma_m in (ov.get("irregular") or []),
-        "tags": list((ov.get("adjective_tags") or {}).get(row.lemma_m, ["any"])),
+        "tags": list((ov.get("adjective_tags") or {}).get(row.lemma_m, [])),
         "stem_prefix": stem_prefix(af.forms),
         "forms": _collapse(af.forms),
         "distractors": adj_distractors(row.lemma_m, pattern, af.forms),
@@ -111,7 +111,7 @@ def _write_json(path, items, built):
         f.write("\n")
 
 
-def _report(synced, meta, table, missing, ambiguous, spelling, variants, hunspell_dict, built):
+def _report(synced, meta, table, missing, ambiguous, spelling, variants, hunspell_dict, built, no_tags):
     L = ["# Отчёт генератора", "", "Собрано: %s" % built, "", "## Списки слов", ""]
     if synced:
         L += ["Скопированы из `../wordlists/`:", ""]
@@ -133,6 +133,8 @@ def _report(synced, meta, table, missing, ambiguous, spelling, variants, hunspel
             L += ["| слово | ячейка | форма |", "|---|---|---|"] + ["| %s | %s | %s |" % s for s in spelling]
         else:
             L.append("(пусто)")
+    L += ["", "## Прилагательные без тегов (не участвуют в сочетаниях)", ""]
+    L += ["- %s" % w for w in no_tags] or ["нет"]
     L += ["", "## Варианты форм", ""]
     if variants:
         L += ["| слово | ячейка | варианты |", "|---|---|---|"] + ["| %s | %s | %s |" % v for v in variants]
@@ -158,15 +160,18 @@ def main(argv=None):
     check_duplicates(nouns)
     check_duplicates(adjs)
 
-    only = [w.strip() for w in open(a.only, encoding="utf-8") if w.strip()]
+    with open(a.only, encoding="utf-8") as f:
+        only = [w.strip() for w in f if w.strip()]
     known = {r.lemma for r in nouns} | {r.lemma_m for r in adjs}
     unknown = [w for w in only if w not in known]
     if unknown:
         sys.exit("lemmas from --only not in the word lists: %s" % ", ".join(unknown))
     only = set(only)
 
-    ov = yaml.safe_load(open("data-src/overrides.yaml", encoding="utf-8")) or {}
-    meta = json.load(open(a.subset.replace(".jsonl", ".meta.json"), encoding="utf-8"))
+    with open("data-src/overrides.yaml", encoding="utf-8") as f:
+        ov = yaml.safe_load(f) or {}
+    with open(a.subset.replace(".jsonl", ".meta.json"), encoding="utf-8") as f:
+        meta = json.load(f)
     subset = read_subset(a.subset)
 
     items = {"noun": [], "adj": []}
@@ -194,6 +199,7 @@ def main(argv=None):
                     variants.append((lemma, cell, ", ".join(vs)))
                 checks += [(lemma, cell, v) for v in vs]
 
+    no_tags = [r["lemma_m"] for r in items["adj"] if not r["tags"]]
     spelling = []
     if a.hunspell_dict is not None:
         bad = check_spelling(sorted({c[2] for c in checks}), a.hunspell_dict)
@@ -205,7 +211,7 @@ def main(argv=None):
     _write_json(out / "nouns.json", items["noun"], built)
     _write_json(out / "adjectives.json", items["adj"], built)
     with open(a.report, "w", encoding="utf-8") as f:
-        f.write(_report(synced, meta, table, missing, ambiguous, spelling, variants, a.hunspell_dict, built))
+        f.write(_report(synced, meta, table, missing, ambiguous, spelling, variants, a.hunspell_dict, built, no_tags))
     print("nouns: %d, adjectives: %d, missing: %d, spelling flags: %d"
           % (len(items["noun"]), len(items["adj"]), len(missing), len(spelling)))
 
