@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 import yaml
-from build_data import WORDLIST_FILES, build_adj, build_noun, check_duplicates, sync_wordlists
+from build_data import WORDLIST_FILES, build_adj, build_noun, check_duplicates, check_ru_overrides, sync_wordlists
 from kaikki import pick_entry, read_subset
 from wordlists import AdjRow, NounRow
 
@@ -48,6 +48,27 @@ def test_build_noun_russian_overrides():
     assert n["ru_forms"]["sg"]["мест"] == "ночи!" and n["ru_forms"]["sg"]["пр"] == "ночи"
     assert n["ru_na"] is True and n["ru_number"] == "pl"
     assert any("overrides" in p and "sg.мест" in p for p in n["ru_problems"])
+
+
+def test_loc2_note_skipped_when_overridden():
+    ov = {"ru_forms": {"naktis": {"sg": {"мест": "лесу"}}}}
+    n = build_noun(NounRow("naktis", "ночь", "time"), ENTRY_NAKTIS, ov)
+    assert not any("второй предложный" in p for p in n["ru_problems"])
+    m = build_noun(NounRow("naktis", "лес", "time"), ENTRY_NAKTIS, {})
+    assert any("второй предложный" in p for p in m["ru_problems"])
+
+
+def test_ru_overrides_checked():
+    nouns, adjs = [NounRow("naktis", "ночь", "time")], [AdjRow("geras", "-a", "хороший")]
+    good = {"ru_forms": {"naktis": {"sg": {"мест": "x"}}, "geras": {"f": {"вин_од": "y"}}},
+            "ru_na": ["naktis"], "ru_number": {"naktis": "sg"}}
+    assert check_ru_overrides(good, nouns, adjs) == []
+    bad = {"ru_forms": {"stalas": {"sg": {"им": "x"}}, "naktis": {"sg": {"вин_од": "x"}, "du": {"им": "x"}},
+                        "geras": {"sg": {"им": "y"}}},
+           "ru_na": ["lova"], "ru_number": {"naktis": "dual", "durys": "sg"}}
+    text = " ".join(check_ru_overrides(bad, nouns, adjs))
+    for word in ("stalas", "вин_од", "du", "geras", "lova", "dual", "durys"):
+        assert word in text
 
 
 def test_build_adj_russian_forms():

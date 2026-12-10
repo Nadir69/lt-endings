@@ -3,9 +3,8 @@
 The generator inflects the Russian glosses with pymorphy3; the app only assembles the stored forms
 (public/js/tasks.js repeats `render_ru` rule for rule).
 """
+import functools
 import re
-
-import pymorphy3
 
 RU_CASES = ("им", "род", "дат", "вин", "тв", "пр", "мест")
 ADJ_CELLS = ("им", "род", "дат", "вин_од", "вин_неод", "тв", "пр")
@@ -15,11 +14,21 @@ _NUMBER = {"sg": "sing", "pl": "plur"}
 _GENDER = {"masc": "m", "femn": "f", "neut": "n", "ms-f": "m"}
 _ADJ_KEYS = {"m": {"masc", "sing"}, "f": {"femn", "sing"}, "n": {"neut", "sing"}, "pl": {"plur"}}
 
-_MORPH = pymorphy3.MorphAnalyzer()
 
 RU_TOKEN = re.compile(r"\{([^{}]*)\}")
 _RU_SLOT = re.compile(r"([A-Za-z0-9_]+):([^|:@]+)")
 _RU_CHOICE = re.compile(r"([^|:@]*(?:\|[^|:@]*)+)([:@])([A-Za-z0-9_]+)")
+
+
+@functools.lru_cache(maxsize=None)
+def _morph():
+    """The analyzer, created on first use: importing this module (and templates.py) does not load pymorphy3."""
+    import pymorphy3
+    return pymorphy3.MorphAnalyzer()
+
+
+def _norm(word):
+    return word.lower().replace("ё", "е")
 
 
 def ru_lemma(ru):
@@ -32,12 +41,14 @@ def _best(parses):
 
 
 def _noun_parses(word):
-    return [p for p in _MORPH.parse(word) if "NOUN" in p.tag and "nomn" in p.tag and p.normal_form == word]
+    return [p for p in _morph().parse(word)
+            if "NOUN" in p.tag and "nomn" in p.tag and _norm(p.normal_form) == _norm(word)]
 
 
 def _adj_parse(word, grammemes):
-    return _best([p for p in _MORPH.parse(word)
-                  if ({"ADJF", "PRTF"} & p.tag.grammemes) and grammemes <= p.tag.grammemes and p.word == word])
+    return _best([p for p in _morph().parse(word)
+                  if ({"ADJF", "PRTF"} & p.tag.grammemes) and grammemes <= p.tag.grammemes
+                  and _norm(p.word) == _norm(word)])
 
 
 def _gender(tag):
@@ -66,29 +77,44 @@ def noun_ru(word):
     """Russian noun forms {sg|pl: {case: form}} plus gender and animacy of the chosen parse.
 
     A gloss of several words is inflected word by word: the first noun is the head (gender, animacy),
-    adjectives and participles in the nominative follow it, other words stay as written.
+    adjectives and participles in the nominative follow it, other words stay as written. Such a gloss is always
+    reported with all its forms, since the word-by-word rule is often wrong («рабочий стол»).
     """
     problems = []
     words = word.split()
+    nouns = [_noun_parses(w) for w in words]
+    adjs = [_adj_parse(w, {"nomn"}) for w in words]
+    heads = [i for i, ps in enumerate(nouns) if ps]
+    # head: the first word that can only be a noun («хлеб» in «черный хлеб»), else the first noun
+    head_i = next((i for i in heads if adjs[i] is None), heads[0] if heads else None)
+    if len(heads) > 1:
+        problems.append("главным может быть любое из слов %s; выбрано «%s»"
+                        % (", ".join(words[i] for i in heads), words[head_i]))
     parsed = []                     # per word: pymorphy3 parse to inflect, or None to keep the word as is
     head = None
-    for w in words:
-        nouns = _noun_parses(w)
-        p = _best(nouns) or _adj_parse(w, {"nomn"})
-        if nouns and head is None:
-            head = p
-            _unknown(w, nouns, problems)
-            others = {_describe(q) for q in nouns if _describe(q) != _describe(p)}
+    for i, w in enumerate(words):
+        if i == head_i:
+            p = head = _best(nouns[i])
+            _unknown(w, nouns[i], problems)
+            others = {_describe(q) for q in nouns[i] if _describe(q) != _describe(p)}
             if others:
                 problems.append("неоднозначно, выбран %s (%s); есть ещё: %s"
                                 % (_describe(p), p.tag, ", ".join(sorted(others))))
-        elif p is None and len(words) > 1 and not any(q.is_known for q in _MORPH.parse(w)):
-            problems.append("«%s» не разобрано, оставлено как есть" % w)
+        else:
+            p = adjs[i] or _best(nouns[i])
+            if p is None and len(words) > 1:
+                parses = _morph().parse(w)
+                nominative = [q for q in parses if ({"NOUN", "ADJF", "PRTF"} & q.tag.grammemes) and "nomn" in q.tag]
+                if nominative:
+                    problems.append("«%s» оставлено как есть, хотя есть разбор в им. п. (%s)"
+                                    % (w, nominative[0].tag))
+                elif not any(q.is_known for q in parses):
+                    problems.append("«%s» не разобрано, оставлено как есть" % w)
         parsed.append(p)
     if head is None:
         problems.append("не разобрано, все формы = «%s»" % word)
         return {"ru_forms": {n: {c: word for c in RU_CASES} for n in _NUMBER},
-                "ru_gender": "m", "ru_animate": False, "problems": problems}
+                "ru_gender": "m", "ru_animate": False, "problems": _in_gloss(word, problems)}
 
     gender = _gender(head.tag)
     if gender is None:
@@ -113,13 +139,28 @@ def noun_ru(word):
                         problems.append("нет формы %s.%s у «%s», оставлено «%s»" % (number, case, w, w))
                 out.append(form or w)
             forms[number][case] = " ".join(out)
-    for number, cells in forms.items():
-        if cells["мест"] != cells["пр"]:        # «в лесу» is right, «в дому», «на столу» are not
-            problems.append("второй предложный: %s «%s» (пр «%s») — проверить" % (number, cells["мест"], cells["пр"]))
     if "pl" not in forms:
         forms["pl"] = dict(forms["sg"])
         problems.append("нет мн. ч. (Sgtm), мн. ч. = ед. ч.")
-    return {"ru_forms": forms, "ru_gender": gender, "ru_animate": animate, "problems": problems}
+    if len(words) > 1:
+        problems.append("многословный перевод — проверить: " + "; ".join(
+            "%s: %s" % (label, ", ".join("%s %s" % (c, forms[n][c]) for c in RU_CASES))
+            for n, label in (("sg", "ед."), ("pl", "мн."))))
+    return {"ru_forms": forms, "ru_gender": gender, "ru_animate": animate, "problems": _in_gloss(word, problems)}
+
+
+def _in_gloss(word, problems):
+    """Problems of a several-word gloss name the gloss."""
+    return ["«%s»: %s" % (word, p) for p in problems] if len(word.split()) > 1 else problems
+
+
+def loc2_notes(forms, skip=()):
+    """Second locative unlike the ordinary one: «в лесу» is right, «в дому», «на столу» are not.
+
+    `skip` holds (number, "мест") cells set by hand in overrides.ru_forms.
+    """
+    return ["второй предложный: %s «%s» (пр «%s») — проверить" % (n, forms[n]["мест"], forms[n]["пр"])
+            for n in ("sg", "pl") if (n, "мест") not in skip and forms[n]["мест"] != forms[n]["пр"]]
 
 
 def adj_ru(word):

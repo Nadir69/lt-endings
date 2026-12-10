@@ -1,7 +1,9 @@
 import json
+import subprocess
+import sys
 from pathlib import Path
 
-from russian import RU_CASES, adj_ru, noun_ru, render_ru, ru_lemma
+from russian import RU_CASES, adj_ru, loc2_notes, noun_ru, render_ru, ru_lemma
 from templates import load_templates, validate_templates
 
 ROOT = Path(__file__).parents[2]
@@ -47,7 +49,9 @@ def test_noun_ru_all_cells_and_problems():
     les = noun_ru("лес")
     assert set(les["ru_forms"]) == {"sg", "pl"}
     assert all(set(les["ru_forms"][n]) == set(RU_CASES) for n in ("sg", "pl"))
-    assert les["problems"] == ["второй предложный: sg «лесу» (пр «лесе») — проверить"]
+    assert les["problems"] == []
+    assert loc2_notes(les["ru_forms"]) == ["второй предложный: sg «лесу» (пр «лесе») — проверить"]
+    assert loc2_notes(les["ru_forms"], skip={("sg", "мест")}) == []     # covered by overrides.ru_forms
     assert noun_ru("парк")["problems"] == []
     unknown = noun_ru("быстро")                    # no NOUN parse
     assert any("не разобрано" in p for p in unknown["problems"])
@@ -57,6 +61,26 @@ def test_noun_ru_all_cells_and_problems():
     assert milk["ru_forms"]["pl"] == milk["ru_forms"]["sg"]
     assert any("мн. ч." in p for p in milk["problems"])
     assert any("неоднозначно, выбран" in p for p in noun_ru("голова")["problems"])
+
+
+def test_multiword_gloss_is_always_reported():
+    bread = noun_ru("черный хлеб")
+    assert bread["ru_forms"]["sg"]["тв"] == "чёрным хлебом"          # ё-insensitive match: «черный» agrees
+    assert bread["ru_forms"]["sg"]["вин"] == "чёрный хлеб" and bread["ru_animate"] is False   # head: «хлеб»
+    assert any("черный хлеб" in p and "многословный" in p and "чёрных хлебов" in p for p in bread["problems"])
+    desk = noun_ru("рабочий стол")
+    assert desk["problems"] and all("рабочий стол" in p for p in desk["problems"])
+    assert any("главн" in p and "рабочий" in p and "стол" in p for p in desk["problems"])
+    assert desk["ru_forms"]["sg"]["вин"] == "рабочий стол" and desk["ru_forms"]["pl"]["род"] == "рабочих столов"
+    water = noun_ru("бутылка воды")                    # «воды» kept as is, but it has a nominative parse
+    assert water["ru_forms"]["sg"]["тв"] == "бутылкой воды"
+    assert any("«воды»" in p and "бутылка воды" in p for p in water["problems"])
+
+
+def test_importing_templates_does_not_load_pymorphy3():
+    code = "import sys, templates; print('pymorphy3' in sys.modules)"
+    out = subprocess.run([sys.executable, "-c", code], cwd=str(ROOT / "tools"), capture_output=True, text=True)
+    assert out.stdout.strip() == "False", out.stderr
 
 
 def test_adj_ru_forms():
@@ -108,4 +132,6 @@ def test_validate_ru_slot_count_and_variants():
     assert "{спит:a}" in problems("{a:им} {спит:a}.")
     assert "{в|на|из@a}" in problems("{a:им} {в|на|из@a}.")
     assert "{в|на@c}" in problems("{a:им} {в|на@c}.")
+    assert "{|:a}" in problems("{a:им} {|:a}.")
+    assert "{спит|:a}" in problems("{a:им} {спит|:a}.")
     assert "ru" in problems("Кто-то спит.")

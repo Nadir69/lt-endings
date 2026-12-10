@@ -11,7 +11,7 @@ import yaml
 from kaikki import adj_forms, noun_forms, pick_entry, read_subset
 from patterns import adj_distractors, adj_pattern, noun_distractors, noun_pattern, stem_prefix
 from spelling import check_spelling
-from russian import adj_ru, noun_ru, render_ru, ru_lemma
+from russian import ADJ_CELLS, RU_CASES, adj_ru, loc2_notes, noun_ru, render_ru, ru_lemma
 from templates import eligible_nouns, fixed_words, load_templates, lt_sentence, sample_fills, validate_templates
 from wordlists import parse_adjectives, parse_nouns
 
@@ -48,16 +48,45 @@ def _collapse(forms):
 
 
 def _with_manual_ru(ru, lemma, ov):
-    """Apply the partial `overrides.ru_forms` of the lemma over the pymorphy3 forms; note it in the problems."""
+    """Apply the partial `overrides.ru_forms` of the lemma over the pymorphy3 forms; note it in the problems.
+
+    Returns the set of (key, cell) set by hand.
+    """
     manual = (ov.get("ru_forms") or {}).get(lemma) or {}
     cells = []
     for key, part in manual.items():
         for cell, form in part.items():
             ru["ru_forms"].setdefault(key, {})[cell] = form
-            cells.append("%s.%s" % (key, cell))
+            cells.append((key, cell))
     if cells:
-        ru["problems"].append("формы из overrides.ru_forms: %s" % ", ".join(cells))
-    return ru
+        ru["problems"].append("формы из overrides.ru_forms: %s" % ", ".join("%s.%s" % c for c in cells))
+    return set(cells)
+
+
+def check_ru_overrides(ov, noun_rows, adj_rows):
+    """Problems of ru_forms / ru_na / ru_number in overrides: unknown lemma, cell or number."""
+    nouns, adjs = {r.lemma for r in noun_rows}, {r.lemma_m for r in adj_rows}
+    problems = []
+    for lemma, part in (ov.get("ru_forms") or {}).items():
+        if lemma in nouns:
+            keys, cells = ("sg", "pl"), RU_CASES
+        elif lemma in adjs:
+            keys, cells = ("m", "f", "n", "pl"), ADJ_CELLS
+        else:
+            problems.append("ru_forms: %s нет в списках слов" % lemma)
+            continue
+        for key, forms in (part or {}).items():
+            if key not in keys or not isinstance(forms, dict):
+                problems.append("ru_forms: %s: неизвестный ключ %s (нужен один из: %s)" % (lemma, key, " ".join(keys)))
+                continue
+            problems += ["ru_forms: %s: неизвестная ячейка %s.%s" % (lemma, key, c) for c in forms if c not in cells]
+    problems += ["ru_na: %s нет в списке сущ." % lemma for lemma in ov.get("ru_na") or [] if lemma not in nouns]
+    for lemma, number in (ov.get("ru_number") or {}).items():
+        if lemma not in nouns:
+            problems.append("ru_number: %s нет в списке сущ." % lemma)
+        if number not in ("sg", "pl"):
+            problems.append("ru_number: %s: число %s, нужно sg или pl" % (lemma, number))
+    return problems
 
 
 def build_noun(row, entry, ov):
@@ -68,7 +97,8 @@ def build_noun(row, entry, ov):
     if sem is None:
         sem = TOPIC_SEM.get(row.topic, [])
     countable = (ov.get("countable") or {}).get(row.lemma, nf.countable)
-    ru = _with_manual_ru(noun_ru(ru_lemma(row.ru)), row.lemma, ov)
+    ru = noun_ru(ru_lemma(row.ru))
+    ru["problems"] += loc2_notes(ru["ru_forms"], skip=_with_manual_ru(ru, row.lemma, ov))
     return {
         "id": "n_" + row.lemma,
         "lemma": row.lemma,
@@ -95,7 +125,8 @@ def build_noun(row, entry, ov):
 def build_adj(row, entry, ov):
     af = adj_forms(entry)
     pattern = adj_pattern(row.lemma_m, af.template)
-    ru = _with_manual_ru(adj_ru(ru_lemma(row.ru)), row.lemma_m, ov)
+    ru = adj_ru(ru_lemma(row.ru))
+    _with_manual_ru(ru, row.lemma_m, ov)
     return {
         "id": "a_" + row.lemma_m,
         "lemma_m": row.lemma_m,
@@ -230,6 +261,9 @@ def main(argv=None):
 
     with open("data-src/overrides.yaml", encoding="utf-8") as f:
         ov = yaml.safe_load(f) or {}
+    ov_problems = check_ru_overrides(ov, nouns, adjs)
+    if ov_problems:
+        sys.exit("overrides problems:\n" + "\n".join("- " + p for p in ov_problems))
     with open(a.subset.replace(".jsonl", ".meta.json"), encoding="utf-8") as f:
         meta = json.load(f)
     subset = read_subset(a.subset)

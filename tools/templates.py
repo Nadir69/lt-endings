@@ -72,6 +72,8 @@ def _ru_problems(t):
                 problems.append("%s: ru: %s ссылается на несуществующее место %s" % (t["id"], token, name))
             if len(arg) != 2:
                 problems.append("%s: ru: в %s нужно ровно два варианта" % (t["id"], token))
+            if any(not v.strip() for v in arg):
+                problems.append("%s: ru: в %s пустой вариант" % (t["id"], token))
     for name, tokens in uses.items():
         if len(tokens) > 1:
             problems.append("%s: ru: место %s встречается %d раза: %s"
