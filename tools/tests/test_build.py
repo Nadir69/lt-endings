@@ -1,0 +1,98 @@
+from pathlib import Path
+
+import pytest
+import yaml
+from build_data import WORDLIST_FILES, build_adj, build_noun, sync_wordlists
+from kaikki import pick_entry, read_subset
+from wordlists import AdjRow, NounRow
+
+ROOT = Path(__file__).parents[2]
+FIXTURE = read_subset(Path(__file__).parent / "fixtures" / "kaikki-sample.jsonl")
+OV = yaml.safe_load((ROOT / "data-src" / "overrides.yaml").read_text(encoding="utf-8"))
+
+
+def entry(word, pos):
+    return pick_entry(FIXTURE[(word, pos)])[0]
+
+
+ENTRY_NAKTIS, ENTRY_DUKTE, ENTRY_DEDE = (entry(w, "noun") for w in ("naktis", "duktė", "dėdė"))
+ENTRY_DURYS, ENTRY_SVEIKATA = entry("durys", "noun"), entry("sveikata", "noun")
+ENTRY_GERAS, ENTRY_PAVARGES = entry("geras", "adj"), entry("pavargęs", "adj")
+
+
+def test_build_noun_naktis():
+    n = build_noun(NounRow("naktis", "ночь", "time"), ENTRY_NAKTIS, OV)
+    assert n["id"] == "n_naktis" and n["pattern"] == "n_is3" and n["gender"] == "f"
+    assert n["forms"]["sg"]["N"] == "nakčiai"
+    assert n["forms"]["pl"]["K"] == ["naktų", "nakčių"]
+    assert n["stem_prefix"] == "nak" and n["sem"] == ["time"] and n["irregular"] is False
+    assert n["countable"] is True
+    assert n["number"] == "both" and n["topic"] == "time" and n["ru"] == "ночь"
+    assert set(n["distractors"]) == {"sg", "pl"}
+
+
+def test_build_noun_flags():
+    assert build_noun(NounRow("duktė", "дочь", "family"), ENTRY_DUKTE, OV)["irregular"] is True
+    assert build_noun(NounRow("duktė", "дочь", "family"), ENTRY_DUKTE, OV)["sem"] == ["person"]
+    assert build_noun(NounRow("dėdė", "дядя", "family"), ENTRY_DEDE, OV)["gender"] == "m"
+
+
+def test_build_noun_plural_only():
+    n = build_noun(NounRow("durys", "дверь", "home"), ENTRY_DURYS, OV)
+    assert "sg" not in n["forms"] and n["number"] == "pl_only"
+    assert "sg" not in n["distractors"]
+
+
+def test_sem_default_by_topic():
+    ov = {"sem": {}}
+    assert build_noun(NounRow("naktis", "ночь", "animals"), ENTRY_NAKTIS, ov)["sem"] == ["animal"]
+    assert build_noun(NounRow("naktis", "ночь", "family"), ENTRY_NAKTIS, ov)["sem"] == ["person"]
+    assert build_noun(NounRow("naktis", "ночь", "clothes"), ENTRY_NAKTIS, ov)["sem"] == ["clothing"]
+    assert build_noun(NounRow("naktis", "ночь", "home"), ENTRY_NAKTIS, ov)["sem"] == []
+    assert build_noun(NounRow("naktis", "ночь", "home"), ENTRY_NAKTIS, {})["sem"] == []
+
+
+def test_countable_from_kaikki_and_override():
+    row = NounRow("sveikata", "здоровье", "body")
+    assert build_noun(row, ENTRY_SVEIKATA, {})["countable"] is False
+    nak = NounRow("naktis", "ночь", "time")
+    assert build_noun(nak, ENTRY_NAKTIS, {"countable": {}})["countable"] is True
+    assert build_noun(nak, ENTRY_NAKTIS, {"countable": {"naktis": False}})["countable"] is False
+
+
+def test_build_adj_geras():
+    a = build_adj(AdjRow("geras", "-a", "хороший"), ENTRY_GERAS, OV)
+    assert a["id"] == "a_geras" and a["lemma_m"] == "geras"
+    assert a["lemma_f"] == "gera" and a["tags"] == ["any"] and a["pattern"] == "a_as"
+    assert a["forms"]["f"]["sg"]["G"] == "gerą"
+    assert a["irregular"] is False and a["stem_prefix"] == "ger"
+    assert set(a["distractors"]) == {"m", "f"}
+
+
+def test_build_adj_participle():
+    a = build_adj(AdjRow("pavargęs", "-usi", "уставший"), ENTRY_PAVARGES, OV)
+    assert a["pattern"] == "a_part" and a["tags"] == ["person", "animal"]
+    assert a["forms"]["m"]["sg"]["K"] == "pavargusio"
+
+
+def test_sync_wordlists(tmp_path):
+    src, dst = tmp_path / "src", tmp_path / "dst"
+    src.mkdir()
+    dst.mkdir()
+    for name in WORDLIST_FILES + ("03_verbs.md",):
+        (src / name).write_text("new " + name, encoding="utf-8")
+    (dst / "01_nouns.md").write_text("old", encoding="utf-8")
+    synced = sync_wordlists(src, dst)
+    assert [n for n, _ in synced] == list(WORDLIST_FILES)
+    assert (dst / "01_nouns.md").read_text(encoding="utf-8") == "new 01_nouns.md"
+    assert not (dst / "03_verbs.md").exists()
+
+
+def test_sync_wordlists_missing_source(tmp_path):
+    assert sync_wordlists(tmp_path / "nope", tmp_path) == []
+
+
+def test_duplicate_lemma_is_error():
+    from build_data import check_duplicates
+    with pytest.raises(ValueError, match="naktis"):
+        check_duplicates([NounRow("naktis", "a", "time"), NounRow("naktis", "b", "time")])

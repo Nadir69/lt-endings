@@ -16,7 +16,19 @@
 копия нужных файлов в `data-src/wordlists/` (`01_nouns.md`, `02_adjectives.md`, `14_sekmes_a1_phrases.md`);
 сборка данных обновляет её автоматически. Править списки — только в `../wordlists/`.
 
-Команды сборки данных будут дописаны по ходу работы.
+## Сборка данных
+
+Словарь Hunspell (ispell-lt 1.3.2) кладётся в `.cache/hunspell/`: zip с
+https://github.com/ispell-lt/ispell-lt/releases/download/rel-1.3.2/myspell-lt-1.3.2.zip, распаковать там же.
+Нужен установленный `hunspell` (`brew install hunspell`).
+
+```bash
+.venv/bin/python tools/build_data.py --only data-src/stage1-words.txt \
+    --hunspell-dict .cache/hunspell/myspell-lt-1.3.2/lt_LT [--wordlists-src ../wordlists]
+```
+
+Результат: `public/data/nouns.json`, `public/data/adjectives.json`, `report.md`. Без `--hunspell-dict`
+проверка орфографии пропускается (это пишется в отчёт). Ручные правки данных: `data-src/overrides.yaml`.
 
 ## Источники
 

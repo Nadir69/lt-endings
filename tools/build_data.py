@@ -1,0 +1,214 @@
+"""Build public/data/{nouns,adjectives}.json and report.md from the kaikki subset and the word lists."""
+import argparse
+import datetime
+import json
+import shutil
+import sys
+from pathlib import Path
+
+import yaml
+from kaikki import adj_forms, noun_forms, pick_entry, read_subset
+from patterns import adj_distractors, adj_pattern, noun_distractors, noun_pattern, stem_prefix
+from spelling import check_spelling
+from wordlists import parse_adjectives, parse_nouns
+
+WORDLIST_FILES = ("01_nouns.md", "02_adjectives.md", "14_sekmes_a1_phrases.md")
+
+# Default `sem` class by word-list section (spec 3.1); other sections give no class.
+TOPIC_SEM = {
+    "people": ["person"], "family": ["person"], "professions": ["person"],
+    "animals": ["animal"], "city": ["place"], "transport": ["transport"], "food": ["food"],
+    "clothes": ["clothing"], "body": ["body"], "time": ["time"],
+}
+
+
+def sync_wordlists(src_dir, dst_dir):
+    """Copy the three word-list files; return [(name, source mtime ISO date)]. [] if src_dir is missing."""
+    src_dir, dst_dir = Path(src_dir), Path(dst_dir)
+    if not src_dir.is_dir():
+        return []
+    synced = []
+    for name in WORDLIST_FILES:
+        src = src_dir / name
+        shutil.copyfile(str(src), str(dst_dir / name))
+        synced.append((name, datetime.date.fromtimestamp(src.stat().st_mtime).isoformat()))
+    return synced
+
+
+def _collapse(forms):
+    """Cell with one variant -> string, with several -> list."""
+    return {
+        key: (value[0] if len(value) == 1 else list(value)) if isinstance(value, list) else _collapse(value)
+        for key, value in forms.items()
+    }
+
+
+def build_noun(row, entry, ov):
+    nf = noun_forms(entry)
+    pattern = noun_pattern(nf.forms)
+    lemma = nf.forms["sg"]["V"][0] if "sg" in nf.forms else row.lemma
+    sem = (ov.get("sem") or {}).get(row.lemma)
+    if sem is None:
+        sem = TOPIC_SEM.get(row.topic, [])
+    countable = (ov.get("countable") or {}).get(row.lemma, nf.countable)
+    return {
+        "id": "n_" + row.lemma,
+        "lemma": row.lemma,
+        "ru": row.ru,
+        "gender": nf.gender,
+        "pattern": pattern,
+        "number": nf.number,
+        "countable": countable,
+        "irregular": row.lemma in (ov.get("irregular") or []),
+        "topic": row.topic,
+        "sem": list(sem),
+        "stem_prefix": stem_prefix(nf.forms),
+        "forms": _collapse(nf.forms),
+        "distractors": noun_distractors(lemma, pattern, nf.forms),
+    }
+
+
+def build_adj(row, entry, ov):
+    af = adj_forms(entry)
+    pattern = adj_pattern(row.lemma_m, af.template)
+    return {
+        "id": "a_" + row.lemma_m,
+        "lemma_m": row.lemma_m,
+        "lemma_f": af.forms["f"]["sg"]["V"][0],
+        "ru": row.ru,
+        "pattern": pattern,
+        "irregular": row.lemma_m in (ov.get("irregular") or []),
+        "tags": list((ov.get("adjective_tags") or {}).get(row.lemma_m, ["any"])),
+        "stem_prefix": stem_prefix(af.forms),
+        "forms": _collapse(af.forms),
+        "distractors": adj_distractors(row.lemma_m, pattern, af.forms),
+    }
+
+
+def check_duplicates(rows):
+    seen, dups = set(), []
+    for r in rows:
+        if r[0] in seen:
+            dups.append(r[0])
+        seen.add(r[0])
+    if dups:
+        raise ValueError("duplicate lemmas in word lists: %s" % ", ".join(sorted(set(dups))))
+
+
+def _cells(forms, prefix=()):
+    """Yield (cell path, variants) for every cell of a forms dict."""
+    for key, value in forms.items():
+        if isinstance(value, list):
+            yield prefix + (key,), value
+        else:
+            for item in _cells(value, prefix + (key,)):
+                yield item
+
+
+def _write_json(path, items, built):
+    with open(str(path), "w", encoding="utf-8") as f:
+        json.dump({"version": 1, "built": built, "items": items}, f, ensure_ascii=False, indent=1)
+        f.write("\n")
+
+
+def _report(synced, meta, table, missing, ambiguous, spelling, variants, hunspell_dict, built):
+    L = ["# Отчёт генератора", "", "Собрано: %s" % built, "", "## Списки слов", ""]
+    if synced:
+        L += ["Скопированы из `../wordlists/`:", ""]
+        L += ["- `%s` (изменён %s)" % (n, d) for n, d in synced]
+    else:
+        L.append("Копия не обновлялась (источник `../wordlists/` недоступен).")
+    L += ["", "## Источник форм (kaikki.org / Викисловарь)", "",
+          "- URL: %s" % meta["source_url"], "- скачано: %s" % meta["downloaded"], "- sha256: `%s`" % meta["sha256"],
+          "", "## Слова", "", "| лемма | часть речи | тип | число | слой 1 |", "|---|---|---|---|---|"]
+    L += ["| %s | %s | %s | %s | %s |" % row for row in table]
+    L += ["", "## Не найдено в Викисловаре", ""] + (["- %s (%s)" % m for m in missing] or ["(пусто)"])
+    L += ["", "## Неоднозначные статьи", ""] + (["- %s (%s)" % a for a in ambiguous] or ["(пусто)"])
+    L += ["", "## Не прошли ispell-lt", ""]
+    if hunspell_dict is None:
+        L.append("Проверка пропущена: не задан `--hunspell-dict`.")
+    else:
+        L += ["Словарь: `%s`. Только отметка, формы не меняются (п. 3.2)." % hunspell_dict, ""]
+        if spelling:
+            L += ["| слово | ячейка | форма |", "|---|---|---|"] + ["| %s | %s | %s |" % s for s in spelling]
+        else:
+            L.append("(пусто)")
+    L += ["", "## Варианты форм", ""]
+    if variants:
+        L += ["| слово | ячейка | варианты |", "|---|---|---|"] + ["| %s | %s | %s |" % v for v in variants]
+    else:
+        L.append("(пусто)")
+    return "\n".join(L) + "\n"
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(description="Build the trainer data files")
+    p.add_argument("--only", required=True, help="file with one lemma per line")
+    p.add_argument("--hunspell-dict", default=None, help="dictionary path without .aff/.dic")
+    p.add_argument("--wordlists-src", default="../wordlists")
+    p.add_argument("--subset", default="data-src/kaikki-subset.jsonl")
+    p.add_argument("--out", default="public/data")
+    p.add_argument("--report", default="report.md")
+    a = p.parse_args(argv)
+
+    wl_dir = Path("data-src/wordlists")
+    synced = sync_wordlists(a.wordlists_src, wl_dir)
+    nouns = parse_nouns(wl_dir / "01_nouns.md")
+    adjs = parse_adjectives(wl_dir / "02_adjectives.md")
+    check_duplicates(nouns)
+    check_duplicates(adjs)
+
+    only = [w.strip() for w in open(a.only, encoding="utf-8") if w.strip()]
+    known = {r.lemma for r in nouns} | {r.lemma_m for r in adjs}
+    unknown = [w for w in only if w not in known]
+    if unknown:
+        sys.exit("lemmas from --only not in the word lists: %s" % ", ".join(unknown))
+    only = set(only)
+
+    ov = yaml.safe_load(open("data-src/overrides.yaml", encoding="utf-8")) or {}
+    meta = json.load(open(a.subset.replace(".jsonl", ".meta.json"), encoding="utf-8"))
+    subset = read_subset(a.subset)
+
+    items = {"noun": [], "adj": []}
+    table, missing, ambiguous, variants, checks = [], [], [], [], []
+    for pos, rows, build in (("noun", nouns, build_noun), ("adj", adjs, build_adj)):
+        for row in rows:
+            lemma = row[0]
+            if lemma not in only:
+                continue
+            entry, amb = pick_entry(subset.get((lemma, pos), []))
+            if entry is None:
+                missing.append((lemma, pos))
+                continue
+            if amb:
+                ambiguous.append((lemma, pos))
+            rec = build(row, entry, ov)
+            items[pos].append(rec)
+            forms = noun_forms(entry) if pos == "noun" else adj_forms(entry)
+            kind = rec["pattern"] + (" (irregular)" if rec["irregular"] else "")
+            number = rec["number"] if pos == "noun" else "both"
+            table.append((lemma, pos, kind, number, "да"))
+            for path, vs in _cells(forms.forms):
+                cell = "/".join(path)
+                if len(vs) > 1:
+                    variants.append((lemma, cell, ", ".join(vs)))
+                checks += [(lemma, cell, v) for v in vs]
+
+    spelling = []
+    if a.hunspell_dict is not None:
+        bad = check_spelling(sorted({c[2] for c in checks}), a.hunspell_dict)
+        spelling = [c for c in checks if c[2] in bad]
+
+    built = datetime.date.today().isoformat()
+    out = Path(a.out)
+    out.mkdir(parents=True, exist_ok=True)
+    _write_json(out / "nouns.json", items["noun"], built)
+    _write_json(out / "adjectives.json", items["adj"], built)
+    with open(a.report, "w", encoding="utf-8") as f:
+        f.write(_report(synced, meta, table, missing, ambiguous, spelling, variants, a.hunspell_dict, built))
+    print("nouns: %d, adjectives: %d, missing: %d, spelling flags: %d"
+          % (len(items["noun"]), len(items["adj"]), len(missing), len(spelling)))
+
+
+if __name__ == "__main__":
+    main()
