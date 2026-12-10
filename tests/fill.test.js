@@ -1,0 +1,99 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import { mulberry32, shuffle, pick, sample } from "../public/js/rng.js";
+import { CASES, CASE_NAMES, index, slotNumbers, eligible, adjectivesFor, makeTask, makeBatch } from "../public/js/fill.js";
+
+const load = (name) => JSON.parse(fs.readFileSync(new URL(`../public/data/${name}.json`, import.meta.url), "utf8")).items;
+const D = index({ nouns: load("nouns"), adjectives: load("adjectives"), templates: load("templates") });
+const N = (lemma) => D.nouns.find((n) => n.lemma === lemma);
+const T = (id) => D.templates.find((t) => t.id === id);
+const DEF = { kinds: ["noun", "combo"], cases: ["V", "K", "N", "G", "Į", "Vt"], number: "both",
+              answerMode: "choice", size: 10, irregular: false, showCase: false, showTranslation: false };
+
+test("constants", () => {
+  assert.deepEqual(CASES, ["V", "K", "N", "G", "Į", "Vt"]);
+  assert.equal(CASE_NAMES.Vt, "Vietininkas");
+});
+test("index builds byId over all records", () => {
+  assert.equal(D.byId.get("n_knyga").lemma, "knyga");
+  assert.equal(D.byId.get("a_geras").lemma_m, "geras");
+});
+test("rng is deterministic and helpers stay in range", () => {
+  const a = mulberry32(42), b = mulberry32(42);
+  for (let i = 0; i < 5; i++) assert.equal(a(), b());
+  const arr = [1, 2, 3, 4, 5];
+  assert.deepEqual([...shuffle(arr, mulberry32(1))].sort(), arr);
+  assert.deepEqual(arr, [1, 2, 3, 4, 5]);
+  assert.ok(arr.includes(pick(arr, mulberry32(2))));
+  assert.equal(new Set(sample(arr, 3, mulberry32(3))).size, 3);
+});
+test("slotNumbers mirrors python rule", () => {
+  assert.deepEqual(slotNumbers({ number: "any" }, N("durys")), ["pl"]);
+  assert.deepEqual(slotNumbers({ number: "daug" }, { ...N("knyga"), countable: false }), ["sg"]);
+  assert.deepEqual(slotNumbers({ number: "daug" }, N("knyga")), ["pl"]);
+  assert.deepEqual(slotNumbers({ number: "any" }, N("knyga")), ["sg", "pl"]);
+  assert.deepEqual(slotNumbers({ number: "sg" }, N("durys")), []);
+  assert.deepEqual(slotNumbers({ number: "pl" }, { ...N("knyga"), countable: false }), []);
+});
+test("eligible: sem, exclude, irregular by flag", () => {
+  const slot = { case: "G", sem: ["object"], number: "any", exclude: ["akmuo"] };
+  const lemmas = eligible(slot, D, DEF).map((n) => n.lemma);
+  assert.ok(lemmas.includes("knyga"));
+  assert.ok(!lemmas.includes("akmuo"));
+  const person = { case: "N", sem: ["person"], number: "any" };
+  assert.ok(!eligible(person, D, DEF).some((n) => n.lemma === "duktė"));
+  assert.ok(eligible(person, D, { ...DEF, irregular: true }).some((n) => n.lemma === "duktė"));
+});
+test("adjectivesFor: 'any' or matching tags", () => {
+  const forDurys = adjectivesFor(N("durys"), D, DEF).map((a) => a.id);
+  assert.ok(forDurys.includes("a_medinis") && forDurys.includes("a_geras"));
+  assert.ok(!forDurys.includes("a_pavargęs"));
+  assert.ok(adjectivesFor(N("mama"), D, DEF).some((a) => a.id === "a_pavargęs"));
+});
+test("tasks respect case and number filters", () => {
+  const s = { ...DEF, cases: ["K"], number: "pl" };
+  const batch = makeBatch(D, s, 20, mulberry32(3));
+  assert.ok(batch.length > 0);
+  for (const spec of batch)
+    for (const slot of spec.blanks) {
+      assert.equal(T(spec.templateId).slots[slot].case, "K");
+      assert.equal(spec.fills[slot].number, "pl");
+    }
+});
+test("no template fits → empty batch, terminates", () => {
+  assert.deepEqual(makeBatch(D, { ...DEF, cases: ["Vt"], number: "pl" }, 10, mulberry32(1)), []);
+});
+test("irregular hidden by default everywhere", () => {
+  for (const spec of makeBatch(D, DEF, 20, mulberry32(5)))
+    for (const f of Object.values(spec.fills)) assert.notEqual(f.nounId, "n_duktė");
+});
+test("distinct words in one sentence", () => {
+  for (let seed = 1; seed <= 30; seed++) {
+    const spec = makeTask(T("einu_su"), "noun", D, DEF, mulberry32(seed));
+    if (spec) assert.notEqual(spec.fills.a.nounId, spec.fills.b.nounId);
+  }
+});
+test("batch: unique keys, filled slots valid, deterministic by seed", () => {
+  const batch = makeBatch(D, DEF, 20, mulberry32(9));
+  assert.equal(batch.length, 20);
+  assert.equal(new Set(batch.map((s) => s.key)).size, 20);
+  for (const spec of batch) {
+    const t = T(spec.templateId);
+    assert.deepEqual(Object.keys(spec.fills).sort(), Object.keys(t.slots).sort());
+    for (const [slot, f] of Object.entries(spec.fills)) {
+      assert.ok(slotNumbers(t.slots[slot], D.byId.get(f.nounId)).includes(f.number));
+      assert.equal("adjId" in f, spec.kind === "combo" && spec.blanks.includes(slot));
+    }
+    if (spec.kind === "combo") assert.equal(spec.blanks.length, 1);
+  }
+  assert.deepEqual(makeBatch(D, DEF, 20, mulberry32(9)), batch);
+});
+test("combo: blank noun has a fitting adjective", () => {
+  for (let seed = 1; seed <= 30; seed++) {
+    const spec = makeTask(T("pro"), "combo", D, DEF, mulberry32(seed));
+    assert.ok(spec);
+    const f = spec.fills[spec.blanks[0]];
+    assert.ok(adjectivesFor(D.byId.get(f.nounId), D, DEF).some((a) => a.id === f.adjId));
+  }
+});
