@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Тренажёр окончаний</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section id="screen-settings" aria-labelledby="settings-title">
+    <h1 id="settings-title">Тренажёр окончаний</h1>
+    <form id="settings-form" novalidate>
+      <fieldset>
+        <legend>Что тренируем</legend>
+        <label class="opt"><input type="checkbox" name="kinds" value="noun"> Существительные</label>
+        <label class="opt"><input type="checkbox" name="kinds" value="combo"> Прил. + сущ.</label>
+      </fieldset>
+      <fieldset>
+        <legend>Падежи</legend>
+        <label class="opt"><input type="checkbox" id="cases-all"> все</label>
+        <div id="cases-list"></div>
+      </fieldset>
+      <fieldset>
+        <legend>Число</legend>
+        <label class="opt"><input type="radio" name="number" value="sg"> ед.</label>
+        <label class="opt"><input type="radio" name="number" value="pl"> мн.</label>
+        <label class="opt"><input type="radio" name="number" value="both"> оба</label>
+      </fieldset>
+      <fieldset>
+        <legend>Ответ</legend>
+        <label class="opt"><input type="radio" name="answerMode" value="choice"> Выбор</label>
+        <label class="opt"><input type="radio" name="answerMode" value="ending"> Ввод окончания</label>
+      </fieldset>
+      <fieldset>
+        <legend>Заданий</legend>
+        <label class="opt"><input type="radio" name="size" value="10"> 10</label>
+        <label class="opt"><input type="radio" name="size" value="15"> 15</label>
+        <label class="opt"><input type="radio" name="size" value="20"> 20</label>
+      </fieldset>
+      <fieldset>
+        <legend>Дополнительно</legend>
+        <label class="opt"><input type="checkbox" name="irregular"> Исключения и нерегулярные</label>
+        <label class="opt"><input type="checkbox" name="showCase"> Показывать падеж</label>
+        <label class="opt"><input type="checkbox" name="showTranslation"> Показывать перевод сразу</label>
+      </fieldset>
+      <p id="settings-error" class="error" role="alert" hidden></p>
+      <button type="submit" class="primary">Начать</button>
+    </form>
+  </section>
+
+  <section id="screen-task" aria-label="Задание" hidden>
+    <p id="progress" class="progress"></p>
+    <p id="sentence" class="sentence"></p>
+    <ul id="hints" class="hints"></ul>
+    <button type="button" id="translate-btn">Перевод</button>
+    <p id="translation" class="translation" hidden></p>
+    <div id="choices" class="choices"></div>
+    <form id="ending-form" hidden autocomplete="off">
+      <div id="ending-rows"></div>
+      <div id="lt-keys" class="keys" aria-label="Литовские буквы"></div>
+      <button type="submit" id="check-btn" class="primary">Проверить</button>
+    </form>
+    <div id="feedback" class="feedback" role="status" aria-live="polite" hidden>
+      <p id="verdict" class="verdict"></p>
+      <p id="correct-sentence" class="correct-sentence"></p>
+      <ul id="rules" class="rules"></ul>
+      <button type="button" id="next-btn" class="primary">Дальше</button>
+    </div>
+  </section>
+
+  <section id="screen-summary" aria-labelledby="summary-title" hidden>
+    <h1 id="summary-title">Итог</h1>
+    <p id="score" class="score"></p>
+    <ul id="mistakes" class="mistakes"></ul>
+    <button type="button" id="retry-btn" class="primary">Повторить ошибки</button>
+    <button type="button" id="again-btn">Новая порция</button>
+    <button type="button" id="to-settings-btn">Настройки</button>
+  </section>
+</main>
+<footer>Формы слов: Викисловарь (en.wiktionary.org) через kaikki.org, CC BY-SA 4.0</footer>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

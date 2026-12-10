@@ -1,0 +1,51 @@
+:root {
+  color-scheme: light dark;
+  --bg: #fafafa; --fg: #1b1b1f; --muted: #5f6368; --card: #fff; --line: #c9ccd1;
+  --accent: #1a5fb4; --on-accent: #fff; --ok: #1b7a3a; --bad: #b3261e; --mark: #ffe48a;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121316; --fg: #e6e7ea; --muted: #a0a4ab; --card: #1c1e23; --line: #3b3f46;
+    --accent: #7fb2ff; --on-accent: #0b1a2e; --ok: #6fd48d; --bad: #ff8a80; --mark: #6b5a10;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 18px/1.4 system-ui, sans-serif;
+       min-height: 100vh; display: flex; flex-direction: column; }
+main { width: 100%; max-width: 560px; margin: 0 auto; padding: 16px; flex: 1; }
+footer { max-width: 560px; margin: 0 auto; padding: 16px; font-size: 13px; color: var(--muted); text-align: center; }
+[hidden] { display: none !important; }
+h1 { font-size: 24px; margin: 8px 0 16px; }
+fieldset { border: 1px solid var(--line); border-radius: 8px; margin: 0 0 12px; padding: 4px 12px 8px; background: var(--card); }
+legend { padding: 0 6px; font-weight: 600; }
+.opt { display: flex; align-items: center; gap: 12px; min-height: 48px; }
+.opt input { width: 24px; height: 24px; flex: none; }
+button { min-height: 48px; padding: 8px 16px; font: inherit; color: var(--fg); background: var(--card);
+         border: 1px solid var(--line); border-radius: 8px; width: 100%; margin: 6px 0; }
+button.primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent); font-weight: 600; }
+button:disabled { opacity: .6; }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.error { color: var(--bad); font-weight: 600; }
+.progress { color: var(--muted); margin: 4px 0; }
+.sentence { font-size: 24px; margin: 8px 0; }
+.hints { list-style: none; padding: 0; margin: 0 0 8px; color: var(--muted); }
+.translation { font-style: italic; margin: 4px 0 8px; }
+.choices button { text-align: left; }
+.choices button.right { border-color: var(--ok); border-width: 2px; }
+.choices button.wrong { border-color: var(--bad); border-width: 2px; }
+.row { display: flex; align-items: center; gap: 6px; margin: 6px 0; font-size: 20px; }
+.row .num { min-width: 1.4em; color: var(--muted); }
+.row input { flex: 1; min-width: 0; min-height: 48px; font: inherit; padding: 6px 10px; color: var(--fg);
+             background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
+.keys { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.keys button { width: 48px; min-width: 48px; padding: 0; margin: 0; font-size: 20px; }
+.feedback { margin-top: 12px; }
+.verdict { font-size: 22px; font-weight: 700; margin: 4px 0; }
+.verdict.ok { color: var(--ok); }
+.verdict.bad { color: var(--bad); }
+.correct-sentence { font-size: 20px; margin: 4px 0; }
+mark { background: var(--mark); color: inherit; padding: 0 2px; border-radius: 3px; }
+.rules { padding-left: 20px; color: var(--muted); }
+.score { font-size: 32px; font-weight: 700; margin: 4px 0 12px; }
+.mistakes { list-style: none; padding: 0; margin: 0 0 12px; }
+.mistakes li { padding: 8px 0; border-bottom: 1px solid var(--line); }
