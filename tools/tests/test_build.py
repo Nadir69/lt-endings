@@ -31,6 +31,31 @@ def test_build_noun_naktis():
     assert set(n["distractors"]) == {"sg", "pl"}
 
 
+def test_build_noun_russian_fields():
+    n = build_noun(NounRow("naktis", "ночь", "time"), ENTRY_NAKTIS, OV)
+    assert n["ru_forms"]["sg"]["тв"] == "ночью" and n["ru_forms"]["pl"]["род"] == "ночей"
+    assert n["ru_gender"] == "f" and n["ru_animate"] is False
+    assert n["ru_number"] is None and n["ru_na"] is False and n["ru_problems"] == []
+    d = build_noun(NounRow("durys", "дверь", "home"), ENTRY_DURYS, OV)
+    assert d["ru_number"] == "sg" and d["ru_forms"]["sg"]["вин"] == "дверь"
+    k = build_noun(NounRow("duktė", "дочь (книжн.)", "family"), ENTRY_DUKTE, OV)
+    assert k["ru_forms"]["sg"]["род"] == "дочери" and k["ru_animate"] is True
+
+
+def test_build_noun_russian_overrides():
+    ov = {"ru_forms": {"naktis": {"sg": {"мест": "ночи!"}}}, "ru_na": ["naktis"], "ru_number": {"naktis": "pl"}}
+    n = build_noun(NounRow("naktis", "ночь", "time"), ENTRY_NAKTIS, ov)
+    assert n["ru_forms"]["sg"]["мест"] == "ночи!" and n["ru_forms"]["sg"]["пр"] == "ночи"
+    assert n["ru_na"] is True and n["ru_number"] == "pl"
+    assert any("overrides" in p and "sg.мест" in p for p in n["ru_problems"])
+
+
+def test_build_adj_russian_forms():
+    a = build_adj(AdjRow("pavargęs", "-usi", "уставший"), ENTRY_PAVARGES, OV)
+    assert a["ru_forms"]["pl"]["вин_од"] == "уставших" and a["ru_forms"]["m"]["им"] == "уставший"
+    assert a["ru_problems"] == []
+
+
 def test_build_noun_flags():
     assert build_noun(NounRow("duktė", "дочь", "family"), ENTRY_DUKTE, OV)["irregular"] is True
     assert build_noun(NounRow("duktė", "дочь", "family"), ENTRY_DUKTE, OV)["sem"] == ["person"]

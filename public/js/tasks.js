@@ -8,7 +8,41 @@ const SLOT_SEP = " … ";
 const OTHER = { sg: "pl", pl: "sg", m: "f", f: "m" };
 
 const primary = (cell) => asList(cell)[0];
-const firstMeaning = (ru) => ru.split(/[;,]/)[0].trim();
+
+// Russian translation (spec 3.4), the same rule as tools/russian.py render_ru: `{a:вин}` → "(form)",
+// `{спит|спят:a}` → by the Russian number of slot a, `{в|на@a}` → second variant if the noun has ru_na.
+const RU_TOKEN = /\{([^{}]*)\}/g;
+const RU_SLOT = /^([A-Za-z0-9_]+):([^|:@]+)$/;
+const RU_CHOICE = /^([^|:@]*(?:\|[^|:@]*)+)([:@])([A-Za-z0-9_]+)$/;
+
+const ruNumber = (fill, noun) => noun.ru_number || fill.number;
+
+function ruPhrase(fill, caseRu, data) {
+  const noun = data.byId.get(fill.nounId);
+  const number = ruNumber(fill, noun);
+  const words = [noun.ru_forms[number][caseRu]];
+  if (fill.adjId) {
+    let cell = caseRu === "мест" ? "пр" : caseRu;
+    if (cell === "вин") cell = noun.ru_animate ? "вин_од" : "вин_неод";
+    words.unshift(data.byId.get(fill.adjId).ru_forms[number === "pl" ? "pl" : noun.ru_gender][cell]);
+  }
+  return `(${words.join(" ")})`;
+}
+
+function renderRu(template, fills, data) {
+  const text = template.ru.replace(RU_TOKEN, (token, body) => {
+    const slot = body.match(RU_SLOT);
+    if (slot) return ruPhrase(fills[slot[1]], slot[2], data);
+    const choice = body.match(RU_CHOICE);
+    if (!choice) return token;
+    const [, variants, kind, name] = choice;
+    const [first, second] = variants.split("|");
+    const noun = data.byId.get(fills[name].nounId);
+    if (kind === ":") return ruNumber(fills[name], noun) === "sg" ? first : second;
+    return noun.ru_na ? second : first;
+  });
+  return text.replace(/\p{L}/u, (c) => c.toUpperCase());
+}
 
 // Words of one slot in sentence order: [adjective, noun] for a combo, [noun] otherwise.
 function slotWords(template, name, fill, data) {
@@ -65,8 +99,7 @@ export function resolve(spec, data) {
              caseName: CASE_NAMES[caseId] };
   });
 
-  const ru = template.ru.replace(PLACEHOLDER, (_, name) =>
-    `(${slots[name].words.map((w) => firstMeaning(w.word.ru)).join(" + ")})`);
+  const ru = renderRu(template, spec.fills, data);
 
   const parts = blanks.flatMap((name) => slots[name].words.map((w) => {
     const accepted = asList(w.cell);

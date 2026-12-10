@@ -11,7 +11,8 @@ import yaml
 from kaikki import adj_forms, noun_forms, pick_entry, read_subset
 from patterns import adj_distractors, adj_pattern, noun_distractors, noun_pattern, stem_prefix
 from spelling import check_spelling
-from templates import eligible_nouns, fixed_words, load_templates, sample_sentences, validate_templates
+from russian import adj_ru, noun_ru, render_ru, ru_lemma
+from templates import eligible_nouns, fixed_words, load_templates, lt_sentence, sample_fills, validate_templates
 from wordlists import parse_adjectives, parse_nouns
 
 MANUAL_MARKER = "<!-- ручные пометки: генератор сохраняет всё ниже этой строки -->"
@@ -46,6 +47,19 @@ def _collapse(forms):
     }
 
 
+def _with_manual_ru(ru, lemma, ov):
+    """Apply the partial `overrides.ru_forms` of the lemma over the pymorphy3 forms; note it in the problems."""
+    manual = (ov.get("ru_forms") or {}).get(lemma) or {}
+    cells = []
+    for key, part in manual.items():
+        for cell, form in part.items():
+            ru["ru_forms"].setdefault(key, {})[cell] = form
+            cells.append("%s.%s" % (key, cell))
+    if cells:
+        ru["problems"].append("формы из overrides.ru_forms: %s" % ", ".join(cells))
+    return ru
+
+
 def build_noun(row, entry, ov):
     nf = noun_forms(entry)
     pattern = noun_pattern(nf.forms)
@@ -54,6 +68,7 @@ def build_noun(row, entry, ov):
     if sem is None:
         sem = TOPIC_SEM.get(row.topic, [])
     countable = (ov.get("countable") or {}).get(row.lemma, nf.countable)
+    ru = _with_manual_ru(noun_ru(ru_lemma(row.ru)), row.lemma, ov)
     return {
         "id": "n_" + row.lemma,
         "lemma": row.lemma,
@@ -68,12 +83,19 @@ def build_noun(row, entry, ov):
         "stem_prefix": stem_prefix(nf.forms),
         "forms": _collapse(nf.forms),
         "distractors": noun_distractors(lemma, pattern, nf.forms),
+        "ru_forms": ru["ru_forms"],
+        "ru_gender": ru["ru_gender"],
+        "ru_animate": ru["ru_animate"],
+        "ru_number": (ov.get("ru_number") or {}).get(row.lemma),
+        "ru_na": row.lemma in (ov.get("ru_na") or []),
+        "ru_problems": ru["problems"],        # for the report; main() removes it before writing JSON
     }
 
 
 def build_adj(row, entry, ov):
     af = adj_forms(entry)
     pattern = adj_pattern(row.lemma_m, af.template)
+    ru = _with_manual_ru(adj_ru(ru_lemma(row.ru)), row.lemma_m, ov)
     return {
         "id": "a_" + row.lemma_m,
         "lemma_m": row.lemma_m,
@@ -85,6 +107,8 @@ def build_adj(row, entry, ov):
         "stem_prefix": stem_prefix(af.forms),
         "forms": _collapse(af.forms),
         "distractors": adj_distractors(row.lemma_m, pattern, af.forms),
+        "ru_forms": ru["ru_forms"],
+        "ru_problems": ru["problems"],        # for the report; main() removes it before writing JSON
     }
 
 
@@ -126,17 +150,26 @@ def with_manual_notes(generated, report_path):
     return generated + manual
 
 
+def _russian_section(ru_problems):
+    L = ["", "## Русские формы", "",
+         "Разбор pymorphy3: слова, которые он не узнал или разобрал неоднозначно, второй предложный, отличный "
+         "от обычного, и ручные формы. "
+         "Исправления — `ru_forms` в `data-src/overrides.yaml`.", ""]
+    return L + (["- %s (%s): %s" % p for p in ru_problems] or ["нет"])
+
+
 def _templates_section(templates, nouns):
-    L = ["", "## Шаблоны", "", "Шаблонов: %d. Подходящих слов по местам и 3 примера (основные формы)." % len(templates)]
+    L = ["", "## Шаблоны", "",
+         "Шаблонов: %d. Подходящих слов по местам и 3 примера (основные формы) с переводом." % len(templates)]
     for i, t in enumerate(templates, 1):
         counts = ", ".join("%s: %d" % (name, len(eligible_nouns(slot, nouns))) for name, slot in t["slots"].items())
         L += ["", "### %d. %s: %s" % (i, t["id"], t["lt"]), "", "Подходящих слов: %s." % counts, ""]
-        L += ["- %s" % s for s in sample_sentences(t, nouns, random.Random(i))]
+        L += ["- %s — %s" % (lt_sentence(t, f), render_ru(t, f)) for f in sample_fills(t, nouns, random.Random(i))]
     return L
 
 
 def _report(synced, meta, table, missing, ambiguous, spelling, variants, hunspell_dict, built, no_tags,
-            templates=(), nouns=()):
+            templates=(), nouns=(), ru_problems=()):
     L = ["# Отчёт генератора", "", "Собрано: %s" % built, "", "## Списки слов", ""]
     if synced:
         L += ["Скопированы из `../wordlists/`:", ""]
@@ -165,6 +198,7 @@ def _report(synced, meta, table, missing, ambiguous, spelling, variants, hunspel
         L += ["| слово | ячейка | варианты |", "|---|---|---|"] + ["| %s | %s | %s |" % v for v in variants]
     else:
         L.append("(пусто)")
+    L += _russian_section(ru_problems)
     L += _templates_section(templates, nouns)
     return "\n".join(L) + "\n"
 
@@ -201,7 +235,7 @@ def main(argv=None):
     subset = read_subset(a.subset)
 
     items = {"noun": [], "adj": []}
-    table, missing, ambiguous, variants, checks = [], [], [], [], []
+    table, missing, ambiguous, variants, checks, ru_problems = [], [], [], [], [], []
     for pos, rows, build in (("noun", nouns, build_noun), ("adj", adjs, build_adj)):
         for row in rows:
             lemma = row[0]
@@ -214,6 +248,7 @@ def main(argv=None):
             if amb:
                 ambiguous.append((lemma, pos))
             rec = build(row, entry, ov)
+            ru_problems += [(lemma, ru_lemma(row.ru), p) for p in rec.pop("ru_problems")]
             items[pos].append(rec)
             forms = noun_forms(entry) if pos == "noun" else adj_forms(entry)
             kind = rec["pattern"] + (" (irregular)" if rec["irregular"] else "")
@@ -250,7 +285,7 @@ def main(argv=None):
     _write_json(out / "adjectives.json", items["adj"], built)
     _write_json(out / "templates.json", templates, built)
     report = _report(synced, meta, table, missing, ambiguous, spelling, variants, a.hunspell_dict, built, no_tags,
-                     templates, items["noun"])
+                     templates, items["noun"], ru_problems)
     report = with_manual_notes(report, a.report)
     with open(a.report, "w", encoding="utf-8") as f:
         f.write(report)

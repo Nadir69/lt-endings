@@ -2,6 +2,7 @@
 import re
 
 import yaml
+from russian import RU_CASES, RU_TOKEN, parse_ru_token
 
 CASES6 = ("V", "K", "N", "G", "Į", "Vt")
 CLASSES = ("person", "animal", "place", "building", "room", "container", "furniture", "opening", "plant", "food",
@@ -52,6 +53,32 @@ def _fmt(names):
     return ", ".join("{%s}" % n for n in sorted(names)) or "нет"
 
 
+def _ru_problems(t):
+    """Problems of the `ru` syntax: one {x:падеж} per slot with a known case, two-way {…|…:x} / {…|…@x}."""
+    problems, uses = [], {}
+    for m in RU_TOKEN.finditer(t["ru"]):
+        token, parsed = m.group(0), parse_ru_token(m.group(1))
+        if parsed is None:
+            problems.append("%s: ru: непонятный токен %s" % (t["id"], token))
+            continue
+        kind, name, arg = parsed
+        if kind == "slot":
+            uses.setdefault(name, []).append(token)
+            if arg not in RU_CASES:
+                problems.append("%s: ru: неизвестный падеж в %s (нужен один из: %s)"
+                                % (t["id"], token, " ".join(RU_CASES)))
+        else:
+            if name not in t["slots"]:
+                problems.append("%s: ru: %s ссылается на несуществующее место %s" % (t["id"], token, name))
+            if len(arg) != 2:
+                problems.append("%s: ru: в %s нужно ровно два варианта" % (t["id"], token))
+    for name, tokens in uses.items():
+        if len(tokens) > 1:
+            problems.append("%s: ru: место %s встречается %d раза: %s"
+                            % (t["id"], name, len(tokens), ", ".join(tokens)))
+    return problems, set(uses)
+
+
 def validate_templates(templates, nouns):
     problems = []
     seen = set()
@@ -61,7 +88,8 @@ def validate_templates(templates, nouns):
             problems.append("%s: повтор id" % tid)
         seen.add(tid)
         lt_set = set(_PLACEHOLDER.findall(t["lt"]))
-        ru_set = set(_PLACEHOLDER.findall(t["ru"]))
+        ru_problems, ru_set = _ru_problems(t)
+        problems += ru_problems
         slot_set = set(t["slots"])
         if lt_set != ru_set or lt_set != slot_set:
             problems.append("%s: места не совпадают: в lt %s, в ru %s, в slots %s"
@@ -101,26 +129,37 @@ def _primary(cell):
     return cell[0] if isinstance(cell, list) else cell
 
 
-def sample_sentences(template, nouns, rng, n=3):
-    """Up to n distinct sentences; each slot gets a different eligible noun in its primary form."""
+def lt_sentence(template, fills):
+    """Lithuanian sentence with every slot in the primary form of its case; first letter capitalized."""
+    words = {name: _primary(f["noun"]["forms"][f["number"]][template["slots"][name]["case"]])
+             for name, f in fills.items()}
+    sentence = _PLACEHOLDER.sub(lambda m: words[m.group(1)], template["lt"])
+    return sentence[0].upper() + sentence[1:]
+
+
+def sample_fills(template, nouns, rng, n=3):
+    """Up to n fillings {slot: {"noun": rec, "number": n}} giving distinct sentences; slots get different nouns."""
     pools = {name: eligible_nouns(slot, nouns) for name, slot in template["slots"].items()}
     result, seen = [], set()
     for _ in range(50 * n):
         if len(result) == n:
             break
-        chosen, used = {}, []
+        fills, used = {}, []
         for name, slot in template["slots"].items():
             options = [w for w in pools[name] if w["lemma"] not in used]
             if not options:
                 break
             word = rng.choice(options)
             used.append(word["lemma"])
-            number = rng.choice(slot_numbers(slot, word))
-            chosen[name] = _primary(word["forms"][number][slot["case"]])
+            fills[name] = {"noun": word, "number": rng.choice(slot_numbers(slot, word))}
         else:
-            sentence = _PLACEHOLDER.sub(lambda m: chosen[m.group(1)], template["lt"])
-            sentence = sentence[0].upper() + sentence[1:]
+            sentence = lt_sentence(template, fills)
             if sentence not in seen:
                 seen.add(sentence)
-                result.append(sentence)
+                result.append(fills)
     return result
+
+
+def sample_sentences(template, nouns, rng, n=3):
+    """Up to n distinct sentences; each slot gets a different eligible noun in its primary form."""
+    return [lt_sentence(template, f) for f in sample_fills(template, nouns, rng, n)]

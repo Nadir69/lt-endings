@@ -41,3 +41,10 @@ adjective_tags:
   gražus: [any]
   medinis: [furniture, building, opening, object]
   pavargęs: [person, animal]
+ru_number: {durys: sg}          # литовские pluralia tantum со значением ед. ч.
+ru_na: [virtuvė, koncertas, pamoka]   # «на кухню / на концерт / на урок», «с кухни»
+ru_forms:                       # ручная замена форм: лемма → частичный ru_forms, поверх pymorphy3
+  gėlė: {pl: {им: цветы, род: цветов, вин: цветы}}   # pymorphy3: «цветки», «цветков»
+  namas: {sg: {мест: доме}}       # pymorphy3: «дому» (на дому); нужно «в доме»
+  stalas: {sg: {мест: столе}}     # pymorphy3: «столу»; нужно «на столе»
+  diena: {sg: {мест: дне}}        # pymorphy3: «дню» (во дню)

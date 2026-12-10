@@ -2,7 +2,8 @@ import random
 from pathlib import Path
 
 from build_data import MANUAL_MARKER, with_manual_notes
-from templates import eligible_nouns, fixed_words, load_templates, sample_sentences, slot_numbers, validate_templates
+from templates import (eligible_nouns, fixed_words, load_templates, sample_fills, sample_sentences, slot_numbers,
+                       validate_templates)
 
 import json
 
@@ -38,7 +39,7 @@ def test_validation_catches_problems():
 
 def test_validation_catches_duplicate_id_and_empty_slot():
     t = template("miega")
-    rare = {"id": "y", "lt": "{a} miega.", "ru": "{a} спит.",
+    rare = {"id": "y", "lt": "{a} miega.", "ru": "{a:им} спит.",
             "slots": {"a": {"case": "V", "sem": ["opening"], "number": "sg", "rule": "r"}}}
     problems = validate_templates([t, t, rare], NOUNS)
     assert any("повтор" in p for p in problems)
@@ -72,6 +73,21 @@ def test_samples_use_distinct_words_and_correct_case():
 def test_samples_fill_all_slots_with_distinct_words():
     for s in sample_sentences(template("miega_po"), NOUNS, random.Random(2), n=5):
         assert "{" not in s
+
+
+def test_sample_fills_match_sample_sentences():
+    t = template("einu_su")
+    fills = sample_fills(t, NOUNS, random.Random(3))
+    assert len(fills) == 3
+    for f in fills:
+        assert set(f) == {"a", "b"} and f["a"]["noun"]["lemma"] != f["b"]["noun"]["lemma"]
+        assert all(x["number"] in slot_numbers(t["slots"][k], x["noun"]) for k, x in f.items())
+
+    def form(x, case):
+        cell = x["noun"]["forms"][x["number"]][case]
+        return cell[0] if isinstance(cell, list) else cell
+    expected = ["Einu į %s su %s." % (form(f["a"], "G"), form(f["b"], "Į")) for f in fills]
+    assert sample_sentences(t, NOUNS, random.Random(3)) == expected
 
 
 def test_fixed_words():

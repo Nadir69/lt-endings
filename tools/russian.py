@@ -1,0 +1,193 @@
+"""Russian translation agreeing in case, number, gender and animacy (spec 3.4).
+
+The generator inflects the Russian glosses with pymorphy3; the app only assembles the stored forms
+(public/js/tasks.js repeats `render_ru` rule for rule).
+"""
+import re
+
+import pymorphy3
+
+RU_CASES = ("им", "род", "дат", "вин", "тв", "пр", "мест")
+ADJ_CELLS = ("им", "род", "дат", "вин_од", "вин_неод", "тв", "пр")
+
+_CASE = {"им": "nomn", "род": "gent", "дат": "datv", "вин": "accs", "тв": "ablt", "пр": "loct", "мест": "loc2"}
+_NUMBER = {"sg": "sing", "pl": "plur"}
+_GENDER = {"masc": "m", "femn": "f", "neut": "n", "ms-f": "m"}
+_ADJ_KEYS = {"m": {"masc", "sing"}, "f": {"femn", "sing"}, "n": {"neut", "sing"}, "pl": {"plur"}}
+
+_MORPH = pymorphy3.MorphAnalyzer()
+
+RU_TOKEN = re.compile(r"\{([^{}]*)\}")
+_RU_SLOT = re.compile(r"([A-Za-z0-9_]+):([^|:@]+)")
+_RU_CHOICE = re.compile(r"([^|:@]*(?:\|[^|:@]*)+)([:@])([A-Za-z0-9_]+)")
+
+
+def ru_lemma(ru):
+    """First meaning: notes in brackets dropped, synonyms after `,` / `;` dropped."""
+    return re.split(r"[,;]", re.sub(r"\([^)]*\)", "", ru))[0].strip()
+
+
+def _best(parses):
+    return max(parses, key=lambda p: p.score) if parses else None
+
+
+def _noun_parses(word):
+    return [p for p in _MORPH.parse(word) if "NOUN" in p.tag and "nomn" in p.tag and p.normal_form == word]
+
+
+def _adj_parse(word, grammemes):
+    return _best([p for p in _MORPH.parse(word)
+                  if ({"ADJF", "PRTF"} & p.tag.grammemes) and grammemes <= p.tag.grammemes and p.word == word])
+
+
+def _gender(tag):
+    """m/f/n; common gender (ms-f, «коллега») counts as m. None if the parse has no gender."""
+    return next((_GENDER[g] for g in _GENDER if g in tag.grammemes), None)
+
+
+def _describe(p):
+    return "%s %s" % (_gender(p.tag) or "?", "од." if p.tag.animacy == "anim" else "неод.")
+
+
+def _inflect(parse, grammemes):
+    """Lowercase form, None if pymorphy3 has none. The second locative falls back to the ordinary one."""
+    form = parse.inflect(grammemes)
+    if form is None and "loc2" in grammemes:
+        form = parse.inflect((grammemes - {"loc2"}) | {"loct"})
+    return form.word.lower() if form else None
+
+
+def _unknown(word, parses, problems):
+    if parses and not any(p.is_known for p in parses):
+        problems.append("«%s» нет в словаре pymorphy3, формы угаданы" % word)
+
+
+def noun_ru(word):
+    """Russian noun forms {sg|pl: {case: form}} plus gender and animacy of the chosen parse.
+
+    A gloss of several words is inflected word by word: the first noun is the head (gender, animacy),
+    adjectives and participles in the nominative follow it, other words stay as written.
+    """
+    problems = []
+    words = word.split()
+    parsed = []                     # per word: pymorphy3 parse to inflect, or None to keep the word as is
+    head = None
+    for w in words:
+        nouns = _noun_parses(w)
+        p = _best(nouns) or _adj_parse(w, {"nomn"})
+        if nouns and head is None:
+            head = p
+            _unknown(w, nouns, problems)
+            others = {_describe(q) for q in nouns if _describe(q) != _describe(p)}
+            if others:
+                problems.append("неоднозначно, выбран %s (%s); есть ещё: %s"
+                                % (_describe(p), p.tag, ", ".join(sorted(others))))
+        elif p is None and len(words) > 1 and not any(q.is_known for q in _MORPH.parse(w)):
+            problems.append("«%s» не разобрано, оставлено как есть" % w)
+        parsed.append(p)
+    if head is None:
+        problems.append("не разобрано, все формы = «%s»" % word)
+        return {"ru_forms": {n: {c: word for c in RU_CASES} for n in _NUMBER},
+                "ru_gender": "m", "ru_animate": False, "problems": problems}
+
+    gender = _gender(head.tag)
+    if gender is None:
+        problems.append("род не определён (%s), взят м. р." % head.tag)
+        gender = "m"
+    animate = head.tag.animacy == "anim"
+    numbers = ("sg",) if "Sgtm" in head.tag else ("sg", "pl")
+    forms = {}
+    for number in numbers:
+        forms[number] = {}
+        for case in RU_CASES:
+            grams = {_NUMBER[number], _CASE[case]}
+            out = []
+            for w, p in zip(words, parsed):
+                form = None
+                if p is not None:
+                    # an adjective's accusative masc. sg. / pl. follows the head's animacy
+                    agree = case == "вин" and "NOUN" not in p.tag and (number == "pl" or "masc" in p.tag)
+                    extra = {"anim" if animate else "inan"} if agree else set()
+                    form = _inflect(p, grams | extra)
+                    if form is None:
+                        problems.append("нет формы %s.%s у «%s», оставлено «%s»" % (number, case, w, w))
+                out.append(form or w)
+            forms[number][case] = " ".join(out)
+    for number, cells in forms.items():
+        if cells["мест"] != cells["пр"]:        # «в лесу» is right, «в дому», «на столу» are not
+            problems.append("второй предложный: %s «%s» (пр «%s») — проверить" % (number, cells["мест"], cells["пр"]))
+    if "pl" not in forms:
+        forms["pl"] = dict(forms["sg"])
+        problems.append("нет мн. ч. (Sgtm), мн. ч. = ед. ч.")
+    return {"ru_forms": forms, "ru_gender": gender, "ru_animate": animate, "problems": problems}
+
+
+def adj_ru(word):
+    """Russian adjective (or participle) forms {m|f|n|pl: {им, род, дат, вин_од, вин_неод, тв, пр}}."""
+    problems = []
+    p = _adj_parse(word, {"masc", "sing", "nomn"})
+    if p is None:
+        problems.append("не разобрано, все формы = «%s»" % word)
+        return {"ru_forms": {k: {c: word for c in ADJ_CELLS} for k in _ADJ_KEYS}, "problems": problems}
+    _unknown(word, [p], problems)
+    forms = {}
+    for key, base in _ADJ_KEYS.items():
+        cells = {}
+        for cell in ADJ_CELLS:
+            grams = set(base)
+            if cell.startswith("вин"):
+                grams.add("accs")
+                if key in ("m", "pl"):
+                    grams.add("anim" if cell == "вин_од" else "inan")
+            else:
+                grams.add(_CASE[cell])
+            form = _inflect(p, grams)
+            if form is None:
+                problems.append("нет формы %s.%s, оставлено «%s»" % (key, cell, word))
+            cells[cell] = form or word
+        forms[key] = cells
+    return {"ru_forms": forms, "problems": problems}
+
+
+def parse_ru_token(body):
+    """`a:вин` → ("slot", "a", "вин"); `спит|спят:a` → (":", "a", [...]); `в|на@a` → ("@", "a", [...])."""
+    m = _RU_SLOT.fullmatch(body)
+    if m:
+        return "slot", m.group(1), m.group(2)
+    m = _RU_CHOICE.fullmatch(body)
+    if m:
+        return m.group(2), m.group(3), m.group(1).split("|")
+    return None
+
+
+def ru_number(fill):
+    return fill["noun"].get("ru_number") or fill["number"]
+
+
+def _phrase(fill, case):
+    noun, adj, number = fill["noun"], fill.get("adj"), ru_number(fill)
+    words = [noun["ru_forms"][number][case]]
+    if adj:
+        cell = "пр" if case == "мест" else case
+        if cell == "вин":
+            cell = "вин_од" if noun["ru_animate"] else "вин_неод"
+        words.insert(0, adj["ru_forms"]["pl" if number == "pl" else noun["ru_gender"]][cell])
+    return "(%s)" % " ".join(words)
+
+
+def render_ru(template, fills):
+    """Template `ru` with every slot filled: fills = {slot: {"noun": rec, "number": "sg"|"pl", "adj": rec|None}}."""
+    def token(m):
+        parsed = parse_ru_token(m.group(1))
+        if parsed is None:                  # validate_templates rejects it; left as written, as in the app
+            return m.group(0)
+        kind, name, arg = parsed
+        fill = fills[name]
+        if kind == "slot":
+            return _phrase(fill, arg)
+        if kind == ":":
+            return arg[0] if ru_number(fill) == "sg" else arg[1]
+        return arg[1] if fill["noun"].get("ru_na") else arg[0]
+
+    text = RU_TOKEN.sub(token, template["ru"])
+    return re.sub(r"[^\W\d_]", lambda m: m.group().upper(), text, count=1)

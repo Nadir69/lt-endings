@@ -19,7 +19,7 @@ test("combo gender comes from noun", () => {
   assert.equal(t.primaryFull, "geras dėdė");
   assert.deepEqual(t.tokens, [{ blank: 0 }, " miega."]);
   assert.deepEqual(t.parts.map((p) => [p.wordId, p.prefix, p.primary]), [["a_geras", "ger", "geras"], ["n_dėdė", "dėd", "dėdė"]]);
-  assert.equal(t.ru, "(хороший + дядя) спит.");
+  assert.equal(t.ru, "(Хороший дядя) спит.");
 });
 test("combo with pluralia tantum: hint is V pl of the adjective", () => {
   const t = resolve({ key: "k", templateId: "pro", kind: "combo", blanks: ["a"],
@@ -32,7 +32,7 @@ test("two blanks: tokens, hints, primaryFull", () => {
   const t = resolve(KNYGA_STALAS, D);
   assert.deepEqual(t.tokens, ["Padėjau ", { blank: 0 }, " ant ", { blank: 1 }, "."]);
   assert.equal(t.primaryFull, "knygą … stalo");
-  assert.equal(t.ru, "Я положил (книга) на (стол).");
+  assert.equal(t.ru, "Я положил (книгу) на (стол).");
   assert.deepEqual(t.rules, ["padėti ką? → Galininkas", "ant + Kilmininkas — на чём?"]);
   assert.deepEqual(t.hints, [{ base: "knyga", number: "sg", caseName: "Galininkas" },
                              { base: "stalas", number: "sg", caseName: "Kilmininkas" }]);
@@ -41,17 +41,38 @@ test("filled slot shows primary form, sentence start capitalized, ru for all slo
   const t = resolve({ key: "k", templateId: "miega_po", kind: "noun", blanks: ["b"],
     fills: { a: { nounId: "n_mama", number: "sg" }, b: { nounId: "n_medis", number: "sg" } } }, D);
   assert.deepEqual(t.tokens, ["Mama miega po ", { blank: 0 }, "."]);
-  assert.equal(t.ru, "(мама) спит под (дерево).");
+  assert.equal(t.ru, "(Мама) спит под (деревом).");
   assert.equal(t.primaryFull, "medžiu");
   assert.equal(t.parts.length, 1);
 });
 test("ru takes the first meaning only", () => {
   const t = resolve({ key: "k", templateId: "po_g", kind: "noun", blanks: ["a"],
     fills: { a: { nounId: "n_parkas", number: "sg" } } }, D);
-  assert.equal(t.ru, "Мы гуляли по (парк).");
+  assert.equal(t.ru, "Мы гуляли по (парку).");
   const k = resolve({ key: "k", templateId: "einu_su", kind: "noun", blanks: ["b"],
     fills: { a: { nounId: "n_kelias", number: "sg" }, b: { nounId: "n_mama", number: "sg" } } }, D);
-  assert.equal(k.ru, "Иду в (дорога) с (мама).");
+  assert.equal(k.ru, "Иду в (дорогу) с (мамой).");
+});
+test("ru: agreement and number", () => {
+  const ru = (templateId, fills, kind = "noun") =>
+    resolve({ key: "k", templateId, kind, blanks: Object.keys(fills), fills }, D).ru;
+  assert.equal(ru("po_g", { a: { nounId: "n_miškas", number: "sg" } }), "Мы гуляли по (лесу).");
+  assert.equal(ru("miega", { a: { nounId: "n_katė", number: "pl" } }), "(Кошки) спят.");
+  assert.equal(ru("i", { a: { nounId: "n_koncertas", number: "sg" } }), "Иду на (концерт).");
+  assert.equal(ru("pro", { a: { nounId: "n_durys", number: "pl" } }), "Смотрю через (дверь).");
+  const spec = { key: "k", templateId: "padejau_ant", kind: "combo", blanks: ["a"],
+    fills: { a: { nounId: "n_knyga", number: "sg", adjId: "a_gražus" }, b: { nounId: "n_lova", number: "sg" } } };
+  assert.equal(resolve(spec, D).ru, "Я положил (красивую книгу) на (кровать).");
+});
+test("ru: animate accusative, place case, word-dependent preposition", () => {
+  const ru = (templateId, fills) => resolve({ key: "k", templateId, kind: "combo", blanks: ["a"], fills }, D).ru;
+  assert.equal(ru("padekojau", { a: { nounId: "n_draugas", number: "pl", adjId: "a_geras" } }),
+               "Я поблагодарил (хороших друзей).");
+  assert.equal(ru("zaidzia", { a: { nounId: "n_miškas", number: "sg", adjId: "a_didelis" } }),
+               "Дети играют в (большом лесу).");
+  assert.equal(ru("esu", { a: { nounId: "n_virtuvė", number: "sg", adjId: "a_didelis" } }), "Я на (большой кухне).");
+  assert.equal(ru("is", { a: { nounId: "n_virtuvė", number: "sg" } }), "Я вернулся с (кухни).");
+  assert.equal(ru("skauda", { a: { nounId: "n_dantis", number: "pl" } }), "У меня болят (зубы).");
 });
 test("variants go into accepted and acceptedFull", () => {
   const t = resolve({ key: "k", templateId: "pas", kind: "noun", blanks: ["a"],

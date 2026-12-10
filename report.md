@@ -88,171 +88,187 @@
 | duktė | sg/Į | dukteria, dukterimi |
 | naktis | pl/K | naktų, nakčių |
 
+## Русские формы
+
+Разбор pymorphy3: слова, которые он не узнал или разобрал неоднозначно, второй предложный, отличный от обычного, и ручные формы. Исправления — `ru_forms` в `data-src/overrides.yaml`.
+
+- galva (голова): неоднозначно, выбран f неод. (NOUN,inan,femn sing,nomn); есть ещё: m од.
+- vaisius (фрукт): неоднозначно, выбран m неод. (NOUN,inan,masc sing,nomn); есть ещё: m од.
+- namas (дом): второй предложный: sg «дому» (пр «доме») — проверить
+- namas (дом): формы из overrides.ru_forms: sg.мест
+- stalas (стол): второй предложный: sg «столу» (пр «столе») — проверить
+- stalas (стол): формы из overrides.ru_forms: sg.мест
+- diena (день): второй предложный: sg «дню» (пр «дне») — проверить
+- diena (день): формы из overrides.ru_forms: sg.мест
+- miškas (лес): второй предложный: sg «лесу» (пр «лесе») — проверить
+- gėlė (цветок): формы из overrides.ru_forms: pl.им, pl.род, pl.вин
+- katė (кошка): неоднозначно, выбран f од. (NOUN,anim,femn sing,nomn); есть ещё: f неод.
+
 ## Шаблоны
 
-Шаблонов: 21. Подходящих слов по местам и 3 примера (основные формы).
+Шаблонов: 21. Подходящих слов по местам и 3 примера (основные формы) с переводом.
 
 ### 1. miega: {a} miega.
 
 Подходящих слов: a: 8.
 
-- Mama miega.
-- Brolis miega.
-- Katės miega.
+- Mama miega. — (Мама) спит.
+- Brolis miega. — (Брат) спит.
+- Katės miega. — (Кошки) спят.
 
 ### 2. daug: Ten daug {a}.
 
 Подходящих слов: a: 14.
 
-- Ten daug dovanų.
-- Ten daug draugų.
-- Ten daug dėdžių.
+- Ten daug dovanų. — Там много (подарков).
+- Ten daug draugų. — Там много (друзей).
+- Ten daug dėdžių. — Там много (дядей).
 
 ### 3. padejau_ant: Padėjau {a} ant {b}.
 
 Подходящих слов: a: 2, b: 2.
 
-- Padėjau knygą ant lovos.
-- Padėjau dovaną ant stalo.
-- Padėjau knygas ant stalo.
+- Padėjau knygą ant lovos. — Я положил (книгу) на (кровать).
+- Padėjau dovaną ant stalo. — Я положил (подарок) на (стол).
+- Padėjau knygas ant stalo. — Я положил (книги) на (стол).
 
 ### 4. po_k: Po {a} einu namo.
 
 Подходящих слов: a: 2.
 
-- Po pamokų einu namo.
-- Po koncerto einu namo.
-- Po pamokos einu namo.
+- Po pamokų einu namo. — После (уроков) иду домой.
+- Po koncerto einu namo. — После (концерта) иду домой.
+- Po pamokos einu namo. — После (урока) иду домой.
 
 ### 5. uz_k: Sodas yra už {a}.
 
 Подходящих слов: a: 3.
 
-- Sodas yra už mokyklos.
-- Sodas yra už parduotuvės.
-- Sodas yra už namo.
+- Sodas yra už mokyklos. — Сад находится за (школой).
+- Sodas yra už parduotuvės. — Сад находится за (магазином).
+- Sodas yra už namo. — Сад находится за (домом).
 
 ### 6. tarp: Namas yra tarp {a}.
 
 Подходящих слов: a: 2.
 
-- Namas yra tarp medžių.
-- Namas yra tarp gėlių.
+- Namas yra tarp medžių. — Дом стоит между (деревьями).
+- Namas yra tarp gėlių. — Дом стоит между (цветами).
 
 ### 7. is: Grįžau iš {a}.
 
 Подходящих слов: a: 3.
 
-- Grįžau iš parduotuvės.
-- Grįžau iš virtuvės.
-- Grįžau iš mokyklos.
+- Grįžau iš parduotuvės. — Я вернулся из (магазина).
+- Grįžau iš virtuvės. — Я вернулся с (кухни).
+- Grįžau iš mokyklos. — Я вернулся из (школы).
 
 ### 8. padekojau: Padėkojau {a}.
 
 Подходящих слов: a: 7.
 
-- Padėkojau draugams.
-- Padėkojau sūnui.
-- Padėkojau draugui.
+- Padėkojau draugams. — Я поблагодарил (друзей).
+- Padėkojau sūnui. — Я поблагодарил (сына).
+- Padėkojau draugui. — Я поблагодарил (друга).
 
 ### 9. ruosiuosi: Ruošiuosi {a}.
 
 Подходящих слов: a: 2.
 
-- Ruošiuosi koncertui.
-- Ruošiuosi pamokai.
+- Ruošiuosi koncertui. — Я готовлюсь к (концерту).
+- Ruošiuosi pamokai. — Я готовлюсь к (уроку).
 
 ### 10. pas: Einu pas {a}.
 
 Подходящих слов: a: 7.
 
-- Einu pas brolį.
-- Einu pas sūnus.
-- Einu pas draugus.
+- Einu pas brolį. — Иду к (брату).
+- Einu pas sūnus. — Иду к (сыновьям).
+- Einu pas draugus. — Иду к (друзьям).
 
 ### 11. i: Einu į {a}.
 
 Подходящих слов: a: 6.
 
-- Einu į mokyklą.
-- Einu į virtuvę.
-- Einu į koncertą.
+- Einu į mokyklą. — Иду в (школу).
+- Einu į virtuvę. — Иду на (кухню).
+- Einu į koncertą. — Иду на (концерт).
 
 ### 12. po_g: Vaikščiojome po {a}.
 
 Подходящих слов: a: 2.
 
-- Vaikščiojome po mišką.
-- Vaikščiojome po parką.
+- Vaikščiojome po mišką. — Мы гуляли по (лесу).
+- Vaikščiojome po parką. — Мы гуляли по (парку).
 
 ### 13. uz_g: Ačiū už {a}.
 
 Подходящих слов: a: 2.
 
-- Ačiū už dovanas.
-- Ačiū už knygą.
-- Ačiū už dovaną.
+- Ačiū už dovanas. — Спасибо за (подарки).
+- Ačiū už knygą. — Спасибо за (книгу).
+- Ačiū už dovaną. — Спасибо за (подарок).
 
 ### 14. pro: Žiūriu pro {a}.
 
 Подходящих слов: a: 2.
 
-- Žiūriu pro langą.
-- Žiūriu pro duris.
-- Žiūriu pro langus.
+- Žiūriu pro langą. — Смотрю через (окно).
+- Žiūriu pro duris. — Смотрю через (дверь).
+- Žiūriu pro langus. — Смотрю через (окна).
 
 ### 15. per: Per {a} lijo.
 
 Подходящих слов: a: 2.
 
-- Per dieną lijo.
-- Per naktį lijo.
+- Per dieną lijo. — За (день) прошёл дождь.
+- Per naktį lijo. — За (ночь) прошёл дождь.
 
 ### 16. skauda: Man skauda {a}.
 
 Подходящих слов: a: 2.
 
-- Man skauda dantis.
-- Man skauda dantį.
-- Man skauda galvą.
+- Man skauda dantis. — У меня болят (зубы).
+- Man skauda dantį. — У меня болит (зуб).
+- Man skauda galvą. — У меня болит (голова).
 
 ### 17. miega_po: {a} miega po {b}.
 
 Подходящих слов: a: 8, b: 2.
 
-- Kolega miega po medžiu.
-- Mama miega po stalu.
-- Sūnus miega po medžiu.
+- Kolega miega po medžiu. — (Коллега) спит под (деревом).
+- Mama miega po stalu. — (Мама) спит под (столом).
+- Sūnus miega po medžiu. — (Сын) спит под (деревом).
 
 ### 18. einu_su: Einu į {a} su {b}.
 
 Подходящих слов: a: 5, b: 8.
 
-- Einu į parką su katėmis.
-- Einu į parką su broliais.
-- Einu į parduotuvę su broliu.
+- Einu į parką su katėmis. — Иду в (парк) с (кошками).
+- Einu į parką su broliais. — Иду в (парк) с (братьями).
+- Einu į parduotuvę su broliu. — Иду в (магазин) с (братом).
 
 ### 19. vaziuoju: Važiuoju {a}.
 
 Подходящих слов: a: 2.
 
-- Važiuoju autobusu.
-- Važiuoju traukiniu.
+- Važiuoju autobusu. — Еду на (автобусе).
+- Važiuoju traukiniu. — Еду на (поезде).
 
 ### 20. esu: Esu {a}.
 
 Подходящих слов: a: 3.
 
-- Esu mokykloje.
-- Esu parduotuvėje.
-- Esu virtuvėje.
+- Esu mokykloje. — Я в (школе).
+- Esu parduotuvėje. — Я в (магазине).
+- Esu virtuvėje. — Я на (кухне).
 
 ### 21. zaidzia: Vaikai žaidžia {a}.
 
 Подходящих слов: a: 2.
 
-- Vaikai žaidžia parke.
-- Vaikai žaidžia miške.
+- Vaikai žaidžia parke. — Дети играют в (парке).
+- Vaikai žaidžia miške. — Дети играют в (лесу).
 <!-- ручные пометки: генератор сохраняет всё ниже этой строки -->
 
 ## Разбор отметок ispell-lt (ручная сверка)
@@ -273,3 +289,32 @@
 - dėdė: `gender: m` — совпало.
 - durys: в `forms` только `pl`, `number: pl_only` — совпало.
 - akmuo: K sg `akmens`, N sg `akmeniui` — совпало.
+
+## Русские формы: разбор (ручная сверка, задача 10)
+
+Каждая строка раздела «Русские формы»:
+
+- galva (голова), неоднозначно — верно: выбран «голова» ж. р., неодуш. (часть тела); второй разбор — «голова» м. р.
+  одуш. (глава города). Вин. «голову», мн. «головы».
+- vaisius (фрукт), неоднозначно — верно: неодуш. («вижу фрукты»); одуш. разбор — разговорное «фрукт» о человеке.
+- namas (дом), второй предложный «дому» — исправлено в overrides: `namas: {sg: {мест: доме}}` («дому» — только
+  «на дому»). Сейчас namas в местах с падежом `мест` не участвует (esu: exclude), правка на будущее.
+- namas (дом), формы из overrides — верно (это правка выше).
+- stalas (стол), второй предложный «столу» — исправлено в overrides: `stalas: {sg: {мест: столе}}`. В местах с
+  `мест` сейчас не участвует.
+- stalas (стол), формы из overrides — верно (правка выше).
+- diena (день), второй предложный «дню» — исправлено в overrides: `diena: {sg: {мест: дне}}` («во дню» —
+  устар.). В местах с `мест` сейчас не участвует.
+- diena (день), формы из overrides — верно (правка выше).
+- miškas (лес), второй предложный «лесу» — верно: «в лесу» («Дети играют в (лесу)»).
+- gėlė (цветок), формы из overrides — исправлено в overrides: мн. ч. им./род./вин. «цветы, цветов, цветы»
+  (pymorphy3 даёт «цветки, цветков» — это «соцветия»); дат./тв./пр. «цветам, цветами, цветах» — от pymorphy3,
+  верно.
+- katė (кошка), неоднозначно — верно: одуш. («вижу кошек»).
+
+Остальные формы (34 сущ. × ед./мн. × 7 падежей, 5 прил. × м./ж./ср./мн. × 7 ячеек) просмотрены целиком — верно.
+Род и одушевлённость всех 34 сущ. — верно (dovana → «подарок» м. р., gėlė → «цветок» м. р., kolega → м. р.).
+
+Переводы примеров «Шаблонов» прочитаны. Грамматически верны все; стилистически сомнителен один шаблон:
+`per` — «За (день) прошёл дождь.», «За (ночь) прошёл дождь.» (естественнее «Весь день шёл дождь» / «Днём шёл
+дождь»); `ru` шаблона взят из плана дословно, решает пользователь.
