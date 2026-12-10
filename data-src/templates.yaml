@@ -27,7 +27,7 @@
    slots: {a: {case: G, sem: [object], number: any, exclude: [akmuo], rule: "už + Galininkas — за что?"}}}
 - {id: pro, lt: "Žiūriu pro {a}.", ru: "Смотрю через {a:вин}.",
    slots: {a: {case: G, sem: [opening], number: any, rule: "pro + Galininkas — через что?"}}}
-- {id: per, lt: "Per {a} lijo.", ru: "За {a:вин} прошёл дождь.",
+- {id: per, lt: "Per {a} lijo.", ru: "В течение {a:род} шёл дождь.",
    slots: {a: {case: G, sem: [time], number: sg, rule: "per + Galininkas — за какое время?"}}}
 - {id: skauda, lt: "Man skauda {a}.", ru: "У меня {болит|болят:a} {a:им}.",
    slots: {a: {case: G, sem: [body], number: any, rule: "skaudėti ką? → Galininkas"}}}
