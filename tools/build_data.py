@@ -1,7 +1,8 @@
-"""Build public/data/{nouns,adjectives}.json and report.md from the kaikki subset and the word lists."""
+"""Build public/data/{nouns,adjectives,templates}.json and report.md from the kaikki subset and the word lists."""
 import argparse
 import datetime
 import json
+import random
 import shutil
 import sys
 from pathlib import Path
@@ -10,8 +11,10 @@ import yaml
 from kaikki import adj_forms, noun_forms, pick_entry, read_subset
 from patterns import adj_distractors, adj_pattern, noun_distractors, noun_pattern, stem_prefix
 from spelling import check_spelling
+from templates import eligible_nouns, fixed_words, load_templates, sample_sentences, validate_templates
 from wordlists import parse_adjectives, parse_nouns
 
+MANUAL_MARKER = "<!-- ручные пометки: генератор сохраняет всё ниже этой строки -->"
 WORDLIST_FILES = ("01_nouns.md", "02_adjectives.md", "14_sekmes_a1_phrases.md")
 
 # Default `sem` class by word-list section (spec 3.1); other sections give no class.
@@ -111,7 +114,29 @@ def _write_json(path, items, built):
         f.write("\n")
 
 
-def _report(synced, meta, table, missing, ambiguous, spelling, variants, hunspell_dict, built, no_tags):
+def with_manual_notes(generated, report_path):
+    """Append to the generated report everything from the marker line to the end of the existing report."""
+    manual = MANUAL_MARKER + "\n"
+    path = Path(report_path)
+    if path.is_file():
+        old = path.read_text(encoding="utf-8")
+        pos = old.find(MANUAL_MARKER)
+        if pos != -1:
+            manual = old[pos:]
+    return generated + manual
+
+
+def _templates_section(templates, nouns):
+    L = ["", "## Шаблоны", "", "Шаблонов: %d. Подходящих слов по местам и 3 примера (основные формы)." % len(templates)]
+    for i, t in enumerate(templates, 1):
+        counts = ", ".join("%s: %d" % (name, len(eligible_nouns(slot, nouns))) for name, slot in t["slots"].items())
+        L += ["", "### %d. %s: %s" % (i, t["id"], t["lt"]), "", "Подходящих слов: %s." % counts, ""]
+        L += ["- %s" % s for s in sample_sentences(t, nouns, random.Random(i))]
+    return L
+
+
+def _report(synced, meta, table, missing, ambiguous, spelling, variants, hunspell_dict, built, no_tags,
+            templates=(), nouns=()):
     L = ["# Отчёт генератора", "", "Собрано: %s" % built, "", "## Списки слов", ""]
     if synced:
         L += ["Скопированы из `../wordlists/`:", ""]
@@ -140,6 +165,7 @@ def _report(synced, meta, table, missing, ambiguous, spelling, variants, hunspel
         L += ["| слово | ячейка | варианты |", "|---|---|---|"] + ["| %s | %s | %s |" % v for v in variants]
     else:
         L.append("(пусто)")
+    L += _templates_section(templates, nouns)
     return "\n".join(L) + "\n"
 
 
@@ -205,15 +231,31 @@ def main(argv=None):
         bad = check_spelling(sorted({c[2] for c in checks}), a.hunspell_dict)
         spelling = [c for c in checks if c[2] in bad]
 
+    templates = load_templates("data-src/templates.yaml")
+    problems = validate_templates(templates, items["noun"])
+    if problems:
+        sys.exit("template problems:\n" + "\n".join("- " + p for p in problems))
+    if a.hunspell_dict is not None:
+        words = sorted({w for t in templates for w in fixed_words(t)})
+        bad = check_spelling(words, a.hunspell_dict)
+        if bad:
+            where = ["%s (%s)" % (w, ", ".join(t["id"] for t in templates if w in fixed_words(t)))
+                     for w in sorted(bad)]
+            sys.exit("fixed template words rejected by ispell-lt: " + "; ".join(where))
+
     built = datetime.date.today().isoformat()
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     _write_json(out / "nouns.json", items["noun"], built)
     _write_json(out / "adjectives.json", items["adj"], built)
+    _write_json(out / "templates.json", templates, built)
+    report = _report(synced, meta, table, missing, ambiguous, spelling, variants, a.hunspell_dict, built, no_tags,
+                     templates, items["noun"])
+    report = with_manual_notes(report, a.report)
     with open(a.report, "w", encoding="utf-8") as f:
-        f.write(_report(synced, meta, table, missing, ambiguous, spelling, variants, a.hunspell_dict, built, no_tags))
-    print("nouns: %d, adjectives: %d, missing: %d, spelling flags: %d"
-          % (len(items["noun"]), len(items["adj"]), len(missing), len(spelling)))
+        f.write(report)
+    print("nouns: %d, adjectives: %d, templates: %d, missing: %d, spelling flags: %d"
+          % (len(items["noun"]), len(items["adj"]), len(templates), len(missing), len(spelling)))
 
 
 if __name__ == "__main__":

@@ -88,6 +88,174 @@
 | duktė | sg/Į | dukteria, dukterimi |
 | naktis | pl/K | naktų, nakčių |
 
+## Шаблоны
+
+Шаблонов: 21. Подходящих слов по местам и 3 примера (основные формы).
+
+### 1. miega: {a} miega.
+
+Подходящих слов: a: 8.
+
+- Mama miega.
+- Brolis miega.
+- Katės miega.
+
+### 2. daug: Ten daug {a}.
+
+Подходящих слов: a: 14.
+
+- Ten daug dovanų.
+- Ten daug draugų.
+- Ten daug dėdžių.
+
+### 3. padejau_ant: Padėjau {a} ant {b}.
+
+Подходящих слов: a: 4, b: 2.
+
+- Padėjau knygą ant lovos.
+- Padėjau vaisių ant lovos.
+- Padėjau dovaną ant stalo.
+
+### 4. po_k: Po {a} einu namo.
+
+Подходящих слов: a: 2.
+
+- Po pamokų einu namo.
+- Po koncerto einu namo.
+- Po pamokos einu namo.
+
+### 5. uz_k: Sodas yra už {a}.
+
+Подходящих слов: a: 3.
+
+- Sodas yra už mokyklos.
+- Sodas yra už parduotuvės.
+- Sodas yra už namo.
+
+### 6. tarp: Namas yra tarp {a}.
+
+Подходящих слов: a: 2.
+
+- Namas yra tarp medžių.
+- Namas yra tarp gėlių.
+
+### 7. is: Grįžau iš {a}.
+
+Подходящих слов: a: 4.
+
+- Grįžau iš parduotuvės.
+- Grįžau iš mokyklos.
+- Grįžau iš namo.
+
+### 8. padekojau: Padėkojau {a}.
+
+Подходящих слов: a: 7.
+
+- Padėkojau draugams.
+- Padėkojau sūnui.
+- Padėkojau draugui.
+
+### 9. ruosiuosi: Ruošiuosi {a}.
+
+Подходящих слов: a: 2.
+
+- Ruošiuosi koncertui.
+- Ruošiuosi pamokai.
+
+### 10. pas: Einu pas {a}.
+
+Подходящих слов: a: 7.
+
+- Einu pas brolį.
+- Einu pas sūnus.
+- Einu pas draugus.
+
+### 11. i: Einu į {a}.
+
+Подходящих слов: a: 6.
+
+- Einu į mokyklas.
+- Einu į mokyklą.
+- Einu į virtuves.
+
+### 12. po_g: Vaikščiojome po {a}.
+
+Подходящих слов: a: 2.
+
+- Vaikščiojome po mišką.
+- Vaikščiojome po parką.
+
+### 13. uz_g: Ačiū už {a}.
+
+Подходящих слов: a: 2.
+
+- Ačiū už dovanas.
+- Ačiū už knygą.
+- Ačiū už dovaną.
+
+### 14. pro: Žiūriu pro {a}.
+
+Подходящих слов: a: 2.
+
+- Žiūriu pro langą.
+- Žiūriu pro duris.
+- Žiūriu pro langus.
+
+### 15. per: Per {a} lijo.
+
+Подходящих слов: a: 2.
+
+- Per dieną lijo.
+- Per naktį lijo.
+
+### 16. skauda: Man skauda {a}.
+
+Подходящих слов: a: 2.
+
+- Man skauda dantis.
+- Man skauda dantį.
+- Man skauda galvą.
+
+### 17. miega_po: {a} miega po {b}.
+
+Подходящих слов: a: 8, b: 3.
+
+- Kolegos miega po lova.
+- Mamos miega po stalu.
+- Sūnūs miega po medžiu.
+
+### 18. einu_su: Einu į {a} su {b}.
+
+Подходящих слов: a: 5, b: 8.
+
+- Einu į parką su katėmis.
+- Einu į parką su broliais.
+- Einu į parduotuvę su broliu.
+
+### 19. vaziuoju: Važiuoju {a}.
+
+Подходящих слов: a: 2.
+
+- Važiuoju autobusu.
+- Važiuoju traukiniu.
+
+### 20. esu: Esu {a}.
+
+Подходящих слов: a: 4.
+
+- Esu virtuvėje.
+- Esu name.
+- Esu mokykloje.
+
+### 21. zaidzia: Vaikai žaidžia {a}.
+
+Подходящих слов: a: 3.
+
+- Vaikai žaidžia parke.
+- Vaikai žaidžia miške.
+- Vaikai žaidžia kelyje.
+<!-- ручные пометки: генератор сохраняет всё ниже этой строки -->
+
 ## Разбор отметок ispell-lt (ручная сверка)
 
 - duktė · sg/Į · `dukteria` — ложное срабатывание: редкий вариант творительного от Викисловаря (рядом стоит
