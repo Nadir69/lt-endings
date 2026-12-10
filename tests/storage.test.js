@@ -53,3 +53,19 @@ test("loaded defaults are not shared with DEFAULT_SETTINGS", () => {
   s.cases.push("X");
   assert.deepEqual(DEFAULT_SETTINGS.cases, DEF.cases);
 });
+test("reading globalThis.localStorage may throw (SecurityError)", () => {
+  const orig = Object.getOwnPropertyDescriptor(globalThis, "localStorage");
+  Object.defineProperty(globalThis, "localStorage", { get() { throw new Error("SecurityError"); }, configurable: true });
+  try {
+    assert.deepEqual(loadSettings(), DEFAULT_SETTINGS);
+    assert.doesNotThrow(() => saveSettings(DEFAULT_SETTINGS));
+  } finally {
+    if (orig) Object.defineProperty(globalThis, "localStorage", orig);
+    else delete globalThis.localStorage;
+  }
+});
+test("duplicate kinds and cases are removed, order kept", () => {
+  const s = loadSettings(fakeStore({ [KEY]: JSON.stringify({ kinds: ["combo", "combo", "noun"], cases: ["K", "V", "K"] }) }));
+  assert.deepEqual(s.kinds, ["combo", "noun"]);
+  assert.deepEqual(s.cases, ["K", "V"]);
+});

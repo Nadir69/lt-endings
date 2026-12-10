@@ -11,15 +11,15 @@ const KINDS = ["noun", "combo"];
 
 const subset = (v, allowed) => {
   if (!Array.isArray(v)) return null;
-  const out = v.filter((x) => allowed.includes(x));
+  const out = [...new Set(v)].filter((x) => allowed.includes(x));
   return out.length ? out : null;
 };
 const oneOf = (v, allowed) => (allowed.includes(v) ? v : null);
 
-export function loadSettings(store = globalThis.localStorage) {
+export function loadSettings(store) {
   let raw = null;
   try {
-    raw = JSON.parse(store.getItem(SETTINGS_KEY));
+    raw = JSON.parse((store ?? globalThis.localStorage).getItem(SETTINGS_KEY));
   } catch (e) {
     raw = null;
   }
@@ -38,9 +38,9 @@ export function loadSettings(store = globalThis.localStorage) {
   };
 }
 
-export function saveSettings(settings, store = globalThis.localStorage) {
+export function saveSettings(settings, store) {
   try {
-    store.setItem(SETTINGS_KEY, JSON.stringify(settings));
+    (store ?? globalThis.localStorage).setItem(SETTINGS_KEY, JSON.stringify(settings));
   } catch (e) {
     // storage unavailable or full: settings simply aren't persisted
   }

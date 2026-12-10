@@ -63,3 +63,6 @@ test("mistakes for two blanks use ellipsis; sentence start capitalized; choice g
     { sentence: "Mama miega po ___.", given: "medis", expected: "medžiu" },
   ]);
 });
+test("answerCurrent on an empty session returns null", () => {
+  assert.equal(answerCurrent(createSession([]), RIGHT), null);
+});
