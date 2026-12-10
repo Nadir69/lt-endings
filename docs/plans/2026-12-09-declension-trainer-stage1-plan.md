@@ -45,6 +45,7 @@ Node 24 (`node --test`, без npm-зависимостей); GitHub Pages че�
   проходят ispell-lt; неисчисляемые (`countable: false`) в местах шаблонов — только ед. ч.
 - Интерфейс на русском, термины падежей на литовском; один столбец, тач-цели ≥ 48 px, тёмная тема по системе.
 - Пути в приложении, манифесте и service worker — только относительные (сайт живёт в `/lt-endings/`).
+- Русский перевод под заданием — согласованный по падежу, числу и роду (п. 3.4); всё сомнительное — в отчёт.
 - Атрибуция: строка «Формы слов: Викисловарь (en.wiktionary.org) через kaikki.org, CC BY-SA 4.0» в README и
   в подвале приложения — репозиторий публичный уже с этапа 1.
 
@@ -53,13 +54,13 @@ Node 24 (`node --test`, без npm-зависимостей); GitHub Pages че�
 1. **Ввод с Android-клавиатуры:** автозаглавная буква («Nakčiai»), пробел после автодополнения, `ė` как `e`+U+0307
    → ответ засчитывается верным (тест в Task 6).
 2. **Кнопка диакритики** не уводит фокус и вставляет букву в позицию курсора, а не в конец (тест `insertAt` в Task 6,
-   ручная проверка в Task 12).
+   ручная проверка в Task 13).
 3. **Совпадающие формы при одном и двух пропусках** (naktis: G мн. = V ед.; geras: G ед. м. = ж. `gerą`) не дают
    второго «верного» варианта; варианты не повторяются (тест в Task 7).
 4. **Фильтры без подходящих шаблонов** (например, только Vt + только мн. ч.: все шаблоны Vt требуют ед. ч.) →
    понятное сообщение, без падения и без бесконечного цикла подбора (тест в Task 7, сообщение в Task 9).
 5. **Устаревшая версия после выкладки:** service worker не должен навсегда отдавать старые файлы; офлайн при этом
-   работает (стратегия «сначала сеть» и ручная проверка в Task 10).
+   работает (стратегия «сначала сеть» и ручная проверка в Task 11).
 
 ---
 
@@ -68,7 +69,7 @@ Node 24 (`node --test`, без npm-зависимостей); GitHub Pages че�
 ```
 lt-endings/
   .gitignore  README.md  pytest.ini  requirements-dev.txt  package.json
-  .github/workflows/pages.yml         # Task 11
+  .github/workflows/pages.yml         # Task 12
   report.md                           # Task 4–5: отчёт генератора (коммитится)
   docs/plans/                         # проект и этот план
   data-src/wordlists/                 # Task 1 (копия), Task 4 (автообновление)
@@ -83,6 +84,7 @@ lt-endings/
   tools/spelling.py                   # Task 4: обёртка hunspell
   tools/build_data.py                 # Task 4–5: копия списков, сборка JSON, отчёт
   tools/templates.py                  # Task 5: загрузка, проверка шаблонов, примеры предложений
+  tools/russian.py                    # Task 10: русские формы (pymorphy3) и сборка русского перевода
   tools/tests/test_*.py, tools/tests/fixtures/kaikki-sample.jsonl
   public/index.html style.css manifest.json sw.js icons/icon-192.png icons/icon-512.png
   public/js/rng.js answer.js fill.js tasks.js session.js storage.js app.js
@@ -999,7 +1001,169 @@ test("broken json gives defaults", () => {
 
 ---
 
-### Task 10: PWA — манифест, service worker, иконки
+### Task 10: Русский перевод с согласованием
+
+**Files:**
+- Create: `tools/russian.py`, `tools/tests/test_russian.py`
+- Modify: `requirements-dev.txt` (+ `pymorphy3`), `README.md` (команда установки), `data-src/overrides.yaml`,
+  `data-src/templates.yaml` (только поле `ru`), `tools/templates.py`, `tools/build_data.py`, `public/js/tasks.js`,
+  `tests/tasks.test.js`, `tools/tests/test_templates.py`
+- Пересобрать: `public/data/*.json`, `report.md`
+
+**Interfaces:**
+- Consumes: записи сущ./прил. (Task 4), шаблоны (Task 5), `resolve` (Task 7: `Task.ru`).
+- Produces (`tools/russian.py`):
+  - `RU_CASES = ("им","род","дат","вин","тв","пр","мест")` — `мест`: второй предложный (pymorphy3 `loc2`:
+    «в лесу»), если у слова его нет — обычный `пр` («в парке»).
+  - `ru_lemma(ru: str) -> str` — первое значение: убрать `(…)`, взять часть до первой `,` или `;`, `strip`.
+  - `noun_ru(word: str) -> dict` → `{"ru_forms": {"sg": {case: str}, "pl": {…}}, "ru_gender": "m"|"f"|"n",
+    "ru_animate": bool, "problems": [str]}` по всем `RU_CASES`. Разбор: среди разборов pymorphy3 с `NOUN` и
+    `nomn` и `normal_form == word` — с наибольшим `score`; другие такие разборы с иным родом/одушевлённостью →
+    строка в `problems` («неоднозначно, выбран …»); нет такого разбора → `problems` «не разобрано», все формы =
+    `word`; нет мн. ч. (Sgtm) → `pl` = `sg` + запись в `problems`. Общий род (`ms-f`, «коллега») → `m`.
+  - `adj_ru(word: str) -> dict` → `{"ru_forms": {"m"|"f"|"n"|"pl": {"им","род","дат","вин_од","вин_неод","тв",
+    "пр"}}, "problems": [str]}`; разбор `ADJF` или `PRTF` («уставший»); у `f`/`n` `вин_од == вин_неод` по форме
+    pymorphy3. Для места с падежом `мест` прилагательное берёт `пр`.
+  - `render_ru(template: dict, fills: dict) -> str` — `fills = {slot: {"noun": noun_record, "number": "sg"|"pl",
+    "adj": adj_record | None}}`; правила ниже. Это же правило повторяет JS (`tasks.js`) один в один.
+- Новые поля JSON. Сущ.: `ru_forms`, `ru_gender`, `ru_animate`, `ru_number` (`"sg"|"pl"|null` из
+  `overrides.ru_number`), `ru_na` (bool, лемма в `overrides.ru_na`). Прил.: `ru_forms`. Поле `ru` остаётся
+  (исходный перевод из списка).
+- `tools/templates.py`: `validate_templates` дополнительно проверяет `ru` (ниже); `sample_fills(template, nouns,
+  rng, n=3) -> list[dict]` (формат `fills` без `adj`), `sample_sentences` строится на нём (поведение прежнее).
+
+**Синтаксис `ru` шаблона и сборка (`render_ru` / JS):**
+- `{a:вин}` → `(` + форма слова места `a` в этом падеже и числе + `)`. Число в переводе = `noun.ru_number` или,
+  если `null`, число места. Сочетание: `(<прил.> <сущ.>)` — прил. в форме по русскому роду сущ. (мн. ч. → `pl`),
+  в винительном — `вин_од`, если `noun.ru_animate`, иначе `вин_неод`; падеж `мест` у прил. → `пр`.
+- `{спит|спят:a}` → первый вариант, если русское число места `a` — ед., иначе второй.
+- `{в|на@a}` → второй вариант, если `noun.ru_na`, иначе первый (предлог зависит от слова: «на кухню», «на
+  концерт», «из|с»).
+- Первая буква предложения — заглавная, в том числе внутри скобки: «(Кошки) спят.».
+- Проверка в `validate_templates`: у каждого места ровно одно `{x:падеж}` в `ru` с падежом из `RU_CASES`;
+  `{…|…:x}` и `{…|…@x}` ссылаются на существующие места и имеют ровно два варианта; иначе — проблема с токеном
+  `ru` в тексте.
+
+**`ru` шаблонов** (заменить поле `ru` в `data-src/templates.yaml`, остальное не трогать):
+
+| id | ru |
+|---|---|
+| miega | `{a:им} {спит\|спят:a}.` |
+| daug | `Там много {a:род}.` |
+| padejau_ant | `Я положил {a:вин} на {b:вин}.` |
+| po_k | `После {a:род} иду домой.` |
+| uz_k | `Сад находится за {a:тв}.` |
+| tarp | `Дом стоит между {a:тв}.` |
+| is | `Я вернулся {из\|с@a} {a:род}.` |
+| padekojau | `Я поблагодарил {a:вин}.` |
+| ruosiuosi | `Я готовлюсь к {a:дат}.` |
+| pas | `Иду к {a:дат}.` |
+| i | `Иду {в\|на@a} {a:вин}.` |
+| po_g | `Мы гуляли по {a:дат}.` |
+| uz_g | `Спасибо за {a:вин}.` |
+| pro | `Смотрю через {a:вин}.` |
+| per | `За {a:вин} прошёл дождь.` |
+| skauda | `У меня {болит\|болят:a} {a:им}.` |
+| miega_po | `{a:им} {спит\|спят:a} под {b:тв}.` |
+| einu_su | `Иду {в\|на@a} {a:вин} с {b:тв}.` |
+| vaziuoju | `Еду на {a:пр}.` |
+| esu | `Я {в\|на@a} {a:мест}.` |
+| zaidzia | `Дети играют {в\|на@a} {a:мест}.` |
+
+(В YAML `|` внутри строки в кавычках — обычный символ; в таблице он экранирован только для Markdown.)
+
+`overrides.yaml` — добавить:
+
+```yaml
+ru_number: {durys: sg}          # литовские pluralia tantum со значением ед. ч.
+ru_na: [virtuvė, koncertas, pamoka]   # «на кухню / на концерт / на урок», «с кухни»
+ru_forms: {}                    # ручная замена форм: лемма → частичный ru_forms, поверх pymorphy3
+```
+
+- [ ] **Step 0: Зависимость.** Добавить `pymorphy3` в `requirements-dev.txt`, команду в README. Проверить
+  `.venv/bin/python -c "import pymorphy3"`. Не установлен → статус BLOCKED: устанавливает пользователь командой
+  `.venv/bin/pip install --isolated --index-url https://pypi.org/simple/ -r requirements-dev.txt`.
+- [ ] **Step 1: Падающие тесты (Python)**
+
+```python
+def test_ru_lemma():
+    assert ru_lemma("дочь (книжн.)") == "дочь"
+    assert ru_lemma("дорога, путь") == "дорога"
+    assert ru_lemma("уставший") == "уставший"
+
+def test_noun_ru_forms():
+    les = noun_ru("лес")
+    assert les["ru_forms"]["sg"]["дат"] == "лесу" and les["ru_forms"]["sg"]["мест"] == "лесу"
+    assert les["ru_forms"]["sg"]["пр"] == "лесе" and les["ru_gender"] == "m" and les["ru_animate"] is False
+    assert noun_ru("парк")["ru_forms"]["sg"]["мест"] == "парке"
+    drug = noun_ru("друг")
+    assert drug["ru_forms"]["sg"]["вин"] == "друга" and drug["ru_forms"]["pl"]["род"] == "друзей"
+    assert drug["ru_animate"] is True
+    assert noun_ru("кровать")["ru_gender"] == "f"
+    assert noun_ru("коллега")["ru_gender"] == "m"
+
+def test_adj_ru_forms():
+    f = adj_ru("красивый")["ru_forms"]
+    assert f["f"]["вин_неод"] == "красивую" and f["m"]["вин_од"] == "красивого"
+    assert f["m"]["вин_неод"] == "красивый" and f["pl"]["тв"] == "красивыми"
+    assert adj_ru("уставший")["ru_forms"]["f"]["им"] == "уставшая"
+
+def test_render_ru_examples():   # записи из собранных JSON
+    assert render_ru(T("po_g"), {"a": fill("miškas", "sg")}) == "Мы гуляли по (лесу)."
+    assert render_ru(T("zaidzia"), {"a": fill("parkas", "sg")}) == "Дети играют в (парке)."
+    assert render_ru(T("i"), {"a": fill("koncertas", "sg")}) == "Иду на (концерт)."
+    assert render_ru(T("miega"), {"a": fill("katė", "pl")}) == "(Кошки) спят."
+    assert render_ru(T("pro"), {"a": fill("durys", "pl")}) == "Смотрю через (дверь)."
+    assert render_ru(T("skauda"), {"a": fill("dantis", "pl")}) == "У меня болят (зубы)."
+    assert render_ru(T("padejau_ant"), {"a": fill("knyga", "sg", adj="gražus"), "b": fill("lova", "sg")}) \
+        == "Я положил (красивую книгу) на (кровать)."
+    assert render_ru(T("padekojau"), {"a": fill("draugas", "pl", adj="geras")}) == "Я поблагодарил (хороших друзей)."
+
+def test_validate_ru_syntax():
+    bad = {**T("miega"), "ru": "{a:вн} {спит|спят:b}."}
+    problems = " ".join(validate_templates([bad], NOUNS))
+    assert "ru" in problems and "вн" in problems and ":b" in problems
+```
+
+(`T(id)` — шаблон из YAML; `fill(lemma, number, adj=None)` — `{"noun": запись, "number": …, "adj": запись или
+None}` из `public/data/*.json` после пересборки.)
+
+- [ ] **Step 2:** `.venv/bin/python -m pytest tools/tests/test_russian.py -q` → FAIL.
+- [ ] **Step 3: Реализовать** `tools/russian.py`; в `build_data.py` — поля `ru_*` в записях (`ru_lemma(row.ru)`
+  → `noun_ru`/`adj_ru`, поверх — `overrides.ru_forms`), раздел отчёта «Русские формы» (все `problems` по
+  словам или «нет»), у каждого примера шаблона строка перевода `render_ru` (формат: `- Padėjau knygą ant
+  stalo. — Я положил (книгу) на (стол).`); в `templates.py` — проверка `ru` и `sample_fills`; `templates.yaml` и
+  `overrides.yaml` — как выше.
+- [ ] **Step 4:** `.venv/bin/python -m pytest -q` → PASS; пересобрать данные (команда Task 4 Step 6 с
+  `--hunspell-dict .cache/hunspell/myspell-lt-1.3.2/lt_LT`). Expected: ошибок нет; раздел «Русские формы»
+  прочитан, каждая строка разобрана в отчёте ниже маркера ручных пометок («верно» / «исправлено в overrides»).
+- [ ] **Step 5: JS.** Падающие тесты в `tests/tasks.test.js`, затем `resolve` строит `Task.ru` по тем же
+  правилам (формы из JSON, без морфологии в приложении):
+
+```js
+test("ru: agreement and number", () => {
+  const ru = (templateId, fills, kind = "noun") =>
+    resolve({ key: "k", templateId, kind, blanks: Object.keys(fills), fills }, D).ru;
+  assert.equal(ru("po_g", { a: { nounId: "n_miškas", number: "sg" } }), "Мы гуляли по (лесу).");
+  assert.equal(ru("miega", { a: { nounId: "n_katė", number: "pl" } }), "(Кошки) спят.");
+  assert.equal(ru("i", { a: { nounId: "n_koncertas", number: "sg" } }), "Иду на (концерт).");
+  assert.equal(ru("pro", { a: { nounId: "n_durys", number: "pl" } }), "Смотрю через (дверь).");
+  const spec = { key: "k", templateId: "padejau_ant", kind: "combo", blanks: ["a"],
+    fills: { a: { nounId: "n_knyga", number: "sg", adjId: "a_gražus" }, b: { nounId: "n_lova", number: "sg" } } };
+  assert.equal(resolve(spec, D).ru, "Я положил (красивую книгу) на (кровать).");
+});
+```
+
+  Старый тест «(хороший + дядя) спит.» заменить на «(Хороший дядя) спит.».
+- [ ] **Step 6:** `npm test` → PASS; `.venv/bin/python -m pytest -q` → PASS.
+- [ ] **Step 7: Commit** — `git add -A && git commit -m "feat: Russian translation with case/number/gender agreement"`.
+- [ ] **Step 8: Контрольная точка пользователя.** Исполнитель останавливается; контроллер показывает
+  пользователю переводы примеров из `report.md` и раздел «Русские формы». Правки — через `ru` шаблона или
+  `overrides.yaml`, пересборка, новый коммит.
+
+---
+
+### Task 11: PWA — манифест, service worker, иконки
 
 **Files:**
 - Create: `public/manifest.json`, `public/sw.js`, `public/icons/icon-192.png`, `icon-512.png`
@@ -1019,7 +1183,7 @@ test("broken json gives defaults", () => {
 
 ---
 
-### Task 11: Публикация на GitHub Pages
+### Task 12: Публикация на GitHub Pages
 
 **Files:**
 - Create: `.github/workflows/pages.yml`
@@ -1031,8 +1195,8 @@ test("broken json gives defaults", () => {
 
 - [ ] **Step 1: Убедиться, что активен личный аккаунт:** `gh auth status` → активный `Nadir69`. Иначе
   `gh auth switch --user Nadir69`. `git log --format='%ae' | sort -u` → только noreply-адрес Nadir69.
-- [ ] **Step 0: Контрольная точка Task 5 пройдена:** в ledger есть запись, что пользователь одобрил примеры
-  предложений из `report.md`. Нет записи — стоп.
+- [ ] **Step 0: Контрольные точки Task 5 и Task 10 пройдены:** в ledger есть записи, что пользователь одобрил
+  примеры предложений и их переводы из `report.md`. Нет записи — стоп.
 - [ ] **Step 2: Финальная проверка состава:** `git ls-files` — нет `.venv/`, `.cache/`, `.superpowers/`, `__pycache__/`.
 - [ ] **Step 3: Создать репозиторий и выложить**
 
@@ -1056,7 +1220,7 @@ Expected: три раза `200`. Открыть адрес в Chrome ПК: по�
 
 ---
 
-### Task 12: Проверка на телефоне (R4 + R5) и правки документа
+### Task 13: Проверка на телефоне (R4 + R5) и правки документа
 
 Действия пользователя по списку; исполнитель готовит список, собирает ответы и вносит их в проектный документ.
 
