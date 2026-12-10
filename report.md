@@ -110,11 +110,11 @@
 
 ### 3. padejau_ant: Padėjau {a} ant {b}.
 
-Подходящих слов: a: 4, b: 2.
+Подходящих слов: a: 2, b: 2.
 
 - Padėjau knygą ant lovos.
-- Padėjau vaisių ant lovos.
 - Padėjau dovaną ant stalo.
+- Padėjau knygas ant stalo.
 
 ### 4. po_k: Po {a} einu namo.
 
@@ -141,11 +141,11 @@
 
 ### 7. is: Grįžau iš {a}.
 
-Подходящих слов: a: 4.
+Подходящих слов: a: 3.
 
 - Grįžau iš parduotuvės.
+- Grįžau iš virtuvės.
 - Grįžau iš mokyklos.
-- Grįžau iš namo.
 
 ### 8. padekojau: Padėkojau {a}.
 
@@ -174,9 +174,9 @@
 
 Подходящих слов: a: 6.
 
-- Einu į mokyklas.
 - Einu į mokyklą.
-- Einu į virtuves.
+- Einu į virtuvę.
+- Einu į koncertą.
 
 ### 12. po_g: Vaikščiojome po {a}.
 
@@ -218,11 +218,11 @@
 
 ### 17. miega_po: {a} miega po {b}.
 
-Подходящих слов: a: 8, b: 3.
+Подходящих слов: a: 8, b: 2.
 
-- Kolegos miega po lova.
-- Mamos miega po stalu.
-- Sūnūs miega po medžiu.
+- Kolega miega po medžiu.
+- Mama miega po stalu.
+- Sūnus miega po medžiu.
 
 ### 18. einu_su: Einu į {a} su {b}.
 
@@ -241,19 +241,18 @@
 
 ### 20. esu: Esu {a}.
 
-Подходящих слов: a: 4.
+Подходящих слов: a: 3.
 
-- Esu virtuvėje.
-- Esu name.
 - Esu mokykloje.
+- Esu parduotuvėje.
+- Esu virtuvėje.
 
 ### 21. zaidzia: Vaikai žaidžia {a}.
 
-Подходящих слов: a: 3.
+Подходящих слов: a: 2.
 
 - Vaikai žaidžia parke.
 - Vaikai žaidžia miške.
-- Vaikai žaidžia kelyje.
 <!-- ручные пометки: генератор сохраняет всё ниже этой строки -->
 
 ## Разбор отметок ispell-lt (ручная сверка)

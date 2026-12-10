@@ -45,10 +45,12 @@
     "a": {
      "case": "G",
      "sem": [
-      "object",
-      "food"
+      "object"
      ],
      "number": "any",
+     "exclude": [
+      "akmuo"
+     ],
      "rule": "padėti ką? → Galininkas"
     },
     "b": {
@@ -118,6 +120,9 @@
       "room"
      ],
      "number": "sg",
+     "exclude": [
+      "namas"
+     ],
      "rule": "iš + Kilmininkas — откуда?"
     }
    }
@@ -179,7 +184,7 @@
       "room",
       "event"
      ],
-     "number": "any",
+     "number": "sg",
      "rule": "į + Galininkas — куда?"
     }
    }
@@ -276,7 +281,7 @@
       "person",
       "animal"
      ],
-     "number": "any",
+     "number": "sg",
      "rule": "кто? → Vardininkas"
     },
     "b": {
@@ -287,7 +292,8 @@
      ],
      "number": "sg",
      "exclude": [
-      "gėlė"
+      "gėlė",
+      "lova"
      ],
      "rule": "po + Įnagininkas — под чем?"
     }
@@ -348,6 +354,9 @@
       "room"
      ],
      "number": "sg",
+     "exclude": [
+      "namas"
+     ],
      "rule": "kur? → Vietininkas"
     }
    }
@@ -363,6 +372,9 @@
       "place"
      ],
      "number": "sg",
+     "exclude": [
+      "kelias"
+     ],
      "rule": "kur? → Vietininkas"
     }
    }

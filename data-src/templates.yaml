@@ -3,7 +3,7 @@
 - {id: daug, lt: "Ten daug {a}.", ru: "Там много {a}.",
    slots: {a: {case: K, sem: [person, animal, plant, object, food], number: daug, rule: "daug + Kilmininkas — много чего?"}}}
 - {id: padejau_ant, lt: "Padėjau {a} ant {b}.", ru: "Я положил {a} на {b}.",
-   slots: {a: {case: G, sem: [object, food], number: any, rule: "padėti ką? → Galininkas"},
+   slots: {a: {case: G, sem: [object], number: any, exclude: [akmuo], rule: "padėti ką? → Galininkas"},
            b: {case: K, sem: [furniture], number: sg, rule: "ant + Kilmininkas — на чём?"}}}
 - {id: po_k, lt: "Po {a} einu namo.", ru: "После {a} иду домой.",
    slots: {a: {case: K, sem: [event], number: any, rule: "po + Kilmininkas — после чего?"}}}
@@ -12,7 +12,7 @@
 - {id: tarp, lt: "Namas yra tarp {a}.", ru: "Дом стоит между {a}.",
    slots: {a: {case: K, sem: [plant], number: pl, rule: "tarp + Kilmininkas — между чем?"}}}
 - {id: is, lt: "Grįžau iš {a}.", ru: "Я вернулся из {a}.",
-   slots: {a: {case: K, sem: [building, room], number: sg, rule: "iš + Kilmininkas — откуда?"}}}
+   slots: {a: {case: K, sem: [building, room], number: sg, exclude: [namas], rule: "iš + Kilmininkas — откуда?"}}}
 - {id: padekojau, lt: "Padėkojau {a}.", ru: "Я поблагодарил {a}.",
    slots: {a: {case: N, sem: [person], number: any, rule: "padėkoti kam? → Naudininkas"}}}
 - {id: ruosiuosi, lt: "Ruošiuosi {a}.", ru: "Я готовлюсь к {a}.",
@@ -20,7 +20,7 @@
 - {id: pas, lt: "Einu pas {a}.", ru: "Иду к {a}.",
    slots: {a: {case: G, sem: [person], number: any, rule: "pas + Galininkas — к кому?"}}}
 - {id: i, lt: "Einu į {a}.", ru: "Иду в {a}.",
-   slots: {a: {case: G, sem: [building, room, event], number: any, rule: "į + Galininkas — куда?"}}}
+   slots: {a: {case: G, sem: [building, room, event], number: sg, rule: "į + Galininkas — куда?"}}}
 - {id: po_g, lt: "Vaikščiojome po {a}.", ru: "Мы гуляли по {a}.",
    slots: {a: {case: G, sem: [place], number: sg, exclude: [kelias], rule: "po + Galininkas — по чему? (по разным местам)"}}}
 - {id: uz_g, lt: "Ačiū už {a}.", ru: "Спасибо за {a}.",
@@ -32,14 +32,14 @@
 - {id: skauda, lt: "Man skauda {a}.", ru: "У меня болит {a}.",
    slots: {a: {case: G, sem: [body], number: any, rule: "skaudėti ką? → Galininkas"}}}
 - {id: miega_po, lt: "{a} miega po {b}.", ru: "{a} спит под {b}.",
-   slots: {a: {case: V, sem: [person, animal], number: any, rule: "кто? → Vardininkas"},
-           b: {case: Į, sem: [furniture, plant], number: sg, exclude: [gėlė], rule: "po + Įnagininkas — под чем?"}}}
+   slots: {a: {case: V, sem: [person, animal], number: sg, rule: "кто? → Vardininkas"},
+           b: {case: Į, sem: [furniture, plant], number: sg, exclude: [gėlė, lova], rule: "po + Įnagininkas — под чем?"}}}
 - {id: einu_su, lt: "Einu į {a} su {b}.", ru: "Иду в {a} с {b}.",
    slots: {a: {case: G, sem: [building, place], number: sg, exclude: [kelias], rule: "į + Galininkas — куда?"},
            b: {case: Į, sem: [person, animal], number: any, rule: "su + Įnagininkas — с кем?"}}}
 - {id: vaziuoju, lt: "Važiuoju {a}.", ru: "Еду на {a}.",
    slots: {a: {case: Į, sem: [transport], number: sg, rule: "važiuoti kuo? → Įnagininkas"}}}
 - {id: esu, lt: "Esu {a}.", ru: "Я в {a}.",
-   slots: {a: {case: Vt, sem: [building, room], number: sg, rule: "kur? → Vietininkas"}}}
+   slots: {a: {case: Vt, sem: [building, room], number: sg, exclude: [namas], rule: "kur? → Vietininkas"}}}
 - {id: zaidzia, lt: "Vaikai žaidžia {a}.", ru: "Дети играют в {a}.",
-   slots: {a: {case: Vt, sem: [place], number: sg, rule: "kur? → Vietininkas"}}}
+   slots: {a: {case: Vt, sem: [place], number: sg, exclude: [kelias], rule: "kur? → Vietininkas"}}}
