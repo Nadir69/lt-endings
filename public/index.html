@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>Тренажёр окончаний</title>
-<link rel="icon" href="data:,">
+<meta name="theme-color" content="#1a5fb4">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -82,5 +84,10 @@
 </main>
 <footer>Формы слов: Викисловарь (en.wiktionary.org) через kaikki.org, CC BY-SA 4.0</footer>
 <script type="module" src="js/app.js"></script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+}
+</script>
 </body>
 </html>
