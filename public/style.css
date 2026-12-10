@@ -16,7 +16,7 @@ main { width: 100%; max-width: 560px; margin: 0 auto; padding: 16px; flex: 1; }
 footer { max-width: 560px; margin: 0 auto; padding: 16px; font-size: 13px; color: var(--muted); text-align: center; }
 [hidden] { display: none !important; }
 h1 { font-size: 24px; margin: 8px 0 16px; }
-fieldset { border: 1px solid var(--line); border-radius: 8px; margin: 0 0 12px; padding: 4px 12px 8px; background: var(--card); }
+fieldset { min-width: 0; border: 1px solid var(--line); border-radius: 8px; margin: 0 0 12px; padding: 4px 12px 8px; background: var(--card); }
 legend { padding: 0 6px; font-weight: 600; }
 .opt { display: flex; align-items: center; gap: 12px; min-height: 48px; }
 .opt input { width: 24px; height: 24px; flex: none; }
@@ -49,3 +49,4 @@ mark { background: var(--mark); color: inherit; padding: 0 2px; border-radius: 3
 .score { font-size: 32px; font-weight: 700; margin: 4px 0 12px; }
 .mistakes { list-style: none; padding: 0; margin: 0 0 12px; }
 .mistakes li { padding: 8px 0; border-bottom: 1px solid var(--line); }
+.row .word { color: var(--muted); font-size: 14px; }

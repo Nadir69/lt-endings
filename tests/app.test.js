@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { hintText } from "../public/js/app.js";
+import { capitalizeFirst, hintText } from "../public/js/app.js";
 
 const hint = { base: "knyga", number: "sg", caseName: "Kilmininkas" };
 
@@ -10,4 +10,9 @@ test("hintText: base and number", () => {
 
 test("hintText: with case, plural", () => {
   assert.equal(hintText({ ...hint, number: "pl" }, true), "knyga · Kilmininkas · мн. ч.");
+});
+
+test("capitalizeFirst", () => {
+  assert.equal(capitalizeFirst("ąžuolas"), "Ąžuolas");
+  assert.equal(capitalizeFirst("___ x"), "___ x");
 });

@@ -18,7 +18,7 @@ export function hintText(hint, showCase) {
   return bits.join(" · ");
 }
 
-function capitalizeFirst(s) {
+export function capitalizeFirst(s) {
   return /^\p{L}/u.test(s) ? s[0].toUpperCase() + s.slice(1) : s;
 }
 
@@ -97,6 +97,7 @@ function init() {
     e.preventDefault();
     const settings = readForm();
     const err = $("settings-error");
+    if (!state.data) return;
     err.hidden = true;
     const specs = settings.kinds.length && settings.cases.length && state.data
       ? makeBatch(state.data, settings, settings.size, newRng()) : [];
@@ -112,13 +113,18 @@ function init() {
   });
 
   // ---- task ----
+  const slotsOf = (task) => [...new Set(task.parts.map((p) => p.slot))];
+
   function buildSentence(task) {
     const el = $("sentence");
     el.textContent = "";
     const twoBlanks = task.hints.length > 1;
     for (const t of task.tokens) {
       if (typeof t === "string") el.append(t);
-      else el.append(twoBlanks ? `___${SUPERSCRIPT[t.blank]}` : "___");
+      else {
+        const words = task.parts.filter((p) => p.slot === slotsOf(task)[t.blank]).map(() => "___").join(" ");
+        el.append(twoBlanks ? `${words}${SUPERSCRIPT[t.blank]}` : words);
+      }
     }
   }
 
@@ -164,6 +170,8 @@ function init() {
       $("check-btn").disabled = false;
     }
     show("task");
+    if (state.settings.answerMode === "choice") choicesBox.querySelector("button")?.focus();
+    else state.lastInput?.focus();
   }
 
   function buildEndingRows(task) {
@@ -176,7 +184,10 @@ function init() {
       row.className = "row";
       const num = document.createElement("span");
       num.className = "num";
-      num.textContent = twoBlanks ? SUPERSCRIPT[slots.indexOf(p.slot)] : "";
+      const bi = slots.indexOf(p.slot);
+      const sameSlot = task.parts.filter((q) => q.slot === p.slot);
+      const base = task.hints[bi].base.split(" ");
+      num.textContent = twoBlanks ? SUPERSCRIPT[bi] : "";
       const prefix = document.createElement("span");
       prefix.textContent = p.prefix;
       const input = document.createElement("input");
@@ -190,6 +201,12 @@ function init() {
       input.setAttribute("aria-label", `Окончание${twoBlanks ? ` ${SUPERSCRIPT[slots.indexOf(p.slot)]}` : ""}: ${p.prefix}`);
       input.addEventListener("focus", () => { state.lastInput = input; });
       row.append(num, prefix, input);
+      if (sameSlot.length > 1) {
+        const word = document.createElement("small");
+        word.className = "word";
+        word.textContent = base[sameSlot.indexOf(p)];
+        row.append(word);
+      }
       rows.append(row);
     });
     state.lastInput = rows.querySelector("input");
@@ -200,8 +217,7 @@ function init() {
     b.type = "button";
     b.textContent = ch;
     b.setAttribute("aria-label", `Вставить ${ch}`);
-    b.addEventListener("pointerdown", (e) => {
-      e.preventDefault(); // keep focus (and the keyboard) in the input
+    const insert = () => {
       const input = state.lastInput;
       if (!input || input.disabled) return;
       const { value, caret } = insertAt(input.value, input.selectionStart ?? input.value.length,
@@ -209,7 +225,12 @@ function init() {
       input.value = value;
       input.focus();
       input.setSelectionRange(caret, caret);
+    };
+    b.addEventListener("pointerdown", (e) => {
+      e.preventDefault(); // keep focus (and the keyboard) in the input
+      insert();
     });
+    b.addEventListener("click", (e) => { if (e.detail === 0) insert(); }); // keyboard activation
     return b;
   }));
 
@@ -229,8 +250,8 @@ function init() {
     for (const b of $("choices").querySelectorAll("button")) {
       b.disabled = true;
       if (response.mode === "choice") {
-        if (b.textContent === task.primaryFull) b.classList.add("right");
-        else if (b.textContent === response.value) b.classList.add("wrong");
+        if (b.textContent === task.primaryFull) { b.classList.add("right"); b.textContent = `✓ ${b.textContent}`; }
+        else if (b.textContent === response.value) { b.classList.add("wrong"); b.textContent = `✗ ${b.textContent}`; }
       }
     }
     for (const i of $("ending-rows").querySelectorAll("input")) i.disabled = true;
@@ -314,6 +335,8 @@ function init() {
   $("to-settings-btn").addEventListener("click", () => { fillForm(state.settings); show("settings"); });
 
   // ---- boot ----
+  const startBtn = form.querySelector('button[type="submit"]');
+  startBtn.disabled = true;
   fillForm(state.settings);
   const load = (name) => fetch(`data/${name}.json`).then((r) => {
     if (!r.ok) throw new Error(`${name}.json: ${r.status}`);
@@ -322,6 +345,7 @@ function init() {
   Promise.all([load("nouns"), load("adjectives"), load("templates")])
     .then(([nouns, adjectives, templates]) => {
       state.data = index({ nouns: nouns.items, adjectives: adjectives.items, templates: templates.items });
+      startBtn.disabled = false;
     })
     .catch((e) => {
       const err = $("settings-error");
