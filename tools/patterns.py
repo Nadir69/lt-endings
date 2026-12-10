@@ -24,6 +24,7 @@ NOUN_ENDINGS = {
 
 # Appendix B: gender columns; the appendix has no vocative, so Š = V.
 
+
 def _adj(sg, pl):
     return {
         "sg": dict(zip(CASES7, (sg + " " + sg.split()[0]).split())),
@@ -110,14 +111,19 @@ def _join(base, ending):
     return base + ending
 
 
-def _numbers_distractors(base, patterns, endings_of, forms, correct):
+def _numbers_distractors(base, patterns, endings_of, forms, correct, own=None):
+    """`own`: pattern of the word itself; for a soft stem (base ends in "i") its hard endings on the base without
+    that "i" serve as the last candidate source (the learner error "kelo" for "kelio")."""
     out = {}
+    sources = [(base, p) for p in patterns]
+    if own and base.endswith("i"):
+        sources.append((base[:-1], own))
     for number, cells in forms.items():
         out[number] = {}
         for case in cells:
             chosen = []
-            for pattern in patterns:
-                cand = _join(base, endings_of(pattern)[number][case])
+            for src_base, pattern in sources:
+                cand = _join(src_base, endings_of(pattern)[number][case])
                 if cand not in correct and cand not in chosen:
                     chosen.append(cand)
                 if len(chosen) == MAX_DISTRACTORS:
@@ -144,7 +150,8 @@ def noun_distractors(lemma, pattern, forms):
     own_v = table[number]["V"]
     strip = (_NOUN_V_STRIP if number == "sg" else _NOUN_PL_V_STRIP).get(pattern, (own_v,))
     base = _strip(lemma, set(strip) | {own_v}, lemma)
-    return _numbers_distractors(base, NEIGHBOURS[pattern], lambda p: NOUN_ENDINGS[p], forms, _all_strings(forms))
+    return _numbers_distractors(base, NEIGHBOURS[pattern], lambda p: NOUN_ENDINGS[p], forms, _all_strings(forms),
+                                 own=pattern)
 
 
 def adj_distractors(lemma_m, pattern, forms):
@@ -159,7 +166,8 @@ def adj_distractors(lemma_m, pattern, forms):
     correct = _all_strings(forms)
     return {
         gender: _numbers_distractors(base, NEIGHBOURS[pattern], lambda p, g=gender: ADJ_ENDINGS[p][g],
-                                     forms[gender], correct)
+                                     forms[gender], correct,
+                                     own=None if pattern == "a_part" else pattern)
         for gender in forms
     }
 

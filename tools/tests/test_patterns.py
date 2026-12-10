@@ -111,3 +111,20 @@ def test_stem_prefix():
     assert stem_prefix(AKMUO) == "akm"
     assert stem_prefix(DUKTE) == "dukt"   # brief said "duk", but every form starts with "dukt"
     assert stem_prefix(GERAS) == "ger"
+
+
+# Empty cells are legal for "never correct", so pin coverage separately. Worst words today: gražus (22/28 cells
+# non-empty), naktis, dantis (11/14), both about 79%; 75% is the largest round threshold that holds.
+MIN_NON_EMPTY_SHARE = 0.75
+
+
+@pytest.mark.parametrize("key", SLICE)
+def test_distractor_coverage(key):
+    cells = list(iter_cells(distractors_of(key)))
+    non_empty = sum(1 for cell in cells if cell)
+    assert non_empty >= MIN_NON_EMPTY_SHARE * len(cells), key
+
+
+def test_soft_stem_distractors_drop_softening():
+    d = noun_distractors("kelias", "n_as", noun("kelias"))
+    assert "kelo" in d["sg"]["K"] and "kelui" in d["sg"]["N"]
