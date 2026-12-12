@@ -15,9 +15,9 @@ const T2 = resolve({ key: "k2", templateId: "miega_po", kind: "noun", blanks: ["
 const TG = resolve({ key: "k3", templateId: "pas", kind: "combo", blanks: ["a"],
   fills: { a: { nounId: "n_mama", number: "sg", adjId: "a_geras" } } }, D);
 
-const WRONG = { mode: "choice", value: "knyga … stalas" };
-const RIGHT = { mode: "choice", value: T1.primaryFull };
-const RIGHT2 = { mode: "choice", value: T2.primaryFull };
+const WRONG = { mode: "ending", values: ["a", "as"] };
+const RIGHT = { mode: "ending", values: ["ą", "o"] };
+const RIGHT2 = { mode: "ending", values: ["žiu"] };
 
 test("double answer is ignored", () => {
   const s = createSession([T1, T2]);
@@ -54,10 +54,10 @@ test("summary lists given and expected", () => {
   assert.deepEqual(summary(s).mistakes,
     [{ sentence: "Einu pas ___ ___.", given: "gera mamą", expected: "gerą mamą" }]);
 });
-test("mistakes for two blanks use ellipsis; sentence start capitalized; choice given", () => {
+test("mistakes for two blanks use ellipsis; sentence start capitalized; ending given", () => {
   const s = createSession([T1, T2]);
   answerCurrent(s, WRONG); next(s);
-  answerCurrent(s, { mode: "choice", value: "medis" });
+  answerCurrent(s, { mode: "ending", values: ["is"] });
   assert.deepEqual(summary(s).mistakes, [
     { sentence: "Padėjau ___ ant ___.", given: "knyga … stalas", expected: "knygą … stalo" },
     { sentence: "Mama miega po ___.", given: "medis", expected: "medžiu" },

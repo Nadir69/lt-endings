@@ -5,7 +5,7 @@ import { paradigmTables } from "./paradigm.js";
 import { mulberry32 } from "./rng.js";
 import { answerCurrent, createSession, mistakeSpecs, next, summary } from "./session.js";
 import { DEFAULT_SETTINGS, loadSettings, saveSettings } from "./storage.js";
-import { makeChoices, resolve } from "./tasks.js";
+import { endingOptions, resolve } from "./tasks.js";
 
 const NUMBER_RU = { sg: "ед. ч.", pl: "мн. ч." };
 const SUPERSCRIPT = ["¹", "²", "³"];
@@ -26,7 +26,7 @@ export function capitalizeFirst(s) {
 function init() {
   const $ = (id) => document.getElementById(id);
   const screens = { settings: $("screen-settings"), task: $("screen-task"), summary: $("screen-summary") };
-  const state = { data: null, settings: loadSettings(), session: null, task: null, choices: [], lastInput: null };
+  const state = { data: null, settings: loadSettings(), session: null, task: null, lastInput: null };
 
   function show(name) {
     for (const [k, el] of Object.entries(screens)) el.hidden = k !== name;
@@ -116,14 +116,43 @@ function init() {
   // ---- task ----
   const slotsOf = (task) => [...new Set(task.parts.map((p) => p.slot))];
 
-  function buildSentence(task) {
+  const isDropdown = () => state.settings.answerMode === "choice";
+
+  // Dropdown mode: each blank word is its printed stem plus a <select> of endings; a "—" placeholder first.
+  function endingSelect(task, i, list, twoBlanks) {
+    const p = task.parts[i];
+    const select = document.createElement("select");
+    select.id = `ending-${i}`;
+    select.setAttribute("lang", "lt");
+    const bi = slotsOf(task).indexOf(p.slot);
+    select.setAttribute("aria-label", `Окончание${twoBlanks ? ` ${SUPERSCRIPT[bi]}` : ""}: ${p.prefix}`);
+    select.append(new Option("—", ""));
+    for (const e of list) select.append(new Option(e, e));
+    select.addEventListener("change", () => {
+      $("check-btn").disabled = [...$("sentence").querySelectorAll("select")].some((x) => x.value === "");
+    });
+    const wrap = document.createElement("span");
+    wrap.className = "blank";
+    wrap.append(p.prefix, select);
+    return wrap;
+  }
+
+  function buildSentence(task, options) {
     const el = $("sentence");
     el.textContent = "";
     const twoBlanks = task.hints.length > 1;
+    const slots = slotsOf(task);
     for (const t of task.tokens) {
-      if (typeof t === "string") el.append(t);
-      else {
-        const words = task.parts.filter((p) => p.slot === slotsOf(task)[t.blank]).map(() => "___").join(" ");
+      if (typeof t === "string") { el.append(t); continue; }
+      const idx = task.parts.map((p, i) => (p.slot === slots[t.blank] ? i : -1)).filter((i) => i >= 0);
+      if (options) {
+        idx.forEach((i, k) => {
+          if (k > 0) el.append(" ");
+          el.append(endingSelect(task, i, options[i], twoBlanks));
+        });
+        if (twoBlanks) el.append(SUPERSCRIPT[t.blank]);
+      } else {
+        const words = idx.map(() => "___").join(" ");
         el.append(twoBlanks ? `${words}${SUPERSCRIPT[t.blank]}` : words);
       }
     }
@@ -135,7 +164,8 @@ function init() {
     state.task = task;
     state.lastInput = null;
     $("progress").textContent = `${session.index + 1} / ${session.tasks.length}`;
-    buildSentence(task);
+    const options = isDropdown() ? endingOptions(task, state.data, newRng()) : null;
+    buildSentence(task, options);
 
     const hints = $("hints");
     hints.textContent = "";
@@ -150,28 +180,19 @@ function init() {
     $("translate-btn").hidden = state.settings.showTranslation;
     $("feedback").hidden = true;
 
-    const choicesBox = $("choices");
-    choicesBox.textContent = "";
     const endingForm = $("ending-form");
-    if (state.settings.answerMode === "choice") {
-      endingForm.hidden = true;
-      choicesBox.hidden = false;
-      state.choices = makeChoices(task, state.data, newRng());
-      for (const text of state.choices) {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.textContent = text;
-        b.addEventListener("click", () => submit({ mode: "choice", value: text }));
-        choicesBox.append(b);
-      }
+    endingForm.hidden = false;
+    $("ending-rows").hidden = options !== null;
+    $("lt-keys").hidden = options !== null;
+    $("ending-rows").textContent = "";
+    if (options) {
+      $("check-btn").disabled = true;
     } else {
-      choicesBox.hidden = true;
-      endingForm.hidden = false;
       buildEndingRows(task);
       $("check-btn").disabled = false;
     }
     show("task");
-    if (state.settings.answerMode === "choice") choicesBox.querySelector("button")?.focus();
+    if (options) $("sentence").querySelector("select")?.focus();
     else state.lastInput?.focus();
   }
 
@@ -248,13 +269,18 @@ function init() {
     const task = state.task;
     const result = answerCurrent(state.session, response);
     if (!result) return;
-    for (const b of $("choices").querySelectorAll("button")) {
-      b.disabled = true;
-      if (response.mode === "choice") {
-        if (b.textContent === task.primaryFull) { b.classList.add("right"); b.textContent = `✓ ${b.textContent}`; }
-        else if (b.textContent === response.value) { b.classList.add("wrong"); b.textContent = `✗ ${b.textContent}`; }
+    $("sentence").querySelectorAll("select").forEach((select, i) => {
+      select.disabled = true;
+      const part = task.parts[i];
+      const ok = result.partsCorrect[i];
+      select.classList.add(ok ? "right" : "wrong");
+      if (!ok) {
+        const fix = document.createElement("small");
+        fix.className = "fix";
+        fix.textContent = part.primary.slice(part.prefix.length);
+        select.closest(".blank").append(fix);
       }
-    }
+    });
     for (const i of $("ending-rows").querySelectorAll("input")) i.disabled = true;
     $("check-btn").disabled = true;
     showFeedback(task, result);

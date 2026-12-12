@@ -17,7 +17,6 @@ function joinWords(task, words) {
 }
 
 function givenOf(task, response) {
-  if (response.mode === "choice") return String(response.value).trim();
   return joinWords(task, task.parts.map((p, i) => p.prefix + String(response.values[i] ?? "").trim()));
 }
 

@@ -1,4 +1,4 @@
-// A task spec turned into what the screen shows: sentence tokens, hints, answer parts, choices, checking.
+// A task spec turned into what the screen shows: sentence tokens, hints, answer parts, ending options, checking.
 import { asList, isAccepted, normalize } from "./answer.js";
 import { CASES, CASE_NAMES } from "./fill.js";
 import { shuffle } from "./rng.js";
@@ -149,53 +149,25 @@ function wrongWords(task, part, data, rng) {
   return out;
 }
 
-export function makeChoices(task, data, rng) {
-  const correct = task.parts.map((p) => p.primary);
-  const pools = task.parts.map((p) => wrongWords(task, p, data, rng));
-  const replaced = (i, w) => correct.map((c, j) => (j === i ? w : c));
-
-  // Candidate wrong fillings, best first. With several parts: one option per part where only that word is
-  // wrong, then one where every word is wrong, then the rest.
-  const candidates = [];
-  if (task.parts.length === 1) {
-    for (const w of pools[0]) candidates.push([w]);
-  } else {
-    const depth = Math.max(...pools.map((p) => p.length));
-    for (let k = 0; k < depth; k++) {
-      const singles = [];
-      pools.forEach((pool, i) => { if (k < pool.length) singles.push(replaced(i, pool[k])); });
-      candidates.push(...shuffle(singles, rng));
-      if (pools.every((pool) => pool.length)) candidates.push(pools.map((pool) => pool[(k + 1) % pool.length]));
+// Endings offered in the dropdown of each part: the correct one plus up to 4 wrong ones (FR-3 priority) whose
+// form starts with the part's stem prefix; no repeats, sorted alphabetically so position gives no hint.
+export function endingOptions(task, data, rng) {
+  return task.parts.map((part) => {
+    const cut = (w) => w.slice(part.prefix.length);
+    const wrong = wrongWords(task, part, data, rng).filter((w) => w.startsWith(part.prefix)).slice(0, 4);
+    const seen = new Set();
+    const out = [];
+    for (const e of [cut(part.primary), ...wrong.map(cut)]) {
+      const n = normalize(e);
+      if (seen.has(n)) continue;
+      seen.add(n);
+      out.push(e);
     }
-  }
-
-  const seen = new Set([normalize(task.primaryFull)]);
-  const wrong = [];
-  for (const words of candidates) {
-    if (wrong.length === 3) break;
-    const s = joinParts(task.parts, words);
-    if (seen.has(normalize(s)) || isAccepted(s, task.acceptedFull)) continue;
-    seen.add(normalize(s));
-    wrong.push(s);
-  }
-  return shuffle([task.primaryFull, ...wrong], rng);
-}
-
-// Choice response → one word per part, or null where the word count of a slot does not match.
-function choiceWords(task, value) {
-  const groups = value.trim().split(/\s*…\s*/).map((g) => g.split(/\s+/));
-  const slots = [...new Set(task.parts.map((p) => p.slot))];
-  if (groups.length !== slots.length) return task.parts.map(() => null);
-  return task.parts.map((p) => {
-    const g = groups[slots.indexOf(p.slot)];
-    const own = task.parts.filter((q) => q.slot === p.slot);
-    return g.length === own.length ? g[own.indexOf(p)] : null;
+    return out.sort((x, y) => x.localeCompare(y, "lt"));
   });
 }
 
 export function checkAnswer(task, response) {
-  const partsCorrect = response.mode === "choice"
-    ? choiceWords(task, response.value).map((w, i) => w !== null && isAccepted(w, task.parts[i].accepted))
-    : task.parts.map((p, i) => isAccepted(p.prefix + String(response.values[i] ?? "").trim(), p.accepted));
+  const partsCorrect = task.parts.map((p, i) => isAccepted(p.prefix + String(response.values[i] ?? "").trim(), p.accepted));
   return { correct: partsCorrect.every(Boolean), partsCorrect };
 }

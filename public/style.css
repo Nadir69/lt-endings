@@ -30,9 +30,13 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); ou
 .sentence { font-size: 24px; margin: 8px 0; }
 .hints { list-style: none; padding: 0; margin: 0 0 8px; color: var(--muted); }
 .translation { font-style: italic; margin: 4px 0 8px; }
-.choices button { text-align: left; }
-.choices button.right { border-color: var(--ok); border-width: 2px; }
-.choices button.wrong { border-color: var(--bad); border-width: 2px; }
+.blank { white-space: nowrap; }
+.blank select { min-height: 48px; min-width: 56px; max-width: 40vw; margin: 2px 2px; padding: 4px 4px; font: inherit;
+                color: var(--fg); background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
+.blank select.right { border: 2px solid var(--ok); }
+.blank select.wrong { border: 2px solid var(--bad); }
+.blank select:disabled { opacity: 1; color: var(--fg); }
+.blank .fix { color: var(--ok); font-size: 16px; font-weight: 600; margin-left: 2px; }
 .row { display: flex; align-items: center; gap: 6px; margin: 6px 0; font-size: 20px; }
 .row .num { min-width: 1.4em; color: var(--muted); }
 .row input { flex: 1; min-width: 0; min-height: 48px; font: inherit; padding: 6px 10px; color: var(--fg);
@@ -54,4 +58,4 @@ mark { background: var(--mark); color: inherit; padding: 0 2px; border-radius: 3
 .paradigms caption { text-align: left; font-weight: 700; padding: 4px 0; }
 .paradigms th, .paradigms td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); }
 .paradigms th { color: var(--muted); font-weight: 600; font-size: 14px; }
-.paradigms tr.task-case { background: color-mix(in srgb, var(--accent) 15%, transparent); font-weight: 600; }
+.paradigms tr.task-case { background: rgba(26, 95, 180, .15); background: color-mix(in srgb, var(--accent) 15%, transparent); font-weight: 600; }

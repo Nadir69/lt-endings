@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { mulberry32 } from "../public/js/rng.js";
 import { CASES, index } from "../public/js/fill.js";
-import { resolve, makeChoices, checkAnswer } from "../public/js/tasks.js";
+import { resolve, endingOptions, checkAnswer } from "../public/js/tasks.js";
 import { normalize, isAccepted } from "../public/js/answer.js";
 
 const load = (name) => JSON.parse(fs.readFileSync(new URL(`../public/data/${name}.json`, import.meta.url), "utf8")).items;
@@ -83,81 +83,61 @@ test("variants go into accepted and acceptedFull", () => {
   assert.deepEqual(i.parts[0].accepted, ["dukteria", "dukterimi"]);
   assert.deepEqual(i.acceptedFull, ["dukteria", "dukterimi"]);
 });
-test("choices: one correct, unique, syncretism safe", () => {
-  const specs = [
-    { templateId: "tarp", kind: "noun", blanks: ["a"], fills: { a: { nounId: "n_medis", number: "pl" } } },
-    { templateId: "miega", kind: "combo", blanks: ["a"], fills: { a: { nounId: "n_mama", number: "sg", adjId: "a_geras" } } },
-    { templateId: "padejau_ant", kind: "noun", blanks: ["a", "b"],
-      fills: { a: { nounId: "n_knyga", number: "sg" }, b: { nounId: "n_stalas", number: "sg" } } },
-  ];
-  for (const sp of specs) for (let seed = 1; seed <= 40; seed++) {
-    const t = resolve({ key: "k", ...sp }, D), ch = makeChoices(t, D, mulberry32(seed));
-    assert.equal(ch.filter((c) => isAccepted(c, t.acceptedFull)).length, 1);
-    assert.equal(new Set(ch.map(normalize)).size, ch.length);
-    assert.ok(ch.length >= 3 && ch.length <= 4);
-  }
-});
-test("two-blank choices include a one-wrong-word option", () => {
+
+test("endingOptions: per part, sorted, correct ending included once", () => {
   const t = resolve(KNYGA_STALAS, D);
-  const ch = makeChoices(t, D, mulberry32(7));
-  assert.ok(ch.some((c) => c.startsWith("knygą … ") && c !== "knygą … stalo"
-                      || c.endsWith(" … stalo") && c !== "knygą … stalo"));
-});
-test("two-part choices: one-wrong and both-wrong options, any seed", () => {
-  const combo = { key: "k", templateId: "miega", kind: "combo", blanks: ["a"],
-                  fills: { a: { nounId: "n_dėdė", number: "sg", adjId: "a_geras" } } };
-  for (const spec of [KNYGA_STALAS, combo]) for (let seed = 1; seed <= 20; seed++) {
-    const t = resolve(spec, D);
-    const wrongCounts = makeChoices(t, D, mulberry32(seed))
-      .map((c) => checkAnswer(t, { mode: "choice", value: c }).partsCorrect.filter((ok) => !ok).length);
-    assert.equal(wrongCounts.filter((n) => n === 0).length, 1);
-    assert.ok(wrongCounts.includes(1));
-    assert.ok(wrongCounts.includes(2));
+  const opts = endingOptions(t, D, mulberry32(1));
+  assert.equal(opts.length, 2);
+  for (const [i, list] of opts.entries()) {
+    assert.deepEqual(list, [...list].sort((a, b) => a.localeCompare(b, "lt")));
+    assert.equal(new Set(list.map(normalize)).size, list.length);
+    assert.equal(list.filter((e) => isAccepted(t.parts[i].prefix + e, t.parts[i].accepted)).length, 1);
   }
+  assert.ok(opts[0].includes("ą") && opts[1].includes("o"));
 });
-test("syncretic forms and variants are never offered as wrong", () => {
-  const t = resolve({ key: "k", templateId: "miega", kind: "noun", blanks: ["a"],
-    fills: { a: { nounId: "n_mama", number: "sg" } } }, D); // V sg = Į sg
-  const pl = resolve({ key: "k", templateId: "daug", kind: "noun", blanks: ["a"],
-    fills: { a: { nounId: "n_naktis", number: "pl" } } }, D);
-  for (let seed = 1; seed <= 20; seed++) {
-    for (const task of [t, pl]) {
-      const ch = makeChoices(task, D, mulberry32(seed));
-      assert.equal(ch.filter((c) => isAccepted(c, task.acceptedFull)).length, 1);
+
+test("endingOptions: combo has two lists (adjective, noun)", () => {
+  const t = resolve({ key: "k", templateId: "pas", kind: "combo", blanks: ["a"],
+    fills: { a: { nounId: "n_dėdė", number: "sg", adjId: "a_geras" } } }, D);
+  const opts = endingOptions(t, D, mulberry32(2));
+  assert.equal(opts.length, 2);
+  assert.ok(opts[0].includes("ą") && opts[1].includes("ę"));
+});
+
+test("every noun × number × case and every seed: 3–5 options, exactly one accepted", () => {
+  const failures = [];
+  const check = (spec, data, label) => {
+    const t = resolve(spec, data);
+    for (let seed = 1; seed <= 5; seed++) {
+      endingOptions(t, data, mulberry32(seed)).forEach((list, i) => {
+        const right = list.filter((e) => isAccepted(t.parts[i].prefix + e, t.parts[i].accepted)).length;
+        if (list.length < 3 || list.length > 5 || right !== 1) failures.push(`${label} part ${i} seed ${seed}: ${list.join("|")}`);
+      });
+    }
+  };
+  for (const noun of D.nouns) for (const number of Object.keys(noun.forms)) for (const caseId of CASES) {
+    const template = { id: "probe", lt: "{a}.", ru: "{a}.",
+                       slots: { a: { case: caseId, sem: noun.sem, number: "any", rule: "-" } } };
+    const data = { ...D, byId: new Map(D.byId).set("probe", template) };
+    check({ key: "k", templateId: "probe", kind: "noun", blanks: ["a"], fills: { a: { nounId: noun.id, number } } },
+          data, `${noun.id} ${number} ${caseId}`);
+    for (const adj of D.adjectives) {
+      check({ key: "k", templateId: "probe", kind: "combo", blanks: ["a"],
+              fills: { a: { nounId: noun.id, number, adjId: adj.id } } }, data, `${adj.id} ${noun.id} ${number} ${caseId}`);
     }
   }
+  assert.deepEqual(failures, []);
 });
+
 test("checkAnswer per part", () => {
   const t = resolve(KNYGA_STALAS, D);
   assert.equal(N("knyga").stem_prefix, "knyg");
   assert.equal(N("stalas").stem_prefix, "stal");
   assert.deepEqual(checkAnswer(t, { mode: "ending", values: ["ą", "o"] }), { correct: true, partsCorrect: [true, true] });
   assert.deepEqual(checkAnswer(t, { mode: "ending", values: [" Ą ", "ą"] }), { correct: false, partsCorrect: [true, false] });
-  assert.deepEqual(checkAnswer(t, { mode: "choice", value: "knygą … stalą" }), { correct: false, partsCorrect: [true, false] });
-  assert.deepEqual(checkAnswer(t, { mode: "choice", value: "knygą … stalo" }), { correct: true, partsCorrect: [true, true] });
 });
-test("checkAnswer: combo parts and wrong word count", () => {
+test("checkAnswer: combo parts", () => {
   const t = resolve({ key: "k", templateId: "miega", kind: "combo", blanks: ["a"],
                       fills: { a: { nounId: "n_dėdė", number: "sg", adjId: "a_geras" } } }, D);
-  assert.deepEqual(checkAnswer(t, { mode: "choice", value: "gera dėdė" }), { correct: false, partsCorrect: [false, true] });
   assert.deepEqual(checkAnswer(t, { mode: "ending", values: ["as", "ė"] }), { correct: true, partsCorrect: [true, true] });
-  assert.deepEqual(checkAnswer(t, { mode: "choice", value: "dėdė" }), { correct: false, partsCorrect: [false, false] });
-  const two = resolve(KNYGA_STALAS, D);
-  assert.deepEqual(checkAnswer(two, { mode: "choice", value: "knygą stalo" }), { correct: false, partsCorrect: [false, false] });
-});
-test("every noun × number × case: ≥3 options, exactly one accepted", () => {
-  const failures = [];
-  for (const noun of D.nouns) for (const number of Object.keys(noun.forms)) for (const caseId of CASES) {
-    const template = { id: "probe", lt: "{a}.", ru: "{a}.",
-                       slots: { a: { case: caseId, sem: noun.sem, number: "any", rule: "-" } } };
-    const data = { ...D, byId: new Map(D.byId).set("probe", template) };
-    const t = resolve({ key: "k", templateId: "probe", kind: "noun", blanks: ["a"],
-                        fills: { a: { nounId: noun.id, number } } }, data);
-    for (let seed = 1; seed <= 3; seed++) {
-      const ch = makeChoices(t, data, mulberry32(seed));
-      const ok = ch.length >= 3 && ch.filter((c) => isAccepted(c, t.acceptedFull)).length === 1;
-      if (!ok) failures.push(`${noun.id} ${number} ${caseId} seed ${seed}: ${ch.join(" | ")}`);
-    }
-  }
-  assert.deepEqual(failures, []);
 });
