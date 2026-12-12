@@ -1,13 +1,14 @@
 // DOM wiring: settings -> task -> summary. All logic lives in the pure modules; this file only calls them.
 import { insertAt, splitEnding } from "./answer.js";
 import { CASES, CASE_NAMES, index, makeBatch } from "./fill.js";
+import { paradigmTables } from "./paradigm.js";
 import { mulberry32 } from "./rng.js";
 import { answerCurrent, createSession, mistakeSpecs, next, summary } from "./session.js";
 import { DEFAULT_SETTINGS, loadSettings, saveSettings } from "./storage.js";
 import { makeChoices, resolve } from "./tasks.js";
 
 const NUMBER_RU = { sg: "ед. ч.", pl: "мн. ч." };
-const SUPERSCRIPT = ["¹", "²"];
+const SUPERSCRIPT = ["¹", "²", "³"];
 const LT_LETTERS = ["ą", "č", "ę", "ė", "į", "š", "ų", "ū", "ž"];
 const PERSIST_KEY = "lt-endings:persist-requested";
 
@@ -259,6 +260,40 @@ function init() {
     showFeedback(task, result);
   }
 
+  function paradigmTable(tb, numbered) {
+    const table = document.createElement("table");
+    table.createCaption().textContent = numbered ? `${SUPERSCRIPT[tb.blank]} ${tb.title}` : tb.title;
+    const head = table.createTHead().insertRow();
+    head.append(document.createElement("th"));
+    for (const n of tb.columns) {
+      const th = document.createElement("th");
+      th.textContent = n === "sg" ? "Vns." : "Dgs.";
+      head.append(th);
+    }
+    const body = table.createTBody();
+    for (const row of tb.rows) {
+      const tr = body.insertRow();
+      if (row.isTaskCase) tr.className = "task-case";
+      const th = document.createElement("th");
+      th.scope = "row";
+      th.textContent = `${row.caseId} ${row.caseName}`;
+      tr.append(th);
+      for (const n of tb.columns) {
+        const td = tr.insertCell();
+        row.cells[n].forEach((word, wi) => {
+          if (wi > 0) td.append(" ");
+          word.forms.forEach((f, fi) => {
+            if (fi > 0) td.append(" / ");
+            const mark = document.createElement("mark");
+            mark.textContent = f.ending;
+            td.append(f.stem, mark);
+          });
+        });
+      }
+    }
+    return table;
+  }
+
   function showFeedback(task, result) {
     const verdict = $("verdict");
     verdict.textContent = result.correct ? "Верно" : "Неверно";
@@ -267,6 +302,7 @@ function init() {
     const rules = $("rules");
     sentence.textContent = "";
     rules.textContent = "";
+    $("paradigms").textContent = "";
     if (!result.correct) {
       const slots = [...new Set(task.parts.map((p) => p.slot))];
       const nodes = [];
@@ -289,6 +325,8 @@ function init() {
         else n.textContent = capitalizeFirst(n.textContent);
       }
       sentence.append(...nodes.filter((n) => n !== ""));
+      const tables = paradigmTables(task, result.partsCorrect, state.data);
+      $("paradigms").append(...tables.map((tb) => paradigmTable(tb, slots.length > 1)));
       slots.forEach((slot, bi) => {
         const wrong = task.parts.some((p, i) => p.slot === slot && !result.partsCorrect[i]);
         if (wrong && task.rules[bi]) {

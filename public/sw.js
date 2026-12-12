@@ -13,6 +13,7 @@ const PRECACHE = [
   "js/answer.js",
   "js/app.js",
   "js/fill.js",
+  "js/paradigm.js",
   "js/rng.js",
   "js/session.js",
   "js/storage.js",

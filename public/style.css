@@ -50,3 +50,8 @@ mark { background: var(--mark); color: inherit; padding: 0 2px; border-radius: 3
 .mistakes { list-style: none; padding: 0; margin: 0 0 12px; }
 .mistakes li { padding: 8px 0; border-bottom: 1px solid var(--line); }
 .row .word { color: var(--muted); font-size: 14px; }
+.paradigms table { width: 100%; border-collapse: collapse; margin: 8px 0; }
+.paradigms caption { text-align: left; font-weight: 700; padding: 4px 0; }
+.paradigms th, .paradigms td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); }
+.paradigms th { color: var(--muted); font-weight: 600; font-size: 14px; }
+.paradigms tr.task-case { background: color-mix(in srgb, var(--accent) 15%, transparent); font-weight: 600; }
