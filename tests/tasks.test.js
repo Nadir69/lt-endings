@@ -74,14 +74,13 @@ test("ru: animate accusative, place case, word-dependent preposition", () => {
   assert.equal(ru("is", { a: { nounId: "n_virtuvė", number: "sg" } }), "Я вернулся с (кухни).");
   assert.equal(ru("skauda", { a: { nounId: "n_dantis", number: "pl" } }), "У меня болят (зубы).");
 });
-test("variants go into accepted and acceptedFull", () => {
+test("variants go into the part's accepted", () => {
   const t = resolve({ key: "k", templateId: "pas", kind: "noun", blanks: ["a"],
     fills: { a: { nounId: "n_duktė", number: "sg" } } }, D);
   assert.equal(t.primaryFull, "dukterį");
   const i = resolve({ key: "k", templateId: "einu_su", kind: "noun", blanks: ["b"],
     fills: { a: { nounId: "n_parkas", number: "sg" }, b: { nounId: "n_duktė", number: "sg" } } }, D);
   assert.deepEqual(i.parts[0].accepted, ["dukteria", "dukterimi"]);
-  assert.deepEqual(i.acceptedFull, ["dukteria", "dukterimi"]);
 });
 
 test("endingOptions: per part, sorted, correct ending included once", () => {
@@ -111,6 +110,7 @@ test("every noun × number × case and every seed: 3–5 options, exactly one ac
     for (let seed = 1; seed <= 5; seed++) {
       endingOptions(t, data, mulberry32(seed)).forEach((list, i) => {
         const right = list.filter((e) => isAccepted(t.parts[i].prefix + e, t.parts[i].accepted)).length;
+        if (t.parts[i].primary === t.parts[i].prefix) failures.push(`${label} part ${i}: CORRECT ending is empty (stage 2 data?)`);
         if (list.length < 3 || list.length > 5 || right !== 1) failures.push(`${label} part ${i} seed ${seed}: ${list.join("|")}`);
       });
     }

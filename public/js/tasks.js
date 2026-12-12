@@ -105,7 +105,6 @@ export function resolve(spec, data) {
     const accepted = asList(w.cell);
     return { slot: name, wordId: w.word.id, prefix: w.word.stem_prefix, accepted, primary: accepted[0] };
   }));
-  const combos = parts.reduce((acc, p) => acc.flatMap((ws) => p.accepted.map((a) => [...ws, a])), [[]]);
 
   return {
     spec,
@@ -114,7 +113,6 @@ export function resolve(spec, data) {
     ru,
     parts,
     rules: blanks.map((name) => template.slots[name].rule),
-    acceptedFull: combos.map((ws) => joinParts(parts, ws)),
     primaryFull: joinParts(parts, parts.map((p) => p.primary)),
   };
 }

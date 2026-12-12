@@ -111,6 +111,9 @@ function init() {
   resumeBtn.addEventListener("click", () => {
     const saved = state.saved;
     if (!saved || !state.data) return;
+    const { answerMode, showCase, showTranslation } = readForm();
+    state.settings = { ...state.settings, answerMode, showCase, showTranslation };
+    saveSettings(state.settings);
     state.session = restoreSession(saved.specs.map((s) => resolve(s, state.data)), saved.answers);
     resumeBtn.hidden = true;
     if (resumeIndex(saved.answers) >= saved.specs.length) showSummary();
@@ -150,9 +153,9 @@ function init() {
     const bi = slotsOf(task).indexOf(p.slot);
     select.setAttribute("aria-label", `Окончание${twoBlanks ? ` ${SUPERSCRIPT[bi]}` : ""}: ${p.prefix}`);
     select.append(new Option("—", ""));
-    for (const e of list) select.append(new Option(e, e));
+    for (const e of list) select.append(new Option(e === "" ? "∅" : e, e));
     select.addEventListener("change", () => {
-      $("check-btn").disabled = [...$("sentence").querySelectorAll("select")].some((x) => x.value === "");
+      $("check-btn").disabled = [...$("sentence").querySelectorAll("select")].some((x) => x.selectedIndex <= 0);
     });
     const wrap = document.createElement("span");
     wrap.className = "blank";
@@ -301,9 +304,13 @@ function init() {
       const ok = result.partsCorrect[i];
       select.classList.add(ok ? "right" : "wrong");
       if (!ok) {
+        select.setAttribute("aria-invalid", "true");
         const fix = document.createElement("small");
         fix.className = "fix";
-        fix.textContent = part.primary.slice(part.prefix.length);
+        const hidden = document.createElement("span");
+        hidden.className = "sr-only";
+        hidden.textContent = "правильно: ";
+        fix.append(hidden, part.primary.slice(part.prefix.length) || "∅");
         select.closest(".blank").append(fix);
       }
     });
@@ -391,7 +398,8 @@ function init() {
     $("feedback").hidden = false;
     $("translation").hidden = false;
     $("translate-btn").hidden = true;
-    $("next-btn").focus();
+    $("next-btn").focus({ preventScroll: true });
+    $("verdict").scrollIntoView({ block: "nearest" });
   }
 
   $("next-btn").addEventListener("click", () => {

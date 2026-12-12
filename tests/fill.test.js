@@ -83,9 +83,13 @@ test("batch: unique keys, filled slots valid, deterministic by seed", () => {
     assert.deepEqual(Object.keys(spec.fills).sort(), Object.keys(t.slots).sort());
     for (const [slot, f] of Object.entries(spec.fills)) {
       assert.ok(slotNumbers(t.slots[slot], D.byId.get(f.nounId)).includes(f.number));
-      assert.equal("adjId" in f, spec.kind === "combo" && spec.blanks.includes(slot));
+      if (spec.kind === "noun") assert.ok(!("adjId" in f), `${spec.key}: noun task with adjId`);
     }
-    if (spec.kind === "combo") assert.equal(spec.blanks.length, 1);
+    if (spec.kind === "combo") {
+      const withAdj = Object.entries(spec.fills).filter(([, f]) => "adjId" in f).map(([n]) => n);
+      assert.equal(withAdj.length, 1, `${spec.key}: exactly one adjId`);
+      assert.ok(spec.blanks.includes(withAdj[0]), `${spec.key}: adjId on a blank slot`);
+    }
   }
   assert.deepEqual(makeBatch(D, DEF, 20, mulberry32(9)), batch);
 });
