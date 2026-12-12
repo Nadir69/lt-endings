@@ -271,7 +271,7 @@ test("three words: parts, hints and ru agree per slot", () => {
   const t = resolve({ key: "k", templateId: "padejau_ant", kind: "combo", blanks: ["a", "b"],
     fills: { a: { nounId: "n_knyga", number: "sg", adjId: "a_gražus" }, b: { nounId: "n_stalas", number: "sg" } } }, D);
   assert.equal(t.parts.length, 3);
-  assert.deepEqual(t.hints.map((h) => h.base), ["gražus knyga", "stalas"]);
+  assert.deepEqual(t.hints.map((h) => h.base), ["graži knyga", "stalas"]);
   assert.equal(t.primaryFull, "gražią knygą … stalo");
   assert.equal(t.ru, "Я положил (красивую книгу) на (стол).");
 });
