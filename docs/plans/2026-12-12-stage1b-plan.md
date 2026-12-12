@@ -404,3 +404,49 @@ test("resumeIndex: first unanswered, or length when all answered", () => {
   - `curl` → 200 для `/`, `data/*.json`, `js/paradigm.js`;
   - headless-проверка: порция в режиме «Выбор из списка» проходится офлайн.
 - [ ] **Step 3:** вернуть `gh` на прежний аккаунт; `gh auth status`.
+
+---
+
+### Task 6: Список целых форм (вариант Б)
+
+Добавлена 2026-12-12: пользователь попробовал список окончаний (вариант А) и выбрал список целых форм. Спек —
+§2 проектного документа (переписан под вариант Б). После задачи — публикация по шагам Task 5 с новым
+разрешением пользователя.
+
+**Files:**
+- Modify: `public/js/tasks.js`, `public/js/session.js`, `public/js/app.js`
+- Test: `tests/tasks.test.js`, `tests/session.test.js`
+
+**Interfaces:**
+- Produces: `formOptions(task, data, rng) -> string[][]` — заменяет `endingOptions` (удалить). Для каждой части:
+  `primary` + до 4 форм из `wrongWords` (без фильтра по `stem_prefix`), без повторов (`normalize`), сортировка
+  `localeCompare(…, "lt")`.
+- Produces: ответ списком — `{ mode: "word", values: [<целая форма>, …] }`; ответ вводом не меняется —
+  `{ mode: "ending", values: [<окончание>, …] }`.
+- Produces: `responseWords(task, response) -> string[]` в `tasks.js` — целые слова ответа (`"word"` — значение как
+  есть, `"ending"` — `prefix + значение`; обрезка пробелов как сейчас). Им пользуются `checkAnswer` и `givenOf`
+  в `session.js`.
+
+- [ ] **Step 1: Тесты (tasks.test.js)** — переименовать и переписать тесты `endingOptions` на `formOptions`:
+  - `formOptions: per part, sorted, correct form included once` — у `knyga` G sg в списке есть `knygą` ровно
+    один раз, список отсортирован, нет пустых строк, все формы начинаются с `knyg`.
+  - `formOptions: combo has two lists (adjective, noun)` — как прежний тест про сочетание, но с целыми формами.
+  - Сплошной тест по данным: каждое существительное × число × падеж × сиды — 3–5 форм, ровно одна из них
+    проходит `isAccepted(…, part.accepted)`, ни одной пустой.
+  - `checkAnswer: word mode` — `{ mode: "word", values: ["knygą", "stalo"] }` → верно; второй вариант
+    `accepted` (например `dukterimi` для `duktė` Į sg) → верно; `"knyga"` → неверно.
+- [ ] **Step 2: Тест (session.test.js)** — `given` для `mode: "word"` — выбранные формы как есть (с « … » между
+  местами, как сейчас).
+- [ ] **Step 3:** запустить → FAIL (нет `formOptions`/`"word"`).
+- [ ] **Step 4: Реализация** — `tasks.js`, `session.js` по Interfaces; `app.js`:
+  - в режиме списка слово пустого места — только `<select>` (основа не печатается), `id="ending-${i}"`
+    сохраняется, `aria-label` — `Слово` + надстрочный номер места при двух местах;
+  - пункты — формы как есть (пункт «∅» больше не нужен), первый пункт «—»;
+  - отправка: `mode: "word"` в режиме списка, `mode: "ending"` в режиме ввода;
+  - у неверного `.fix` — скрытое «правильно: » + `part.primary` целиком;
+  - комментарий у функции списка обновить; режим ввода не трогать.
+- [ ] **Step 5:** `npm test` → PASS; pytest → 123 passed.
+- [ ] **Step 6: Браузер** (headless Chrome по CDP, ширина 360): в режиме «Выбор из списка» — в предложении нет
+  напечатанной основы перед списком; в списке целые формы; неверный выбор → красный, рядом правильная форма
+  целиком, таблица форм ниже; итог показывает выбранные формы; режим «Ввод окончания» как раньше.
+- [ ] **Step 7: Commit** — `feat(app): dropdown offers whole word forms (variant B)`.
