@@ -62,3 +62,13 @@ export function summary(session) {
 export function mistakeSpecs(session) {
   return session.tasks.filter((_, i) => session.answers[i] && !session.answers[i].correct).map((t) => t.spec);
 }
+
+// Index of the first unanswered task; answers.length when every task is answered (the summary is next).
+export function resumeIndex(answers) {
+  const i = answers.findIndex((a) => !a);
+  return i === -1 ? answers.length : i;
+}
+
+export function restoreSession(tasks, answers) {
+  return { tasks, index: Math.min(resumeIndex(answers), tasks.length - 1), answers };
+}

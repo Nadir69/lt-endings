@@ -1,4 +1,5 @@
 import { CASES } from "./fill.js";
+import { resolve } from "./tasks.js";
 
 export const SETTINGS_KEY = "lt-endings:settings";
 
@@ -44,4 +45,71 @@ export function saveSettings(settings, store) {
   } catch (e) {
     // storage unavailable or full: settings simply aren't persisted
   }
+}
+
+export const SESSION_KEY = "lt-endings:session";
+
+const isTemplate = (r) => !!r && typeof r.lt === "string" && !!r.slots && typeof r.slots === "object";
+const isNoun = (r) => !!r && !!r.forms && typeof r.gender === "string";
+const isAdjective = (r) => !!r && !!r.forms && typeof r.lemma_m === "string";
+
+function specResolves(spec, data) {
+  try {
+    if (!spec || typeof spec !== "object" || !spec.fills || typeof spec.fills !== "object") return false;
+    if (!isTemplate(data.byId.get(spec.templateId))) return false;
+    for (const fill of Object.values(spec.fills)) {
+      if (!fill || !isNoun(data.byId.get(fill.nounId))) return false;
+      if (fill.adjId != null && !isAdjective(data.byId.get(fill.adjId))) return false;
+    }
+    resolve(spec, data);
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
+const validAnswer = (a) => a === null || (!!a && typeof a === "object" && typeof a.correct === "boolean"
+  && Array.isArray(a.partsCorrect) && a.partsCorrect.every((x) => typeof x === "boolean")
+  && typeof a.given === "string");
+
+export function clearSession(store) {
+  try {
+    (store ?? globalThis.localStorage).removeItem(SESSION_KEY);
+  } catch (e) {
+    // storage unavailable: nothing to clear
+  }
+}
+
+export function saveSession(session, store) {
+  try {
+    (store ?? globalThis.localStorage).setItem(SESSION_KEY, JSON.stringify({
+      version: 1, specs: session.tasks.map((t) => t.spec), index: session.index, answers: session.answers,
+    }));
+  } catch (e) {
+    // storage unavailable or full: the batch simply isn't resumable
+  }
+}
+
+// Returns { specs, index, answers } or null; a stale or damaged record is removed.
+export function loadSession(data, store) {
+  let raw = null;
+  try {
+    raw = (store ?? globalThis.localStorage).getItem(SESSION_KEY);
+  } catch (e) {
+    return null;
+  }
+  if (raw === null || raw === undefined) return null;
+  let ok = null;
+  try {
+    const s = JSON.parse(raw);
+    if (s && typeof s === "object" && s.version === 1 && Array.isArray(s.specs) && s.specs.length
+        && Array.isArray(s.answers) && s.answers.length === s.specs.length && s.answers.every(validAnswer)
+        && s.specs.every((spec) => specResolves(spec, data))) {
+      ok = { specs: s.specs, index: Number.isInteger(s.index) ? s.index : 0, answers: s.answers };
+    }
+  } catch (e) {
+    ok = null;
+  }
+  if (!ok) clearSession(store);
+  return ok;
 }

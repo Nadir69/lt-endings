@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { index } from "../public/js/fill.js";
 import { resolve } from "../public/js/tasks.js";
-import { createSession, answerCurrent, next, summary, mistakeSpecs } from "../public/js/session.js";
+import { createSession, answerCurrent, next, summary, mistakeSpecs, resumeIndex, restoreSession } from "../public/js/session.js";
 
 const load = (name) => JSON.parse(fs.readFileSync(new URL(`../public/data/${name}.json`, import.meta.url), "utf8")).items;
 const D = index({ nouns: load("nouns"), adjectives: load("adjectives"), templates: load("templates") });
@@ -65,4 +65,21 @@ test("mistakes for two blanks use ellipsis; sentence start capitalized; ending g
 });
 test("answerCurrent on an empty session returns null", () => {
   assert.equal(answerCurrent(createSession([]), RIGHT), null);
+});
+
+test("resumeIndex: first unanswered, or length when all answered", () => {
+  assert.equal(resumeIndex([{ correct: true }, null, null]), 1);
+  assert.equal(resumeIndex([{ correct: true }, { correct: false }]), 2);
+});
+
+test("restoreSession: clamps index; summary correct after resume", () => {
+  const tasks = [T1, T2];
+  const answers = [{ correct: true, partsCorrect: [true], given: "x" }, { correct: false, partsCorrect: [false], given: "y" }];
+  const s = restoreSession(tasks, answers);
+  assert.equal(s.index, 1);
+  const sum = summary(s);
+  assert.equal(sum.score, 1);
+  assert.equal(sum.total, 2);
+  assert.equal(sum.mistakes.length, 1);
+  assert.equal(restoreSession(tasks, [null, null]).index, 0);
 });

@@ -1,12 +1,18 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { DEFAULT_SETTINGS, loadSettings, saveSettings } from "../public/js/storage.js";
+import fs from "node:fs";
+import { index } from "../public/js/fill.js";
+import { resolve } from "../public/js/tasks.js";
+import { answerCurrent, createSession } from "../public/js/session.js";
+import { DEFAULT_SETTINGS, SESSION_KEY, clearSession, loadSession, loadSettings, saveSession, saveSettings }
+  from "../public/js/storage.js";
 
 const KEY = "lt-endings:settings";
 const fakeStore = (init = {}) => ({
   data: { ...init },
   getItem(k) { return k in this.data ? this.data[k] : null; },
   setItem(k, v) { this.data[k] = String(v); },
+  removeItem(k) { delete this.data[k]; },
 });
 const DEF = { kinds: ["noun", "combo"], cases: ["V", "K", "N", "G", "Į", "Vt"], number: "both",
               answerMode: "choice", size: 10, irregular: false, showCase: false, showTranslation: false };
@@ -68,4 +74,73 @@ test("duplicate kinds and cases are removed, order kept", () => {
   const s = loadSettings(fakeStore({ [KEY]: JSON.stringify({ kinds: ["combo", "combo", "noun"], cases: ["K", "V", "K"] }) }));
   assert.deepEqual(s.kinds, ["combo", "noun"]);
   assert.deepEqual(s.cases, ["K", "V"]);
+});
+
+const load = (name) => JSON.parse(fs.readFileSync(new URL(`../public/data/${name}.json`, import.meta.url), "utf8")).items;
+const D = index({ nouns: load("nouns"), adjectives: load("adjectives"), templates: load("templates") });
+const memStore = fakeStore;
+const KNYGA_SPEC = { key: "k1", templateId: "uz_g", kind: "noun", blanks: ["a"],
+  fills: { a: { nounId: "n_knyga", number: "sg" } } };
+const KNYGA_SPEC2 = { key: "k2", templateId: "uz_g", kind: "noun", blanks: ["a"],
+  fills: { a: { nounId: "n_knyga", number: "pl" } } };
+
+test("session round trip and validation", () => {
+  const store = memStore();
+  const tasks = [resolve(KNYGA_SPEC, D), resolve(KNYGA_SPEC2, D)];
+  const s = createSession(tasks);
+  answerCurrent(s, { mode: "ending", values: ["ą"] });
+  saveSession(s, store);
+  const back = loadSession(D, store);
+  assert.deepEqual(back.specs, tasks.map((t) => t.spec));
+  assert.equal(back.answers[0].correct, true);
+  assert.equal(back.answers[1], null);
+  assert.equal(back.index, 0);
+});
+
+test("unknown word, broken json, wrong version → null and removed", () => {
+  for (const raw of [
+    JSON.stringify({ version: 1, specs: [{ ...KNYGA_SPEC, fills: { a: { nounId: "n_nera", number: "sg" } } }],
+                     index: 0, answers: [null] }),
+    "{oops",
+    JSON.stringify({ version: 2, specs: [KNYGA_SPEC], index: 0, answers: [null] }),
+  ]) {
+    const store = memStore({ [SESSION_KEY]: raw });
+    assert.equal(loadSession(D, store), null);
+    assert.equal(store.getItem(SESSION_KEY), null);
+  }
+});
+
+test("wrong record kinds, bad answers, empty specs → null and removed", () => {
+  const ok = { version: 1, specs: [KNYGA_SPEC], index: 0, answers: [null] };
+  const good = { correct: true, partsCorrect: [true], given: "knygą" };
+  const bad = [
+    { ...ok, specs: [{ ...KNYGA_SPEC, templateId: "n_knyga" }] },
+    { ...ok, specs: [{ ...KNYGA_SPEC, fills: { a: { nounId: "uz_g", number: "sg" } } }] },
+    { ...ok, specs: [{ ...KNYGA_SPEC, fills: { a: { nounId: "n_knyga", number: "sg", adjId: "n_knyga" } } }] },
+    { ...ok, specs: [{ ...KNYGA_SPEC, fills: {} }] },
+    { ...ok, specs: [] },
+    { ...ok, answers: [] },
+    { ...ok, answers: [{ correct: "yes", partsCorrect: [true], given: "x" }] },
+    { ...ok, answers: [{ correct: true, partsCorrect: [1], given: "x" }] },
+    { ...ok, answers: [{ correct: true, partsCorrect: [true] }] },
+    "null",
+  ];
+  for (const b of bad) {
+    const store = memStore({ [SESSION_KEY]: typeof b === "string" ? b : JSON.stringify(b) });
+    assert.equal(loadSession(D, store), null, JSON.stringify(b));
+    assert.equal(store.getItem(SESSION_KEY), null);
+  }
+  const store = memStore({ [SESSION_KEY]: JSON.stringify({ ...ok, answers: [good] }) });
+  assert.notEqual(loadSession(D, store), null);
+  clearSession(store);
+  assert.equal(store.getItem(SESSION_KEY), null);
+});
+
+test("throwing storage: save and load do not throw", () => {
+  const boom = () => { throw new Error("denied"); };
+  const store = { getItem: boom, setItem: boom, removeItem: boom };
+  const s = createSession([resolve(KNYGA_SPEC, D)]);
+  assert.doesNotThrow(() => saveSession(s, store));
+  assert.equal(loadSession(D, store), null);
+  assert.doesNotThrow(() => clearSession(store));
 });

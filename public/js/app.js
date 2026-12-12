@@ -3,8 +3,8 @@ import { insertAt, splitEnding } from "./answer.js";
 import { CASES, CASE_NAMES, index, makeBatch } from "./fill.js";
 import { paradigmTables } from "./paradigm.js";
 import { mulberry32 } from "./rng.js";
-import { answerCurrent, createSession, mistakeSpecs, next, summary } from "./session.js";
-import { DEFAULT_SETTINGS, loadSettings, saveSettings } from "./storage.js";
+import { answerCurrent, createSession, mistakeSpecs, next, restoreSession, resumeIndex, summary } from "./session.js";
+import { DEFAULT_SETTINGS, clearSession, loadSession, loadSettings, saveSession, saveSettings } from "./storage.js";
 import { endingOptions, resolve } from "./tasks.js";
 
 const NUMBER_RU = { sg: "ед. ч.", pl: "мн. ч." };
@@ -89,10 +89,33 @@ function init() {
 
   const newRng = () => mulberry32(Date.now() >>> 0);
 
+  const resumeBtn = $("resume-btn");
+
   function startSession(tasks) {
     state.session = createSession(tasks);
+    resumeBtn.hidden = true;
+    saveSession(state.session);
     showTask();
   }
+
+  // Offer the saved unfinished batch (if any) next to "Начать".
+  function offerResume() {
+    const saved = loadSession(state.data);
+    state.saved = saved;
+    resumeBtn.hidden = !saved;
+    if (!saved) return;
+    const m = saved.specs.length;
+    resumeBtn.textContent = `Продолжить порцию (${Math.min(resumeIndex(saved.answers) + 1, m)} / ${m})`;
+  }
+
+  resumeBtn.addEventListener("click", () => {
+    const saved = state.saved;
+    if (!saved || !state.data) return;
+    state.session = restoreSession(saved.specs.map((s) => resolve(s, state.data)), saved.answers);
+    resumeBtn.hidden = true;
+    if (resumeIndex(saved.answers) >= saved.specs.length) showSummary();
+    else showTask();
+  });
 
   form.addEventListener("submit", (e) => {
     e.preventDefault();
@@ -269,6 +292,7 @@ function init() {
     const task = state.task;
     const result = answerCurrent(state.session, response);
     if (!result) return;
+    saveSession(state.session);
     task.parts.forEach((_, i) => {
       const select = $(`ending-${i}`);
       if (!select || select.tagName !== "SELECT") return; // input mode: no selects in the sentence
@@ -371,12 +395,16 @@ function init() {
   }
 
   $("next-btn").addEventListener("click", () => {
-    if (next(state.session)) showTask();
-    else showSummary();
+    if (next(state.session)) {
+      saveSession(state.session);
+      showTask();
+    } else showSummary();
   });
 
   // ---- summary ----
   function showSummary() {
+    clearSession();
+    resumeBtn.hidden = true;
     const s = summary(state.session);
     $("score").textContent = `${s.score} / ${s.total}`;
     const list = $("mistakes");
@@ -412,6 +440,7 @@ function init() {
     .then(([nouns, adjectives, templates]) => {
       state.data = index({ nouns: nouns.items, adjectives: adjectives.items, templates: templates.items });
       startBtn.disabled = false;
+      offerResume();
     })
     .catch((e) => {
       const err = $("settings-error");
