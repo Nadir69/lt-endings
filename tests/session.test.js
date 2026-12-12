@@ -34,6 +34,12 @@ test("result carries correctness and given string", () => {
   assert.deepEqual(r.partsCorrect, [false, false]);
   assert.equal(r.given, "knyga … stalas");
 });
+test("given for word mode is the chosen forms as they are", () => {
+  const s = createSession([T1]);
+  const r = answerCurrent(s, { mode: "word", values: ["knyga", "stalas"] });
+  assert.equal(r.given, "knyga … stalas");
+  assert.deepEqual(r.partsCorrect, [false, false]);
+});
 test("next reports the end, answer after the end is null", () => {
   const s = createSession([T1, T2]);
   answerCurrent(s, RIGHT);

@@ -147,25 +147,33 @@ function wrongWords(task, part, data, rng) {
   return out;
 }
 
-// Endings offered in the dropdown of each part: the correct one plus up to 4 wrong ones (FR-3 priority) whose
-// form starts with the part's stem prefix; no repeats, sorted alphabetically so position gives no hint.
-export function endingOptions(task, data, rng) {
+// Whole word forms offered in the dropdown of each part: the correct one plus up to 4 wrong ones (FR-3
+// priority); no repeats, sorted alphabetically so position gives no hint.
+export function formOptions(task, data, rng) {
   return task.parts.map((part) => {
-    const cut = (w) => w.slice(part.prefix.length);
-    const wrong = wrongWords(task, part, data, rng).filter((w) => w.startsWith(part.prefix)).slice(0, 4);
+    const wrong = wrongWords(task, part, data, rng).slice(0, 4);
     const seen = new Set();
     const out = [];
-    for (const e of [cut(part.primary), ...wrong.map(cut)]) {
-      const n = normalize(e);
+    for (const w of [part.primary, ...wrong]) {
+      const n = normalize(w);
       if (seen.has(n)) continue;
       seen.add(n);
-      out.push(e);
+      out.push(w);
     }
     return out.sort((x, y) => x.localeCompare(y, "lt"));
   });
 }
 
+// Whole words of a response: "word" values are the forms as chosen, "ending" values get the stem prefix.
+export function responseWords(task, response) {
+  return task.parts.map((p, i) => {
+    const v = String(response.values[i] ?? "").trim();
+    return response.mode === "word" ? v : p.prefix + v;
+  });
+}
+
 export function checkAnswer(task, response) {
-  const partsCorrect = task.parts.map((p, i) => isAccepted(p.prefix + String(response.values[i] ?? "").trim(), p.accepted));
+  const words = responseWords(task, response);
+  const partsCorrect = task.parts.map((p, i) => isAccepted(words[i], p.accepted));
   return { correct: partsCorrect.every(Boolean), partsCorrect };
 }

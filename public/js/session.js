@@ -1,4 +1,4 @@
-import { checkAnswer } from "./tasks.js";
+import { checkAnswer, responseWords } from "./tasks.js";
 
 const SLOT_SEP = " … ";
 
@@ -17,7 +17,7 @@ function joinWords(task, words) {
 }
 
 function givenOf(task, response) {
-  return joinWords(task, task.parts.map((p, i) => p.prefix + String(response.values[i] ?? "").trim()));
+  return joinWords(task, responseWords(task, response));
 }
 
 function sentenceOf(task) {

@@ -5,7 +5,7 @@ import { paradigmTables } from "./paradigm.js";
 import { mulberry32 } from "./rng.js";
 import { answerCurrent, createSession, mistakeSpecs, next, restoreSession, resumeIndex, summary } from "./session.js";
 import { DEFAULT_SETTINGS, clearSession, loadSession, loadSettings, saveSession, saveSettings } from "./storage.js";
-import { endingOptions, resolve } from "./tasks.js";
+import { formOptions, resolve } from "./tasks.js";
 
 const NUMBER_RU = { sg: "ед. ч.", pl: "мн. ч." };
 const SUPERSCRIPT = ["¹", "²", "³"];
@@ -144,22 +144,22 @@ function init() {
 
   const isDropdown = () => state.settings.answerMode === "choice";
 
-  // Dropdown mode: each blank word is its printed stem plus a <select> of endings; a "—" placeholder first.
-  function endingSelect(task, i, list, twoBlanks) {
+  // Dropdown mode: each blank word is a bare <select> of whole word forms; a "—" placeholder first.
+  function formSelect(task, i, list, twoBlanks) {
     const p = task.parts[i];
     const select = document.createElement("select");
     select.id = `ending-${i}`;
     select.setAttribute("lang", "lt");
     const bi = slotsOf(task).indexOf(p.slot);
-    select.setAttribute("aria-label", `Окончание${twoBlanks ? ` ${SUPERSCRIPT[bi]}` : ""}: ${p.prefix}`);
+    select.setAttribute("aria-label", `Слово${twoBlanks ? ` ${SUPERSCRIPT[bi]}` : ""}`);
     select.append(new Option("—", ""));
-    for (const e of list) select.append(new Option(e === "" ? "∅" : e, e));
+    for (const e of list) select.append(new Option(e, e));
     select.addEventListener("change", () => {
       $("check-btn").disabled = [...$("sentence").querySelectorAll("select")].some((x) => x.selectedIndex <= 0);
     });
     const wrap = document.createElement("span");
     wrap.className = "blank";
-    wrap.append(p.prefix, select);
+    wrap.append(select);
     return wrap;
   }
 
@@ -174,7 +174,7 @@ function init() {
       if (options) {
         idx.forEach((i, k) => {
           if (k > 0) el.append(" ");
-          el.append(endingSelect(task, i, options[i], twoBlanks));
+          el.append(formSelect(task, i, options[i], twoBlanks));
         });
         if (twoBlanks) el.append(SUPERSCRIPT[t.blank]);
       } else {
@@ -190,7 +190,7 @@ function init() {
     state.task = task;
     state.lastInput = null;
     $("progress").textContent = `${session.index + 1} / ${session.tasks.length}`;
-    const options = isDropdown() ? endingOptions(task, state.data, newRng()) : null;
+    const options = isDropdown() ? formOptions(task, state.data, newRng()) : null;
     buildSentence(task, options);
 
     const hints = $("hints");
@@ -288,7 +288,7 @@ function init() {
     e.preventDefault();
     if ($("check-btn").disabled) return;
     const values = state.task.parts.map((_, i) => $(`ending-${i}`).value);
-    submit({ mode: "ending", values });
+    submit({ mode: isDropdown() ? "word" : "ending", values });
   });
 
   function submit(response) {
@@ -310,7 +310,7 @@ function init() {
         const hidden = document.createElement("span");
         hidden.className = "sr-only";
         hidden.textContent = "правильно: ";
-        fix.append(hidden, part.primary.slice(part.prefix.length) || "∅");
+        fix.append(hidden, part.primary);
         select.closest(".blank").append(fix);
       }
     });
