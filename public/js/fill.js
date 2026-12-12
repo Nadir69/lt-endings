@@ -51,17 +51,25 @@ export function makeTask(template, kind, data, settings, rng) {
   const blankNumbers = (slot, noun) => slotNumbers(slot, noun).filter((n) => allowed.includes(n));
   const pools = {};
   for (const name of names) pools[name] = eligible(template.slots[name], data, settings);
-  const blankPool = (name) => {
+  // Nouns that can stand in a blank; withAdj keeps only those that have a fitting adjective.
+  const blankPool = (name, withAdj = kind === "combo") => {
     const slot = template.slots[name];
     if (!settings.cases.includes(slot.case)) return [];
     return pools[name].filter((n) => blankNumbers(slot, n).length > 0
-      && (kind !== "combo" || adjectivesFor(n, data, settings).length > 0));
+      && (!withAdj || adjectivesFor(n, data, settings).length > 0));
   };
 
-  const sets = names.map((n) => [n]);
-  if (kind === "noun" && names.length === 2) sets.push(names);
-  const blanks = pick(sets.filter((set) => set.every((n) => blankPool(n).length > 0)), rng);
+  const sets = names.map((n) => [n]).filter((set) => blankPool(set[0]).length > 0);
+  if (names.length === 2) {
+    if (kind === "noun" && names.every((n) => blankPool(n).length > 0)) sets.push(names);
+    // combo, both places: adjective + noun in one place, a plain noun in the other (three words)
+    if (kind === "combo" && names.every((n) => blankPool(n, false).length > 0)
+        && names.some((n) => blankPool(n, true).length > 0)) sets.push(names);
+  }
+  const blanks = pick(sets, rng);
   if (!blanks) return null;
+  // The one place that gets the adjective.
+  const adjSlot = kind === "combo" ? pick(blanks.filter((n) => blankPool(n, true).length > 0), rng) : null;
 
   const chosen = {};
   const used = new Set();
@@ -69,11 +77,11 @@ export function makeTask(template, kind, data, settings, rng) {
   for (const name of order) {
     const slot = template.slots[name];
     const isBlank = blanks.includes(name);
-    const noun = pick((isBlank ? blankPool(name) : pools[name]).filter((n) => !used.has(n.id)), rng);
+    const noun = pick((isBlank ? blankPool(name, name === adjSlot) : pools[name]).filter((n) => !used.has(n.id)), rng);
     if (!noun) return null;
     used.add(noun.id);
     const fill = { nounId: noun.id, number: pick(isBlank ? blankNumbers(slot, noun) : slotNumbers(slot, noun), rng) };
-    if (isBlank && kind === "combo") fill.adjId = pick(adjectivesFor(noun, data, settings), rng).id;
+    if (name === adjSlot) fill.adjId = pick(adjectivesFor(noun, data, settings), rng).id;
     chosen[name] = fill;
   }
   const fills = {};

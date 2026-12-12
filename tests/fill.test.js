@@ -93,7 +93,32 @@ test("combo: blank noun has a fitting adjective", () => {
   for (let seed = 1; seed <= 30; seed++) {
     const spec = makeTask(T("pro"), "combo", D, DEF, mulberry32(seed));
     assert.ok(spec);
-    const f = spec.fills[spec.blanks[0]];
+    const f = spec.fills[spec.blanks.find((n) => spec.fills[n].adjId)];
     assert.ok(adjectivesFor(D.byId.get(f.nounId), D, DEF).some((a) => a.id === f.adjId));
+  }
+});
+
+test("combo: up to three words, exactly one adjective", () => {
+  const settings = { ...DEF, kinds: ["combo"] };
+  const tpl = D.byId.get("padejau_ant");
+  let three = 0;
+  for (let seed = 1; seed <= 200; seed++) {
+    const spec = makeTask(tpl, "combo", D, settings, mulberry32(seed));
+    if (!spec) continue;
+    const withAdj = spec.blanks.filter((n) => spec.fills[n].adjId);
+    assert.equal(withAdj.length, 1);
+    assert.ok(Object.keys(spec.fills).every((n) => spec.blanks.includes(n) || !spec.fills[n].adjId));
+    if (spec.blanks.length === 2) three += 1;
+  }
+  assert.ok(three > 0);
+});
+
+test("noun kind never gets an adjective", () => {
+  for (const tpl of D.templates) {
+    for (let seed = 1; seed <= 200; seed++) {
+      const spec = makeTask(tpl, "noun", D, DEF, mulberry32(seed));
+      if (!spec) continue;
+      assert.ok(Object.values(spec.fills).every((f) => !f.adjId));
+    }
   }
 });

@@ -269,7 +269,9 @@ function init() {
     const task = state.task;
     const result = answerCurrent(state.session, response);
     if (!result) return;
-    $("sentence").querySelectorAll("select").forEach((select, i) => {
+    task.parts.forEach((_, i) => {
+      const select = $(`ending-${i}`);
+      if (!select || select.tagName !== "SELECT") return; // input mode: no selects in the sentence
       select.disabled = true;
       const part = task.parts[i];
       const ok = result.partsCorrect[i];
