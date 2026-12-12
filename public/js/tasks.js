@@ -51,9 +51,10 @@ function slotWords(template, name, fill, data) {
   const words = [];
   if (fill.adjId) {
     const adj = data.byId.get(fill.adjId);
-    words.push({ word: adj, isAdj: true, cell: adj.forms[noun.gender][fill.number][caseId] });
+    const forms = adj.forms[noun.gender][fill.number];
+    words.push({ word: adj, isAdj: true, cell: forms[caseId], vForm: primary(forms.V) });
   }
-  words.push({ word: noun, isAdj: false, cell: noun.forms[fill.number][caseId] });
+  words.push({ word: noun, isAdj: false, cell: noun.forms[fill.number][caseId], vForm: primary(noun.forms[fill.number].V) });
   return { noun, caseId, words };
 }
 
@@ -103,7 +104,7 @@ export function resolve(spec, data) {
 
   const parts = blanks.flatMap((name) => slots[name].words.map((w) => {
     const accepted = asList(w.cell);
-    return { slot: name, wordId: w.word.id, prefix: w.word.stem_prefix, accepted, primary: accepted[0] };
+    return { slot: name, wordId: w.word.id, prefix: w.word.stem_prefix, accepted, primary: accepted[0], vForm: w.vForm };
   }));
 
   return {
@@ -162,6 +163,12 @@ export function formOptions(task, data, rng) {
     }
     return out.sort((x, y) => x.localeCompare(y, "lt"));
   });
+}
+
+// What an untouched dropdown shows for each part: the word's Vardininkas in the task's number, or "—" when that
+// form is itself an accepted answer (a Vardininkas task), so the placeholder never gives the answer away.
+export function placeholderWords(task) {
+  return task.parts.map((p) => (isAccepted(p.vForm, p.accepted) ? "—" : p.vForm));
 }
 
 // Whole words of a response: "word" values are the forms as chosen, "ending" values get the stem prefix.

@@ -5,7 +5,7 @@ import { paradigmTables } from "./paradigm.js";
 import { mulberry32 } from "./rng.js";
 import { answerCurrent, createSession, mistakeSpecs, next, restoreSession, resumeIndex, summary } from "./session.js";
 import { DEFAULT_SETTINGS, clearSession, loadSession, loadSettings, saveSession, saveSettings } from "./storage.js";
-import { formOptions, resolve } from "./tasks.js";
+import { formOptions, placeholderWords, resolve } from "./tasks.js";
 
 const NUMBER_RU = { sg: "ед. ч.", pl: "мн. ч." };
 const SUPERSCRIPT = ["¹", "²", "³"];
@@ -144,7 +144,8 @@ function init() {
 
   const isDropdown = () => state.settings.answerMode === "choice";
 
-  // Dropdown mode: each blank word is a bare <select> of whole word forms; a "—" placeholder first.
+  // Dropdown mode: each blank word is a bare <select> of whole word forms. Until a choice is made it shows the
+  // word's Vardininkas (or "—") in muted colour; that placeholder is not offered in the list.
   function formSelect(task, i, list, twoBlanks) {
     const p = task.parts[i];
     const select = document.createElement("select");
@@ -152,9 +153,14 @@ function init() {
     select.setAttribute("lang", "lt");
     const bi = slotsOf(task).indexOf(p.slot);
     select.setAttribute("aria-label", `Слово${twoBlanks ? ` ${SUPERSCRIPT[bi]}` : ""}`);
-    select.append(new Option("—", ""));
+    const placeholder = new Option(placeholderWords(task)[i], "", true, true);
+    placeholder.disabled = true;
+    placeholder.hidden = true;
+    select.append(placeholder);
     for (const e of list) select.append(new Option(e, e));
+    select.classList.add("unset");
     select.addEventListener("change", () => {
+      select.classList.toggle("unset", select.selectedIndex <= 0);
       $("check-btn").disabled = [...$("sentence").querySelectorAll("select")].some((x) => x.selectedIndex <= 0);
     });
     const wrap = document.createElement("span");

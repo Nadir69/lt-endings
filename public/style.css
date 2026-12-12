@@ -33,6 +33,7 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
 .blank { display: inline-block; max-width: 100%; }
 .blank select { min-height: 48px; min-width: 56px; max-width: 100%; margin: 2px 2px; padding: 4px 4px; font: inherit;
                 color: var(--fg); background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
+.blank select.unset { color: var(--muted); }
 .blank select.right { border: 2px solid var(--ok); }
 .blank select.wrong { border: 2px solid var(--bad); }
 .blank select:disabled { opacity: 1; color: var(--fg); }

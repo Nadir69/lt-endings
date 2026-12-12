@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { mulberry32 } from "../public/js/rng.js";
 import { CASES, index } from "../public/js/fill.js";
-import { resolve, formOptions, checkAnswer } from "../public/js/tasks.js";
+import { resolve, formOptions, checkAnswer, placeholderWords } from "../public/js/tasks.js";
 import { normalize, isAccepted } from "../public/js/answer.js";
 
 const load = (name) => JSON.parse(fs.readFileSync(new URL(`../public/data/${name}.json`, import.meta.url), "utf8")).items;
@@ -81,6 +81,21 @@ test("variants go into the part's accepted", () => {
   const i = resolve({ key: "k", templateId: "einu_su", kind: "noun", blanks: ["b"],
     fills: { a: { nounId: "n_parkas", number: "sg" }, b: { nounId: "n_duktė", number: "sg" } } }, D);
   assert.deepEqual(i.parts[0].accepted, ["dukteria", "dukterimi"]);
+});
+
+test("placeholderWords: V form in the task's number, per part", () => {
+  const pl = { ...KNYGA_STALAS, fills: { ...KNYGA_STALAS.fills, b: { nounId: "n_stalas", number: "pl" } } };
+  assert.deepEqual(placeholderWords(resolve(KNYGA_STALAS, D)), ["knyga", "stalas"]);
+  assert.deepEqual(placeholderWords(resolve(pl, D)), ["knyga", "stalai"]);
+  const combo = resolve({ key: "k", templateId: "pro", kind: "combo", blanks: ["a"],
+                          fills: { a: { nounId: "n_durys", number: "pl", adjId: "a_medinis" } } }, D);
+  assert.deepEqual(placeholderWords(combo), ["medinės", "durys"]);
+});
+
+test("placeholderWords: a dash when the V form would be the answer", () => {
+  const t = resolve({ key: "k", templateId: "miega", kind: "combo", blanks: ["a"],
+                      fills: { a: { nounId: "n_dėdė", number: "sg", adjId: "a_geras" } } }, D);
+  assert.deepEqual(placeholderWords(t), ["—", "—"]);
 });
 
 test("formOptions: per part, sorted, correct form included once", () => {
