@@ -25,7 +25,7 @@ def lemmas(nouns):
 
 
 def test_all_templates_valid():
-    assert len(TEMPLATES) == 39
+    assert len(TEMPLATES) == 41
     assert validate_templates(TEMPLATES, NOUNS) == []
 
 

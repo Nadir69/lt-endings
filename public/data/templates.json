@@ -408,6 +408,7 @@
     "a": {
      "case": "V",
      "numeral": true,
+     "max": 100,
      "sem": [
       "plant",
       "object"
@@ -428,6 +429,7 @@
     "a": {
      "case": "V",
      "numeral": true,
+     "max": 100,
      "sem": [
       "building",
       "place"
@@ -488,6 +490,7 @@
     "a": {
      "case": "K",
      "numeral": true,
+     "max": 100,
      "sem": [
       "building",
       "place"
@@ -497,6 +500,48 @@
       "miškas"
      ],
      "rule": "nėra + Kilmininkas — нет чего?"
+    }
+   }
+  },
+  {
+   "id": "sk_laukiu",
+   "lt": "Laukiu {a}.",
+   "ru": "Я жду {a:вин}.",
+   "slots": {
+    "a": {
+     "case": "K",
+     "numeral": true,
+     "max": 30,
+     "sem": [
+      "person"
+     ],
+     "exclude": [
+      "mama",
+      "sūnus",
+      "dėdė",
+      "brolis",
+      "duktė"
+     ],
+     "rule": "laukti ko? → Kilmininkas"
+    }
+   }
+  },
+  {
+   "id": "sk_ieskau",
+   "lt": "Ieškau {a}.",
+   "ru": "Я ищу {a:вин}.",
+   "slots": {
+    "a": {
+     "case": "K",
+     "numeral": true,
+     "max": 30,
+     "sem": [
+      "object"
+     ],
+     "exclude": [
+      "akmuo"
+     ],
+     "rule": "ieškoti ko? → Kilmininkas"
     }
    }
   },
@@ -615,6 +660,7 @@
     "a": {
      "case": "G",
      "numeral": true,
+     "max": 100,
      "sem": [
       "plant",
       "animal"

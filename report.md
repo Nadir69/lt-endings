@@ -112,7 +112,7 @@
 
 ## Шаблоны
 
-Шаблонов: 39. Подходящих слов по местам и 3 примера (основные формы) с переводом.
+Шаблонов: 41. Подходящих слов по местам и 3 примера (основные формы) с переводом.
 
 ### 1. miega: {a} miega.
 
@@ -312,73 +312,85 @@
 
 Слова: mokykla, namas, parduotuvė, parkas. Примеры с числами — `node tools/numeral_samples.mjs`.
 
-### 28. sk_daviau: Daviau dovanas {a}.
+### 28. sk_laukiu: Laukiu {a}.
 
 Подходящих слов: a: 3.
 
 Слова: draugas, kolega, mergaitė. Примеры с числами — `node tools/numeral_samples.mjs`.
 
-### 29. sk_padekojau: Padėkojau {a}.
+### 29. sk_ieskau: Ieškau {a}.
+
+Подходящих слов: a: 2.
+
+Слова: dovana, knyga. Примеры с числами — `node tools/numeral_samples.mjs`.
+
+### 30. sk_daviau: Daviau dovanas {a}.
 
 Подходящих слов: a: 3.
 
 Слова: draugas, kolega, mergaitė. Примеры с числами — `node tools/numeral_samples.mjs`.
 
-### 30. sk_paskambinau: Paskambinau {a}.
+### 31. sk_padekojau: Padėkojau {a}.
 
 Подходящих слов: a: 3.
 
 Слова: draugas, kolega, mergaitė. Примеры с числами — `node tools/numeral_samples.mjs`.
 
-### 31. sk_nupirkau: Nupirkau {a}.
+### 32. sk_paskambinau: Paskambinau {a}.
+
+Подходящих слов: a: 3.
+
+Слова: draugas, kolega, mergaitė. Примеры с числами — `node tools/numeral_samples.mjs`.
+
+### 33. sk_nupirkau: Nupirkau {a}.
 
 Подходящих слов: a: 3.
 
 Слова: dovana, knyga, vaisius. Примеры с числами — `node tools/numeral_samples.mjs`.
 
-### 32. sk_radau: Radau {a}.
+### 34. sk_radau: Radau {a}.
 
 Подходящих слов: a: 4.
 
 Слова: akmuo, dovana, gėlė, knyga. Примеры с числами — `node tools/numeral_samples.mjs`.
 
-### 33. sk_maciau: Mačiau {a}.
+### 35. sk_maciau: Mačiau {a}.
 
 Подходящих слов: a: 3.
 
 Слова: gėlė, katė, medis. Примеры с числами — `node tools/numeral_samples.mjs`.
 
-### 34. sk_atejau: Atėjau su {a}.
+### 36. sk_atejau: Atėjau su {a}.
 
 Подходящих слов: a: 3.
 
 Слова: draugas, kolega, mergaitė. Примеры с числами — `node tools/numeral_samples.mjs`.
 
-### 35. sk_kalbejau: Kalbėjau su {a}.
+### 37. sk_kalbejau: Kalbėjau su {a}.
 
 Подходящих слов: a: 3.
 
 Слова: draugas, kolega, mergaitė. Примеры с числами — `node tools/numeral_samples.mjs`.
 
-### 36. sk_zaidziau: Žaidžiau su {a}.
+### 38. sk_zaidziau: Žaidžiau su {a}.
 
 Подходящих слов: a: 3.
 
 Слова: draugas, katė, mergaitė. Примеры с числами — `node tools/numeral_samples.mjs`.
 
-### 37. sk_buvau: Buvau {a}.
+### 39. sk_buvau: Buvau {a}.
 
 Подходящих слов: a: 5.
 
 Слова: miškas, mokykla, namas, parduotuvė, parkas. Примеры с числами — `node tools/numeral_samples.mjs`.
 
-### 38. sk_dirbau: Dirbau {a}.
+### 40. sk_dirbau: Dirbau {a}.
 
 Подходящих слов: a: 2.
 
 Слова: mokykla, parduotuvė. Примеры с числами — `node tools/numeral_samples.mjs`.
 
-### 39. sk_pasivaiksciojau: Pasivaikščiojau {a}.
+### 41. sk_pasivaiksciojau: Pasivaikščiojau {a}.
 
 Подходящих слов: a: 2.
 
