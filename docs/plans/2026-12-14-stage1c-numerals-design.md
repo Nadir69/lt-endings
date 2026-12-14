@@ -71,11 +71,12 @@
 - **Что склоняется** (проверить по источнику при реализации):
   - *vienas/viena*, *du/dvi*, *keturi/keturios … devyni/devynios* — по роду и падежу;
   - *trys* — по падежу, род не различается (*trys, trijų, trims, tris, trimis, trijuose/trijose*);
-  - *vienuolika … devyniolika* — склоняются как сущ. ж. р. на -a (*vienuolika, vienuolikos, vienuolikai,
-    vienuoliką, vienuolika, vienuolikoje*), рода нет;
+  - *vienuolika … devyniolika* — склоняются как сущ. ж. р. на -a, но Galininkas = Vardininkas, без носового
+    (*vienuolika, vienuolikos, vienuolikai, vienuolika, vienuolika, vienuolikoje*; edtalk.lt, правила VLKK;
+    уточнено при реализации 2026-12-14), рода нет;
   - *šimtas*, *tūkstantis* — как существительные м. р.;
   - *dešimt* и десятки *dvidešimt … devyniasdešimt* **отдельно** — в V и G не меняются, в остальных падежах
-    склоняются по образцу *dešimtis* (*dešimties, dešimčiai, dešimčia, dešimtyje*; *dvidešimties,
+    склоняются по образцу *dešimtis* (*dešimties, dešimčiai, dešimtimi / dešimčia, dešimtyje*; *dvidešimties,
     trisdešimčiai …*) — по проверке проектировщика (решение проектировщика, 2026-12-14): иначе выходят
     неестественные *Buvau dešimt miestų*, *Daviau dovanas dvidešimt vaikų*. Отдельный десяток — часть ответа со
     своим списком. Если источник допускает в косвенном падеже и несклоняемую форму, она тоже в `accepted`.
