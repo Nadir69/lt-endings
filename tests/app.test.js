@@ -16,3 +16,9 @@ test("capitalizeFirst", () => {
   assert.equal(capitalizeFirst("ąžuolas"), "Ąžuolas");
   assert.equal(capitalizeFirst("___ x"), "___ x");
 });
+
+test("hintText: numeral hint prints no number", () => {
+  const h = { base: "22 + mergaitė", number: null, caseName: "Įnagininkas" };
+  assert.equal(hintText(h, false), "22 + mergaitė");
+  assert.equal(hintText(h, true), "22 + mergaitė · Įnagininkas");
+});

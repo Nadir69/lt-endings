@@ -51,3 +51,34 @@ test("variants shown; only blanks with a wrong word; correct answer → no table
   assert.equal(text(tbs[0].rows[1].cells.sg), "dukteria / dukterimi");
   assert.deepEqual(paradigmTables(t, [true, true], D), []);
 });
+
+test("numeral: tables for wrong numeral and noun", () => {
+  const DN = index({ nouns: load("nouns"), adjectives: load("adjectives"), numerals: load("numerals"),
+                     templates: load("templates") });
+  const mk = (num) => resolve({ key: "k", templateId: "sk_atejau", kind: "numeral", blanks: ["a"],
+    fills: { a: { nounId: "n_mergaitė", num } } }, DN);
+  const t22 = mk(22);
+  const [num, noun, ...rest] = paradigmTables(t22, [false, false], DN);
+  assert.equal(rest.length, 0);
+  assert.equal(num.labels.m, "Vyr.");
+  assert.equal(num.labels.f, "Mot.");
+  assert.deepEqual(num.columns, ["m", "f"]);
+  assert.deepEqual(num.rows.map((r) => r.caseId), ["V", "Į"]);
+  assert.equal(text(num.rows[1].cells.m), "dviem");
+  assert.deepEqual(noun.rows.map((r) => r.caseId), ["V", "Į"]);
+  assert.equal(noun.labels.sg, "Vns.");
+  assert.equal(text(noun.rows[1].cells.pl), "mergaitėmis");
+  assert.deepEqual(paradigmTables(t22, [true, false], DN).map((x) => x.title), ["mergaitė"]);
+  assert.deepEqual(paradigmTables(t22, [false, true], DN).map((x) => x.title), ["du"]);
+  assert.deepEqual(paradigmTables(t22, [true, true], DN), []);
+  const [n30, k30] = paradigmTables(mk(30), [false, false], DN);
+  assert.deepEqual(k30.rows.map((r) => [r.caseId, r.isTaskCase]), [["V", false], ["K", true]]);
+  assert.deepEqual(n30.columns, ["m"]);
+  assert.equal(n30.labels.m, "");
+});
+
+test("old tables carry sg/pl labels", () => {
+  const t = resolve({ key: "k", templateId: "uz_g", kind: "noun", blanks: ["a"],
+    fills: { a: { nounId: "n_knyga", number: "sg" } } }, D);
+  assert.deepEqual(paradigmTables(t, [false], D)[0].labels, { sg: "Vns.", pl: "Dgs." });
+});

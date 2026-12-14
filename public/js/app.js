@@ -15,7 +15,7 @@ const PERSIST_KEY = "lt-endings:persist-requested";
 export function hintText(hint, showCase) {
   const bits = [hint.base];
   if (showCase) bits.push(hint.caseName);
-  bits.push(NUMBER_RU[hint.number] ?? hint.number);
+  if (hint.number) bits.push(NUMBER_RU[hint.number] ?? hint.number);
   return bits.join(" · ");
 }
 
@@ -240,7 +240,7 @@ function init() {
       num.className = "num";
       const bi = slots.indexOf(p.slot);
       const sameSlot = task.parts.filter((q) => q.slot === p.slot);
-      const base = task.hints[bi].base.split(" ");
+      const base = task.hints[bi].base.split(task.hints[bi].number === null ? " + " : " ");
       num.textContent = twoBlanks ? SUPERSCRIPT[bi] : "";
       const prefix = document.createElement("span");
       prefix.textContent = p.prefix;
@@ -332,7 +332,7 @@ function init() {
     head.append(document.createElement("th"));
     for (const n of tb.columns) {
       const th = document.createElement("th");
-      th.textContent = n === "sg" ? "Vns." : "Dgs.";
+      th.textContent = tb.labels[n];
       head.append(th);
     }
     const body = table.createTBody();
@@ -400,6 +400,11 @@ function init() {
           rules.append(li);
         }
       });
+      if (task.numeralRule) {
+        const li = document.createElement("li");
+        li.textContent = task.numeralRule;
+        rules.append(li);
+      }
     }
     $("feedback").hidden = false;
     $("translation").hidden = false;
@@ -450,9 +455,10 @@ function init() {
     if (!r.ok) throw new Error(`${name}.json: ${r.status}`);
     return r.json();
   });
-  Promise.all([load("nouns"), load("adjectives"), load("templates")])
-    .then(([nouns, adjectives, templates]) => {
-      state.data = index({ nouns: nouns.items, adjectives: adjectives.items, templates: templates.items });
+  Promise.all([load("nouns"), load("adjectives"), load("numerals"), load("templates")])
+    .then(([nouns, adjectives, numerals, templates]) => {
+      state.data = index({ nouns: nouns.items, adjectives: adjectives.items, numerals: numerals.items,
+                           templates: templates.items });
       startBtn.disabled = false;
       offerResume();
     })
