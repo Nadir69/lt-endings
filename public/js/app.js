@@ -152,7 +152,11 @@ function init() {
     select.id = `ending-${i}`;
     select.setAttribute("lang", "lt");
     const bi = slotsOf(task).indexOf(p.slot);
-    select.setAttribute("aria-label", `Слово${twoBlanks ? ` ${SUPERSCRIPT[bi]}` : ""}`);
+    const hint = task.hints[bi];
+    const sameSlot = task.parts.filter((q) => q.slot === p.slot);
+    const hintWords = hint.base.split(hint.number === null ? " + " : " ");
+    const wordLabel = sameSlot.length > 1 ? hintWords[sameSlot.indexOf(p)] : hint.base;
+    select.setAttribute("aria-label", `Слово${twoBlanks ? ` ${SUPERSCRIPT[bi]}` : ""}: ${wordLabel}`);
     const placeholder = new Option(placeholderWords(task)[i], "", true, true);
     placeholder.disabled = true;
     placeholder.hidden = true;

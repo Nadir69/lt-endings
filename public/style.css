@@ -26,6 +26,7 @@ button.primary { background: var(--accent); color: var(--on-accent); border-colo
 button:disabled { opacity: .6; }
 button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .error { color: var(--bad); font-weight: 600; }
+.note { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
 .progress { color: var(--muted); margin: 4px 0; }
 .sentence { font-size: 24px; margin: 8px 0; }
 .hints { list-style: none; padding: 0; margin: 0 0 8px; color: var(--muted); }

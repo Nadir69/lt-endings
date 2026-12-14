@@ -237,8 +237,9 @@ export function formOptions(task, data, rng) {
 
 // What an untouched dropdown shows for each part: the word's Vardininkas in the task's number, or "—" when that
 // form is itself an accepted answer (a Vardininkas task), so the placeholder never gives the answer away.
+// For a numeral only the primary form counts: an accepted variant (undeclined "dvidešimt") is not offered in the list.
 export function placeholderWords(task) {
-  return task.parts.map((p) => (isAccepted(p.vForm, p.accepted) ? "—" : p.vForm));
+  return task.parts.map((p) => ((p.numeral ? p.vForm === p.primary : isAccepted(p.vForm, p.accepted)) ? "—" : p.vForm));
 }
 
 // Whole words of a response: "word" values are the forms as chosen, "ending" values get the stem prefix.

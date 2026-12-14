@@ -54,7 +54,7 @@
 - {id: sk_neturiu, lt: "Neturiu {a}.", ru: "У меня нет {a:род}.",
    slots: {a: {case: K, numeral: true, sem: [object, food], exclude: [akmuo], rule: "neturėti + Kilmininkas — нет чего?"}}}
 - {id: sk_nera, lt: "Kambaryje nėra {a}.", ru: "В комнате нет {a:род}.",
-   slots: {a: {case: K, numeral: true, sem: [furniture, plant, opening], exclude: [medis], rule: "nėra + Kilmininkas — нет чего?"}}}
+   slots: {a: {case: K, numeral: true, max: 30, sem: [furniture, plant, opening], exclude: [medis], rule: "nėra + Kilmininkas — нет чего?"}}}
 - {id: sk_mieste_nera, lt: "Mieste nėra {a}.", ru: "В городе нет {a:род}.",
    slots: {a: {case: K, numeral: true, sem: [building, place], exclude: [kelias, miškas], rule: "nėra + Kilmininkas — нет чего?"}}}
 - {id: sk_daviau, lt: "Daviau dovanas {a}.", ru: "Я дал подарки {a:дат}.",

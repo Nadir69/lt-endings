@@ -213,6 +213,13 @@ test("numeral: standalone 20 declines in oblique cases", () => {
     assert.equal(formOptions(t, DN, mulberry32(seed))[0].filter((w) => isAccepted(w, t.parts[0].accepted)).length, 1);
   }
 });
+test("numeral: a standalone ten shows its undeclined variant as placeholder, not a dash", () => {
+  for (const [tpl, noun] of [["sk_atejau", "mergaitė"], ["sk_nera", "lova"]]) {   // Įnagininkas and Kilmininkas
+    const t = numTask(tpl, noun, 20);
+    assert.ok(isAccepted("dvidešimt", t.parts[0].accepted));
+    assert.equal(placeholderWords(t)[0], "dvidešimt");
+  }
+});
 test("numeral: gender of the numeral follows the noun", () => {
   assert.equal(placeholderWords(numTask("sk_atejau", "draugas", 2))[0], "du");
   assert.equal(placeholderWords(numTask("sk_atejau", "mergaitė", 2))[0], "dvi");
