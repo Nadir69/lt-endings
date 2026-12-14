@@ -139,3 +139,39 @@ test("noun and combo never use numeral templates", () => {
     }
   }
 });
+
+// ---- numeral kind ----
+const DNUM = index({ nouns: load("nouns"), adjectives: load("adjectives"), numerals: load("numerals"),
+                     templates: load("templates") });
+test("numeral kind uses only numeral templates and ignores the number filter", () => {
+  const batch = makeBatch(DNUM, { ...DEF, kinds: ["numeral"], number: "sg" }, 10, mulberry32(7));
+  assert.ok(batch.length > 0);
+  for (const spec of batch) {
+    assert.equal(spec.kind, "numeral");
+    assert.ok(hasNumeral(DNUM.byId.get(spec.templateId)));
+    assert.ok(Number.isInteger(spec.fills.a.num));
+    assert.ok(spec.key.includes(`#${spec.fills.a.num}`));
+  }
+});
+test("numeral kind respects the template max and the case filter", () => {
+  const batch = makeBatch(DNUM, { ...DEF, kinds: ["numeral"], cases: ["Į", "Vt"] }, 40, mulberry32(3));
+  for (const spec of batch) {
+    const slot = DNUM.byId.get(spec.templateId).slots.a;
+    assert.ok(["Į", "Vt"].includes(slot.case));
+    assert.ok(spec.fills.a.num <= (slot.max ?? 1000));
+  }
+});
+test("numeral kind with cases lacking numeral templates gives an empty batch", () => {
+  const onlyPlain = index({ nouns: load("nouns"), adjectives: load("adjectives"), numerals: load("numerals"),
+                            templates: load("templates").filter((t) => !hasNumeral(t) || t.slots.a.case !== "Į") });
+  assert.deepEqual(makeBatch(onlyPlain, { ...DEF, kinds: ["numeral"], cases: ["Į"] }, 10, mulberry32(1)), []);
+  assert.deepEqual(makeBatch(DNUM, { ...DEF, kinds: ["numeral"], cases: [] }, 10, mulberry32(1)), []);
+});
+test("numeral places take only countable nouns with both numbers", () => {
+  for (const t of DNUM.templates.filter(hasNumeral)) {
+    const nouns = eligible(t.slots.a, DNUM, { irregular: true });
+    assert.ok(nouns.length >= 2, t.id);
+    assert.ok(nouns.every((n) => n.countable !== false && n.number === "both"));
+  }
+  assert.ok(!eligible(T("sk_atejau").slots.a, DNUM, { irregular: true }).some((n) => n.lemma === "knyga"));
+});

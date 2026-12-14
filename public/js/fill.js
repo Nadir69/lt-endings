@@ -1,5 +1,6 @@
 // Filling sentence templates with words: which nouns fit a slot, which slots become blanks (FR-2).
 import { pick } from "./rng.js";
+import { pickValue } from "./numerals.js";
 
 export const CASES = ["V", "K", "N", "G", "Į", "Vt"];
 export const CASE_NAMES = { V: "Vardininkas", K: "Kilmininkas", N: "Naudininkas", G: "Galininkas",
@@ -9,8 +10,10 @@ const AVAILABLE = { both: ["sg", "pl"], sg_only: ["sg"], pl_only: ["pl"] };
 
 export function index(raw) {
   const byId = new Map();
-  for (const item of [...raw.nouns, ...raw.adjectives, ...raw.templates]) byId.set(item.id, item);
-  return { nouns: raw.nouns, adjectives: raw.adjectives, templates: raw.templates, byId };
+  const numerals = raw.numerals || [];
+  for (const item of [...raw.nouns, ...raw.adjectives, ...numerals, ...raw.templates]) byId.set(item.id, item);
+  const numeralByValue = new Map(numerals.map((n) => [n.value, n]));
+  return { nouns: raw.nouns, adjectives: raw.adjectives, templates: raw.templates, numerals, numeralByValue, byId };
 }
 
 // Same rule as slot_numbers in tools/templates.py.
@@ -28,10 +31,12 @@ export function slotNumbers(slot, noun) {
 // Same as eligible_nouns in tools/templates.py, except irregular words pass when settings.irregular is on.
 export function eligible(slot, data, settings) {
   const exclude = slot.exclude || [];
+  // A numeral place has no number rule: only countable nouns that have both numbers fit.
+  const fits = slot.numeral ? (n) => n.countable !== false && n.number === "both" : (n) => slotNumbers(slot, n).length > 0;
   return data.nouns.filter((n) => n.sem.some((s) => slot.sem.includes(s))
     && !exclude.includes(n.lemma)
     && (settings.irregular || !n.irregular)
-    && slotNumbers(slot, n).length > 0);
+    && fits(n));
 }
 
 export function adjectivesFor(noun, data, settings) {
@@ -41,12 +46,27 @@ export function adjectivesFor(noun, data, settings) {
 
 function specKey(templateId, kind, blanks, fills) {
   const slots = Object.entries(fills)
-    .map(([name, f]) => `${name}=${f.nounId}/${f.number}${f.adjId ? "/" + f.adjId : ""}`);
+    .map(([name, f]) => `${name}=${f.nounId}/${f.num !== undefined ? "#" + f.num : f.number}${f.adjId ? "/" + f.adjId : ""}`);
   return `${templateId}|${kind}|${blanks.join(",")}|${slots.join(";")}`;
 }
 
+// "numeral" task: one numeral place, a noun that fits it, a number picked by rule balance.
+function makeNumeralTask(template, data, settings, rng) {
+  const names = Object.keys(template.slots);
+  if (names.length !== 1 || template.slots[names[0]].numeral !== true) return null;
+  const slot = template.slots[names[0]];
+  if (!settings.cases.includes(slot.case)) return null;
+  const noun = pick(eligible(slot, data, settings), rng);
+  if (!noun) return null;
+  const num = pickValue(rng, slot.max ?? 1000);
+  const fills = { [names[0]]: { nounId: noun.id, num } };
+  return { key: specKey(template.id, "numeral", names, fills), templateId: template.id, kind: "numeral",
+           blanks: names, fills };
+}
+
 export function makeTask(template, kind, data, settings, rng) {
-  if ((kind === "noun" || kind === "combo") && hasNumeral(template)) return null;
+  if (kind === "numeral") return makeNumeralTask(template, data, settings, rng);
+  if (hasNumeral(template)) return null;   // numeral places belong to the numeral kind only
   const names = Object.keys(template.slots);
   const allowed = settings.number === "both" ? ["sg", "pl"] : [settings.number];
   const blankNumbers = (slot, noun) => slotNumbers(slot, noun).filter((n) => allowed.includes(n));
@@ -96,10 +116,13 @@ export const hasNumeral = (template) => Object.values(template.slots).some((s) =
 export function makeBatch(data, settings, size, rng) {
   const batch = [];
   const seen = new Set();
-  const templates = data.templates.filter((t) => !hasNumeral(t));   // numeral templates: another kind
-  if (!settings.kinds.length || !templates.length) return batch;
+  const plain = data.templates.filter((t) => !hasNumeral(t));   // numeral templates: another kind
+  const withNumeral = data.templates.filter(hasNumeral);
+  if (!settings.kinds.length) return batch;
   for (let attempt = 0; attempt < 20 * size && batch.length < size; attempt++) {
     const kind = pick(settings.kinds, rng);
+    const templates = kind === "numeral" ? withNumeral : plain;
+    if (!templates.length) continue;
     const spec = makeTask(pick(templates, rng), kind, data, settings, rng);
     if (!spec || seen.has(spec.key)) continue;
     seen.add(spec.key);

@@ -2,7 +2,9 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { mulberry32 } from "../public/js/rng.js";
-import { CASES, index } from "../public/js/fill.js";
+import { CASES, index, eligible, hasNumeral } from "../public/js/fill.js";
+import { ruleText, ruleOf } from "../public/js/numerals.js";
+import { asList } from "../public/js/answer.js";
 import { resolve, formOptions, checkAnswer, placeholderWords } from "../public/js/tasks.js";
 import { normalize, isAccepted } from "../public/js/answer.js";
 
@@ -175,4 +177,83 @@ test("three words: parts, hints and ru agree per slot", () => {
   assert.deepEqual(t.hints.map((h) => h.base), ["graži knyga", "stalas"]);
   assert.equal(t.primaryFull, "gražią knygą … stalo");
   assert.equal(t.ru, "Я положил (красивую книгу) на (стол).");
+});
+
+// ---- numeral + noun tasks ----
+const primaryOf = (c) => asList(c)[0];
+const DN = index({ nouns: load("nouns"), adjectives: load("adjectives"), numerals: load("numerals"),
+                   templates: load("templates") });
+const numSpec = (templateId, lemma, num) => ({ key: "k", templateId, kind: "numeral", blanks: ["a"],
+  fills: { a: { nounId: DN.nouns.find((n) => n.lemma === lemma).id, num } } });
+const numTask = (templateId, lemma, num) => resolve(numSpec(templateId, lemma, num), DN);
+
+test("numeral: 22 + mergaitė in Įnagininkas", () => {
+  const t = numTask("sk_atejau", "mergaitė", 22);
+  assert.deepEqual(t.tokens, ["Atėjau su dvidešimt ", { blank: 0 }, "."]);
+  assert.deepEqual(t.parts.map((p) => p.primary), ["dviem", "mergaitėmis"]);
+  assert.deepEqual(t.hints[0], { base: "22 + mergaitė", number: null, caseName: "Įnagininkas" });
+  assert.deepEqual(placeholderWords(t), ["dvi", "mergaitė"]);
+  assert.ok(t.rules.includes(ruleText(22)));
+  assert.equal(t.ru, "Я пришёл с (22 девочками).");
+  assert.match(t.ru, /\(22 девочками\)/);
+});
+test("numeral: 30 needs Kilmininkas plural; misapplied form offered", () => {
+  const t = numTask("sk_atejau", "mergaitė", 30);
+  assert.equal(t.parts[1].primary, "mergaičių");
+  for (let seed = 1; seed <= 5; seed++) assert.ok(formOptions(t, DN, mulberry32(seed))[1].includes("mergaitėmis"));
+});
+test("numeral: standalone 20 declines in oblique cases", () => {
+  const t = numTask("sk_atejau", "mergaitė", 20);
+  assert.equal(t.parts.length, 2);
+  assert.equal(t.parts[0].primary, DN.numeralByValue.get(20).forms.f.Į[0]);
+  assert.deepEqual(t.tokens, ["Atėjau su ", { blank: 0 }, "."]);
+  // the undeclined variant accepted for the cell is never offered as a wrong word
+  assert.ok(isAccepted("dvidešimt", t.parts[0].accepted));
+  for (let seed = 1; seed <= 20; seed++) {
+    assert.equal(formOptions(t, DN, mulberry32(seed))[0].filter((w) => isAccepted(w, t.parts[0].accepted)).length, 1);
+  }
+});
+test("numeral: gender of the numeral follows the noun", () => {
+  assert.equal(placeholderWords(numTask("sk_atejau", "draugas", 2))[0], "du");
+  assert.equal(placeholderWords(numTask("sk_atejau", "mergaitė", 2))[0], "dvi");
+});
+test("numeral: resolve rejects bad num and unfit noun", () => {
+  for (const num of [0, 7.5, 101]) assert.throws(() => numTask("sk_atejau", "mergaitė", num));
+  assert.throws(() => numTask("sk_atejau", "knyga", 2));
+});
+test("numeral: choice token follows the noun (в|на)", () => {
+  const t = numTask("sk_buvau", "mokykla", 5);
+  assert.match(t.ru, /^Я был (в|на) \(5 /);
+});
+test("numeral: stage 1b specs still resolve", () => {
+  assert.equal(resolve(KNYGA_STALAS, DN).primaryFull, "knygą … stalo");
+});
+test("numeral: every template x eligible noun x number gives 3-5 options with one accepted", () => {
+  const checked = [];
+  for (const tpl of DN.templates.filter(hasNumeral)) {
+    const slot = tpl.slots.a;
+    const nouns = eligible(slot, DN, { irregular: true });
+    assert.ok(nouns.length >= 2, tpl.id);
+    for (const noun of nouns) for (const num of [1, 2, 5, 11, 20, 21, 22, 30, 100, 1000].filter((v) => v <= (slot.max ?? 1000))) {
+      const t = resolve({ key: "k", templateId: tpl.id, kind: "numeral", blanks: ["a"],
+                          fills: { a: { nounId: noun.id, num } } }, DN);
+      for (let seed = 1; seed <= 3; seed++) {
+        const options = formOptions(t, DN, mulberry32(seed));
+        t.parts.forEach((p, i) => {
+          const id = `${tpl.id} ${noun.lemma} ${num} part ${i}`;
+          const o = options[i];
+          assert.ok(o.length >= 3 && o.length <= 5, `${id}: ${o}`);
+          assert.ok(o.every(Boolean), id);
+          assert.equal(o.filter((w) => isAccepted(w, p.accepted)).length, 1, id);
+          if (p.target) {
+            const mis = { one: ["pl"], few: ["sg"], many: ["pl", "sg"] }[ruleOf(num)]
+              .map((n) => primaryOf(noun.forms[n][tpl.slots.a.case]));
+            for (const w of mis) if (!isAccepted(w, p.accepted)) assert.ok(o.includes(w), `${id}: misapplied ${w}`);
+          }
+        });
+        checked.push(1);
+      }
+    }
+  }
+  assert.ok(checked.length > 500);
 });

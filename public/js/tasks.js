@@ -2,6 +2,7 @@
 import { asList, isAccepted, normalize } from "./answer.js";
 import { CASES, CASE_NAMES } from "./fill.js";
 import { shuffle } from "./rng.js";
+import { VALUES, nounTarget, numeralParts, ruNounCell, ruleOf, ruleText } from "./numerals.js";
 
 const PLACEHOLDER = /\{(\w+)\}/g;
 const SLOT_SEP = " … ";
@@ -19,6 +20,10 @@ const ruNumber = (fill, noun) => noun.ru_number || fill.number;
 
 function ruPhrase(fill, caseRu, data) {
   const noun = data.byId.get(fill.nounId);
+  if (fill.num !== undefined) {   // numeral: digits + the noun form by Russian rules
+    const cell = ruNounCell(fill.num, caseRu, noun.ru_animate);
+    return `(${fill.num} ${noun.ru_forms[cell.number][cell.caseRu]})`;
+  }
   const number = ruNumber(fill, noun);
   const words = [noun.ru_forms[number][caseRu]];
   if (fill.adjId) {
@@ -48,6 +53,7 @@ function renderRu(template, fills, data) {
 function slotWords(template, name, fill, data) {
   const noun = data.byId.get(fill.nounId);
   const caseId = template.slots[name].case;
+  if (fill.num !== undefined) return numeralSlotWords(template.slots[name], fill, noun, data);
   const words = [];
   if (fill.adjId) {
     const adj = data.byId.get(fill.adjId);
@@ -56,6 +62,25 @@ function slotWords(template, name, fill, data) {
   }
   words.push({ word: noun, isAdj: false, cell: noun.forms[fill.number][caseId], vForm: primary(noun.forms[fill.number].V) });
   return { noun, caseId, words };
+}
+
+// A numeral place: [numeral (its last word only, for a composite), noun in the form the number requires].
+// The tens word of a composite (dvidešimt in 22) stays plain text in `fixedText`.
+function numeralSlotWords(slot, fill, noun, data) {
+  const num = fill.num;
+  if (!VALUES.includes(num)) throw new Error(`numeral not supported: ${num}`);
+  if (noun.countable === false || noun.number !== "both" || !noun.sem.some((s) => slot.sem.includes(s))
+      || (slot.exclude || []).includes(noun.lemma)) throw new Error(`noun ${noun.id} does not fit the place`);
+  const { fixed, word } = numeralParts(num);
+  const rec = data.numeralByValue.get(word);
+  const target = nounTarget(num, slot.case);
+  const g = noun.gender;
+  const fixedText = fixed === null ? "" : primary(data.numeralByValue.get(fixed).forms.m.V);
+  return { noun, caseId: slot.case, num, fixedText, words: [
+    { word: rec, isAdj: false, numeral: true, cell: rec.forms[g][slot.case], vForm: primary(rec.forms[g].V) },
+    { word: noun, isAdj: false, target, cell: noun.forms[target.number][target.caseId],
+      vForm: primary(noun.forms.sg.V) },
+  ] };
 }
 
 // Words aligned with parts → "w1 w2 … w3": one slot joined by spaces, slots by " … ".
@@ -85,8 +110,11 @@ export function resolve(spec, data) {
   for (const m of template.lt.matchAll(PLACEHOLDER)) {
     push(template.lt.slice(last, m.index));
     const name = m[1];
-    if (blanks.includes(name)) tokens.push({ blank: blanks.indexOf(name) });
-    else push(slots[name].words.map((w) => primary(w.cell)).join(" "));
+    const fixedText = slots[name].fixedText;
+    if (blanks.includes(name)) {
+      if (fixedText) push(fixedText + " ");
+      tokens.push({ blank: blanks.indexOf(name) });
+    } else push([fixedText, ...slots[name].words.map((w) => primary(w.cell))].filter(Boolean).join(" "));
     last = m.index + m[0].length;
   }
   push(template.lt.slice(last));
@@ -94,6 +122,9 @@ export function resolve(spec, data) {
 
   const hints = blanks.map((name) => {
     const { noun, caseId, words } = slots[name];
+    if (slots[name].num !== undefined) {
+      return { base: `${slots[name].num} + ${noun.lemma}`, number: null, caseName: CASE_NAMES[caseId] };
+    }
     const adj = words.find((w) => w.isAdj);
     const adjBase = adj && primary(adj.word.forms[noun.gender][noun.number === "pl_only" ? "pl" : "sg"].V);
     return { base: adj ? `${adjBase} ${noun.lemma}` : noun.lemma, number: spec.fills[name].number,
@@ -104,7 +135,14 @@ export function resolve(spec, data) {
 
   const parts = blanks.flatMap((name) => slots[name].words.map((w) => {
     const accepted = asList(w.cell);
-    return { slot: name, wordId: w.word.id, prefix: w.word.stem_prefix, accepted, primary: accepted[0], vForm: w.vForm };
+    const part = { slot: name, wordId: w.word.id, prefix: w.word.stem_prefix, accepted, primary: accepted[0],
+                   vForm: w.vForm };
+    if (w.numeral) {
+      part.prefix = w.word.stem_prefix[slots[name].noun.gender];
+      part.numeral = true;
+    }
+    if (w.target) part.target = w.target;
+    return part;
   }));
 
   return {
@@ -113,7 +151,8 @@ export function resolve(spec, data) {
     hints,
     ru,
     parts,
-    rules: blanks.map((name) => template.slots[name].rule),
+    rules: blanks.flatMap((name) => (slots[name].num === undefined ? [template.slots[name].rule]
+      : [template.slots[name].rule, ruleText(slots[name].num)])),
     primaryFull: joinParts(parts, parts.map((p) => p.primary)),
   };
 }
@@ -124,6 +163,7 @@ function wrongWords(task, part, data, rng) {
   const template = data.byId.get(task.spec.templateId);
   const fill = task.spec.fills[part.slot];
   const caseId = template.slots[part.slot].case;
+  if (fill.num !== undefined) return numeralWrongWords(part, caseId, fill, data, rng);
   const number = fill.number;
   const word = data.byId.get(part.wordId);
   const isAdj = part.wordId === fill.adjId;
@@ -137,6 +177,35 @@ function wrongWords(task, part, data, rng) {
     CASES.filter((c) => c !== caseId && forms[number][c] !== undefined).map((c) => primary(forms[number][c])),
     forms[OTHER[number]]?.[caseId] !== undefined ? [primary(forms[OTHER[number]][caseId])] : [],
   ];
+  const seen = new Set(part.accepted.map(normalize));
+  const out = [];
+  for (const w of groups.flatMap((g) => shuffle(g, rng))) {
+    const n = normalize(w);
+    if (seen.has(n)) continue;
+    seen.add(n);
+    out.push(w);
+  }
+  return out;
+}
+
+// Numeral task: the numeral gets the other gender and other cases; the noun gets the form of the misapplied
+// rule first (spec 3), then its usual distractors, other cases of the required number, the other number.
+function numeralWrongWords(part, caseId, fill, data, rng) {
+  const word = data.byId.get(part.wordId);
+  let groups;
+  if (part.numeral) {
+    const g = data.byId.get(fill.nounId).gender;
+    groups = [[primary(word.forms[OTHER[g]][caseId])],
+              CASES.filter((c) => c !== caseId).map((c) => primary(word.forms[g][c]))];
+  } else {
+    const { number, caseId: target } = part.target;
+    const rule = ruleOf(fill.num);
+    const misapplied = (rule === "few" ? ["sg"] : rule === "one" ? ["pl"] : ["pl", "sg"])
+      .map((n) => primary(word.forms[n][caseId]));
+    groups = [misapplied, word.distractors?.[number]?.[target] || [],
+              CASES.filter((c) => c !== target).map((c) => primary(word.forms[number][c])),
+              [primary(word.forms[OTHER[number]][target])]];
+  }
   const seen = new Set(part.accepted.map(normalize));
   const out = [];
   for (const w of groups.flatMap((g) => shuffle(g, rng))) {
