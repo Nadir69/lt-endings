@@ -94,7 +94,8 @@
 - Generated: `public/data/templates.json`, `report.md`
 
 **Interfaces:**
-- Produces: место шаблона `{case, sem, numeral: true, rule, exclude?}` — без `number`; в шаблоне с таким местом
+- Produces: место шаблона `{case, sem, numeral: true, rule, exclude?, max?}` — без `number`; `max` — наибольшее
+  число для этого предложения (добавлено по проверке задачи 2); в шаблоне с таким местом
   ровно одно место.
 - Produces (Python): `eligible_nouns(slot, nouns)` для `numeral: true` берёт только `countable` не `False` и
   `number == "both"`.
@@ -136,7 +137,8 @@
   - `nounTarget(value, caseId) -> { number: "sg" | "pl", caseId }`;
   - `ruNounCell(value, caseRu, animate) -> { number: "sg" | "pl", caseRu }` — ключи `ru_forms`
     (`им род дат вин тв пр мест`);
-  - `pickValue(rng) -> number` — правило поровну, внутри «one»/«few» простое/составное поровну, внутри «many»
+  - `pickValue(rng, max = 1000) -> number` — только числа ≤ `max` (из места шаблона, поле `max`); среди
+    доступных при `max` правил — поровну, внутри «one»/«few» простое/составное поровну, внутри «many»
     равномерно из 10–20, 30 … 90, 100, 1000;
   - `ruleText(value) -> string`.
 
@@ -150,7 +152,7 @@
   - `ruNounCell`, одуш. вин.: `(1,"вин",true)` → `{sg, вин}`; `(11,"вин",true)` → `{pl, род}`;
     `(2,"вин",true)` → `{pl, род}`; `(22,"вин",true)` → `{sg, род}`; `(5,"вин",true)` → `{pl, род}`.
   - `pickValue` на 3000 сидов `mulberry32`: доля каждого правила 0.28–0.39; в «few» составных 0.4–0.6; все
-    значения из `VALUES`.
+    значения из `VALUES`; `pickValue(rng, 9)` — только 1–9, правила «one»/«few» поровну, «many» нет.
   - `ruleText`: 1 → `"1 → ед. ч., тот же падеж"`; 21 → `"21: последнее слово — 1 → ед. ч., тот же падеж"`;
     2 → `"2 → мн. ч., тот же падеж"`; 22 → `"22: последнее слово — 2 → мн. ч., тот же падеж"`;
     30 → `"30: 10–20, десятки, 100, 1000 → Kilmininkas мн. ч."`.
@@ -172,6 +174,7 @@
 - Produces:
   - `index(raw)` принимает `raw.numerals`; `data.numerals`, `data.numeralByValue: Map<number, record>`;
     записи в `byId`;
+  - число задания — `pickValue(rng, slot.max ?? 1000)`;
   - вид задания `"numeral"`; spec: `{key, templateId, kind: "numeral", blanks: ["a"], fills: {a: {nounId, num}}}`;
     ключ включает `#<num>`;
   - `resolve(spec, data)` для `num`: части в порядке предложения — числительное (если не только текстом), потом
