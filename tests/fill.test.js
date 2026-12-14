@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { mulberry32, shuffle, pick, sample } from "../public/js/rng.js";
-import { CASES, CASE_NAMES, index, slotNumbers, eligible, adjectivesFor, makeTask, makeBatch } from "../public/js/fill.js";
+import { CASES, CASE_NAMES, index, slotNumbers, eligible, adjectivesFor, makeTask, makeBatch, hasNumeral } from "../public/js/fill.js";
 
 const load = (name) => JSON.parse(fs.readFileSync(new URL(`../public/data/${name}.json`, import.meta.url), "utf8")).items;
 const D = index({ nouns: load("nouns"), adjectives: load("adjectives"), templates: load("templates") });
@@ -123,6 +123,19 @@ test("noun kind never gets an adjective", () => {
       const spec = makeTask(tpl, "noun", D, DEF, mulberry32(seed));
       if (!spec) continue;
       assert.ok(Object.values(spec.fills).every((f) => !f.adjId));
+    }
+  }
+});
+
+test("noun and combo never use numeral templates", () => {
+  const numeral = D.templates.filter(hasNumeral);
+  assert.ok(numeral.length >= 12);
+  for (const t of numeral) for (const kind of ["noun", "combo"]) {
+    assert.equal(makeTask(t, kind, D, DEF, mulberry32(1)), null);
+  }
+  for (let seed = 1; seed <= 200; seed++) {
+    for (const spec of makeBatch(D, DEF, 10, mulberry32(seed))) {
+      assert.ok(!hasNumeral(D.byId.get(spec.templateId)), spec.templateId);
     }
   }
 });

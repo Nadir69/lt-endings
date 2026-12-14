@@ -46,6 +46,7 @@ function specKey(templateId, kind, blanks, fills) {
 }
 
 export function makeTask(template, kind, data, settings, rng) {
+  if ((kind === "noun" || kind === "combo") && hasNumeral(template)) return null;
   const names = Object.keys(template.slots);
   const allowed = settings.number === "both" ? ["sg", "pl"] : [settings.number];
   const blankNumbers = (slot, noun) => slotNumbers(slot, noun).filter((n) => allowed.includes(n));
@@ -89,13 +90,18 @@ export function makeTask(template, kind, data, settings, rng) {
   return { key: specKey(template.id, kind, blanks, fills), templateId: template.id, kind, blanks, fills };
 }
 
+// A template with a numeral place: used only by the numeral kind, never by "noun" / "combo".
+export const hasNumeral = (template) => Object.values(template.slots).some((s) => s.numeral === true);
+
 export function makeBatch(data, settings, size, rng) {
   const batch = [];
   const seen = new Set();
   if (!settings.kinds.length || !data.templates.length) return batch;
   for (let attempt = 0; attempt < 20 * size && batch.length < size; attempt++) {
     const kind = pick(settings.kinds, rng);
-    const spec = makeTask(pick(data.templates, rng), kind, data, settings, rng);
+    const templates = data.templates.filter((t) => !hasNumeral(t));   // numeral templates: another kind
+    if (!templates.length) break;
+    const spec = makeTask(pick(templates, rng), kind, data, settings, rng);
     if (!spec || seen.has(spec.key)) continue;
     seen.add(spec.key);
     batch.push(spec);

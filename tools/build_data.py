@@ -13,7 +13,8 @@ from patterns import adj_distractors, adj_pattern, noun_distractors, noun_patter
 from numerals import CASES, load_numerals, numeral_prefix, validate_numerals
 from spelling import check_spelling
 from russian import ADJ_CELLS, RU_CASES, adj_ru, loc2_notes, noun_ru, render_ru, ru_lemma
-from templates import eligible_nouns, fixed_words, load_templates, lt_sentence, sample_fills, validate_templates
+from templates import (eligible_nouns, fixed_words, has_numeral, load_templates, lt_sentence, sample_fills,
+                       validate_templates)
 from wordlists import parse_adjectives, parse_nouns
 
 MANUAL_MARKER = "<!-- ручные пометки: генератор сохраняет всё ниже этой строки -->"
@@ -196,6 +197,10 @@ def _templates_section(templates, nouns):
     for i, t in enumerate(templates, 1):
         counts = ", ".join("%s: %d" % (name, len(eligible_nouns(slot, nouns))) for name, slot in t["slots"].items())
         L += ["", "### %d. %s: %s" % (i, t["id"], t["lt"]), "", "Подходящих слов: %s." % counts, ""]
+        if has_numeral(t):
+            words = ", ".join(sorted(n["lemma"] for slot in t["slots"].values() for n in eligible_nouns(slot, nouns)))
+            L += ["Слова: %s. Примеры с числами — `node tools/numeral_samples.mjs`." % words]
+            continue
         L += ["- %s — %s" % (lt_sentence(t, f), render_ru(t, f)) for f in sample_fills(t, nouns, random.Random(i))]
     return L
 

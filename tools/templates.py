@@ -42,11 +42,17 @@ def slot_numbers(slot, noun):
 
 
 def eligible_nouns(slot, nouns):
+    """Nouns for a slot; a numeral slot takes countable nouns with both numbers (the numeral sets the number)."""
+    numeral = slot.get("numeral") is True
     return [n for n in nouns
             if set(n["sem"]) & set(slot["sem"])
             and n["lemma"] not in slot.get("exclude", [])
             and not n["irregular"]
-            and slot_numbers(slot, n)]
+            and (n["number"] == "both" and n.get("countable") is not False if numeral else slot_numbers(slot, n))]
+
+
+def has_numeral(template):
+    return any(slot.get("numeral") is True for slot in template["slots"].values())
 
 
 def _fmt(names):
@@ -110,7 +116,12 @@ def validate_templates(templates, nouns):
                 if cls not in CLASSES:
                     problems.append("%s: неизвестный класс sem '%s'" % (where, cls))
                     ok = False
-            if slot.get("number") not in NUMBER_RULES:
+            if slot.get("numeral") is True:
+                if "number" in slot:
+                    problems.append("%s: у места с числительным не должно быть number" % where)
+                if len(slot_set) > 1:
+                    problems.append("%s: в шаблоне с числительным должно быть ровно одно место" % where)
+            elif slot.get("number") not in NUMBER_RULES:
                 problems.append("%s: неизвестный number '%s'" % (where, slot.get("number")))
                 ok = False
             if not str(slot.get("rule", "")).strip():
@@ -141,6 +152,8 @@ def lt_sentence(template, fills):
 
 def sample_fills(template, nouns, rng, n=3):
     """Up to n fillings {slot: {"noun": rec, "number": n}} giving distinct sentences; slots get different nouns."""
+    if has_numeral(template):
+        return []       # numeral sentences take their number from the numeral: see node tools/numeral_samples.mjs
     pools = {name: eligible_nouns(slot, nouns) for name, slot in template["slots"].items()}
     result, seen = [], set()
     for _ in range(50 * n):

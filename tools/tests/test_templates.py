@@ -2,7 +2,7 @@ import random
 from pathlib import Path
 
 from build_data import MANUAL_MARKER, with_manual_notes
-from templates import (eligible_nouns, fixed_words, load_templates, sample_fills, sample_sentences, slot_numbers,
+from templates import (eligible_nouns, fixed_words, has_numeral, load_templates, sample_fills, sample_sentences, slot_numbers,
                        validate_templates)
 
 import json
@@ -25,7 +25,7 @@ def lemmas(nouns):
 
 
 def test_all_templates_valid():
-    assert len(TEMPLATES) == 21
+    assert len(TEMPLATES) == 39
     assert validate_templates(TEMPLATES, NOUNS) == []
 
 
@@ -106,3 +106,38 @@ def test_manual_notes_survive_rebuild(tmp_path):
 
 def test_manual_marker_added_when_missing(tmp_path):
     assert with_manual_notes("gen\n", tmp_path / "none.md") == "gen\n" + MANUAL_MARKER + "\n"
+
+
+def numeral_template(**slot):
+    base = {"case": "V", "numeral": True, "sem": ["object"], "rule": "r"}
+    return {"id": "z", "lt": "Yra {a}.", "ru": "Есть {a:им}.", "slots": {"a": {**base, **slot}}}
+
+
+def test_numeral_slot_has_no_number():
+    assert any("number" in p for p in validate_templates([numeral_template(number="any")], NOUNS))
+    assert validate_templates([numeral_template()], NOUNS) == []
+
+
+def test_numeral_template_has_one_slot():
+    t = numeral_template()
+    t["lt"], t["ru"] = "Yra {a} ir {b}.", "Есть {a:им} и {b:им}."
+    t["slots"]["b"] = {"case": "V", "sem": ["object"], "number": "sg", "rule": "r"}
+    assert any("одно место" in p for p in validate_templates([t], NOUNS))
+
+
+def test_numeral_slot_takes_only_countable_both():
+    slot = {"numeral": True, "sem": ["object", "building"]}
+    assert lemmas(eligible_nouns(slot, NOUNS)) >= {"knyga", "namas"}
+    assert eligible_nouns({"numeral": True, "sem": ["building"]}, [{**noun("namas"), "number": "pl_only"}]) == []
+    assert eligible_nouns({"numeral": True, "sem": ["building"]}, [{**noun("namas"), "countable": False}]) == []
+    assert "durys" not in lemmas(eligible_nouns({"numeral": True, "sem": noun("durys")["sem"]}, NOUNS))
+
+
+def test_real_numeral_templates():
+    numeral = [t for t in TEMPLATES if has_numeral(t)]
+    for case in ("V", "K", "N", "G", "Į", "Vt"):
+        mine = [t for t in numeral if t["slots"]["a"]["case"] == case]
+        assert len(mine) >= 2, case
+        assert all(len(eligible_nouns(t["slots"]["a"], NOUNS)) >= 2 for t in mine)
+    assert all(t["id"].startswith("sk_") and len(t["slots"]) == 1 for t in numeral)
+    assert validate_templates(TEMPLATES, NOUNS) == []
