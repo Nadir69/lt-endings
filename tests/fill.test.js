@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import { ruleOf } from "../public/js/numerals.js";
 import { mulberry32, shuffle, pick, sample } from "../public/js/rng.js";
 import { CASES, CASE_NAMES, index, slotNumbers, eligible, adjectivesFor, makeTask, makeBatch, hasNumeral } from "../public/js/fill.js";
 
@@ -152,6 +153,7 @@ test("numeral kind uses only numeral templates and ignores the number filter", (
     assert.ok(Number.isInteger(spec.fills.a.num));
     assert.ok(spec.key.includes(`#${spec.fills.a.num}`));
   }
+  assert.ok(batch.some((s) => ruleOf(s.fills.a.num) !== "one"));
 });
 test("numeral kind respects the template max and the case filter", () => {
   const batch = makeBatch(DNUM, { ...DEF, kinds: ["numeral"], cases: ["Į", "Vt"] }, 40, mulberry32(3));
@@ -174,4 +176,13 @@ test("numeral places take only countable nouns with both numbers", () => {
     assert.ok(nouns.every((n) => n.countable !== false && n.number === "both"));
   }
   assert.ok(!eligible(T("sk_atejau").slots.a, DNUM, { irregular: true }).some((n) => n.lemma === "knyga"));
+});
+
+test("person numeral templates never offer family nouns, even with irregular on", () => {
+  const people = DNUM.templates.filter((t) => hasNumeral(t) && t.slots.a.sem.includes("person"));
+  assert.ok(people.length >= 6);
+  for (const t of people) {
+    const lemmas = eligible(t.slots.a, DNUM, { irregular: true }).map((n) => n.lemma);
+    for (const l of ["mama", "sūnus", "dėdė", "brolis", "duktė"]) assert.ok(!lemmas.includes(l), `${t.id} ${l}`);
+  }
 });

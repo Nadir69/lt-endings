@@ -515,7 +515,8 @@
       "mama",
       "sūnus",
       "dėdė",
-      "brolis"
+      "brolis",
+      "duktė"
      ],
      "rule": "duoti kam? → Naudininkas"
     }
@@ -537,7 +538,8 @@
       "mama",
       "sūnus",
       "dėdė",
-      "brolis"
+      "brolis",
+      "duktė"
      ],
      "rule": "padėkoti kam? → Naudininkas"
     }
@@ -559,7 +561,8 @@
       "mama",
       "sūnus",
       "dėdė",
-      "brolis"
+      "brolis",
+      "duktė"
      ],
      "rule": "paskambinti kam? → Naudininkas"
     }
@@ -635,7 +638,8 @@
       "mama",
       "sūnus",
       "dėdė",
-      "brolis"
+      "brolis",
+      "duktė"
      ],
      "rule": "su + Įnagininkas — с кем?"
     }
@@ -657,7 +661,8 @@
       "mama",
       "sūnus",
       "dėdė",
-      "brolis"
+      "brolis",
+      "duktė"
      ],
      "rule": "su + Įnagininkas — с кем?"
     }
@@ -681,7 +686,8 @@
       "dėdė",
       "kolega",
       "mama",
-      "sūnus"
+      "sūnus",
+      "duktė"
      ],
      "rule": "su + Įnagininkas — с кем?"
     }

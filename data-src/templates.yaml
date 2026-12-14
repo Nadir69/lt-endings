@@ -58,11 +58,11 @@
 - {id: sk_mieste_nera, lt: "Mieste nėra {a}.", ru: "В городе нет {a:род}.",
    slots: {a: {case: K, numeral: true, sem: [building, place], exclude: [kelias, miškas], rule: "nėra + Kilmininkas — нет чего?"}}}
 - {id: sk_daviau, lt: "Daviau dovanas {a}.", ru: "Я дал подарки {a:дат}.",
-   slots: {a: {case: N, numeral: true, max: 30, sem: [person], exclude: [mama, sūnus, dėdė, brolis], rule: "duoti kam? → Naudininkas"}}}
+   slots: {a: {case: N, numeral: true, max: 30, sem: [person], exclude: [mama, sūnus, dėdė, brolis, duktė], rule: "duoti kam? → Naudininkas"}}}
 - {id: sk_padekojau, lt: "Padėkojau {a}.", ru: "Я поблагодарил {a:вин}.",
-   slots: {a: {case: N, numeral: true, max: 30, sem: [person], exclude: [mama, sūnus, dėdė, brolis], rule: "padėkoti kam? → Naudininkas"}}}
+   slots: {a: {case: N, numeral: true, max: 30, sem: [person], exclude: [mama, sūnus, dėdė, brolis, duktė], rule: "padėkoti kam? → Naudininkas"}}}
 - {id: sk_paskambinau, lt: "Paskambinau {a}.", ru: "Я позвонил {a:дат}.",
-   slots: {a: {case: N, numeral: true, max: 30, sem: [person], exclude: [mama, sūnus, dėdė, brolis], rule: "paskambinti kam? → Naudininkas"}}}
+   slots: {a: {case: N, numeral: true, max: 30, sem: [person], exclude: [mama, sūnus, dėdė, brolis, duktė], rule: "paskambinti kam? → Naudininkas"}}}
 - {id: sk_nupirkau, lt: "Nupirkau {a}.", ru: "Я купил {a:вин}.",
    slots: {a: {case: G, numeral: true, sem: [object, food], exclude: [akmuo], rule: "nupirkti ką? → Galininkas"}}}
 - {id: sk_radau, lt: "Radau {a}.", ru: "Я нашёл {a:вин}.",
@@ -70,11 +70,11 @@
 - {id: sk_maciau, lt: "Mačiau {a}.", ru: "Я видел {a:вин}.",
    slots: {a: {case: G, numeral: true, sem: [plant, animal], rule: "matyti ką? → Galininkas"}}}
 - {id: sk_atejau, lt: "Atėjau su {a}.", ru: "Я пришёл с {a:тв}.",
-   slots: {a: {case: Į, numeral: true, max: 30, sem: [person], exclude: [mama, sūnus, dėdė, brolis], rule: "su + Įnagininkas — с кем?"}}}
+   slots: {a: {case: Į, numeral: true, max: 30, sem: [person], exclude: [mama, sūnus, dėdė, brolis, duktė], rule: "su + Įnagininkas — с кем?"}}}
 - {id: sk_kalbejau, lt: "Kalbėjau su {a}.", ru: "Я разговаривал с {a:тв}.",
-   slots: {a: {case: Į, numeral: true, max: 30, sem: [person], exclude: [mama, sūnus, dėdė, brolis], rule: "su + Įnagininkas — с кем?"}}}
+   slots: {a: {case: Į, numeral: true, max: 30, sem: [person], exclude: [mama, sūnus, dėdė, brolis, duktė], rule: "su + Įnagininkas — с кем?"}}}
 - {id: sk_zaidziau, lt: "Žaidžiau su {a}.", ru: "Я играл с {a:тв}.",
-   slots: {a: {case: Į, numeral: true, max: 9, sem: [person, animal], exclude: [brolis, dėdė, kolega, mama, sūnus], rule: "su + Įnagininkas — с кем?"}}}
+   slots: {a: {case: Į, numeral: true, max: 9, sem: [person, animal], exclude: [brolis, dėdė, kolega, mama, sūnus, duktė], rule: "su + Įnagininkas — с кем?"}}}
 - {id: sk_buvau, lt: "Buvau {a}.", ru: "Я был {в|на@a} {a:мест}.",
    slots: {a: {case: Vt, numeral: true, max: 9, sem: [building, place], exclude: [kelias], rule: "kur? → Vietininkas"}}}
 - {id: sk_dirbau, lt: "Dirbau {a}.", ru: "Я работал {в|на@a} {a:мест}.",

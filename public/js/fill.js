@@ -29,14 +29,18 @@ export function slotNumbers(slot, noun) {
 }
 
 // Same as eligible_nouns in tools/templates.py, except irregular words pass when settings.irregular is on.
-export function eligible(slot, data, settings) {
-  const exclude = slot.exclude || [];
+// One rule for "this noun fits this place" (settings.irregular decides about irregular words).
+export function fitsPlace(slot, noun, settings) {
   // A numeral place has no number rule: only countable nouns that have both numbers fit.
-  const fits = slot.numeral ? (n) => n.countable !== false && n.number === "both" : (n) => slotNumbers(slot, n).length > 0;
-  return data.nouns.filter((n) => n.sem.some((s) => slot.sem.includes(s))
-    && !exclude.includes(n.lemma)
-    && (settings.irregular || !n.irregular)
-    && fits(n));
+  const fits = slot.numeral ? noun.countable !== false && noun.number === "both" : slotNumbers(slot, noun).length > 0;
+  return fits && noun.sem.some((s) => slot.sem.includes(s))
+    && !(slot.exclude || []).includes(noun.lemma)
+    && (settings.irregular || !noun.irregular);
+}
+export const fitsNumeralPlace = fitsPlace;
+
+export function eligible(slot, data, settings) {
+  return data.nouns.filter((n) => fitsPlace(slot, n, settings));
 }
 
 export function adjectivesFor(noun, data, settings) {
@@ -117,7 +121,7 @@ export function makeBatch(data, settings, size, rng) {
   const batch = [];
   const seen = new Set();
   const plain = data.templates.filter((t) => !hasNumeral(t));   // numeral templates: another kind
-  const withNumeral = data.templates.filter(hasNumeral);
+  const withNumeral = data.templates.filter((t) => hasNumeral(t) && Object.values(t.slots).every((s) => settings.cases.includes(s.case)));
   if (!settings.kinds.length) return batch;
   for (let attempt = 0; attempt < 20 * size && batch.length < size; attempt++) {
     const kind = pick(settings.kinds, rng);

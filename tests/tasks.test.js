@@ -193,9 +193,9 @@ test("numeral: 22 + mergaitė in Įnagininkas", () => {
   assert.deepEqual(t.parts.map((p) => p.primary), ["dviem", "mergaitėmis"]);
   assert.deepEqual(t.hints[0], { base: "22 + mergaitė", number: null, caseName: "Įnagininkas" });
   assert.deepEqual(placeholderWords(t), ["dvi", "mergaitė"]);
-  assert.ok(t.rules.includes(ruleText(22)));
+  assert.equal(t.rules.length, 1);
+  assert.equal(t.numeralRule, ruleText(22));
   assert.equal(t.ru, "Я пришёл с (22 девочками).");
-  assert.match(t.ru, /\(22 девочками\)/);
 });
 test("numeral: 30 needs Kilmininkas plural; misapplied form offered", () => {
   const t = numTask("sk_atejau", "mergaitė", 30);
@@ -220,6 +220,9 @@ test("numeral: gender of the numeral follows the noun", () => {
 test("numeral: resolve rejects bad num and unfit noun", () => {
   for (const num of [0, 7.5, 101]) assert.throws(() => numTask("sk_atejau", "mergaitė", num));
   assert.throws(() => numTask("sk_atejau", "knyga", 2));
+  assert.throws(() => numTask("sk_zaidziau", "mergaitė", 30));   // above the template max of 9
+  assert.equal(numTask("sk_zaidziau", "mergaitė", 9).numeralRule, ruleText(9));
+  assert.equal(resolve(KNYGA_STALAS, DN).numeralRule, null);
 });
 test("numeral: choice token follows the noun (в|на)", () => {
   const t = numTask("sk_buvau", "mokykla", 5);

@@ -1,6 +1,6 @@
 // A task spec turned into what the screen shows: sentence tokens, hints, answer parts, ending options, checking.
 import { asList, isAccepted, normalize } from "./answer.js";
-import { CASES, CASE_NAMES } from "./fill.js";
+import { CASES, CASE_NAMES, fitsNumeralPlace } from "./fill.js";
 import { shuffle } from "./rng.js";
 import { VALUES, nounTarget, numeralParts, ruNounCell, ruleOf, ruleText } from "./numerals.js";
 
@@ -69,8 +69,9 @@ function slotWords(template, name, fill, data) {
 function numeralSlotWords(slot, fill, noun, data) {
   const num = fill.num;
   if (!VALUES.includes(num)) throw new Error(`numeral not supported: ${num}`);
-  if (noun.countable === false || noun.number !== "both" || !noun.sem.some((s) => slot.sem.includes(s))
-      || (slot.exclude || []).includes(noun.lemma)) throw new Error(`noun ${noun.id} does not fit the place`);
+  if (num > (slot.max ?? 1000)) throw new Error(`numeral ${num} is above the place maximum`);
+  // the irregular setting is the caller's business: any noun the place can take is fine here
+  if (!fitsNumeralPlace(slot, noun, { irregular: true })) throw new Error(`noun ${noun.id} does not fit the place`);
   const { fixed, word } = numeralParts(num);
   const rec = data.numeralByValue.get(word);
   const target = nounTarget(num, slot.case);
@@ -151,8 +152,8 @@ export function resolve(spec, data) {
     hints,
     ru,
     parts,
-    rules: blanks.flatMap((name) => (slots[name].num === undefined ? [template.slots[name].rule]
-      : [template.slots[name].rule, ruleText(slots[name].num)])),
+    rules: blanks.map((name) => template.slots[name].rule),
+    numeralRule: blanks.map((name) => slots[name].num).filter((n) => n !== undefined).map(ruleText)[0] ?? null,
     primaryFull: joinParts(parts, parts.map((p) => p.primary)),
   };
 }
