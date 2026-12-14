@@ -20,6 +20,7 @@ const PRECACHE = [
   "js/tasks.js",
   "data/adjectives.json",
   "data/nouns.json",
+  "data/numerals.json",
   "data/templates.json"
 ];
 

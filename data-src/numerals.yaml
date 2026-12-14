@@ -1,0 +1,247 @@
+# Формы числительных, вручную; порядок падежей V K N G Į Vt.
+# Каждая форма сверена с источником (см. source); решения по спорным формам — в комментариях ниже.
+# Составные 21-99 в файл не входят: приложение собирает их из десятка (несклоняемого) и числительного 1-9.
+# Ячейка — строка или список вариантов (первый — основной). Для слов без рода `f` можно не писать.
+
+- value: 1
+  lemma: vienas
+  source:
+    - https://en.wiktionary.org/wiki/vienas
+  forms:
+    m: {V: "vienas", K: "vieno", N: "vienam", G: "vieną", Į: "vienu", Vt: "viename"}
+    f: {V: "viena", K: "vienos", N: "vienai", G: "vieną", Į: "viena", Vt: "vienoje"}
+
+- value: 2
+  lemma: du
+  source:
+    - https://en.wiktionary.org/wiki/du
+  forms:
+    m: {V: "du", K: "dviejų", N: "dviem", G: "du", Į: "dviem", Vt: "dviejuose"}
+    f: {V: "dvi", K: "dviejų", N: "dviem", G: "dvi", Į: "dviem", Vt: "dviejose"}
+
+- value: 3
+  lemma: trys
+  source:
+    - https://en.wiktionary.org/wiki/trys
+  forms:
+    m: {V: "trys", K: "trijų", N: "trims", G: "tris", Į: "trimis", Vt: "trijuose"}
+    f: {V: "trys", K: "trijų", N: "trims", G: "tris", Į: "trimis", Vt: "trijose"}
+
+- value: 4
+  lemma: keturi
+  source:
+    - https://en.wiktionary.org/wiki/keturi
+  forms:
+    m: {V: "keturi", K: "keturių", N: "keturiems", G: "keturis", Į: "keturiais", Vt: "keturiuose"}
+    f: {V: "keturios", K: "keturių", N: "keturioms", G: "keturias", Į: "keturiomis", Vt: "keturiose"}
+
+- value: 5
+  lemma: penki
+  source:
+    - https://en.wiktionary.org/wiki/penki
+  forms:
+    m: {V: "penki", K: "penkių", N: "penkiems", G: "penkis", Į: "penkiais", Vt: "penkiuose"}
+    f: {V: "penkios", K: "penkių", N: "penkioms", G: "penkias", Į: "penkiomis", Vt: "penkiose"}
+
+- value: 6
+  lemma: šeši
+  source:
+    - https://en.wiktionary.org/wiki/šeši
+  forms:
+    m: {V: "šeši", K: "šešių", N: "šešiems", G: "šešis", Į: "šešiais", Vt: "šešiuose"}
+    f: {V: "šešios", K: "šešių", N: "šešioms", G: "šešias", Į: "šešiomis", Vt: "šešiose"}
+
+- value: 7
+  lemma: septyni
+  source:
+    - https://en.wiktionary.org/wiki/septyni
+  forms:
+    m: {V: "septyni", K: "septynių", N: "septyniems", G: "septynis", Į: "septyniais", Vt: "septyniuose"}
+    f: {V: "septynios", K: "septynių", N: "septynioms", G: "septynias", Į: "septyniomis", Vt: "septyniose"}
+
+- value: 8
+  lemma: aštuoni
+  source:
+    - https://en.wiktionary.org/wiki/aštuoni
+  forms:
+    m: {V: "aštuoni", K: "aštuonių", N: "aštuoniems", G: "aštuonis", Į: "aštuoniais", Vt: "aštuoniuose"}
+    f: {V: "aštuonios", K: "aštuonių", N: "aštuonioms", G: "aštuonias", Į: "aštuoniomis", Vt: "aštuoniose"}
+
+- value: 9
+  lemma: devyni
+  source:
+    - https://en.wiktionary.org/wiki/devyni
+  forms:
+    m: {V: "devyni", K: "devynių", N: "devyniems", G: "devynis", Į: "devyniais", Vt: "devyniuose"}
+    f: {V: "devynios", K: "devynių", N: "devynioms", G: "devynias", Į: "devyniomis", Vt: "devyniose"}
+
+# 10 и десятки: V и G не склоняются; K N Į Vt — по образцу dešimtis (как naktis), вторым вариантом — несклоняемая форма (en.wiktionary: dešimt not declinable)
+- value: 10
+  lemma: dešimt
+  source:
+    - https://en.wiktionary.org/wiki/dešimt
+    - https://en.wikipedia.org/wiki/Lithuanian_declension
+    - https://edtalk.lt/blog/skaitvardis
+    - https://en.wiktionary.org/wiki/naktis
+  forms:
+    m: {V: "dešimt", K: ["dešimties", "dešimt"], N: ["dešimčiai", "dešimt"], G: "dešimt", Į: ["dešimtimi", "dešimčia", "dešimt"], Vt: ["dešimtyje", "dešimt"]}
+
+# 11-19: как сущ. ж. р. на -a, но G и Į совпадают с V (без носового: vienuolika, не vienuoliką): edtalk.lt; таблицы en.wiktionary нет
+- value: 11
+  lemma: vienuolika
+  source:
+    - https://edtalk.lt/blog/skaitvardis
+    - https://en.wiktionary.org/wiki/diena
+  forms:
+    m: {V: "vienuolika", K: "vienuolikos", N: "vienuolikai", G: "vienuolika", Į: "vienuolika", Vt: "vienuolikoje"}
+
+- value: 12
+  lemma: dvylika
+  source:
+    - https://edtalk.lt/blog/skaitvardis
+    - https://en.wiktionary.org/wiki/diena
+  forms:
+    m: {V: "dvylika", K: "dvylikos", N: "dvylikai", G: "dvylika", Į: "dvylika", Vt: "dvylikoje"}
+
+- value: 13
+  lemma: trylika
+  source:
+    - https://edtalk.lt/blog/skaitvardis
+    - https://en.wiktionary.org/wiki/diena
+  forms:
+    m: {V: "trylika", K: "trylikos", N: "trylikai", G: "trylika", Į: "trylika", Vt: "trylikoje"}
+
+- value: 14
+  lemma: keturiolika
+  source:
+    - https://edtalk.lt/blog/skaitvardis
+    - https://en.wiktionary.org/wiki/diena
+  forms:
+    m: {V: "keturiolika", K: "keturiolikos", N: "keturiolikai", G: "keturiolika", Į: "keturiolika", Vt: "keturiolikoje"}
+
+- value: 15
+  lemma: penkiolika
+  source:
+    - https://edtalk.lt/blog/skaitvardis
+    - https://en.wiktionary.org/wiki/diena
+  forms:
+    m: {V: "penkiolika", K: "penkiolikos", N: "penkiolikai", G: "penkiolika", Į: "penkiolika", Vt: "penkiolikoje"}
+
+- value: 16
+  lemma: šešiolika
+  source:
+    - https://edtalk.lt/blog/skaitvardis
+    - https://en.wiktionary.org/wiki/diena
+  forms:
+    m: {V: "šešiolika", K: "šešiolikos", N: "šešiolikai", G: "šešiolika", Į: "šešiolika", Vt: "šešiolikoje"}
+
+- value: 17
+  lemma: septyniolika
+  source:
+    - https://edtalk.lt/blog/skaitvardis
+    - https://en.wiktionary.org/wiki/diena
+  forms:
+    m: {V: "septyniolika", K: "septyniolikos", N: "septyniolikai", G: "septyniolika", Į: "septyniolika", Vt: "septyniolikoje"}
+
+- value: 18
+  lemma: aštuoniolika
+  source:
+    - https://edtalk.lt/blog/skaitvardis
+    - https://en.wiktionary.org/wiki/diena
+  forms:
+    m: {V: "aštuoniolika", K: "aštuoniolikos", N: "aštuoniolikai", G: "aštuoniolika", Į: "aštuoniolika", Vt: "aštuoniolikoje"}
+
+- value: 19
+  lemma: devyniolika
+  source:
+    - https://edtalk.lt/blog/skaitvardis
+    - https://en.wiktionary.org/wiki/diena
+  forms:
+    m: {V: "devyniolika", K: "devyniolikos", N: "devyniolikai", G: "devyniolika", Į: "devyniolika", Vt: "devyniolikoje"}
+
+- value: 20
+  lemma: dvidešimt
+  source:
+    - https://en.wiktionary.org/wiki/dešimt
+    - https://en.wiktionary.org/wiki/naktis
+    - https://edtalk.lt/blog/skaitvardis
+  forms:
+    m: {V: "dvidešimt", K: ["dvidešimties", "dvidešimt"], N: ["dvidešimčiai", "dvidešimt"], G: "dvidešimt", Į: ["dvidešimtimi", "dvidešimčia", "dvidešimt"], Vt: ["dvidešimtyje", "dvidešimt"]}
+
+- value: 30
+  lemma: trisdešimt
+  source:
+    - https://en.wiktionary.org/wiki/dešimt
+    - https://en.wiktionary.org/wiki/naktis
+    - https://edtalk.lt/blog/skaitvardis
+  forms:
+    m: {V: "trisdešimt", K: ["trisdešimties", "trisdešimt"], N: ["trisdešimčiai", "trisdešimt"], G: "trisdešimt", Į: ["trisdešimtimi", "trisdešimčia", "trisdešimt"], Vt: ["trisdešimtyje", "trisdešimt"]}
+
+- value: 40
+  lemma: keturiasdešimt
+  source:
+    - https://en.wiktionary.org/wiki/dešimt
+    - https://en.wiktionary.org/wiki/naktis
+    - https://edtalk.lt/blog/skaitvardis
+  forms:
+    m: {V: "keturiasdešimt", K: ["keturiasdešimties", "keturiasdešimt"], N: ["keturiasdešimčiai", "keturiasdešimt"], G: "keturiasdešimt", Į: ["keturiasdešimtimi", "keturiasdešimčia", "keturiasdešimt"], Vt: ["keturiasdešimtyje", "keturiasdešimt"]}
+
+- value: 50
+  lemma: penkiasdešimt
+  source:
+    - https://en.wiktionary.org/wiki/dešimt
+    - https://en.wiktionary.org/wiki/naktis
+    - https://edtalk.lt/blog/skaitvardis
+  forms:
+    m: {V: "penkiasdešimt", K: ["penkiasdešimties", "penkiasdešimt"], N: ["penkiasdešimčiai", "penkiasdešimt"], G: "penkiasdešimt", Į: ["penkiasdešimtimi", "penkiasdešimčia", "penkiasdešimt"], Vt: ["penkiasdešimtyje", "penkiasdešimt"]}
+
+- value: 60
+  lemma: šešiasdešimt
+  source:
+    - https://en.wiktionary.org/wiki/dešimt
+    - https://en.wiktionary.org/wiki/naktis
+    - https://edtalk.lt/blog/skaitvardis
+  forms:
+    m: {V: "šešiasdešimt", K: ["šešiasdešimties", "šešiasdešimt"], N: ["šešiasdešimčiai", "šešiasdešimt"], G: "šešiasdešimt", Į: ["šešiasdešimtimi", "šešiasdešimčia", "šešiasdešimt"], Vt: ["šešiasdešimtyje", "šešiasdešimt"]}
+
+- value: 70
+  lemma: septyniasdešimt
+  source:
+    - https://en.wiktionary.org/wiki/dešimt
+    - https://en.wiktionary.org/wiki/naktis
+    - https://edtalk.lt/blog/skaitvardis
+  forms:
+    m: {V: "septyniasdešimt", K: ["septyniasdešimties", "septyniasdešimt"], N: ["septyniasdešimčiai", "septyniasdešimt"], G: "septyniasdešimt", Į: ["septyniasdešimtimi", "septyniasdešimčia", "septyniasdešimt"], Vt: ["septyniasdešimtyje", "septyniasdešimt"]}
+
+- value: 80
+  lemma: aštuoniasdešimt
+  source:
+    - https://en.wiktionary.org/wiki/dešimt
+    - https://en.wiktionary.org/wiki/naktis
+    - https://edtalk.lt/blog/skaitvardis
+  forms:
+    m: {V: "aštuoniasdešimt", K: ["aštuoniasdešimties", "aštuoniasdešimt"], N: ["aštuoniasdešimčiai", "aštuoniasdešimt"], G: "aštuoniasdešimt", Į: ["aštuoniasdešimtimi", "aštuoniasdešimčia", "aštuoniasdešimt"], Vt: ["aštuoniasdešimtyje", "aštuoniasdešimt"]}
+
+- value: 90
+  lemma: devyniasdešimt
+  source:
+    - https://en.wiktionary.org/wiki/dešimt
+    - https://en.wiktionary.org/wiki/naktis
+    - https://edtalk.lt/blog/skaitvardis
+  forms:
+    m: {V: "devyniasdešimt", K: ["devyniasdešimties", "devyniasdešimt"], N: ["devyniasdešimčiai", "devyniasdešimt"], G: "devyniasdešimt", Į: ["devyniasdešimtimi", "devyniasdešimčia", "devyniasdešimt"], Vt: ["devyniasdešimtyje", "devyniasdešimt"]}
+
+- value: 100
+  lemma: šimtas
+  source:
+    - https://en.wiktionary.org/wiki/miestas
+    - https://edtalk.lt/blog/skaitvardis
+  forms:
+    m: {V: "šimtas", K: "šimto", N: "šimtui", G: "šimtą", Į: "šimtu", Vt: "šimte"}
+
+- value: 1000
+  lemma: tūkstantis
+  source:
+    - https://en.wiktionary.org/wiki/tūkstantis
+  forms:
+    m: {V: "tūkstantis", K: "tūkstančio", N: "tūkstančiui", G: "tūkstantį", Į: "tūkstančiu", Vt: "tūkstantyje"}

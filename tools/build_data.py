@@ -1,4 +1,4 @@
-"""Build public/data/{nouns,adjectives,templates}.json and report.md from the kaikki subset and the word lists."""
+"""Build public/data/{nouns,adjectives,templates,numerals}.json and report.md from the kaikki subset and the word lists."""
 import argparse
 import datetime
 import json
@@ -10,6 +10,7 @@ from pathlib import Path
 import yaml
 from kaikki import adj_forms, noun_forms, pick_entry, read_subset
 from patterns import adj_distractors, adj_pattern, noun_distractors, noun_pattern, stem_prefix
+from numerals import CASES, load_numerals, numeral_prefix, validate_numerals
 from spelling import check_spelling
 from russian import ADJ_CELLS, RU_CASES, adj_ru, loc2_notes, noun_ru, render_ru, ru_lemma
 from templates import eligible_nouns, fixed_words, load_templates, lt_sentence, sample_fills, validate_templates
@@ -199,8 +200,26 @@ def _templates_section(templates, nouns):
     return L
 
 
+def _numerals_section(numerals):
+    cell = lambda v: " / ".join(v) if isinstance(v, list) else v
+    L = ["", "## Числительные", "",
+         "Формы вручную, `data-src/numerals.yaml`; каждая сверена с источником (ссылки ниже). "
+         "Вариант через «/» — допустимая параллельная форма (первый — основной). Составные 21–99 собираются в приложении.",
+         "", "| число | лемма | род | V | K | N | G | Į | Vt |", "|---|---|---|---|---|---|---|---|---|"]
+    for item in numerals:
+        genders = ("m", "f") if item["forms"]["m"] != item["forms"]["f"] else ("m",)
+        for g in genders:
+            label = g if len(genders) == 2 else "m = f"
+            L.append("| %s | %s | %s | %s |" % (item["value"], item["lemma"], label,
+                                                " | ".join(cell(item["forms"][g][c]) for c in CASES)))
+    L += ["", "Источники:", ""]
+    for item in numerals:
+        L.append("- %s %s: %s" % (item["value"], item["lemma"], ", ".join(item["source"])))
+    return L
+
+
 def _report(synced, meta, table, missing, ambiguous, spelling, variants, hunspell_dict, built, no_tags,
-            templates=(), nouns=(), ru_problems=()):
+            templates=(), nouns=(), ru_problems=(), numerals=()):
     L = ["# Отчёт генератора", "", "Собрано: %s" % built, "", "## Списки слов", ""]
     if synced:
         L += ["Скопированы из `../wordlists/`:", ""]
@@ -231,6 +250,7 @@ def _report(synced, meta, table, missing, ambiguous, spelling, variants, hunspel
         L.append("(пусто)")
     L += _russian_section(ru_problems)
     L += _templates_section(templates, nouns)
+    L += _numerals_section(numerals)
     return "\n".join(L) + "\n"
 
 
@@ -294,6 +314,18 @@ def main(argv=None):
                     variants.append((lemma, cell, ", ".join(vs)))
                 checks += [(lemma, cell, v) for v in vs]
 
+    numerals = load_numerals("data-src/numerals.yaml")
+    problems = validate_numerals(numerals)
+    if problems:
+        sys.exit("numeral problems:\n" + "\n".join("- " + p for p in problems))
+    for item in numerals:
+        item["stem_prefix"] = {g: numeral_prefix(item["forms"][g]) for g in ("m", "f")}
+        for g in ("m", "f"):
+            if g == "f" and item["forms"]["f"] == item["forms"]["m"]:
+                continue                       # no gender: the same forms, check once
+            for case, cell in item["forms"][g].items():
+                checks += [(item["lemma"], "%s/%s" % (g, case), v) for v in ([cell] if isinstance(cell, str) else cell)]
+
     no_tags = [r["lemma_m"] for r in items["adj"] if not r["tags"]]
     spelling = []
     if a.hunspell_dict is not None:
@@ -318,13 +350,14 @@ def main(argv=None):
     _write_json(out / "nouns.json", items["noun"], built)
     _write_json(out / "adjectives.json", items["adj"], built)
     _write_json(out / "templates.json", templates, built)
+    _write_json(out / "numerals.json", [{k: v for k, v in n.items() if k != "source"} for n in numerals], built)
     report = _report(synced, meta, table, missing, ambiguous, spelling, variants, a.hunspell_dict, built, no_tags,
-                     templates, items["noun"], ru_problems)
+                     templates, items["noun"], ru_problems, numerals)
     report = with_manual_notes(report, a.report)
     with open(a.report, "w", encoding="utf-8") as f:
         f.write(report)
-    print("nouns: %d, adjectives: %d, templates: %d, missing: %d, spelling flags: %d"
-          % (len(items["noun"]), len(items["adj"]), len(templates), len(missing), len(spelling)))
+    print("nouns: %d, adjectives: %d, templates: %d, numerals: %d, missing: %d, spelling flags: %d"
+          % (len(items["noun"]), len(items["adj"]), len(templates), len(numerals), len(missing), len(spelling)))
 
 
 if __name__ == "__main__":

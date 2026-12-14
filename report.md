@@ -1,6 +1,6 @@
 # Отчёт генератора
 
-Собрано: 2026-12-10
+Собрано: 2026-12-14
 
 ## Списки слов
 
@@ -76,6 +76,15 @@
 |---|---|---|
 | duktė | sg/Į | dukteria |
 | naktis | pl/K | nakčių |
+| dešimt | m/Į | dešimčia |
+| dvidešimt | m/Į | dvidešimčia |
+| trisdešimt | m/Į | trisdešimčia |
+| keturiasdešimt | m/Į | keturiasdešimčia |
+| penkiasdešimt | m/Į | penkiasdešimčia |
+| šešiasdešimt | m/Į | šešiasdešimčia |
+| septyniasdešimt | m/Į | septyniasdešimčia |
+| aštuoniasdešimt | m/Į | aštuoniasdešimčia |
+| devyniasdešimt | m/Į | devyniasdešimčia |
 
 ## Прилагательные без тегов (не участвуют в сочетаниях)
 
@@ -266,6 +275,83 @@
 
 - Vaikai žaidžia parke. — Дети играют в (парке).
 - Vaikai žaidžia miške. — Дети играют в (лесу).
+
+## Числительные
+
+Формы вручную, `data-src/numerals.yaml`; каждая сверена с источником (ссылки ниже). Вариант через «/» — допустимая параллельная форма (первый — основной). Составные 21–99 собираются в приложении.
+
+| число | лемма | род | V | K | N | G | Į | Vt |
+|---|---|---|---|---|---|---|---|---|
+| 1 | vienas | m | vienas | vieno | vienam | vieną | vienu | viename |
+| 1 | vienas | f | viena | vienos | vienai | vieną | viena | vienoje |
+| 2 | du | m | du | dviejų | dviem | du | dviem | dviejuose |
+| 2 | du | f | dvi | dviejų | dviem | dvi | dviem | dviejose |
+| 3 | trys | m | trys | trijų | trims | tris | trimis | trijuose |
+| 3 | trys | f | trys | trijų | trims | tris | trimis | trijose |
+| 4 | keturi | m | keturi | keturių | keturiems | keturis | keturiais | keturiuose |
+| 4 | keturi | f | keturios | keturių | keturioms | keturias | keturiomis | keturiose |
+| 5 | penki | m | penki | penkių | penkiems | penkis | penkiais | penkiuose |
+| 5 | penki | f | penkios | penkių | penkioms | penkias | penkiomis | penkiose |
+| 6 | šeši | m | šeši | šešių | šešiems | šešis | šešiais | šešiuose |
+| 6 | šeši | f | šešios | šešių | šešioms | šešias | šešiomis | šešiose |
+| 7 | septyni | m | septyni | septynių | septyniems | septynis | septyniais | septyniuose |
+| 7 | septyni | f | septynios | septynių | septynioms | septynias | septyniomis | septyniose |
+| 8 | aštuoni | m | aštuoni | aštuonių | aštuoniems | aštuonis | aštuoniais | aštuoniuose |
+| 8 | aštuoni | f | aštuonios | aštuonių | aštuonioms | aštuonias | aštuoniomis | aštuoniose |
+| 9 | devyni | m | devyni | devynių | devyniems | devynis | devyniais | devyniuose |
+| 9 | devyni | f | devynios | devynių | devynioms | devynias | devyniomis | devyniose |
+| 10 | dešimt | m = f | dešimt | dešimties / dešimt | dešimčiai / dešimt | dešimt | dešimtimi / dešimčia / dešimt | dešimtyje / dešimt |
+| 11 | vienuolika | m = f | vienuolika | vienuolikos | vienuolikai | vienuolika | vienuolika | vienuolikoje |
+| 12 | dvylika | m = f | dvylika | dvylikos | dvylikai | dvylika | dvylika | dvylikoje |
+| 13 | trylika | m = f | trylika | trylikos | trylikai | trylika | trylika | trylikoje |
+| 14 | keturiolika | m = f | keturiolika | keturiolikos | keturiolikai | keturiolika | keturiolika | keturiolikoje |
+| 15 | penkiolika | m = f | penkiolika | penkiolikos | penkiolikai | penkiolika | penkiolika | penkiolikoje |
+| 16 | šešiolika | m = f | šešiolika | šešiolikos | šešiolikai | šešiolika | šešiolika | šešiolikoje |
+| 17 | septyniolika | m = f | septyniolika | septyniolikos | septyniolikai | septyniolika | septyniolika | septyniolikoje |
+| 18 | aštuoniolika | m = f | aštuoniolika | aštuoniolikos | aštuoniolikai | aštuoniolika | aštuoniolika | aštuoniolikoje |
+| 19 | devyniolika | m = f | devyniolika | devyniolikos | devyniolikai | devyniolika | devyniolika | devyniolikoje |
+| 20 | dvidešimt | m = f | dvidešimt | dvidešimties / dvidešimt | dvidešimčiai / dvidešimt | dvidešimt | dvidešimtimi / dvidešimčia / dvidešimt | dvidešimtyje / dvidešimt |
+| 30 | trisdešimt | m = f | trisdešimt | trisdešimties / trisdešimt | trisdešimčiai / trisdešimt | trisdešimt | trisdešimtimi / trisdešimčia / trisdešimt | trisdešimtyje / trisdešimt |
+| 40 | keturiasdešimt | m = f | keturiasdešimt | keturiasdešimties / keturiasdešimt | keturiasdešimčiai / keturiasdešimt | keturiasdešimt | keturiasdešimtimi / keturiasdešimčia / keturiasdešimt | keturiasdešimtyje / keturiasdešimt |
+| 50 | penkiasdešimt | m = f | penkiasdešimt | penkiasdešimties / penkiasdešimt | penkiasdešimčiai / penkiasdešimt | penkiasdešimt | penkiasdešimtimi / penkiasdešimčia / penkiasdešimt | penkiasdešimtyje / penkiasdešimt |
+| 60 | šešiasdešimt | m = f | šešiasdešimt | šešiasdešimties / šešiasdešimt | šešiasdešimčiai / šešiasdešimt | šešiasdešimt | šešiasdešimtimi / šešiasdešimčia / šešiasdešimt | šešiasdešimtyje / šešiasdešimt |
+| 70 | septyniasdešimt | m = f | septyniasdešimt | septyniasdešimties / septyniasdešimt | septyniasdešimčiai / septyniasdešimt | septyniasdešimt | septyniasdešimtimi / septyniasdešimčia / septyniasdešimt | septyniasdešimtyje / septyniasdešimt |
+| 80 | aštuoniasdešimt | m = f | aštuoniasdešimt | aštuoniasdešimties / aštuoniasdešimt | aštuoniasdešimčiai / aštuoniasdešimt | aštuoniasdešimt | aštuoniasdešimtimi / aštuoniasdešimčia / aštuoniasdešimt | aštuoniasdešimtyje / aštuoniasdešimt |
+| 90 | devyniasdešimt | m = f | devyniasdešimt | devyniasdešimties / devyniasdešimt | devyniasdešimčiai / devyniasdešimt | devyniasdešimt | devyniasdešimtimi / devyniasdešimčia / devyniasdešimt | devyniasdešimtyje / devyniasdešimt |
+| 100 | šimtas | m = f | šimtas | šimto | šimtui | šimtą | šimtu | šimte |
+| 1000 | tūkstantis | m = f | tūkstantis | tūkstančio | tūkstančiui | tūkstantį | tūkstančiu | tūkstantyje |
+
+Источники:
+
+- 1 vienas: https://en.wiktionary.org/wiki/vienas
+- 2 du: https://en.wiktionary.org/wiki/du
+- 3 trys: https://en.wiktionary.org/wiki/trys
+- 4 keturi: https://en.wiktionary.org/wiki/keturi
+- 5 penki: https://en.wiktionary.org/wiki/penki
+- 6 šeši: https://en.wiktionary.org/wiki/šeši
+- 7 septyni: https://en.wiktionary.org/wiki/septyni
+- 8 aštuoni: https://en.wiktionary.org/wiki/aštuoni
+- 9 devyni: https://en.wiktionary.org/wiki/devyni
+- 10 dešimt: https://en.wiktionary.org/wiki/dešimt, https://en.wikipedia.org/wiki/Lithuanian_declension, https://edtalk.lt/blog/skaitvardis, https://en.wiktionary.org/wiki/naktis
+- 11 vienuolika: https://edtalk.lt/blog/skaitvardis, https://en.wiktionary.org/wiki/diena
+- 12 dvylika: https://edtalk.lt/blog/skaitvardis, https://en.wiktionary.org/wiki/diena
+- 13 trylika: https://edtalk.lt/blog/skaitvardis, https://en.wiktionary.org/wiki/diena
+- 14 keturiolika: https://edtalk.lt/blog/skaitvardis, https://en.wiktionary.org/wiki/diena
+- 15 penkiolika: https://edtalk.lt/blog/skaitvardis, https://en.wiktionary.org/wiki/diena
+- 16 šešiolika: https://edtalk.lt/blog/skaitvardis, https://en.wiktionary.org/wiki/diena
+- 17 septyniolika: https://edtalk.lt/blog/skaitvardis, https://en.wiktionary.org/wiki/diena
+- 18 aštuoniolika: https://edtalk.lt/blog/skaitvardis, https://en.wiktionary.org/wiki/diena
+- 19 devyniolika: https://edtalk.lt/blog/skaitvardis, https://en.wiktionary.org/wiki/diena
+- 20 dvidešimt: https://en.wiktionary.org/wiki/dešimt, https://en.wiktionary.org/wiki/naktis, https://edtalk.lt/blog/skaitvardis
+- 30 trisdešimt: https://en.wiktionary.org/wiki/dešimt, https://en.wiktionary.org/wiki/naktis, https://edtalk.lt/blog/skaitvardis
+- 40 keturiasdešimt: https://en.wiktionary.org/wiki/dešimt, https://en.wiktionary.org/wiki/naktis, https://edtalk.lt/blog/skaitvardis
+- 50 penkiasdešimt: https://en.wiktionary.org/wiki/dešimt, https://en.wiktionary.org/wiki/naktis, https://edtalk.lt/blog/skaitvardis
+- 60 šešiasdešimt: https://en.wiktionary.org/wiki/dešimt, https://en.wiktionary.org/wiki/naktis, https://edtalk.lt/blog/skaitvardis
+- 70 septyniasdešimt: https://en.wiktionary.org/wiki/dešimt, https://en.wiktionary.org/wiki/naktis, https://edtalk.lt/blog/skaitvardis
+- 80 aštuoniasdešimt: https://en.wiktionary.org/wiki/dešimt, https://en.wiktionary.org/wiki/naktis, https://edtalk.lt/blog/skaitvardis
+- 90 devyniasdešimt: https://en.wiktionary.org/wiki/dešimt, https://en.wiktionary.org/wiki/naktis, https://edtalk.lt/blog/skaitvardis
+- 100 šimtas: https://en.wiktionary.org/wiki/miestas, https://edtalk.lt/blog/skaitvardis
+- 1000 tūkstantis: https://en.wiktionary.org/wiki/tūkstantis
 <!-- ручные пометки: генератор сохраняет всё ниже этой строки -->
 
 ## Разбор отметок ispell-lt (ручная сверка)
