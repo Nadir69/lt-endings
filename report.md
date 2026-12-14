@@ -278,9 +278,9 @@
 
 ### 22. sk_kambaryje: Kambaryje yra {a}.
 
-Подходящих слов: a: 4.
+Подходящих слов: a: 3.
 
-Слова: akmuo, dovana, gėlė, knyga. Примеры с числами — `node tools/numeral_samples.mjs`.
+Слова: dovana, gėlė, knyga. Примеры с числами — `node tools/numeral_samples.mjs`.
 
 ### 23. sk_parke: Parke yra {a}.
 
@@ -290,9 +290,9 @@
 
 ### 24. sk_mieste: Mieste yra {a}.
 
-Подходящих слов: a: 5.
+Подходящих слов: a: 4.
 
-Слова: miškas, mokykla, namas, parduotuvė, parkas. Примеры с числами — `node tools/numeral_samples.mjs`.
+Слова: mokykla, namas, parduotuvė, parkas. Примеры с числами — `node tools/numeral_samples.mjs`.
 
 ### 25. sk_neturiu: Neturiu {a}.
 
@@ -308,27 +308,27 @@
 
 ### 27. sk_mieste_nera: Mieste nėra {a}.
 
-Подходящих слов: a: 5.
+Подходящих слов: a: 4.
 
-Слова: miškas, mokykla, namas, parduotuvė, parkas. Примеры с числами — `node tools/numeral_samples.mjs`.
+Слова: mokykla, namas, parduotuvė, parkas. Примеры с числами — `node tools/numeral_samples.mjs`.
 
 ### 28. sk_daviau: Daviau dovanas {a}.
 
-Подходящих слов: a: 7.
+Подходящих слов: a: 3.
 
-Слова: brolis, draugas, dėdė, kolega, mama, mergaitė, sūnus. Примеры с числами — `node tools/numeral_samples.mjs`.
+Слова: draugas, kolega, mergaitė. Примеры с числами — `node tools/numeral_samples.mjs`.
 
 ### 29. sk_padekojau: Padėkojau {a}.
 
-Подходящих слов: a: 7.
+Подходящих слов: a: 3.
 
-Слова: brolis, draugas, dėdė, kolega, mama, mergaitė, sūnus. Примеры с числами — `node tools/numeral_samples.mjs`.
+Слова: draugas, kolega, mergaitė. Примеры с числами — `node tools/numeral_samples.mjs`.
 
 ### 30. sk_paskambinau: Paskambinau {a}.
 
-Подходящих слов: a: 7.
+Подходящих слов: a: 3.
 
-Слова: brolis, draugas, dėdė, kolega, mama, mergaitė, sūnus. Примеры с числами — `node tools/numeral_samples.mjs`.
+Слова: draugas, kolega, mergaitė. Примеры с числами — `node tools/numeral_samples.mjs`.
 
 ### 31. sk_nupirkau: Nupirkau {a}.
 
@@ -338,9 +338,9 @@
 
 ### 32. sk_radau: Radau {a}.
 
-Подходящих слов: a: 5.
+Подходящих слов: a: 4.
 
-Слова: akmuo, dovana, gėlė, knyga, medis. Примеры с числами — `node tools/numeral_samples.mjs`.
+Слова: akmuo, dovana, gėlė, knyga. Примеры с числами — `node tools/numeral_samples.mjs`.
 
 ### 33. sk_maciau: Mačiau {a}.
 
@@ -350,21 +350,21 @@
 
 ### 34. sk_atejau: Atėjau su {a}.
 
-Подходящих слов: a: 7.
+Подходящих слов: a: 3.
 
-Слова: brolis, draugas, dėdė, kolega, mama, mergaitė, sūnus. Примеры с числами — `node tools/numeral_samples.mjs`.
+Слова: draugas, kolega, mergaitė. Примеры с числами — `node tools/numeral_samples.mjs`.
 
 ### 35. sk_kalbejau: Kalbėjau su {a}.
 
-Подходящих слов: a: 7.
+Подходящих слов: a: 3.
 
-Слова: brolis, draugas, dėdė, kolega, mama, mergaitė, sūnus. Примеры с числами — `node tools/numeral_samples.mjs`.
+Слова: draugas, kolega, mergaitė. Примеры с числами — `node tools/numeral_samples.mjs`.
 
 ### 36. sk_zaidziau: Žaidžiau su {a}.
 
-Подходящих слов: a: 8.
+Подходящих слов: a: 3.
 
-Слова: brolis, draugas, dėdė, katė, kolega, mama, mergaitė, sūnus. Примеры с числами — `node tools/numeral_samples.mjs`.
+Слова: draugas, katė, mergaitė. Примеры с числами — `node tools/numeral_samples.mjs`.
 
 ### 37. sk_buvau: Buvau {a}.
 

@@ -2,8 +2,8 @@ import random
 from pathlib import Path
 
 from build_data import MANUAL_MARKER, with_manual_notes
-from templates import (eligible_nouns, fixed_words, has_numeral, load_templates, sample_fills, sample_sentences, slot_numbers,
-                       validate_templates)
+from templates import (eligible_nouns, fixed_words, has_numeral, load_templates, sample_fills, sample_sentences,
+                       slot_numbers, validate_templates)
 
 import json
 
@@ -141,3 +141,9 @@ def test_real_numeral_templates():
         assert all(len(eligible_nouns(t["slots"]["a"], NOUNS)) >= 2 for t in mine)
     assert all(t["id"].startswith("sk_") and len(t["slots"]) == 1 for t in numeral)
     assert validate_templates(TEMPLATES, NOUNS) == []
+
+
+def test_numeral_max_is_validated():
+    for bad in (0, "x", 1001, 2.5, True):
+        assert any("max" in p for p in validate_templates([numeral_template(max=bad)], NOUNS)), bad
+    assert validate_templates([numeral_template(max=30)], NOUNS) == []

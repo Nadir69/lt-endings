@@ -117,6 +117,9 @@ def validate_templates(templates, nouns):
                     problems.append("%s: неизвестный класс sem '%s'" % (where, cls))
                     ok = False
             if slot.get("numeral") is True:
+                cap = slot.get("max")
+                if "max" in slot and (type(cap) is not int or not 1 <= cap <= 1000):
+                    problems.append("%s: max должен быть целым от 1 до 1000" % where)
                 if "number" in slot:
                     problems.append("%s: у места с числительным не должно быть number" % where)
                 if len(slot_set) > 1:

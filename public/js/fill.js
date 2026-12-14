@@ -96,11 +96,10 @@ export const hasNumeral = (template) => Object.values(template.slots).some((s) =
 export function makeBatch(data, settings, size, rng) {
   const batch = [];
   const seen = new Set();
-  if (!settings.kinds.length || !data.templates.length) return batch;
+  const templates = data.templates.filter((t) => !hasNumeral(t));   // numeral templates: another kind
+  if (!settings.kinds.length || !templates.length) return batch;
   for (let attempt = 0; attempt < 20 * size && batch.length < size; attempt++) {
     const kind = pick(settings.kinds, rng);
-    const templates = data.templates.filter((t) => !hasNumeral(t));   // numeral templates: another kind
-    if (!templates.length) break;
     const spec = makeTask(pick(templates, rng), kind, data, settings, rng);
     if (!spec || seen.has(spec.key)) continue;
     seen.add(spec.key);

@@ -387,11 +387,13 @@
     "a": {
      "case": "V",
      "numeral": true,
+     "max": 30,
      "sem": [
       "plant",
       "object"
      ],
      "exclude": [
+      "akmuo",
       "medis"
      ],
      "rule": "yra + Vardininkas — что есть?"
@@ -431,7 +433,8 @@
       "place"
      ],
      "exclude": [
-      "kelias"
+      "kelias",
+      "miškas"
      ],
      "rule": "yra + Vardininkas — что есть?"
     }
@@ -489,7 +492,8 @@
       "place"
      ],
      "exclude": [
-      "kelias"
+      "kelias",
+      "miškas"
      ],
      "rule": "nėra + Kilmininkas — нет чего?"
     }
@@ -503,8 +507,15 @@
     "a": {
      "case": "N",
      "numeral": true,
+     "max": 30,
      "sem": [
       "person"
+     ],
+     "exclude": [
+      "mama",
+      "sūnus",
+      "dėdė",
+      "brolis"
      ],
      "rule": "duoti kam? → Naudininkas"
     }
@@ -518,8 +529,15 @@
     "a": {
      "case": "N",
      "numeral": true,
+     "max": 30,
      "sem": [
       "person"
+     ],
+     "exclude": [
+      "mama",
+      "sūnus",
+      "dėdė",
+      "brolis"
      ],
      "rule": "padėkoti kam? → Naudininkas"
     }
@@ -533,8 +551,15 @@
     "a": {
      "case": "N",
      "numeral": true,
+     "max": 30,
      "sem": [
       "person"
+     ],
+     "exclude": [
+      "mama",
+      "sūnus",
+      "dėdė",
+      "brolis"
      ],
      "rule": "paskambinti kam? → Naudininkas"
     }
@@ -571,6 +596,9 @@
       "object",
       "plant"
      ],
+     "exclude": [
+      "medis"
+     ],
      "rule": "rasti ką? → Galininkas"
     }
    }
@@ -599,8 +627,15 @@
     "a": {
      "case": "Į",
      "numeral": true,
+     "max": 30,
      "sem": [
       "person"
+     ],
+     "exclude": [
+      "mama",
+      "sūnus",
+      "dėdė",
+      "brolis"
      ],
      "rule": "su + Įnagininkas — с кем?"
     }
@@ -614,8 +649,15 @@
     "a": {
      "case": "Į",
      "numeral": true,
+     "max": 30,
      "sem": [
       "person"
+     ],
+     "exclude": [
+      "mama",
+      "sūnus",
+      "dėdė",
+      "brolis"
      ],
      "rule": "su + Įnagininkas — с кем?"
     }
@@ -629,9 +671,17 @@
     "a": {
      "case": "Į",
      "numeral": true,
+     "max": 9,
      "sem": [
       "person",
       "animal"
+     ],
+     "exclude": [
+      "brolis",
+      "dėdė",
+      "kolega",
+      "mama",
+      "sūnus"
      ],
      "rule": "su + Įnagininkas — с кем?"
     }
@@ -640,11 +690,12 @@
   {
    "id": "sk_buvau",
    "lt": "Buvau {a}.",
-   "ru": "Я был в {a:мест}.",
+   "ru": "Я был {в|на@a} {a:мест}.",
    "slots": {
     "a": {
      "case": "Vt",
      "numeral": true,
+     "max": 9,
      "sem": [
       "building",
       "place"
@@ -659,11 +710,12 @@
   {
    "id": "sk_dirbau",
    "lt": "Dirbau {a}.",
-   "ru": "Я работал в {a:мест}.",
+   "ru": "Я работал {в|на@a} {a:мест}.",
    "slots": {
     "a": {
      "case": "Vt",
      "numeral": true,
+     "max": 9,
      "sem": [
       "building"
      ],
@@ -677,11 +729,12 @@
   {
    "id": "sk_pasivaiksciojau",
    "lt": "Pasivaikščiojau {a}.",
-   "ru": "Я погулял в {a:мест}.",
+   "ru": "Я погулял {в|на@a} {a:мест}.",
    "slots": {
     "a": {
      "case": "Vt",
      "numeral": true,
+     "max": 9,
      "sem": [
       "place"
      ],
