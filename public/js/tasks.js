@@ -153,6 +153,7 @@ export function resolve(spec, data) {
     ru,
     parts,
     rules: blanks.map((name) => template.slots[name].rule),
+    nounGenders: blanks.map((name) => ({ lemma: slots[name].noun.lemma, gender: slots[name].noun.gender })),
     numeralRule: blanks.map((name) => slots[name].num).filter((n) => n !== undefined).map(ruleText)[0] ?? null,
     primaryFull: joinParts(parts, parts.map((p) => p.primary)),
   };
@@ -237,9 +238,9 @@ export function formOptions(task, data, rng) {
 
 // What an untouched dropdown shows for each part: the word's Vardininkas in the task's number, or "—" when that
 // form is itself an accepted answer (a Vardininkas task), so the placeholder never gives the answer away.
-// For a numeral only the primary form counts: an accepted variant (undeclined "dvidešimt") is not offered in the list.
+// A numeral always shows its Vardininkas in the noun's gender, even in a Vardininkas task (user's choice 2026-12-17).
 export function placeholderWords(task) {
-  return task.parts.map((p) => ((p.numeral ? p.vForm === p.primary : isAccepted(p.vForm, p.accepted)) ? "—" : p.vForm));
+  return task.parts.map((p) => (p.numeral || !isAccepted(p.vForm, p.accepted) ? p.vForm : "—"));
 }
 
 // Whole words of a response: "word" values are the forms as chosen, "ending" values get the stem prefix.

@@ -267,3 +267,15 @@ test("numeral: every template x eligible noun x number gives 3-5 options with on
   }
   assert.ok(checked.length > 500);
 });
+test("numeral: Vardininkas task shows the numeral's V form as placeholder, not a dash", () => {
+  const t = numTask("sk_mieste", "parduotuvė", 19);
+  assert.deepEqual(placeholderWords(t), ["devyniolika", "parduotuvė"]);
+  assert.deepEqual(placeholderWords(numTask("sk_kambaryje", "knyga", 21)), ["viena", "—"]);   // the noun keeps its dash: knyga is the answer
+});
+test("nounGenders: lemma and gender of each blank's noun", () => {
+  assert.deepEqual(resolve(KNYGA_STALAS, D).nounGenders, [{ lemma: "knyga", gender: "f" }, { lemma: "stalas", gender: "m" }]);
+  const combo = resolve({ key: "k", templateId: "miega", kind: "combo", blanks: ["a"],
+                          fills: { a: { nounId: "n_dėdė", number: "sg", adjId: "a_geras" } } }, D);
+  assert.deepEqual(combo.nounGenders, [{ lemma: "dėdė", gender: "m" }]);
+  assert.deepEqual(numTask("sk_mieste", "parduotuvė", 19).nounGenders, [{ lemma: "parduotuvė", gender: "f" }]);
+});

@@ -19,6 +19,13 @@ export function hintText(hint, showCase) {
   return bits.join(" · ");
 }
 
+const GENDER_RU = { m: "м. р.", f: "ж. р." };
+
+// "parduotuvė — ж. р." for the feedback list under a wrong answer.
+export function genderText({ lemma, gender }) {
+  return `${lemma} — ${GENDER_RU[gender] ?? gender}`;
+}
+
 export function capitalizeFirst(s) {
   return /^\p{L}/u.test(s) ? s[0].toUpperCase() + s.slice(1) : s;
 }
@@ -398,9 +405,15 @@ function init() {
       $("paradigms").append(...tables.map((tb) => paradigmTable(tb, slots.length > 1)));
       slots.forEach((slot, bi) => {
         const wrong = task.parts.some((p, i) => p.slot === slot && !result.partsCorrect[i]);
+        const mark = slots.length > 1 ? `${SUPERSCRIPT[bi]} ` : "";
         if (wrong && task.rules[bi]) {
           const li = document.createElement("li");
-          li.textContent = (slots.length > 1 ? `${SUPERSCRIPT[bi]} ` : "") + task.rules[bi];
+          li.textContent = mark + task.rules[bi];
+          rules.append(li);
+        }
+        if (wrong) {
+          const li = document.createElement("li");
+          li.textContent = mark + genderText(task.nounGenders[bi]);
           rules.append(li);
         }
       });
