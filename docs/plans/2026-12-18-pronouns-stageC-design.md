@@ -1,4 +1,4 @@
-# Местоимения, подэтап C: kas, niekas, koks, kuris, kiekvienas — короткий проект
+# Местоимения, подэтап C: kas, niekas, kažkas, viskas, koks, kuris, kiekvienas — короткий проект
 
 Статус: **реализовано 2026-12-18** (план `docs/plans/2026-12-18-pronouns-stageC-plan.md`). Утверждено пользователем
 2026-12-18; размещение на экране — вариант 2 (флажок «Вопросительные и отрицательные»). Общий проект —
@@ -41,7 +41,7 @@
 1. *kas, niekas* — задания как в подэтапе A: одно слово в рамке, падежи K, N, G, Į, Vt (без V: в рамке и так
    *kas*). Фильтр «Число» их пропускает всегда (числа нет, как у *savęs*).
 2. *koks, kuris, kiekvienas* + существительное — задания как в подэтапе B: два слова, все шесть падежей.
-3. Свои предложения (≈ 25, черновик ниже); пользователь проверяет образцы до публикации.
+3. Свои предложения (42: 16 *kas/niekas* + 13 *kažkas/viskas* + 13 *koks/kuris/kiekvienas*; образцы ниже); пользователь проверяет образцы до публикации.
 
 ## Не цели
 
@@ -102,19 +102,19 @@
 
 | Падеж | Литовский (пример) | Русский | Местоимения | Слова |
 |---|---|---|---|---|
-| V | *Kokia knyga* tau patinka? | (Какая книга) тебе нравится? | koks, kuris | knyga, gėlė, parkas, koncertas, dovana |
+| V | *Kokia knyga* tau patinka? | (Какая книга) тебе нравится? | koks | knyga, gėlė, parkas, koncertas, dovana |
 | V | *Kiekviena mergaitė* gauna dovaną. | (Каждая девочка) получает подарок. | kiekvienas | mergaitė, draugas, kolega |
-| K | *Kokios knygos* ieškai? | (Какую книгу) ты ищешь? | koks, kuris | knyga, dovana, lova |
+| K | *Kokios knygos* ieškai? (только ед. ч.) | (Какую книгу) ты ищешь? | koks | knyga, dovana, lova |
 | K | Iš *kurios parduotuvės* grįžai? | Из (какого магазина) ты вернулся? | koks, kuris | parduotuvė, mokykla, parkas, miškas |
 | N | *Kuriam draugui* paskambinai? | (Которому другу) ты позвонил? | koks, kuris | draugas, kolega, mergaitė |
 | N | Nupirkau dovaną *kiekvienam draugui*. | Я купил подарок (каждому другу). | kiekvienas | draugas, kolega, mergaitė |
-| G | *Kokią knygą* pirksi? | (Какую книгу) ты купишь? | koks, kuris | knyga, dovana, gėlė, lova, stalas |
-| G | Į *kurią parduotuvę* eini? | В (который магазин) ты идёшь? | koks, kuris | parduotuvė, mokykla, parkas, koncertas |
+| G | *Kokią knygą* pirksi? | (Какую книгу) ты купишь? | koks | knyga, dovana, gėlė, lova, stalas |
+| G | Į *kokią parduotuvę* eini? | В (какой магазин) ты идёшь? | koks | parduotuvė, mokykla, parkas, koncertas |
 | G | *Kiekvieną dieną* einu į parką. | (Каждый день) я хожу в парк. | kiekvienas | diena |
 | Į | Su *kuriuo draugu* kalbėjai? | С (которым другом) ты говорил? | koks, kuris | draugas, kolega, mergaitė |
 | Į | *Kokiu autobusu* važiuosi? | На (каком автобусе) ты поедешь? | koks, kuris | autobusas, traukinys |
-| Vt | *Kokiame name* gyveni? | В (каком доме) ты живёшь? | koks, kuris | namas |
-| Vt | *Kurioje mokykloje* mokaisi? | В (какой школе) ты учишься? | koks, kuris | mokykla |
+| Vt | *Kokiame name* gyveni? | В (каком доме) ты живёшь? | koks | namas |
+| Vt | *Kokioje mokykloje* mokaisi? | В (какой школе) ты учишься? | koks | mokykla |
 
 **kažkas / viskas** (добавлены после контрольной точки; одно слово, перевод целиком):
 
