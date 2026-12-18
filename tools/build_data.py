@@ -149,8 +149,8 @@ def _adj_record(row, forms, pattern, ov, source, irregular=False, distractors=No
     ru = adj_ru(ru_lemma(row.ru))
     _with_manual_ru(ru, row.lemma_m, ov)
     return {
-        "id": "a_" + row.lemma_m,
-        "lemma_m": row.lemma_m,
+        "id": "a_" + row.lemma_m,                     # the word-list lemma (a_ištekėjusi)
+        "lemma_m": forms["m"]["sg"]["V"][0] if source == "manual" else row.lemma_m,
         "lemma_f": forms["f"]["sg"]["V"][0],
         "ru": row.ru,
         "pattern": pattern,
@@ -182,6 +182,25 @@ def build_manual(pos, row, item, ov):
         return _noun_record(row, forms, item["pattern"], item["gender"], item["number"], item.get("countable", True),
                             row.lemma, ov, "manual", item["irregular"], manual_distractors(item))
     return _adj_record(row, forms, item["pattern"], ov, "manual", item["irregular"], manual_distractors(item))
+
+
+def check_manual_distractors(records, dict_base):
+    """Drop the distractors of manual records that are real words: ispell-lt accepts them (pamota, žmonos, miegamo).
+    Without a dictionary nothing is checked, so none are offered. Returns [(lemma, [dropped])]."""
+    def strings(d):
+        return [w for v in d.values() for w in (strings(v) if isinstance(v, dict) else v)]
+    words = sorted({w for rec in records for w in strings(rec["distractors"])})
+    accepted = set(words) - check_spelling(words, dict_base) if dict_base is not None and words else set(words)
+
+    def keep(d):
+        return {k: keep(v) if isinstance(v, dict) else [w for w in v if w not in accepted] for k, v in d.items()}
+    dropped = []
+    for rec in records:
+        gone = sorted(set(strings(rec["distractors"])) & accepted)
+        rec["distractors"] = keep(rec["distractors"])
+        if gone and dict_base is not None:
+            dropped.append((rec["id"].split("_", 1)[1], gone))
+    return dropped
 
 
 def wiktionary_vs_rule(words, dict_base):
@@ -428,7 +447,7 @@ def _against_rule_section(against_rule, replaced):
     return L
 
 
-def _manual_section(manual_rows):
+def _manual_section(manual_rows, dropped_distractors=(), checked=True):
     L = ["", "## Ручные формы", "",
          "Таблицы вручную, `data-src/manual_forms.yaml`: каждая клетка сверена со вторым источником (ссылки). "
          "Š не строится.", ""]
@@ -437,7 +456,12 @@ def _manual_section(manual_rows):
     L += ["| слово | часть речи | тип | источники |", "|---|---|---|---|"]
     L += ["| %s | %s | %s | %s |" % (lemma, pos, pattern, ", ".join(source))
           for lemma, pos, pattern, source in manual_rows]
-    return L
+    L += ["", "### Неверные варианты, которые оказались словами", ""]
+    if not checked:
+        return L + ["ispell-lt не запускался (нет `--hunspell-dict`): неверные варианты ручных слов не предлагаются."]
+    L += ["ispell-lt принимает эти формы — они не предлагаются как неверные (настоящие слова). Формы, которые "
+          "знает анализатор ВДУ, исключены в данных (`not_distractors`).", ""]
+    return L + (["- %s: %s" % (lemma, ", ".join(words)) for lemma, words in dropped_distractors] or ["(пусто)"])
 
 
 def _rules_section(by_rule, deferred):
@@ -468,7 +492,8 @@ def _rules_section(by_rule, deferred):
 
 def _report(synced, meta, table, missing, ambiguous, spelling, variants, hunspell_dict, built, no_tags,
             templates=(), nouns=(), ru_problems=(), numerals=(), pronouns=(), demonstratives=(), failed=(), stats=None,
-            by_rule=(), deferred=(), against_rule=None, replaced=(), manual_rows=()):
+            by_rule=(), deferred=(), against_rule=None, replaced=(), manual_rows=(),
+            dropped_distractors=()):
     L = ["# Отчёт генератора", "", "Собрано: %s" % built, "", "## Списки слов", ""]
     if synced:
         L += ["Скопированы из `../wordlists/`:", ""]
@@ -487,7 +512,7 @@ def _report(synced, meta, table, missing, ambiguous, spelling, variants, hunspel
     L += ["", "## Не удалось разобрать", "",
           "Таблица Викисловаря не разобрана; слово идёт по образцу или в «Отложены».", ""]
     L += ["- %s (%s): %s" % f for f in failed] or ["(пусто)"]
-    L += _manual_section(manual_rows)
+    L += _manual_section(manual_rows, dropped_distractors, hunspell_dict is not None)
     L += _rules_section(by_rule, deferred)
     if against_rule is None:
         L += ["", "## Викисловарь расходится с правилом", "", "Проверка пропущена: не задан `--hunspell-dict`."]
@@ -624,6 +649,8 @@ def main(argv=None):
                 result = rule_noun(lemma, row.ru, ov) if pos == "noun" else rule_adj(lemma, rec["lemma_f"], ov)
                 wikt[(lemma, pos)] = (forms, result)
         against_rule = wiktionary_vs_rule(wikt, a.hunspell_dict)
+    dropped_distractors = check_manual_distractors(
+        [rec for _, _, rec, _ in order if rec is not None and rec["source"] == "manual"], a.hunspell_dict)
 
     for pos, row, rec, forms in order:
         lemma = row[0]
@@ -684,7 +711,7 @@ def main(argv=None):
 
     manual_rows = [(lemma, pos, r["pattern"], manual[(lemma, pos)]["source"])
                    for pos in ("noun", "adj") for r in items[pos] if r["source"] == "manual"
-                   for lemma in [r.get("lemma") or r["lemma_m"]]]
+                   for lemma in [r["id"].split("_", 1)[1]]]
     replaced = [(lemma, pos, item["replaces_wiktionary"]) for (lemma, pos), item in sorted(manual.items())
                 if item.get("replaces_wiktionary") and lemma in only]
     no_tags = [r["lemma_m"] for r in items["adj"] if not r["tags"]]
@@ -718,7 +745,8 @@ def main(argv=None):
     report = _report(synced, meta, table, missing, ambiguous, spelling, variants, a.hunspell_dict, built, no_tags,
                      templates, items["noun"], ru_problems, numerals, pronouns, demonstratives, failed,
                      _stats(items, missing, failed, by_rule, deferred, against_rule), by_rule, deferred,
-                     against_rule if a.hunspell_dict is not None else None, replaced, manual_rows)
+                     against_rule if a.hunspell_dict is not None else None, replaced, manual_rows,
+                     dropped_distractors)
     report = with_manual_notes(report, a.report)
     with open(a.report, "w", encoding="utf-8") as f:
         f.write(report)

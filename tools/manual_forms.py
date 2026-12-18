@@ -4,7 +4,8 @@ nor the rules give reliably. Every table is checked cell by cell against a secon
 A noun record: lemma, gender, number, pattern, irregular, forms{sg,pl}{V,K,N,G,Į,Vt}, source, and optionally
 countable (default true) and replaces_wiktionary. An adjective record: lemma_m, lemma_f, pattern, irregular,
 forms{m,f}{sg,pl}{...}, source, and optionally list_lemma (the word-list lemma when it is not lemma_m: ištekėjusi)
-and replaces_wiktionary. A cell is a string or a list of variants (the first is the main form). No vocative (Š).
+and replaces_wiktionary. Both may have not_distractors: forms the generated distractors would offer but that are
+real words (the VDU analyser reads them: kitoki, šaknių); they are never offered. A cell is a string or a list of variants (the first is the main form). No vocative (Š).
 """
 import yaml
 from patterns import ADJ_ENDINGS, NOUN_ENDINGS, adj_distractors, noun_distractors
@@ -118,6 +119,9 @@ def validate_manual_forms(items, noun_lemmas, adj_lemmas, wiktionary=frozenset()
                 if isinstance(sg, dict) and _main(sg.get("V")) != lemma:
                     problems.append("%s: lemma_%s %r не равна %s.sg.V" % (where, g, lemma, g))
             problems += ["%s: лишний ключ forms.%s" % (where, g) for g in forms if g not in ("m", "f")]
+        nd = item.get("not_distractors", [])
+        if not isinstance(nd, list) or not all(isinstance(w, str) and w.strip() for w in nd):
+            problems.append("%s: not_distractors — список форм" % where)
     return problems
 
 
@@ -144,26 +148,36 @@ def _empty(forms):
 
 
 def manual_distractors(item):
-    """Distractors shaped like the forms, never a correct form; empty cells where the pattern gives none."""
+    """Distractors shaped like the forms, never a correct form nor one of `not_distractors`; empty cells where the
+    pattern gives none. (The build also drops those ispell-lt accepts.)"""
+    correct = _strings(as_lists(item["forms"])) | set(item.get("not_distractors") or [])
+    return _drop_correct(_generated(item), correct)
+
+
+def _generated(item):
     forms = as_lists(item["forms"])
     pattern = item["pattern"]
     lemma = list_lemma(item)
+    if pattern == "n_uo" and not is_adj(item) and "pl" in forms:
+        # šuo, mėnuo: the stem of the other cases (šun-, mėnes-) with hard first-declension endings — the learner
+        # error «šuno», «mėneso» (cf. kelo for kelio). Not the -er- pattern (šers, mėnė are not plausible).
+        pl_v = forms["pl"]["V"][0]
+        base = next(pl_v[:-len(e)] for e in ("iai", "ys", "ai") if pl_v.endswith(e))
+        table = {n: dict(NOUN_ENDINGS["n_as"][n], Vt="e" if n == "sg" else NOUN_ENDINGS["n_as"][n]["Vt"])
+                 for n in ("sg", "pl")}
+        return {n: {c: [base + table[n][c]] for c in cells} for n, cells in forms.items()}
     if pattern in ("n_pron", "a_pron"):
         stem = item.get("lemma_m", lemma)
         base = stem[:-len("asis")] if stem.endswith("asis") else stem[:-len("ysis")]
         if pattern == "n_pron":
-            out = _short_forms(base, ADJ_ENDINGS["a_as"]["m"], forms)
-        else:
-            out = {g: _short_forms(base, ADJ_ENDINGS["a_as"][g], forms[g]) for g in forms}
-        return _drop_correct(out, _strings(forms))
+            return _short_forms(base, ADJ_ENDINGS["a_as"]["m"], forms)
+        return {g: _short_forms(base, ADJ_ENDINGS["a_as"][g], forms[g]) for g in forms}
     try:
         if is_adj(item):
             lemma_m = item["lemma_m"]
             if lemma_m.endswith("oks") and pattern == "a_as":
                 lemma_m = lemma_m[:-1] + "ias"      # kitoks declines like a soft -ias stem: kitokio, kitokiam
-            out = adj_distractors(lemma_m, pattern, forms)
-        else:
-            out = noun_distractors(item["lemma"], pattern, forms)
+            return adj_distractors(lemma_m, pattern, forms)
+        return noun_distractors(item["lemma"], pattern, forms)
     except (ValueError, KeyError):
         return _empty(forms)
-    return _drop_correct(out, _strings(forms))

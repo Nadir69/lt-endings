@@ -162,6 +162,25 @@ def test_oks_pronoun_gets_distractors():
     assert "kitoko" in d["m"]["sg"]["K"]          # the dropped softening, cf. kelo for kelio
 
 
+def test_real_forms_are_not_distractors():
+    items = by_lemma()
+    k = manual_distractors(items["kitoks"])
+    assert "kitoki" not in k["m"]["pl"]["V"]                  # VDU: įv., vyr. g., dgs. vard.
+    assert "šaknių" not in manual_distractors(items["šaknis"])["pl"]["K"]   # VDU: dkt., mot. g., dgs. kilm.
+    assert not {"mikrochirurgas", "mikrochirurgų"} & {w for n in manual_distractors(items["mikrochirurgė"]).values()
+                                                     for c in n.values() for w in c}
+    for item in items.values():
+        assert isinstance(item.get("not_distractors", []), list)
+
+
+def test_uo_distractors_are_learner_errors():
+    items = by_lemma()
+    s, m = manual_distractors(items["šuo"]), manual_distractors(items["mėnuo"])
+    words = {w for d in (s, m) for n in d.values() for c in n.values() for w in c}
+    assert not {"šers", "šeriai", "šerį", "šeryje", "mėnė", "mėners"} & words
+    assert "šuno" in s["sg"]["K"] and "mėneso" in m["sg"]["K"]
+
+
 def test_pronominal_distractors_are_short_forms():
     d = manual_distractors(by_lemma()["miegamasis"])
     assert "miegamo" in d["sg"]["K"] and "miegamam" in d["sg"]["N"]
@@ -196,12 +215,14 @@ def test_manual_words_are_built(monkeypatch, tmp_path):
     assert s["id"] == "n_šuo" and s["stem_prefix"] == "šu" and s["sem"] == ["animal"]
     z = nouns["žmonės"]
     assert z["number"] == "pl_only" and z["gender"] == "m" and z["forms"]["pl"]["K"] == "žmonių"
-    assert nouns["miegamasis"]["distractors"]["sg"]["K"]
+    # without --hunspell-dict the distractors of manual words are not checked: none are offered (fail-closed)
+    assert all(not c for c in nouns["miegamasis"]["distractors"]["sg"].values())
     k = adjs["kitoks"]
     assert k["source"] == "manual" and k["irregular"] is True and k["lemma_f"] == "kitokia"
     assert k["forms"]["m"]["pl"]["V"] == "kitokie"
-    i = adjs["ištekėjusi"]
-    assert i["id"] == "a_ištekėjusi" and i["forms"]["f"]["sg"]["V"] == "ištekėjusi"
+    i = adjs["ištekėjęs"]           # lemma_m as in the forms; the id keeps the word-list lemma
+    assert i["id"] == "a_ištekėjusi" and i["lemma_m"] == "ištekėjęs" and i["forms"]["m"]["sg"]["V"] == "ištekėjęs"
+    assert i["lemma_f"] == "ištekėjusi" and i["forms"]["f"]["sg"]["V"] == "ištekėjusi"
     deferred = section(report, "Отложены")
     for word in ("šuo", "žmonės", "miegamasis", "kitoks", "ištekėjusi"):
         assert word not in deferred
@@ -259,6 +280,22 @@ def test_manual_record_replaces_wrong_wiktionary_word(monkeypatch, tmp_path):
     assert "brolis" in guard and "опечатка" in guard
 
 
+@pytest.mark.skipif(not HAVE_HUNSPELL, reason="hunspell or dictionary not installed")
+def test_distractors_ispell_accepts_are_dropped(monkeypatch, tmp_path):
+    # pamotė (n_e): the neighbour pattern n_a gives «pamota», «pamotos» ... — ispell-lt accepts them (real words)
+    pamote = next(i for i in load_manual_forms(MANUAL) if i.get("lemma") == "pamotė")
+    assert "pamota" in manual_distractors(pamote)["sg"]["V"]
+    path = tmp_path / "manual.yaml"
+    path.write_text(yaml.safe_dump([pamote], allow_unicode=True), encoding="utf-8")
+    nouns, _, report = build(monkeypatch, tmp_path, ["pamotė"], "--hunspell-dict", DICT, "--manual", str(path))
+    p = nouns["pamotė"]
+    offered = {w for n in p["distractors"].values() for c in n.values() for w in c}
+    assert "pamota" not in offered and "pamotos" not in offered
+    assert all(w not in ("pamotė", "pamotės") for w in offered)      # may be empty: the app falls back
+    manual = section(report, "Ручные формы")
+    assert "pamotė" in manual and "pamota" in manual
+
+
 def test_manual_without_replaces_note_stops_build(monkeypatch, tmp_path):
     manual = [dict(NOUN, lemma="brolis", forms={
         "sg": {"V": "brolis", "K": "brolio", "N": "broliui", "G": "brolį", "Į": "broliu", "Vt": "brolyje"},
@@ -268,3 +305,9 @@ def test_manual_without_replaces_note_stops_build(monkeypatch, tmp_path):
     with pytest.raises(SystemExit) as e:
         build(monkeypatch, tmp_path, [], "--manual", str(path))
     assert "brolis" in str(e.value)
+
+
+def test_not_distractors_must_be_a_list_of_forms():
+    assert problems([dict(NOUN, not_distractors=["šunių"])]) == []
+    for bad in ("šunių", [""], [1]):
+        assert any("not_distractors" in p for p in problems([dict(NOUN, not_distractors=bad)])), bad

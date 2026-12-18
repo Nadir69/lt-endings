@@ -8,6 +8,8 @@
 #   - каждая опубликованная форма разобрана морфологическим анализатором ВДУ (kalbu.vdu.lt, «Kirčiuoklis»):
 #     часть речи, род, число и падеж совпадают с клеткой.
 # replaces_wiktionary — что неверно в таблице Викисловаря, которую запись заменяет.
+# not_distractors — формы, которые генератор предложил бы как неверные, но анализатор ВДУ их знает (настоящие
+#   слова); формы, которые принимает ispell-lt, сборка отбрасывает сама (раздел «Ручные формы» отчёта).
 # Сущ.: lemma, gender, number (both | sg_only | pl_only), pattern, irregular, [countable], forms{sg,pl}, source.
 # Прил.: lemma_m, lemma_f, [list_lemma — лемма списка, если это не lemma_m], pattern, irregular, forms{m,f}{sg,pl}, source.
 # Подробности сверки — .superpowers/sdd/2026-12-18-stage2a-plan/task-3-report.md.
@@ -115,6 +117,7 @@
   lemma_f: kitokia
   pattern: a_as
   irregular: true
+  not_distractors: [kitoki]    # VDU разбирает как настоящие формы
   source: [https://en.wiktionary.org/wiki/toks, https://kalbu.vdu.lt/mokymosi-priemones/kirciuoklis/]
   forms:
     m:
@@ -130,6 +133,7 @@
   number: both
   pattern: n_is3
   irregular: false
+  not_distractors: [šaknių]    # VDU разбирает как настоящие формы
   source: [https://en.wiktionary.org/wiki/šaknis, https://lt.wiktionary.org/wiki/šaknis, https://kalbu.vdu.lt/mokymosi-priemones/kirciuoklis/]
   forms:
     sg: {V: šaknis, K: šaknies, N: šakniai, G: šaknį, Į: šaknimi, Vt: šaknyje}
@@ -152,6 +156,7 @@
   number: both
   pattern: n_as
   irregular: false
+  not_distractors: [mikrochirurgių]    # VDU разбирает как настоящие формы
   source: [tools/rules.py, https://kalbu.vdu.lt/mokymosi-priemones/kirciuoklis/]
   forms:
     sg: {V: mikrochirurgas, K: mikrochirurgo, N: mikrochirurgui, G: mikrochirurgą, Į: mikrochirurgu, Vt: mikrochirurge}
@@ -163,6 +168,7 @@
   number: both
   pattern: n_e
   irregular: false
+  not_distractors: [mikrochirurgai, mikrochirurgas, mikrochirurgą, mikrochirurgų]    # VDU разбирает как настоящие формы
   source: [tools/rules.py, https://kalbu.vdu.lt/mokymosi-priemones/kirciuoklis/]
   forms:
     sg: {V: mikrochirurgė, K: mikrochirurgės, N: mikrochirurgei, G: mikrochirurgę, Į: mikrochirurge, Vt: mikrochirurgėje}
@@ -239,6 +245,7 @@
   number: pl_only
   pattern: n_as
   irregular: false
+  not_distractors: [kūčiukių]    # VDU разбирает как настоящие формы
   source: [tools/rules.py, https://kalbu.vdu.lt/mokymosi-priemones/kirciuoklis/]
   forms:
     pl: {V: kūčiukai, K: kūčiukų, N: kūčiukams, G: kūčiukus, Į: kūčiukais, Vt: kūčiukuose}
