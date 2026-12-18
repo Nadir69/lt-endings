@@ -471,10 +471,12 @@ function init() {
     if (!r.ok) throw new Error(`${name}.json: ${r.status}`);
     return r.json();
   });
-  Promise.all([load("nouns"), load("adjectives"), load("numerals"), load("pronouns"), load("templates")])
-    .then(([nouns, adjectives, numerals, pronouns, templates]) => {
+  Promise.all([load("nouns"), load("adjectives"), load("numerals"), load("pronouns"), load("demonstratives"),
+    load("templates")])
+    .then(([nouns, adjectives, numerals, pronouns, demonstratives, templates]) => {
       state.data = index({ nouns: nouns.items, adjectives: adjectives.items, numerals: numerals.items,
-                           pronouns: pronouns.items, templates: templates.items });
+                           pronouns: pronouns.items, demonstratives: demonstratives.items,
+                           templates: templates.items });
       startBtn.disabled = false;
       offerResume();
     })
