@@ -2,6 +2,7 @@
 import { insertAt, splitEnding } from "./answer.js";
 import { CASES, CASE_NAMES, index, makeBatch } from "./fill.js";
 import { paradigmTables } from "./paradigm.js";
+import { closePicker, createPicker } from "./picker.js";
 import { mulberry32 } from "./rng.js";
 import { answerCurrent, createSession, mistakeSpecs, next, restoreSession, resumeIndex, summary } from "./session.js";
 import { DEFAULT_SETTINGS, clearSession, loadSession, loadSettings, saveSession, saveSettings } from "./storage.js";
@@ -168,33 +169,24 @@ function init() {
 
   const isDropdown = () => state.settings.answerMode === "choice";
 
-  // Dropdown mode: each blank word is a bare <select> of whole word forms. Until a choice is made it shows the
-  // word's Vardininkas (or "—") in muted colour; that placeholder is not offered in the list.
-  function formSelect(task, i, list, twoBlanks) {
+  // Choice mode: each blank word is a picker button with a list of whole word forms. Until a choice is made it
+  // shows the word's Vardininkas in muted colour; "Проверить" waits until every word is picked.
+  function formPicker(task, i, list, twoBlanks) {
     const p = task.parts[i];
-    const select = document.createElement("select");
-    select.id = `ending-${i}`;
-    select.setAttribute("lang", "lt");
     const bi = slotsOf(task).indexOf(p.slot);
     const hint = task.hints[bi];
     const sameSlot = task.parts.filter((q) => q.slot === p.slot);
     const hintWords = hint.base.split(hint.number === null ? " + " : " ");
     const wordLabel = sameSlot.length > 1 ? hintWords[sameSlot.indexOf(p)] : hint.base;
-    select.setAttribute("aria-label", `Слово${twoBlanks ? ` ${SUPERSCRIPT[bi]}` : ""}: ${wordLabel}`);
-    const placeholder = new Option(placeholderWords(task)[i], "", true, true);
-    placeholder.disabled = true;
-    placeholder.hidden = true;
-    select.append(placeholder);
-    for (const e of list) select.append(new Option(e, e));
-    select.classList.add("unset");
-    select.addEventListener("change", () => {
-      select.classList.toggle("unset", select.selectedIndex <= 0);
-      $("check-btn").disabled = [...$("sentence").querySelectorAll("select")].some((x) => x.selectedIndex <= 0);
+    return createPicker({
+      id: `ending-${i}`,
+      label: `Слово${twoBlanks ? ` ${SUPERSCRIPT[bi]}` : ""}: ${wordLabel}`,
+      placeholder: placeholderWords(task)[i],
+      options: list,
+      onChange: () => {
+        $("check-btn").disabled = [...$("sentence").querySelectorAll(".pick")].some((b) => !b.value);
+      },
     });
-    const wrap = document.createElement("span");
-    wrap.className = "blank";
-    wrap.append(select);
-    return wrap;
   }
 
   function buildSentence(task, options) {
@@ -208,7 +200,7 @@ function init() {
       if (options) {
         idx.forEach((i, k) => {
           if (k > 0) el.append(" ");
-          el.append(formSelect(task, i, options[i], twoBlanks));
+          el.append(formPicker(task, i, options[i], twoBlanks));
         });
         if (twoBlanks) el.append(SUPERSCRIPT[t.blank]);
       } else {
@@ -223,6 +215,7 @@ function init() {
     const task = session.tasks[session.index];
     state.task = task;
     state.lastInput = null;
+    closePicker();
     $("progress").textContent = `${session.index + 1} / ${session.tasks.length}`;
     const options = isDropdown() ? formOptions(task, state.data, newRng()) : null;
     buildSentence(task, options);
@@ -252,7 +245,7 @@ function init() {
       $("check-btn").disabled = false;
     }
     show("task");
-    if (options) $("sentence").querySelector("select")?.focus();
+    if (options) $("sentence").querySelector(".pick")?.focus();
     else state.lastInput?.focus();
   }
 
@@ -330,22 +323,23 @@ function init() {
     const result = answerCurrent(state.session, response);
     if (!result) return;
     saveSession(state.session);
+    closePicker();
     task.parts.forEach((_, i) => {
-      const select = $(`ending-${i}`);
-      if (!select || select.tagName !== "SELECT") return; // input mode: no selects in the sentence
-      select.disabled = true;
+      const pick = $(`ending-${i}`);
+      if (!pick?.classList.contains("pick")) return; // input mode: no pickers in the sentence
+      pick.disabled = true;
       const part = task.parts[i];
       const ok = result.partsCorrect[i];
-      select.classList.add(ok ? "right" : "wrong");
+      pick.classList.add(ok ? "right" : "wrong");
       if (!ok) {
-        select.setAttribute("aria-invalid", "true");
+        pick.setAttribute("aria-invalid", "true");
         const fix = document.createElement("small");
         fix.className = "fix";
         const hidden = document.createElement("span");
         hidden.className = "sr-only";
         hidden.textContent = "правильно: ";
         fix.append(hidden, part.primary);
-        select.closest(".blank").append(fix);
+        pick.closest(".blank").append(fix);
       }
     });
     for (const i of $("ending-rows").querySelectorAll("input")) i.disabled = true;
