@@ -15,8 +15,8 @@ from demonstratives import load_demonstratives, validate_demonstratives
 from pronouns import load_pronouns, validate_pronouns
 from spelling import check_spelling
 from russian import ADJ_CELLS, RU_CASES, adj_ru, loc2_notes, noun_ru, render_ru, ru_lemma
-from templates import (eligible_nouns, fixed_words, has_demonstrative, has_numeral, has_pronoun, load_templates, lt_sentence,
-                       sample_fills, slot_demonstratives, validate_templates)
+from templates import (eligible_nouns, fixed_words, has_demonstrative, has_numeral, has_pronoun, is_question, load_templates,
+                       lt_sentence, sample_fills, slot_demonstratives, validate_templates)
 from wordlists import parse_adjectives, parse_nouns
 
 MANUAL_MARKER = "<!-- ручные пометки: генератор сохраняет всё ниже этой строки -->"
@@ -204,7 +204,7 @@ def _templates_section(templates, nouns, pronouns=(), demonstratives=()):
             L += ["", "### %d. %s: %s" % (i, t["id"], t["lt"]), "",
                   ("Вопросительные + сущ. (%s). Слова: %s. Число: %s. Правило: %s"
                    % (", ".join(slot_demonstratives(slot)), ", ".join(slot["nouns"]), slot["number"], slot["rule"])
-                   if t.get("question") else
+                   if is_question(t) else
                    "Указательные + сущ. Слова: %s. Число: %s. Правило: %s"
                    % (", ".join(slot["nouns"]), slot["number"], slot["rule"])), ""]
             L += ["- %s — %s" % (lt_sentence(t, f), render_ru(t, f))
@@ -213,7 +213,7 @@ def _templates_section(templates, nouns, pronouns=(), demonstratives=()):
         if has_pronoun(t):
             (slot,) = t["slots"].values()
             L += ["", "### %d. %s: %s" % (i, t["id"], t["lt"]), "",
-                  "%s: %s. Правило: %s" % ("Вопросительные и отрицательные" if t.get("question") else "Местоимения",
+                  "%s: %s. Правило: %s" % ("Вопросительные и отрицательные" if is_question(t) else "Местоимения",
                                            ", ".join(slot["pronouns"]), slot["rule"]), ""]
             L += ["- %s — %s" % (lt_sentence(t, f), render_ru(t, f))
                   for f in sample_fills(t, nouns, random.Random(i), pronouns=pronouns)]

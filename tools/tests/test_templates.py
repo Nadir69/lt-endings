@@ -319,6 +319,7 @@ def test_question_validation():
     assert problems(_q_dem(demonstratives=["kiekvienas"], number="sg")) == ""
     assert "question" in problems({**_q_dem(), "question": "yes"})
     assert "demonstratives" in problems(_q_dem(demonstratives=[]))
+    assert "demonstratives" in problems(_q_dem(demonstratives=["koks", "kiekvienas"]))
     assert "question" in problems({**_dem_template(), "question": True})
 
 

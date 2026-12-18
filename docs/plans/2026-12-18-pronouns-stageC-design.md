@@ -105,7 +105,7 @@
 | V | *Kokia knyga* tau patinka? | (Какая книга) тебе нравится? | koks | knyga, gėlė, parkas, koncertas, dovana |
 | V | *Kiekviena mergaitė* gauna dovaną. | (Каждая девочка) получает подарок. | kiekvienas | mergaitė, draugas, kolega |
 | K | *Kokios knygos* ieškai? (только ед. ч.) | (Какую книгу) ты ищешь? | koks | knyga, dovana, lova |
-| K | Iš *kurios parduotuvės* grįžai? | Из (какого магазина) ты вернулся? | koks, kuris | parduotuvė, mokykla, parkas, miškas |
+| K | Iš *kurios parduotuvės* grįžai? | Из (которого магазина) ты вернулся? | koks, kuris | parduotuvė, mokykla, parkas, miškas |
 | N | *Kuriam draugui* paskambinai? | (Которому другу) ты позвонил? | koks, kuris | draugas, kolega, mergaitė |
 | N | Nupirkau dovaną *kiekvienam draugui*. | Я купил подарок (каждому другу). | kiekvienas | draugas, kolega, mergaitė |
 | G | *Kokią knygą* pirksi? | (Какую книгу) ты купишь? | koks | knyga, dovana, gėlė, lova, stalas |

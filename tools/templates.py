@@ -243,9 +243,9 @@ def _question_problems(t, tid):
             problems.append("%s: у question-шаблона в pronouns одна лемма из %s" % (tid, " / ".join(LITERAL_PRONOUNS)))
     elif slot.get("demonstrative") is True:
         lemmas = slot.get("demonstratives")
-        if not (isinstance(lemmas, list) and lemmas and all(d in QUESTION_DEMONSTRATIVES for d in lemmas)):
-            problems.append("%s: у question-шаблона demonstratives — слова из %s"
-                            % (tid, " ".join(QUESTION_DEMONSTRATIVES)))
+        if not (isinstance(lemmas, list) and lemmas and
+                (set(lemmas) <= {"koks", "kuris"} or lemmas == ["kiekvienas"])):
+            problems.append("%s: у question-шаблона demonstratives — koks / kuris или один kiekvienas" % tid)
     else:
         problems.append("%s: question-шаблон без местоимения и без указательного + сущ." % tid)
     return problems
