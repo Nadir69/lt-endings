@@ -162,3 +162,7 @@ test("kinds with numeral is saved; numeral sessions validate num", () => {
     assert.equal(store.getItem(SESSION_KEY), null);
   }
 });
+test("pronoun kind is kept, unknown kinds still dropped", () => {
+  const s = loadSettings(fakeStore({ [KEY]: JSON.stringify({ kinds: ["pronoun", "verb"] }) }));
+  assert.deepEqual(s.kinds, ["pronoun"]);
+});

@@ -11,9 +11,14 @@ const AVAILABLE = { both: ["sg", "pl"], sg_only: ["sg"], pl_only: ["pl"] };
 export function index(raw) {
   const byId = new Map();
   const numerals = raw.numerals || [];
-  for (const item of [...raw.nouns, ...raw.adjectives, ...numerals, ...raw.templates]) byId.set(item.id, item);
+  const pronouns = raw.pronouns || [];
+  for (const item of [...raw.nouns, ...raw.adjectives, ...numerals, ...pronouns, ...raw.templates]) {
+    byId.set(item.id, item);
+  }
   const numeralByValue = new Map(numerals.map((n) => [n.value, n]));
-  return { nouns: raw.nouns, adjectives: raw.adjectives, templates: raw.templates, numerals, numeralByValue, byId };
+  const pronounByLemma = new Map(pronouns.map((p) => [p.lemma, p]));
+  return { nouns: raw.nouns, adjectives: raw.adjectives, templates: raw.templates, numerals, numeralByValue,
+           pronouns, pronounByLemma, byId };
 }
 
 // Same rule as slot_numbers in tools/templates.py.
@@ -49,6 +54,10 @@ export function adjectivesFor(noun, data, settings) {
 }
 
 function specKey(templateId, kind, blanks, fills) {
+  if (kind === "pronoun") {
+    const [[name, f]] = Object.entries(fills);
+    return `${templateId}|pronoun|${name}|${name}=${f.pronounId}`;
+  }
   const slots = Object.entries(fills)
     .map(([name, f]) => `${name}=${f.nounId}/${f.num !== undefined ? "#" + f.num : f.number}${f.adjId ? "/" + f.adjId : ""}`);
   return `${templateId}|${kind}|${blanks.join(",")}|${slots.join(";")}`;
@@ -68,8 +77,27 @@ function makeNumeralTask(template, data, settings, rng) {
            blanks: names, fills };
 }
 
+// Number filter for pronouns: sg → aš, tu, jis, ji; pl → mes, jūs, jie, jos; savęs (number null) fits any.
+export function pronounFitsNumber(pron, number) {
+  return pron.number === null || number === "both" || pron.number === number;
+}
+
+// "pronoun" task: the one pronoun place of the template, a pronoun from its list that passes the number filter.
+function makePronounTask(template, data, settings, rng) {
+  if (!hasPronoun(template)) return null;
+  const [[name, slot]] = Object.entries(template.slots);
+  if (!settings.cases.includes(slot.case)) return null;
+  const pron = pick(slot.pronouns.map((l) => data.pronounByLemma.get(l))
+    .filter((p) => p && pronounFitsNumber(p, settings.number)), rng);
+  if (!pron) return null;
+  const fills = { [name]: { pronounId: pron.id } };
+  return { key: specKey(template.id, "pronoun", [name], fills), templateId: template.id, kind: "pronoun",
+           blanks: [name], fills };
+}
+
 export function makeTask(template, kind, data, settings, rng) {
   if (kind === "numeral") return makeNumeralTask(template, data, settings, rng);
+  if (kind === "pronoun") return makePronounTask(template, data, settings, rng);
   if (hasNumeral(template)) return null;   // numeral places belong to the numeral kind only
   if (hasPronoun(template)) return null;   // pronoun places belong to the pronoun kind only
   const names = Object.keys(template.slots);
@@ -125,10 +153,12 @@ export function makeBatch(data, settings, size, rng) {
   const seen = new Set();
   const plain = data.templates.filter((t) => !hasNumeral(t) && !hasPronoun(t));   // other kinds' templates
   const withNumeral = data.templates.filter((t) => hasNumeral(t) && Object.values(t.slots).every((s) => settings.cases.includes(s.case)));
+  const withPronoun = data.templates.filter((t) => hasPronoun(t)
+    && Object.values(t.slots).every((s) => settings.cases.includes(s.case)));
   if (!settings.kinds.length) return batch;
   for (let attempt = 0; attempt < 20 * size && batch.length < size; attempt++) {
     const kind = pick(settings.kinds, rng);
-    const templates = kind === "numeral" ? withNumeral : plain;
+    const templates = kind === "numeral" ? withNumeral : kind === "pronoun" ? withPronoun : plain;
     if (!templates.length) continue;
     const spec = makeTask(pick(templates, rng), kind, data, settings, rng);
     if (!spec || seen.has(spec.key)) continue;

@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { ruleOf } from "../public/js/numerals.js";
 import { mulberry32, shuffle, pick, sample } from "../public/js/rng.js";
-import { CASES, CASE_NAMES, index, slotNumbers, eligible, adjectivesFor, makeTask, makeBatch, hasNumeral, hasPronoun } from "../public/js/fill.js";
+import { CASES, CASE_NAMES, index, slotNumbers, eligible, adjectivesFor, makeTask, makeBatch, hasNumeral, hasPronoun, pronounFitsNumber } from "../public/js/fill.js";
 
 const load = (name) => JSON.parse(fs.readFileSync(new URL(`../public/data/${name}.json`, import.meta.url), "utf8")).items;
 const D = index({ nouns: load("nouns"), adjectives: load("adjectives"), templates: load("templates") });
@@ -202,4 +202,67 @@ test("person numeral templates never offer family nouns, even with irregular on"
     const lemmas = eligible(t.slots.a, DNUM, { irregular: true }).map((n) => n.lemma);
     for (const l of ["mama", "sūnus", "dėdė", "brolis", "duktė"]) assert.ok(!lemmas.includes(l), `${t.id} ${l}`);
   }
+});
+
+// ---- pronoun kind ----
+const DPR = index({ nouns: load("nouns"), adjectives: load("adjectives"), numerals: load("numerals"),
+                    templates: load("templates"), pronouns: load("pronouns") });
+const PR = { ...DEF, kinds: ["pronoun"] };
+const lemmaOf = (spec) => DPR.byId.get(Object.values(spec.fills)[0].pronounId).lemma;
+
+test("index: pronouns, pronounByLemma, byId", () => {
+  assert.equal(DPR.pronouns.length, 9);
+  assert.equal(DPR.pronounByLemma.get("aš").id, "pron_aš");
+  assert.equal(DPR.byId.get("pron_savęs").lemma, "savęs");
+});
+test("index without pronouns still works", () => {
+  const d = index({ nouns: load("nouns"), adjectives: load("adjectives"), templates: load("templates") });
+  assert.deepEqual(d.pronouns, []);
+  assert.equal(d.pronounByLemma.size, 0);
+});
+test("pronounFitsNumber: savęs fits any number", () => {
+  const p = (l) => DPR.pronounByLemma.get(l);
+  assert.ok(pronounFitsNumber(p("aš"), "sg") && !pronounFitsNumber(p("aš"), "pl") && pronounFitsNumber(p("aš"), "both"));
+  assert.ok(pronounFitsNumber(p("jos"), "pl") && !pronounFitsNumber(p("jos"), "sg"));
+  for (const n of ["sg", "pl", "both"]) assert.ok(pronounFitsNumber(p("savęs"), n));
+});
+test("pronoun kind uses only pronoun templates", () => {
+  let n = 0;
+  for (let seed = 1; n < 200; seed++) {
+    for (const spec of makeBatch(DPR, PR, 10, mulberry32(seed))) {
+      assert.ok(hasPronoun(DPR.byId.get(spec.templateId)), spec.templateId);
+      assert.equal(spec.kind, "pronoun");
+      const [name] = spec.blanks;
+      assert.equal(spec.key, `${spec.templateId}|pronoun|${name}|${name}=${spec.fills[name].pronounId}`);
+      n++;
+    }
+  }
+});
+test("pronoun lemma comes from the place's list", () => {
+  for (let seed = 1; seed <= 100; seed++) {
+    for (const spec of makeBatch(DPR, PR, 10, mulberry32(seed))) {
+      const slot = Object.values(DPR.byId.get(spec.templateId).slots)[0];
+      assert.ok(slot.pronouns.includes(lemmaOf(spec)), `${spec.templateId} ${lemmaOf(spec)}`);
+    }
+  }
+});
+test("pronoun kind respects the number filter; savęs passes any", () => {
+  const seen = new Set();
+  for (let seed = 1; seed <= 100; seed++) {
+    for (const spec of makeBatch(DPR, { ...PR, number: "pl" }, 10, mulberry32(seed))) {
+      assert.ok(["mes", "jūs", "jie", "jos", "savęs"].includes(lemmaOf(spec)), lemmaOf(spec));
+      seen.add(spec.templateId);
+    }
+  }
+  assert.ok(seen.has("pr_nemato"));
+});
+test("pronoun kind respects the case filter", () => {
+  for (let seed = 1; seed <= 50; seed++) {
+    for (const spec of makeBatch(DPR, { ...PR, cases: ["Į"] }, 10, mulberry32(seed))) {
+      assert.equal(Object.values(DPR.byId.get(spec.templateId).slots)[0].case, "Į");
+    }
+  }
+});
+test("pronoun kind with only Vardininkas gives an empty batch", () => {
+  assert.deepEqual(makeBatch(DPR, { ...PR, cases: ["V"] }, 10, mulberry32(1)), []);
 });
