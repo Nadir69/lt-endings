@@ -236,11 +236,11 @@ export function formOptions(task, data, rng) {
   });
 }
 
-// What an untouched dropdown shows for each part: the word's Vardininkas in the task's number, or "—" when that
-// form is itself an accepted answer (a Vardininkas task), so the placeholder never gives the answer away.
-// A numeral always shows its Vardininkas in the noun's gender, even in a Vardininkas task (user's choice 2026-12-17).
+// What an untouched picker shows for each part: always the word's Vardininkas (noun in the task's number,
+// adjective and numeral in the noun's gender), even when it is the answer — the form must still be picked from
+// the list (user's choice 2026-12-18, replaces the "—" of design 7.3.1).
 export function placeholderWords(task) {
-  return task.parts.map((p) => (p.numeral || !isAccepted(p.vForm, p.accepted) ? p.vForm : "—"));
+  return task.parts.map((p) => p.vForm);
 }
 
 // Whole words of a response: "word" values are the forms as chosen, "ending" values get the stem prefix.

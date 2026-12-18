@@ -94,10 +94,10 @@ test("placeholderWords: V form in the task's number, per part", () => {
   assert.deepEqual(placeholderWords(combo), ["medinės", "durys"]);
 });
 
-test("placeholderWords: a dash when the V form would be the answer", () => {
+test("placeholderWords: the V form even when it is the answer", () => {
   const t = resolve({ key: "k", templateId: "miega", kind: "combo", blanks: ["a"],
                       fills: { a: { nounId: "n_dėdė", number: "sg", adjId: "a_geras" } } }, D);
-  assert.deepEqual(placeholderWords(t), ["—", "—"]);
+  assert.deepEqual(placeholderWords(t), ["geras", "dėdė"]);
 });
 
 test("formOptions: per part, sorted, correct form included once", () => {
