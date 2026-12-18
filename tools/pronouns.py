@@ -7,8 +7,8 @@ from lt_text import strip_accents
 CASES = ("V", "K", "N", "G", "Į", "Vt")
 RU_CASES = ("им", "род", "дат", "вин", "тв", "пр")
 RU_CASES_N = ("род", "дат", "вин", "тв", "пр")
-LEMMAS = ("aš", "tu", "jis", "ji", "mes", "jūs", "jie", "jos", "savęs", "kas", "niekas")
-QUESTION = ("kas", "niekas")   # no person/number/gender and no Russian forms (the Russian is in the template)
+LEMMAS = ("aš", "tu", "jis", "ji", "mes", "jūs", "jie", "jos", "savęs", "kas", "niekas", "kažkas", "viskas")
+QUESTION = ("kas", "niekas", "kažkas", "viskas")   # no person/number/gender and no Russian forms (the Russian is in the template)
 _KAIKKI_CASES = {"nominative": "V", "genitive": "K", "dative": "N", "accusative": "G", "instrumental": "Į",
                  "locative": "Vt"}
 
@@ -67,7 +67,7 @@ def validate_pronouns(items):
         if question:
             for key in ("ru_forms", "ru_forms_n"):
                 if key in item:
-                    problems.append("%s: у kas/niekas нет %s (перевод — в шаблоне)" % (iid, key))
+                    problems.append("%s: у kas/niekas/kažkas/viskas нет %s (перевод — в шаблоне)" % (iid, key))
             continue
         ru = item.get("ru_forms") or {}
         ru_needed = RU_CASES[1:] if reflexive else RU_CASES
@@ -87,7 +87,8 @@ def kaikki_pronoun_forms(dump_path, lemma):
 
     Personal pronouns: cells tagged singular/plural (the dual has no number tag and is dropped).
     savęs: cells without a number tag get number None; the "-" placeholder is dropped. Accents stripped, order kept.
-    kas, niekas: cells tagged singular, like the personal pronouns (the old genitives kieno, niekieno are included).
+    kas, niekas, kažkas, viskas: cells tagged singular, like the personal pronouns (the old genitives kieno, niekieno,
+    kažkieno are included).
     """
     with open(str(dump_path), encoding="utf-8") as f:
         for line in f:

@@ -96,3 +96,17 @@
   gender: null
   source: [https://en.wiktionary.org/wiki/niekas]
   forms: {V: niekas, K: nieko, N: niekam, G: nieką, Į: [niekuo, nieku], Vt: niekame}
+
+- lemma: kažkas
+  person: null
+  number: null
+  gender: null
+  source: [https://en.wiktionary.org/wiki/kažkas]
+  forms: {V: kažkas, K: kažko, N: kažkam, G: kažką, Į: kažkuo, Vt: kažkame}
+
+- lemma: viskas
+  person: null
+  number: null
+  gender: null
+  source: [https://en.wiktionary.org/wiki/viskas]
+  forms: {V: viskas, K: visko, N: viskam, G: viską, Į: viskuo, Vt: viskame}

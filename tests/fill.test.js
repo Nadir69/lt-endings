@@ -238,7 +238,7 @@ const PR = { ...DEF, kinds: ["pronoun"] };
 const lemmaOf = (spec) => DPR.byId.get(Object.values(spec.fills)[0].pronounId).lemma;
 
 test("index: pronouns, pronounByLemma, byId", () => {
-  assert.equal(DPR.pronouns.length, 11);
+  assert.equal(DPR.pronouns.length, 13);
   assert.equal(DPR.pronounByLemma.get("aš").id, "pron_aš");
   assert.equal(DPR.byId.get("pron_savęs").lemma, "savęs");
 });
@@ -407,6 +407,7 @@ test("question kind: kas/niekas pass any number, kiekvienas only in sg templates
   const ids = new Set(specs.flatMap((s) => Object.values(s.fills).map((f) => f.pronounId || f.demId)));
   assert.ok(!ids.has("dem_kiekvienas"));
   assert.ok(ids.has("pron_kas") && ids.has("pron_niekas"));
+  assert.ok(ids.has("pron_kažkas") && ids.has("pron_viskas"));
   assert.equal(makeBatch(DDM, settings, 10, mulberry32(5)).length, 10);
 });
 test("question kind with only Vardininkas gives only q_patinka and q_gauna", () => {

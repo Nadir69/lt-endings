@@ -1967,6 +1967,201 @@
      "rule": "kur? → Vietininkas"
     }
    }
+  },
+  {
+   "id": "q_truksta",
+   "lt": "{a} trūksta.",
+   "ru": "{a=\"чего-то\"} не хватает.",
+   "question": true,
+   "slots": {
+    "a": {
+     "case": "K",
+     "pronouns": [
+      "kažkas"
+     ],
+     "rule": "trūkti ko? → Kilmininkas"
+    }
+   }
+  },
+  {
+   "id": "q_kazko_laukiu",
+   "lt": "{a} laukiu.",
+   "ru": "Я {a=\"кого-то\"} жду.",
+   "question": true,
+   "slots": {
+    "a": {
+     "case": "K",
+     "pronouns": [
+      "kažkas"
+     ],
+     "rule": "laukti ko? → Kilmininkas"
+    }
+   }
+  },
+  {
+   "id": "q_patiks",
+   "lt": "{a} tai patiks.",
+   "ru": "{a=\"кому-то\"} это понравится.",
+   "question": true,
+   "slots": {
+    "a": {
+     "case": "N",
+     "pronouns": [
+      "kažkas"
+     ],
+     "rule": "patikti kam? → Naudininkas"
+    }
+   }
+  },
+  {
+   "id": "q_girdziu",
+   "lt": "{a} girdžiu.",
+   "ru": "Я {a=\"что-то\"} слышу.",
+   "question": true,
+   "slots": {
+    "a": {
+     "case": "G",
+     "pronouns": [
+      "kažkas"
+     ],
+     "rule": "girdėti ką? → Galininkas"
+    }
+   }
+  },
+  {
+   "id": "q_pamirsau",
+   "lt": "{a} pamiršau.",
+   "ru": "Я {a=\"что-то\"} забыл.",
+   "question": true,
+   "slots": {
+    "a": {
+     "case": "G",
+     "pronouns": [
+      "kažkas"
+     ],
+     "rule": "pamiršti ką? → Galininkas"
+    }
+   }
+  },
+  {
+   "id": "q_kalbu",
+   "lt": "Su {a} kalbu.",
+   "ru": "Я говорю с {a=\"кем-то\"}.",
+   "question": true,
+   "slots": {
+    "a": {
+     "case": "Į",
+     "pronouns": [
+      "kažkas"
+     ],
+     "rule": "su + Įnagininkas — с кем?"
+    }
+   }
+  },
+  {
+   "id": "q_visko",
+   "lt": "{a} gali būti.",
+   "ru": "{a=\"всякое\"} бывает.",
+   "question": true,
+   "slots": {
+    "a": {
+     "case": "K",
+     "pronouns": [
+      "viskas"
+     ],
+     "rule": "visko gali būti — устойчивое выражение, Kilmininkas"
+    }
+   }
+  },
+  {
+   "id": "q_truputi",
+   "lt": "{a} po truputį.",
+   "ru": "{a=\"всего\"} понемногу.",
+   "question": true,
+   "slots": {
+    "a": {
+     "case": "K",
+     "pronouns": [
+      "viskas"
+     ],
+     "rule": "po truputį ko? → Kilmininkas"
+    }
+   }
+  },
+  {
+   "id": "q_laikas",
+   "lt": "{a} savas laikas.",
+   "ru": "{a=\"всему\"} своё время.",
+   "question": true,
+   "slots": {
+    "a": {
+     "case": "N",
+     "pronouns": [
+      "viskas"
+     ],
+     "rule": "laikas kam? → Naudininkas"
+    }
+   }
+  },
+  {
+   "id": "q_supratau",
+   "lt": "{a} supratau.",
+   "ru": "Я {a=\"всё\"} понял.",
+   "question": true,
+   "slots": {
+    "a": {
+     "case": "G",
+     "pronouns": [
+      "viskas"
+     ],
+     "rule": "suprasti ką? → Galininkas"
+    }
+   }
+  },
+  {
+   "id": "q_aciu",
+   "lt": "Ačiū už {a}!",
+   "ru": "Спасибо за {a=\"всё\"}!",
+   "question": true,
+   "slots": {
+    "a": {
+     "case": "G",
+     "pronouns": [
+      "viskas"
+     ],
+     "rule": "už + Galininkas — за что?"
+    }
+   }
+  },
+  {
+   "id": "q_domiuosi",
+   "lt": "Domiuosi {a}.",
+   "ru": "Я интересуюсь {a=\"всем\"}.",
+   "question": true,
+   "slots": {
+    "a": {
+     "case": "Į",
+     "pronouns": [
+      "viskas"
+     ],
+     "rule": "domėtis kuo? → Įnagininkas"
+    }
+   }
+  },
+  {
+   "id": "q_viskame",
+   "lt": "{a} matai problemą.",
+   "ru": "Ты {a=\"во всём\"} видишь проблему.",
+   "question": true,
+   "slots": {
+    "a": {
+     "case": "Vt",
+     "pronouns": [
+      "viskas"
+     ],
+     "rule": "kame? → Vietininkas"
+    }
+   }
   }
  ]
 }

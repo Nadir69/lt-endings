@@ -285,6 +285,36 @@
     "Vt": "niekame"
    },
    "id": "pron_niekas"
+  },
+  {
+   "lemma": "kažkas",
+   "person": null,
+   "number": null,
+   "gender": null,
+   "forms": {
+    "V": "kažkas",
+    "K": "kažko",
+    "N": "kažkam",
+    "G": "kažką",
+    "Į": "kažkuo",
+    "Vt": "kažkame"
+   },
+   "id": "pron_kažkas"
+  },
+  {
+   "lemma": "viskas",
+   "person": null,
+   "number": null,
+   "gender": null,
+   "forms": {
+    "V": "viskas",
+    "K": "visko",
+    "N": "viskam",
+    "G": "viską",
+    "Į": "viskuo",
+    "Vt": "viskame"
+   },
+   "id": "pron_viskas"
   }
  ]
 }

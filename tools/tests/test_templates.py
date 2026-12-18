@@ -36,7 +36,7 @@ def lemmas(nouns):
 
 
 def test_all_templates_valid():
-    assert len(TEMPLATES) == 104
+    assert len(TEMPLATES) == 117
     assert validate_templates(TEMPLATES, NOUNS, PRONOUNS, DEMS) == []
 
 
@@ -311,6 +311,8 @@ def test_question_validation():
     assert "pronouns" in problems(_q_pron(pronouns=["kas", "niekas"]))
     assert "{a:дат}" in problems({**_q_pron(case="N"), "ru": "{a:дат} ты позвонил?"})
     assert "кем" in problems({**_pron_template(), "ru": 'Иду к {a="кем"}.'})
+    assert "{a:дат}" in problems({**_q_pron(case="N", pronouns=["viskas"]), "ru": "{a:дат} всё."})
+    assert "kažkas" in problems({k: v for k, v in _q_pron(pronouns=["kažkas"]).items() if k != "question"})
     assert "mano" in problems(_q_dem(demonstratives=["koks", "mano"]))
     assert "повтор" in problems(_q_dem(demonstratives=["koks", "koks"]))
     assert "kiekvienas" in problems(_q_dem(demonstratives=["kiekvienas"], number="any"))
@@ -318,6 +320,13 @@ def test_question_validation():
     assert "question" in problems({**_q_dem(), "question": "yes"})
     assert "demonstratives" in problems(_q_dem(demonstratives=[]))
     assert "question" in problems({**_dem_template(), "question": True})
+
+
+def test_literal_ru_of_kazkas_and_viskas():
+    pron = {p["lemma"]: p for p in PRONOUNS}
+    for tid, lemma, ru in (("q_kalbu", "kažkas", "Я говорю с (кем-то)."), ("q_visko", "viskas", "(Всякое) бывает."),
+                           ("q_viskame", "viskas", "Ты (во всём) видишь проблему.")):
+        assert render_ru(template(tid), {"a": {"pronoun": pron[lemma]}}) == ru
 
 
 def test_default_demonstratives():
@@ -331,7 +340,7 @@ def test_default_demonstratives():
 
 def test_question_samples():
     questions = [t for t in TEMPLATES if t.get("question")]
-    assert len(questions) == 29
+    assert len(questions) == 42
     for t in questions:
         fills = sample_fills(t, NOUNS, random.Random(1), pronouns=PRONOUNS, demonstratives=DEMS)
         assert fills, t["id"]

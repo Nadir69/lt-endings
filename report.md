@@ -118,7 +118,7 @@
 
 ## Шаблоны
 
-Шаблонов: 104. Подходящих слов по местам и 3 примера (основные формы) с переводом; у шаблонов с местоимением — пример с каждым допустимым местоимением; у шаблонов с указательным — пример с каждым словом списка; у шаблонов подэтапа C (question) — со всеми словами списка места.
+Шаблонов: 117. Подходящих слов по местам и 3 примера (основные формы) с переводом; у шаблонов с местоимением — пример с каждым допустимым местоимением; у шаблонов с указательным — пример с каждым словом списка; у шаблонов подэтапа C (question) — со всеми словами списка места.
 
 ### 1. miega: {a} miega.
 
@@ -932,6 +932,84 @@
 
 - Kokioje mokykloje mokaisi? — В (какой школе) ты учишься?
 
+### 105. q_truksta: {a} trūksta.
+
+Вопросительные и отрицательные: kažkas. Правило: trūkti ko? → Kilmininkas
+
+- Kažko trūksta. — (Чего-то) не хватает.
+
+### 106. q_kazko_laukiu: {a} laukiu.
+
+Вопросительные и отрицательные: kažkas. Правило: laukti ko? → Kilmininkas
+
+- Kažko laukiu. — Я (кого-то) жду.
+
+### 107. q_patiks: {a} tai patiks.
+
+Вопросительные и отрицательные: kažkas. Правило: patikti kam? → Naudininkas
+
+- Kažkam tai patiks. — (Кому-то) это понравится.
+
+### 108. q_girdziu: {a} girdžiu.
+
+Вопросительные и отрицательные: kažkas. Правило: girdėti ką? → Galininkas
+
+- Kažką girdžiu. — Я (что-то) слышу.
+
+### 109. q_pamirsau: {a} pamiršau.
+
+Вопросительные и отрицательные: kažkas. Правило: pamiršti ką? → Galininkas
+
+- Kažką pamiršau. — Я (что-то) забыл.
+
+### 110. q_kalbu: Su {a} kalbu.
+
+Вопросительные и отрицательные: kažkas. Правило: su + Įnagininkas — с кем?
+
+- Su kažkuo kalbu. — Я говорю с (кем-то).
+
+### 111. q_visko: {a} gali būti.
+
+Вопросительные и отрицательные: viskas. Правило: visko gali būti — устойчивое выражение, Kilmininkas
+
+- Visko gali būti. — (Всякое) бывает.
+
+### 112. q_truputi: {a} po truputį.
+
+Вопросительные и отрицательные: viskas. Правило: po truputį ko? → Kilmininkas
+
+- Visko po truputį. — (Всего) понемногу.
+
+### 113. q_laikas: {a} savas laikas.
+
+Вопросительные и отрицательные: viskas. Правило: laikas kam? → Naudininkas
+
+- Viskam savas laikas. — (Всему) своё время.
+
+### 114. q_supratau: {a} supratau.
+
+Вопросительные и отрицательные: viskas. Правило: suprasti ką? → Galininkas
+
+- Viską supratau. — Я (всё) понял.
+
+### 115. q_aciu: Ačiū už {a}!
+
+Вопросительные и отрицательные: viskas. Правило: už + Galininkas — за что?
+
+- Ačiū už viską! — Спасибо за (всё)!
+
+### 116. q_domiuosi: Domiuosi {a}.
+
+Вопросительные и отрицательные: viskas. Правило: domėtis kuo? → Įnagininkas
+
+- Domiuosi viskuo. — Я интересуюсь (всем).
+
+### 117. q_viskame: {a} matai problemą.
+
+Вопросительные и отрицательные: viskas. Правило: kame? → Vietininkas
+
+- Viskame matai problemą. — Ты (во всём) видишь проблему.
+
 ## Числительные
 
 Формы вручную, `data-src/numerals.yaml`; каждая сверена с источником (ссылки ниже). Вариант через «/» — допустимая параллельная форма (первый — основной). Составные 21–99 собираются в приложении.
@@ -1026,6 +1104,8 @@
 | savęs | — | savęs | sau | save | savimi / savim | savyje / savy |
 | kas | kas | ko | kam | ką | kuo | kame |
 | niekas | niekas | nieko | niekam | nieką | niekuo / nieku | niekame |
+| kažkas | kažkas | kažko | kažkam | kažką | kažkuo | kažkame |
+| viskas | viskas | visko | viskam | viską | viskuo | viskame |
 
 Источники:
 
@@ -1040,6 +1120,8 @@
 - savęs: https://en.wiktionary.org/wiki/savęs
 - kas: https://en.wiktionary.org/wiki/kas
 - niekas: https://en.wiktionary.org/wiki/niekas
+- kažkas: https://en.wiktionary.org/wiki/kažkas
+- viskas: https://en.wiktionary.org/wiki/viskas
 
 ## Указательные местоимения
 

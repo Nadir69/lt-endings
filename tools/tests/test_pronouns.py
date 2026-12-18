@@ -17,8 +17,9 @@ def by_lemma(items):
 
 def test_real_file_valid():
     assert validate_pronouns(REAL) == []
-    assert set(by_lemma(REAL)) == {"aš", "tu", "jis", "ji", "mes", "jūs", "jie", "jos", "savęs", "kas", "niekas"}
-    assert len(REAL) == 11
+    assert set(by_lemma(REAL)) == {"aš", "tu", "jis", "ji", "mes", "jūs", "jie", "jos", "savęs", "kas", "niekas",
+                                  "kažkas", "viskas"}
+    assert len(REAL) == 13
     assert by_lemma(REAL)["jūs"]["id"] == "pron_jūs"
 
 
@@ -37,7 +38,10 @@ def test_question_pronouns():
     assert p["kas"]["forms"]["K"] == "ko"
     assert p["niekas"]["forms"]["K"] == "nieko"
     assert p["niekas"]["forms"]["Į"] == ["niekuo", "nieku"]
-    for lemma in ("kas", "niekas"):
+    assert p["kažkas"]["forms"] == {"V": "kažkas", "K": "kažko", "N": "kažkam", "G": "kažką", "Į": "kažkuo",
+                                    "Vt": "kažkame"}
+    assert p["viskas"]["forms"]["Vt"] == "viskame"
+    for lemma in ("kas", "niekas", "kažkas", "viskas"):
         assert "ru_forms" not in p[lemma] and "ru_forms_n" not in p[lemma]
         assert (p[lemma]["person"], p[lemma]["number"], p[lemma]["gender"]) == (None, None, None)
         assert list(p[lemma]["forms"]) == ["V", "K", "N", "G", "Į", "Vt"]
@@ -61,8 +65,8 @@ def test_validation_catches_problems():
     assert any("pron_mes" in p and "number" in p for p in validate_pronouns(items))
 
 
-QUESTION = ("kas", "niekas")
-DROPPED = ("kieno", "niekieno")     # the old genitives are not taught
+QUESTION = ("kas", "niekas", "kažkas", "viskas")
+DROPPED = ("kieno", "niekieno", "kažkieno")     # the old genitives are not taught
 
 
 def _as_list(cell):

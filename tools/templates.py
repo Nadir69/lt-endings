@@ -10,7 +10,7 @@ CLASSES = ("person", "animal", "place", "building", "room", "container", "furnit
 NUMBER_RULES = ("any", "sg", "pl", "daug")
 PRONOUN_CASES = ("K", "N", "G", "Į", "Vt")
 PRONOUN_RU_CASES = ("род", "дат", "вин", "тв", "пр")
-LITERAL_PRONOUNS = ("kas", "niekas")        # no ru_forms: the translation is a ready text {a="кем"}
+LITERAL_PRONOUNS = ("kas", "niekas", "kažkas", "viskas")        # no ru_forms: the translation is a ready text {a="кем"}
 QUESTION_DEMONSTRATIVES = ("koks", "kuris", "kiekvienas")
 MAX_SLOTS = 2
 DEFAULT_DEMONSTRATIVES = ("tas", "šis", "šitas")   # words of a "+ noun" place unless it lists its own
