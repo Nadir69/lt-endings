@@ -882,13 +882,11 @@
 
 ### 98. q_pirksi: {a} pirksi?
 
-Вопросительные + сущ. (koks). Слова: knyga, dovana, gėlė, lova, stalas. Число: any. Правило: pirkti ką? → Galininkas
+Вопросительные + сущ. (koks). Слова: knyga, dovana, gėlė. Число: any. Правило: pirkti ką? → Galininkas
 
 - Kokias knygas pirksi? — (Какие книги) ты купишь?
 - Kokias dovanas pirksi? — (Какие подарки) ты купишь?
 - Kokią gėlę pirksi? — (Какой цветок) ты купишь?
-- Kokias lovas pirksi? — (Какие кровати) ты купишь?
-- Kokius stalus pirksi? — (Какие столы) ты купишь?
 
 ### 99. q_i: Į {a} eini?
 

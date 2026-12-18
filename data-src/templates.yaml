@@ -208,7 +208,7 @@
 - {id: q_kiekvienam, lt: "Nupirkau dovaną {a}.", ru: "Я купил подарок {a:дат}.", question: true,
    slots: {a: {case: N, nouns: [draugas, kolega, mergaitė], number: sg, demonstrative: true, demonstratives: [kiekvienas], rule: "nupirkti kam? → Naudininkas"}}}
 - {id: q_pirksi, lt: "{a} pirksi?", ru: "{a:вин} ты купишь?", question: true,
-   slots: {a: {case: G, nouns: [knyga, dovana, gėlė, lova, stalas], number: any, demonstrative: true, demonstratives: [koks], rule: "pirkti ką? → Galininkas"}}}
+   slots: {a: {case: G, nouns: [knyga, dovana, gėlė], number: any, demonstrative: true, demonstratives: [koks], rule: "pirkti ką? → Galininkas"}}}
 - {id: q_i, lt: "Į {a} eini?", ru: "{в|на@a} {a:вин} ты идёшь?", question: true,
    slots: {a: {case: G, nouns: [parduotuvė, mokykla, parkas, koncertas], number: sg, demonstrative: true, demonstratives: [koks], rule: "į + Galininkas — куда?"}}}
 - {id: q_diena, lt: "{a} einu į parką.", ru: "{a:вин} я хожу в парк.", question: true,

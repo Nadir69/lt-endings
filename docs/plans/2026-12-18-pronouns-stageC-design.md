@@ -20,7 +20,7 @@
   известного («который?»). Поэтому *kuris* остался только в `q_is`, `q_kuriam`, `q_su`, `q_kokiu` («Из которого
   магазина», «Которому другу», «С которым другом», «На котором автобусе»); в `q_patinka`, `q_pirksi`, `q_ieskai`,
   `q_i`, `q_gyveni`, `q_mokaisi` — только *koks* («Какая книга тебе нравится?»). `q_ieskai` («Kokios knygos
-  ieškai?») — только ед. ч.: искать несколько кроватей странно.
+  ieškai?») — только ед. ч.: искать несколько кроватей странно; в `q_pirksi` («Kokią knygą pirksi?») мн. ч. остаётся, но без *lova, stalas*.
 - ***kažkas* («кто-то, что-то») и *viskas* («всё») добавлены в C** как *kas* (решение пользователя 2026-12-18):
   они есть в `wordlists/04_pronouns_prepositions.md`; прежнее утверждение «вне списка пользователя» было неверным.
   Всего 42 шаблона C. Формы — как у *kas* (K — *kažko / visko*; Į — *kažkuo / viskuo*), число не спрашивается.
@@ -108,7 +108,7 @@
 | K | Iš *kurios parduotuvės* grįžai? | Из (которого магазина) ты вернулся? | koks, kuris | parduotuvė, mokykla, parkas, miškas |
 | N | *Kuriam draugui* paskambinai? | (Которому другу) ты позвонил? | koks, kuris | draugas, kolega, mergaitė |
 | N | Nupirkau dovaną *kiekvienam draugui*. | Я купил подарок (каждому другу). | kiekvienas | draugas, kolega, mergaitė |
-| G | *Kokią knygą* pirksi? | (Какую книгу) ты купишь? | koks | knyga, dovana, gėlė, lova, stalas |
+| G | *Kokią knygą* pirksi? | (Какую книгу) ты купишь? | koks | knyga, dovana, gėlė |
 | G | Į *kokią parduotuvę* eini? | В (какой магазин) ты идёшь? | koks | parduotuvė, mokykla, parkas, koncertas |
 | G | *Kiekvieną dieną* einu į parką. | (Каждый день) я хожу в парк. | kiekvienas | diena |
 | Į | Su *kuriuo draugu* kalbėjai? | С (которым другом) ты говорил? | koks, kuris | draugas, kolega, mergaitė |
