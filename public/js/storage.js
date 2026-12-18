@@ -8,7 +8,7 @@ export const DEFAULT_SETTINGS = {
   size: 10, irregular: false, showCase: false, showTranslation: false,
 };
 
-const KINDS = ["noun", "combo", "numeral", "pronoun", "demonstrative"];
+const KINDS = ["noun", "combo", "numeral", "pronoun", "demonstrative", "question"];
 
 const subset = (v, allowed) => {
   if (!Array.isArray(v)) return null;

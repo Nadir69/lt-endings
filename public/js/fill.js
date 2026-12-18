@@ -56,9 +56,11 @@ export function adjectivesFor(noun, data, settings) {
 }
 
 function specKey(templateId, kind, blanks, fills) {
-  if (kind === "pronoun") {
+  // Chosen by the fill's fields, not by the kind: the question kind has both shapes.
+  const first = Object.values(fills)[0];
+  if (first && first.pronounId !== undefined) {
     const [[name, f]] = Object.entries(fills);
-    return `${templateId}|pronoun|${name}|${name}=${f.pronounId}`;
+    return `${templateId}|${kind}|${name}|${name}=${f.pronounId}`;
   }
   const slots = Object.entries(fills)
     .map(([name, f]) => `${name}=${f.nounId}/${f.num !== undefined ? "#" + f.num : f.number}${f.adjId ? "/" + f.adjId : ""}${f.demId ? "/" + f.demId : ""}`);
@@ -85,15 +87,15 @@ export function pronounFitsNumber(pron, number) {
 }
 
 // "pronoun" task: the one pronoun place of the template, a pronoun from its list that passes the number filter.
-function makePronounTask(template, data, settings, rng) {
-  if (!hasPronoun(template) || isQuestion(template)) return null;
+function makePronounTask(template, data, settings, rng, kind = "pronoun") {
+  if (!hasPronoun(template) || isQuestion(template) !== (kind === "question")) return null;
   const [[name, slot]] = Object.entries(template.slots);
   if (!settings.cases.includes(slot.case)) return null;
   const pron = pick(slot.pronouns.map((l) => data.pronounByLemma.get(l))
     .filter((p) => p && pronounFitsNumber(p, settings.number)), rng);
   if (!pron) return null;
   const fills = { [name]: { pronounId: pron.id } };
-  return { key: specKey(template.id, "pronoun", [name], fills), templateId: template.id, kind: "pronoun",
+  return { key: specKey(template.id, kind, [name], fills), templateId: template.id, kind,
            blanks: [name], fills };
 }
 
@@ -102,8 +104,8 @@ export const DEFAULT_DEMONSTRATIVES = ["tas", "šis", "šitas"];
 
 // "demonstrative" task: the one demonstrative + noun place; a noun from its list, a number allowed by the place
 // and the number filter, a random demonstrative from the place's list (default tas, šis, šitas).
-function makeDemonstrativeTask(template, data, settings, rng) {
-  if (!hasDemonstrative(template) || isQuestion(template)) return null;
+function makeDemonstrativeTask(template, data, settings, rng, kind = "demonstrative") {
+  if (!hasDemonstrative(template) || isQuestion(template) !== (kind === "question")) return null;
   const [[name, slot]] = Object.entries(template.slots);
   if (!settings.cases.includes(slot.case)) return null;
   const allowed = settings.number === "both" ? ["sg", "pl"] : [settings.number];
@@ -112,14 +114,18 @@ function makeDemonstrativeTask(template, data, settings, rng) {
   const dem = pick(data.demonstratives.filter((d) => (slot.demonstratives ?? DEFAULT_DEMONSTRATIVES).includes(d.lemma_m)), rng);
   if (!noun || !dem) return null;
   const fills = { [name]: { nounId: noun.id, number: pick(numbersOf(noun), rng), demId: dem.id } };
-  return { key: specKey(template.id, "demonstrative", [name], fills), templateId: template.id,
-           kind: "demonstrative", blanks: [name], fills };
+  return { key: specKey(template.id, kind, [name], fills), templateId: template.id,
+           kind, blanks: [name], fills };
 }
 
 export function makeTask(template, kind, data, settings, rng) {
   if (kind === "numeral") return makeNumeralTask(template, data, settings, rng);
   if (kind === "pronoun") return makePronounTask(template, data, settings, rng);
   if (kind === "demonstrative") return makeDemonstrativeTask(template, data, settings, rng);
+  if (kind === "question") {   // one place: a pronoun (kas, niekas) or a demonstrative + noun (koks, kuris, kiekvienas)
+    return hasPronoun(template) ? makePronounTask(template, data, settings, rng, kind)
+      : makeDemonstrativeTask(template, data, settings, rng, kind);
+  }
   if (hasNumeral(template)) return null;   // numeral places belong to the numeral kind only
   if (hasPronoun(template)) return null;   // pronoun places belong to the pronoun kind only
   if (hasDemonstrative(template)) return null;   // demonstrative places belong to the demonstrative kind only
@@ -184,11 +190,13 @@ export function makeBatch(data, settings, size, rng) {
     && Object.values(t.slots).every((s) => settings.cases.includes(s.case)));
   const withDemonstrative = data.templates.filter((t) => hasDemonstrative(t) && !isQuestion(t)
     && Object.values(t.slots).every((s) => settings.cases.includes(s.case)));
+  const withQuestion = data.templates.filter((t) => isQuestion(t)
+    && Object.values(t.slots).every((s) => settings.cases.includes(s.case)));
   if (!settings.kinds.length) return batch;
   for (let attempt = 0; attempt < 20 * size && batch.length < size; attempt++) {
     const kind = pick(settings.kinds, rng);
     const templates = kind === "numeral" ? withNumeral : kind === "pronoun" ? withPronoun
-      : kind === "demonstrative" ? withDemonstrative : plain;
+      : kind === "demonstrative" ? withDemonstrative : kind === "question" ? withQuestion : plain;
     if (!templates.length) continue;
     const spec = makeTask(pick(templates, rng), kind, data, settings, rng);
     if (!spec || seen.has(spec.key)) continue;

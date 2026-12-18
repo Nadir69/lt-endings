@@ -378,3 +378,47 @@ test("a place with its own demonstratives list overrides the default", () => {
     assert.equal(spec.fills.a.demId, "dem_kiekvienas");
   }
 });
+
+// ---- question kind ----
+const Q = { ...DEF, kinds: ["question"] };
+const qSpecs = (settings, count) => {
+  const specs = [];
+  for (let seed = 1; specs.length < count; seed++) specs.push(...makeBatch(DDM, settings, 10, mulberry32(seed)));
+  return specs;
+};
+test("question kind uses only question templates, both task shapes occur", () => {
+  const specs = qSpecs(Q, 300);
+  for (const spec of specs) {
+    assert.equal(spec.kind, "question");
+    assert.ok(isQuestion(DDM.byId.get(spec.templateId)), spec.templateId);
+  }
+  assert.ok(specs.some((s) => s.fills.a?.pronounId || Object.values(s.fills).some((f) => f.pronounId)));
+  assert.ok(specs.some((s) => Object.values(s.fills).some((f) => f.demId)));
+  for (const spec of specs) {
+    const [[name, f]] = Object.entries(spec.fills);
+    const key = f.pronounId ? `${spec.templateId}|question|${name}|${name}=${f.pronounId}`
+      : `${spec.templateId}|question|${name}|${name}=${f.nounId}/${f.number}/${f.demId}`;
+    assert.equal(spec.key, key);
+  }
+});
+test("question kind: kas/niekas pass any number, kiekvienas only in sg templates", () => {
+  const settings = { ...Q, number: "pl" };
+  const specs = qSpecs(settings, 300);
+  const ids = new Set(specs.flatMap((s) => Object.values(s.fills).map((f) => f.pronounId || f.demId)));
+  assert.ok(!ids.has("dem_kiekvienas"));
+  assert.ok(ids.has("pron_kas") && ids.has("pron_niekas"));
+  assert.equal(makeBatch(DDM, settings, 10, mulberry32(5)).length, 10);
+});
+test("question kind with only Vardininkas gives only q_patinka and q_gauna", () => {
+  const specs = qSpecs({ ...Q, cases: ["V"] }, 100);
+  assert.deepEqual([...new Set(specs.map((s) => s.templateId))].sort(), ["q_gauna", "q_patinka"]);
+});
+test("pronoun lemma and demonstrative come from the place's lists", () => {
+  for (const spec of qSpecs(Q, 300)) {
+    const t = DDM.byId.get(spec.templateId);
+    const [[name, f]] = Object.entries(spec.fills);
+    const slot = t.slots[name];
+    if (f.pronounId) assert.ok(slot.pronouns.includes(DDM.byId.get(f.pronounId).lemma), spec.templateId);
+    else assert.ok(slot.demonstratives.includes(DDM.byId.get(f.demId).lemma_m), spec.templateId);
+  }
+});

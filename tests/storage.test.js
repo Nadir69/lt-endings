@@ -1,7 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { index } from "../public/js/fill.js";
+import { index, makeBatch } from "../public/js/fill.js";
+import { mulberry32 } from "../public/js/rng.js";
 import { resolve } from "../public/js/tasks.js";
 import { answerCurrent, createSession } from "../public/js/session.js";
 import { DEFAULT_SETTINGS, SESSION_KEY, clearSession, loadSession, loadSettings, saveSession, saveSettings }
@@ -197,4 +198,22 @@ test("a demonstrative batch: unknown demId is dropped, known one is restored", (
   const broken = { ...spec, fills: { a: { ...spec.fills.a, demId: "dem_nėra" } } };
   store.setItem(SESSION_KEY, JSON.stringify({ version: 1, specs: [broken], index: 0, answers: [null] }));
   assert.equal(loadSession(DD, store), null);
+});
+test("question kind is kept in settings", () => {
+  const s = loadSettings(fakeStore({ [KEY]: JSON.stringify({ kinds: ["question"] }) }));
+  assert.deepEqual(s.kinds, ["question"]);
+});
+test("a question batch of both shapes is restored, a broken one is dropped", () => {
+  const DQ = index({ nouns: load("nouns"), adjectives: load("adjectives"), templates: load("templates"),
+                     pronouns: load("pronouns"), demonstratives: load("demonstratives") });
+  const mk = (kind, seed) => makeBatch(DQ, { kinds: [kind], cases: ["V", "K", "N", "G", "Į", "Vt"], number: "both",
+    answerMode: "choice", size: 10, irregular: false, showCase: false, showTranslation: false }, 10, mulberry32(seed));
+  const specs = mk("question", 3);
+  assert.ok(specs.some((s) => s.fills[s.blanks[0]].pronounId) && specs.some((s) => s.fills[s.blanks[0]].demId));
+  const store = fakeStore();
+  store.setItem(SESSION_KEY, JSON.stringify({ version: 1, specs, index: 0, answers: specs.map(() => null) }));
+  assert.deepEqual(loadSession(DQ, store).specs, specs);
+  const broken = specs.map((s) => ({ ...s, fills: { a: { pronounId: "pron_nėra" } } }));
+  store.setItem(SESSION_KEY, JSON.stringify({ version: 1, specs: broken, index: 0, answers: specs.map(() => null) }));
+  assert.equal(loadSession(DQ, store), null);
 });
