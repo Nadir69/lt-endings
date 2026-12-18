@@ -205,7 +205,16 @@ def ru_number(fill):
     return fill["noun"].get("ru_number") or fill["number"]
 
 
+def _pronoun_phrase(rec, arg):
+    """`дат` → ru_forms; `дат+н` → ru_forms_n (3rd person after a preposition), else ru_forms."""
+    case, plus, _ = arg.partition("+")
+    forms = rec.get("ru_forms_n") if plus and rec.get("ru_forms_n") else rec["ru_forms"]
+    return "(%s)" % forms[case]
+
+
 def _phrase(fill, case):
+    if "pronoun" in fill:
+        return _pronoun_phrase(fill["pronoun"], case)
     noun, adj, number = fill["noun"], fill.get("adj"), ru_number(fill)
     words = [noun["ru_forms"][number][case]]
     if adj:
@@ -217,7 +226,8 @@ def _phrase(fill, case):
 
 
 def render_ru(template, fills):
-    """Template `ru` with every slot filled: fills = {slot: {"noun": rec, "number": "sg"|"pl", "adj": rec|None}}."""
+    """Template `ru` with every slot filled: fills = {slot: {"noun": rec, "number": "sg"|"pl", "adj": rec|None}}
+    or {slot: {"pronoun": rec}} (token `{a:дат}` / `{a:дат+н}`)."""
     def token(m):
         parsed = parse_ru_token(m.group(1))
         if parsed is None:                  # validate_templates rejects it; left as written, as in the app

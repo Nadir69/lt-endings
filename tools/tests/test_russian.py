@@ -4,6 +4,7 @@ import sys
 from pathlib import Path
 
 from russian import RU_CASES, adj_ru, loc2_notes, noun_ru, render_ru, ru_lemma
+from pronouns import load_pronouns
 from templates import load_templates, validate_templates
 
 ROOT = Path(__file__).parents[2]
@@ -16,6 +17,7 @@ def _items(name):
 NOUNS = _items("nouns.json")
 ADJS = _items("adjectives.json")
 TEMPLATES = load_templates(ROOT / "data-src/templates.yaml")
+PRON = {p["lemma"]: p for p in load_pronouns(ROOT / "data-src/pronouns.yaml")}
 
 
 def T(tid):
@@ -135,3 +137,10 @@ def test_validate_ru_slot_count_and_variants():
     assert "{|:a}" in problems("{a:им} {|:a}.")
     assert "{спит|:a}" in problems("{a:им} {спит|:a}.")
     assert "ru" in problems("Кто-то спит.")
+
+
+def test_render_ru_pronoun():
+    assert render_ru(T("pr_be"), {"a": {"pronoun": PRON["jis"]}}) == "Без (него) не могу."
+    assert render_ru(T("pr_laukiu"), {"a": {"pronoun": PRON["tu"]}}) == "Жду (тебя)."
+    assert render_ru(T("pr_be"), {"a": {"pronoun": PRON["tu"]}}) == "Без (тебя) не могу."
+    assert render_ru(T("pr_ypatingo"), {"a": {"pronoun": PRON["jos"]}}) == "В (них) есть что-то особенное."

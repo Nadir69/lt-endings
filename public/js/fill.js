@@ -71,6 +71,7 @@ function makeNumeralTask(template, data, settings, rng) {
 export function makeTask(template, kind, data, settings, rng) {
   if (kind === "numeral") return makeNumeralTask(template, data, settings, rng);
   if (hasNumeral(template)) return null;   // numeral places belong to the numeral kind only
+  if (hasPronoun(template)) return null;   // pronoun places belong to the pronoun kind only
   const names = Object.keys(template.slots);
   const allowed = settings.number === "both" ? ["sg", "pl"] : [settings.number];
   const blankNumbers = (slot, noun) => slotNumbers(slot, noun).filter((n) => allowed.includes(n));
@@ -116,11 +117,13 @@ export function makeTask(template, kind, data, settings, rng) {
 
 // A template with a numeral place: used only by the numeral kind, never by "noun" / "combo".
 export const hasNumeral = (template) => Object.values(template.slots).some((s) => s.numeral === true);
+// A template with a pronoun place ({case, pronouns, rule}): used only by the pronoun kind.
+export const hasPronoun = (template) => Object.values(template.slots).some((s) => Array.isArray(s.pronouns));
 
 export function makeBatch(data, settings, size, rng) {
   const batch = [];
   const seen = new Set();
-  const plain = data.templates.filter((t) => !hasNumeral(t));   // numeral templates: another kind
+  const plain = data.templates.filter((t) => !hasNumeral(t) && !hasPronoun(t));   // other kinds' templates
   const withNumeral = data.templates.filter((t) => hasNumeral(t) && Object.values(t.slots).every((s) => settings.cases.includes(s.case)));
   if (!settings.kinds.length) return batch;
   for (let attempt = 0; attempt < 20 * size && batch.length < size; attempt++) {

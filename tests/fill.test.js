@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { ruleOf } from "../public/js/numerals.js";
 import { mulberry32, shuffle, pick, sample } from "../public/js/rng.js";
-import { CASES, CASE_NAMES, index, slotNumbers, eligible, adjectivesFor, makeTask, makeBatch, hasNumeral } from "../public/js/fill.js";
+import { CASES, CASE_NAMES, index, slotNumbers, eligible, adjectivesFor, makeTask, makeBatch, hasNumeral, hasPronoun } from "../public/js/fill.js";
 
 const load = (name) => JSON.parse(fs.readFileSync(new URL(`../public/data/${name}.json`, import.meta.url), "utf8")).items;
 const D = index({ nouns: load("nouns"), adjectives: load("adjectives"), templates: load("templates") });
@@ -137,6 +137,23 @@ test("noun and combo never use numeral templates", () => {
   for (let seed = 1; seed <= 200; seed++) {
     for (const spec of makeBatch(D, DEF, 10, mulberry32(seed))) {
       assert.ok(!hasNumeral(D.byId.get(spec.templateId)), spec.templateId);
+    }
+  }
+});
+
+test("noun, combo and numeral kinds never use pronoun templates", () => {
+  const all = index({ nouns: load("nouns"), adjectives: load("adjectives"), numerals: load("numerals"),
+                      templates: load("templates") });
+  const pron = all.templates.filter(hasPronoun);
+  assert.ok(pron.length >= 15);
+  for (const t of pron) for (const kind of ["noun", "combo", "numeral"]) {
+    assert.equal(makeTask(t, kind, all, DEF, mulberry32(1)), null, `${t.id} ${kind}`);
+  }
+  for (const kinds of [["noun"], ["combo"], ["numeral"]]) {
+    for (let seed = 1; seed <= 200; seed++) {
+      for (const spec of makeBatch(all, { ...DEF, kinds }, 10, mulberry32(seed))) {
+        assert.ok(!hasPronoun(all.byId.get(spec.templateId)), spec.templateId);
+      }
     }
   }
 });

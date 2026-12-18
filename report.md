@@ -115,7 +115,7 @@
 
 ## Шаблоны
 
-Шаблонов: 41. Подходящих слов по местам и 3 примера (основные формы) с переводом.
+Шаблонов: 56. Подходящих слов по местам и 3 примера (основные формы) с переводом; у шаблонов с местоимением — пример с каждым допустимым местоимением.
 
 ### 1. miega: {a} miega.
 
@@ -398,6 +398,170 @@
 Подходящих слов: a: 2.
 
 Слова: miškas, parkas. Примеры с числами — `node tools/numeral_samples.mjs`.
+
+### 42. pr_laukiu: Laukiu {a}.
+
+Местоимения: tu, jis, ji, jūs, jie, jos. Правило: laukti ko? → Kilmininkas
+
+- Laukiu tavęs. — Жду (тебя).
+- Laukiu jo. — Жду (его).
+- Laukiu jos. — Жду (её).
+- Laukiu jūsų. — Жду (вас).
+- Laukiu jų. — Жду (их).
+- Laukiu jų. — Жду (их).
+
+### 43. pr_be: Be {a} negaliu.
+
+Местоимения: tu, jis, ji, jūs, jie, jos. Правило: be + Kilmininkas — без кого?
+
+- Be tavęs negaliu. — Без (тебя) не могу.
+- Be jo negaliu. — Без (него) не могу.
+- Be jos negaliu. — Без (неё) не могу.
+- Be jūsų negaliu. — Без (вас) не могу.
+- Be jų negaliu. — Без (них) не могу.
+- Be jų negaliu. — Без (них) не могу.
+
+### 44. pr_nemato: Jis nemato {a} veidrodyje.
+
+Местоимения: savęs. Правило: nematyti ko? → Kilmininkas
+
+- Jis nemato savęs veidrodyje. — Он не видит (себя) в зеркале.
+
+### 45. pr_paskambinau: Paskambinau {a}.
+
+Местоимения: tu, jis, ji, jūs, jie, jos. Правило: paskambinti kam? → Naudininkas
+
+- Paskambinau tau. — Я позвонил (тебе).
+- Paskambinau jam. — Я позвонил (ему).
+- Paskambinau jai. — Я позвонил (ей).
+- Paskambinau jums. — Я позвонил (вам).
+- Paskambinau jiems. — Я позвонил (им).
+- Paskambinau joms. — Я позвонил (им).
+
+### 46. pr_padekojau: Padėkojau {a}.
+
+Местоимения: tu, jis, ji, jūs, jie, jos. Правило: padėkoti kam? → Naudininkas
+
+- Padėkojau tau. — Я поблагодарил (тебя).
+- Padėkojau jam. — Я поблагодарил (его).
+- Padėkojau jai. — Я поблагодарил (её).
+- Padėkojau jums. — Я поблагодарил (вас).
+- Padėkojau jiems. — Я поблагодарил (их).
+- Padėkojau joms. — Я поблагодарил (их).
+
+### 47. pr_nupirko: Jis nupirko {a} dovaną.
+
+Местоимения: aš, tu, jis, ji, mes, jūs, jie, jos, savęs. Правило: nupirkti kam? → Naudininkas
+
+- Jis nupirko man dovaną. — Он купил (мне) подарок.
+- Jis nupirko tau dovaną. — Он купил (тебе) подарок.
+- Jis nupirko jam dovaną. — Он купил (ему) подарок.
+- Jis nupirko jai dovaną. — Он купил (ей) подарок.
+- Jis nupirko mums dovaną. — Он купил (нам) подарок.
+- Jis nupirko jums dovaną. — Он купил (вам) подарок.
+- Jis nupirko jiems dovaną. — Он купил (им) подарок.
+- Jis nupirko joms dovaną. — Он купил (им) подарок.
+- Jis nupirko sau dovaną. — Он купил (себе) подарок.
+
+### 48. pr_pas: Einu pas {a}.
+
+Местоимения: tu, jis, ji, jūs, jie, jos. Правило: pas + Galininkas — к кому?
+
+- Einu pas tave. — Иду к (тебе).
+- Einu pas jį. — Иду к (нему).
+- Einu pas ją. — Иду к (ней).
+- Einu pas jus. — Иду к (вам).
+- Einu pas juos. — Иду к (ним).
+- Einu pas jas. — Иду к (ним).
+
+### 49. pr_apie: Galvoju apie {a}.
+
+Местоимения: tu, jis, ji, jūs, jie, jos. Правило: apie + Galininkas — о ком?
+
+- Galvoju apie tave. — Думаю о (тебе).
+- Galvoju apie jį. — Думаю о (нём).
+- Galvoju apie ją. — Думаю о (ней).
+- Galvoju apie jus. — Думаю о (вас).
+- Galvoju apie juos. — Думаю о (них).
+- Galvoju apie jas. — Думаю о (них).
+
+### 50. pr_pasakoja: Ji pasakoja apie {a}.
+
+Местоимения: tu, jis, ji, mes, jūs, jie, jos, savęs. Правило: apie + Galininkas — о ком?
+
+- Ji pasakoja apie tave. — Она рассказывает о (тебе).
+- Ji pasakoja apie jį. — Она рассказывает о (нём).
+- Ji pasakoja apie ją. — Она рассказывает о (ней).
+- Ji pasakoja apie mus. — Она рассказывает о (нас).
+- Ji pasakoja apie jus. — Она рассказывает о (вас).
+- Ji pasakoja apie juos. — Она рассказывает о (них).
+- Ji pasakoja apie jas. — Она рассказывает о (них).
+- Ji pasakoja apie save. — Она рассказывает о (себе).
+
+### 51. pr_myli: Jis myli {a}.
+
+Местоимения: aš, tu, ji, mes, jūs, jie, jos, savęs. Правило: mylėti ką? → Galininkas
+
+- Jis myli mane. — Он любит (меня).
+- Jis myli tave. — Он любит (тебя).
+- Jis myli ją. — Он любит (её).
+- Jis myli mus. — Он любит (нас).
+- Jis myli jus. — Он любит (вас).
+- Jis myli juos. — Он любит (их).
+- Jis myli jas. — Он любит (их).
+- Jis myli save. — Он любит (себя).
+
+### 52. pr_su: Kalbu su {a}.
+
+Местоимения: tu, jis, ji, jūs, jie, jos. Правило: su + Įnagininkas — с кем?
+
+- Kalbu su tavimi. — Говорю с (тобой).
+- Kalbu su juo. — Говорю с (ним).
+- Kalbu su ja. — Говорю с (ней).
+- Kalbu su jumis. — Говорю с (вами).
+- Kalbu su jais. — Говорю с (ними).
+- Kalbu su jomis. — Говорю с (ними).
+
+### 53. pr_pasitikiu: Pasitikiu {a}.
+
+Местоимения: tu, jis, ji, jūs, jie, jos. Правило: pasitikėti kuo? → Įnagininkas
+
+- Pasitikiu tavimi. — Доверяю (тебе).
+- Pasitikiu juo. — Доверяю (ему).
+- Pasitikiu ja. — Доверяю (ей).
+- Pasitikiu jumis. — Доверяю (вам).
+- Pasitikiu jais. — Доверяю (им).
+- Pasitikiu jomis. — Доверяю (им).
+
+### 54. pr_didziuojasi: Jis didžiuojasi {a}.
+
+Местоимения: aš, tu, ji, mes, jūs, jie, jos, savęs. Правило: didžiuotis kuo? → Įnagininkas
+
+- Jis didžiuojasi manimi. — Он гордится (мной).
+- Jis didžiuojasi tavimi. — Он гордится (тобой).
+- Jis didžiuojasi ja. — Он гордится (ей).
+- Jis didžiuojasi mumis. — Он гордится (нами).
+- Jis didžiuojasi jumis. — Он гордится (вами).
+- Jis didžiuojasi jais. — Он гордится (ими).
+- Jis didžiuojasi jomis. — Он гордится (ими).
+- Jis didžiuojasi savimi. — Он гордится (собой).
+
+### 55. pr_ypatingo: {a} yra kažkas ypatingo.
+
+Местоимения: tu, jis, ji, jūs, jie, jos. Правило: kur? → Vietininkas
+
+- Tavyje yra kažkas ypatingo. — В (тебе) есть что-то особенное.
+- Jame yra kažkas ypatingo. — В (нём) есть что-то особенное.
+- Joje yra kažkas ypatingo. — В (ней) есть что-то особенное.
+- Jumyse yra kažkas ypatingo. — В (вас) есть что-то особенное.
+- Juose yra kažkas ypatingo. — В (них) есть что-то особенное.
+- Jose yra kažkas ypatingo. — В (них) есть что-то особенное.
+
+### 56. pr_savyje: Ji viską laiko {a}.
+
+Местоимения: savęs. Правило: laikyti kur? → Vietininkas
+
+- Ji viską laiko savyje. — Она всё держит в (себе).
 
 ## Числительные
 

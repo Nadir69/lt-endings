@@ -85,3 +85,35 @@
    slots: {a: {case: Vt, numeral: true, max: 9, sem: [building], exclude: [namas], rule: "kur? → Vietininkas"}}}
 - {id: sk_pasivaiksciojau, lt: "Pasivaikščiojau {a}.", ru: "Я погулял {в|на@a} {a:мест}.",
    slots: {a: {case: Vt, numeral: true, max: 9, sem: [place], exclude: [kelias], rule: "kur? → Vietininkas"}}}
+# ---- Местоимения, подэтап A (docs/plans/2026-12-18-pronouns-design.md): место {case, pronouns, rule} ----
+# Подлежащее 1-го лица — без aš/mes, 2-го — без tu/jūs; aš не стоит после русских «о», «в» (обо мне, во мне).
+- {id: pr_laukiu, lt: "Laukiu {a}.", ru: "Жду {a:род}.",
+   slots: {a: {case: K, pronouns: [tu, jis, ji, jūs, jie, jos], rule: "laukti ko? → Kilmininkas"}}}
+- {id: pr_be, lt: "Be {a} negaliu.", ru: "Без {a:род+н} не могу.",
+   slots: {a: {case: K, pronouns: [tu, jis, ji, jūs, jie, jos], rule: "be + Kilmininkas — без кого?"}}}
+- {id: pr_nemato, lt: "Jis nemato {a} veidrodyje.", ru: "Он не видит {a:вин} в зеркале.",
+   slots: {a: {case: K, pronouns: [savęs], rule: "nematyti ko? → Kilmininkas"}}}
+- {id: pr_paskambinau, lt: "Paskambinau {a}.", ru: "Я позвонил {a:дат}.",
+   slots: {a: {case: N, pronouns: [tu, jis, ji, jūs, jie, jos], rule: "paskambinti kam? → Naudininkas"}}}
+- {id: pr_padekojau, lt: "Padėkojau {a}.", ru: "Я поблагодарил {a:вин}.",
+   slots: {a: {case: N, pronouns: [tu, jis, ji, jūs, jie, jos], rule: "padėkoti kam? → Naudininkas"}}}
+- {id: pr_nupirko, lt: "Jis nupirko {a} dovaną.", ru: "Он купил {a:дат} подарок.",
+   slots: {a: {case: N, pronouns: [aš, tu, jis, ji, mes, jūs, jie, jos, savęs], rule: "nupirkti kam? → Naudininkas"}}}
+- {id: pr_pas, lt: "Einu pas {a}.", ru: "Иду к {a:дат+н}.",
+   slots: {a: {case: G, pronouns: [tu, jis, ji, jūs, jie, jos], rule: "pas + Galininkas — к кому?"}}}
+- {id: pr_apie, lt: "Galvoju apie {a}.", ru: "Думаю о {a:пр}.",
+   slots: {a: {case: G, pronouns: [tu, jis, ji, jūs, jie, jos], rule: "apie + Galininkas — о ком?"}}}
+- {id: pr_pasakoja, lt: "Ji pasakoja apie {a}.", ru: "Она рассказывает о {a:пр}.",
+   slots: {a: {case: G, pronouns: [tu, jis, ji, mes, jūs, jie, jos, savęs], rule: "apie + Galininkas — о ком?"}}}
+- {id: pr_myli, lt: "Jis myli {a}.", ru: "Он любит {a:вин}.",
+   slots: {a: {case: G, pronouns: [aš, tu, ji, mes, jūs, jie, jos, savęs], rule: "mylėti ką? → Galininkas"}}}
+- {id: pr_su, lt: "Kalbu su {a}.", ru: "Говорю с {a:тв+н}.",
+   slots: {a: {case: Į, pronouns: [tu, jis, ji, jūs, jie, jos], rule: "su + Įnagininkas — с кем?"}}}
+- {id: pr_pasitikiu, lt: "Pasitikiu {a}.", ru: "Доверяю {a:дат}.",
+   slots: {a: {case: Į, pronouns: [tu, jis, ji, jūs, jie, jos], rule: "pasitikėti kuo? → Įnagininkas"}}}
+- {id: pr_didziuojasi, lt: "Jis didžiuojasi {a}.", ru: "Он гордится {a:тв}.",
+   slots: {a: {case: Į, pronouns: [aš, tu, ji, mes, jūs, jie, jos, savęs], rule: "didžiuotis kuo? → Įnagininkas"}}}
+- {id: pr_ypatingo, lt: "{a} yra kažkas ypatingo.", ru: "В {a:пр} есть что-то особенное.",
+   slots: {a: {case: Vt, pronouns: [tu, jis, ji, jūs, jie, jos], rule: "kur? → Vietininkas"}}}
+- {id: pr_savyje, lt: "Ji viską laiko {a}.", ru: "Она всё держит в {a:пр}.",
+   slots: {a: {case: Vt, pronouns: [savęs], rule: "laikyti kur? → Vietininkas"}}}

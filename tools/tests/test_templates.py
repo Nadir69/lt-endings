@@ -1,15 +1,21 @@
 import random
+import re
 from pathlib import Path
 
 from build_data import MANUAL_MARKER, with_manual_notes
-from templates import (eligible_nouns, fixed_words, has_numeral, load_templates, sample_fills, sample_sentences,
-                       slot_numbers, validate_templates)
+from pronouns import load_pronouns
+from russian import render_ru
+from templates import (eligible_nouns, fixed_words, has_numeral, has_pronoun, load_templates, sample_fills,
+                       sample_sentences, slot_numbers, validate_templates)
 
 import json
 
 ROOT = Path(__file__).parents[2]
 NOUNS = json.loads((ROOT / "public/data/nouns.json").read_text(encoding="utf-8"))["items"]
 TEMPLATES = load_templates(ROOT / "data-src/templates.yaml")
+PRONOUNS = load_pronouns(ROOT / "data-src/pronouns.yaml")
+PRON = {p["lemma"]: p for p in PRONOUNS}
+RU_PREPOSITIONS = {"к", "с", "без", "о", "в", "у", "для", "от", "до", "за", "про"}
 
 
 def noun(lemma):
@@ -25,8 +31,58 @@ def lemmas(nouns):
 
 
 def test_all_templates_valid():
-    assert len(TEMPLATES) == 41
-    assert validate_templates(TEMPLATES, NOUNS) == []
+    assert len(TEMPLATES) == 56
+    assert validate_templates(TEMPLATES, NOUNS, PRONOUNS) == []
+
+
+def _pron_template(**slot):
+    base = {"case": "G", "pronouns": ["tu", "jis"], "rule": "r"}
+    return {"id": "p", "lt": "Einu pas {a}.", "ru": "Иду к {a:дат+н}.", "slots": {"a": {**base, **slot}}}
+
+
+def test_pronoun_slot_validation():
+    def problems(t):
+        return " ".join(validate_templates([t], NOUNS, PRONOUNS))
+    assert problems(_pron_template()) == ""
+    assert "case" in problems(_pron_template(case="V"))
+    assert "mano" in problems(_pron_template(pronouns=["tu", "mano"]))
+    assert "pronouns" in problems(_pron_template(pronouns=[]))
+    two = _pron_template()
+    two = {**two, "lt": "Einu pas {a} su {b}.", "ru": "Иду к {a:дат+н} с {b:тв}.",
+           "slots": {**two["slots"], "b": {"case": "Į", "sem": ["person"], "number": "any", "rule": "r"}}}
+    assert "одно место" in problems(two)
+    assert "{a:им}" in problems({**_pron_template(), "ru": "Иду к {a:им}."})
+    noun_n = {**template("pas"), "ru": "Иду к {a:дат+н}."}
+    assert "+н" in problems(noun_n)
+
+
+def test_every_pronoun_template_translates():
+    checked = 0
+    for t in (t for t in TEMPLATES if has_pronoun(t)):
+        (name, slot), = t["slots"].items()
+        token = next(m for m in re.finditer(r"\{([^{}]*)\}", t["ru"]) if m.group(1).startswith(name + ":"))
+        before = t["ru"][:token.start()].split()
+        arg = token.group(1).split(":", 1)[1]
+        after_prep = bool(before) and before[-1].lower() in RU_PREPOSITIONS
+        if after_prep:
+            assert arg == "пр" or arg.endswith("+н"), t["id"]
+        for lemma in slot["pronouns"]:
+            text = render_ru(t, {name: {"pronoun": PRON[lemma]}})
+            assert "{" not in text, (t["id"], lemma)
+            assert "о (мне)" not in text and "в (мне)" not in text, (t["id"], lemma)
+            if after_prep and PRON[lemma]["person"] == 3:
+                word = re.search(r"\((\w+)\)", text).group(1)
+                assert word.startswith("н"), (t["id"], lemma, text)
+            checked += 1
+    assert checked > 60
+    assert render_ru(template("pr_pas"), {"a": {"pronoun": PRON["jis"]}}) == "Иду к (нему)."
+
+
+def test_pronoun_samples_cover_every_allowed_pronoun():
+    t = template("pr_pas")
+    fills = sample_fills(t, NOUNS, random.Random(1), pronouns=PRONOUNS)
+    assert [f["a"]["pronoun"]["lemma"] for f in fills] == t["slots"]["a"]["pronouns"]
+    assert sample_sentences(t, NOUNS, random.Random(1), pronouns=PRONOUNS)[0] == "Einu pas tave."
 
 
 def test_validation_catches_problems():
@@ -140,7 +196,7 @@ def test_real_numeral_templates():
         assert len(mine) >= 2, case
         assert all(len(eligible_nouns(t["slots"]["a"], NOUNS)) >= 2 for t in mine)
     assert all(t["id"].startswith("sk_") and len(t["slots"]) == 1 for t in numeral)
-    assert validate_templates(TEMPLATES, NOUNS) == []
+    assert validate_templates(TEMPLATES, NOUNS, PRONOUNS) == []
 
 
 def test_numeral_max_is_validated():

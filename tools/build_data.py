@@ -14,8 +14,8 @@ from numerals import CASES, load_numerals, numeral_prefix, validate_numerals
 from pronouns import load_pronouns, validate_pronouns
 from spelling import check_spelling
 from russian import ADJ_CELLS, RU_CASES, adj_ru, loc2_notes, noun_ru, render_ru, ru_lemma
-from templates import (eligible_nouns, fixed_words, has_numeral, load_templates, lt_sentence, sample_fills,
-                       validate_templates)
+from templates import (eligible_nouns, fixed_words, has_numeral, has_pronoun, load_templates, lt_sentence,
+                       sample_fills, validate_templates)
 from wordlists import parse_adjectives, parse_nouns
 
 MANUAL_MARKER = "<!-- ручные пометки: генератор сохраняет всё ниже этой строки -->"
@@ -192,10 +192,18 @@ def _russian_section(ru_problems):
     return L + (["- %s (%s): %s" % p for p in ru_problems] or ["нет"])
 
 
-def _templates_section(templates, nouns):
+def _templates_section(templates, nouns, pronouns=()):
     L = ["", "## Шаблоны", "",
-         "Шаблонов: %d. Подходящих слов по местам и 3 примера (основные формы) с переводом." % len(templates)]
+         "Шаблонов: %d. Подходящих слов по местам и 3 примера (основные формы) с переводом; у шаблонов с "
+         "местоимением — пример с каждым допустимым местоимением." % len(templates)]
     for i, t in enumerate(templates, 1):
+        if has_pronoun(t):
+            (slot,) = t["slots"].values()
+            L += ["", "### %d. %s: %s" % (i, t["id"], t["lt"]), "",
+                  "Местоимения: %s. Правило: %s" % (", ".join(slot["pronouns"]), slot["rule"]), ""]
+            L += ["- %s — %s" % (lt_sentence(t, f), render_ru(t, f))
+                  for f in sample_fills(t, nouns, random.Random(i), pronouns=pronouns)]
+            continue
         counts = ", ".join("%s: %d" % (name, len(eligible_nouns(slot, nouns))) for name, slot in t["slots"].items())
         L += ["", "### %d. %s: %s" % (i, t["id"], t["lt"]), "", "Подходящих слов: %s." % counts, ""]
         if has_numeral(t):
@@ -269,7 +277,7 @@ def _report(synced, meta, table, missing, ambiguous, spelling, variants, hunspel
     else:
         L.append("(пусто)")
     L += _russian_section(ru_problems)
-    L += _templates_section(templates, nouns)
+    L += _templates_section(templates, nouns, pronouns)
     L += _numerals_section(numerals)
     L += _pronouns_section(pronouns)
     return "\n".join(L) + "\n"
@@ -362,7 +370,7 @@ def main(argv=None):
         spelling = [c for c in checks if c[2] in bad]
 
     templates = load_templates("data-src/templates.yaml")
-    problems = validate_templates(templates, items["noun"])
+    problems = validate_templates(templates, items["noun"], pronouns)
     if problems:
         sys.exit("template problems:\n" + "\n".join("- " + p for p in problems))
     if a.hunspell_dict is not None:
