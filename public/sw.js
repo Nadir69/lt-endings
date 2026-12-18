@@ -23,6 +23,7 @@ const PRECACHE = [
   "data/adjectives.json",
   "data/nouns.json",
   "data/numerals.json",
+  "data/pronouns.json",
   "data/templates.json"
 ];
 

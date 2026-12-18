@@ -1,6 +1,6 @@
 # Отчёт генератора
 
-Собрано: 2026-12-14
+Собрано: 2026-12-18
 
 ## Списки слов
 
@@ -85,6 +85,9 @@
 | septyniasdešimt | m/Į | septyniasdešimčia |
 | aštuoniasdešimt | m/Į | aštuoniasdešimčia |
 | devyniasdešimt | m/Į | devyniasdešimčia |
+| aš | pron/Vt | many |
+| tu | pron/Vt | tavy |
+| savęs | pron/Vt | savy |
 
 ## Прилагательные без тегов (не участвуют в сочетаниях)
 
@@ -472,6 +475,34 @@
 - 90 devyniasdešimt: https://en.wiktionary.org/wiki/dešimt, https://en.wiktionary.org/wiki/naktis, https://edtalk.lt/blog/skaitvardis
 - 100 šimtas: https://en.wiktionary.org/wiki/miestas, https://edtalk.lt/blog/skaitvardis
 - 1000 tūkstantis: https://en.wiktionary.org/wiki/tūkstantis
+
+## Местоимения
+
+Формы вручную, `data-src/pronouns.yaml`; тест сверяет каждую ячейку с выгрузкой Викисловаря. Вариант через «/» — допустимая параллельная форма (первый — основной).
+
+| лемма | V | K | N | G | Į | Vt |
+|---|---|---|---|---|---|---|
+| aš | aš | manęs | man | mane | manimi / manim | manyje / many |
+| tu | tu | tavęs | tau | tave | tavimi / tavim | tavyje / tavy |
+| jis | jis | jo | jam | jį | juo | jame |
+| ji | ji | jos | jai | ją | ja | joje |
+| mes | mes | mūsų | mums | mus | mumis | mumyse |
+| jūs | jūs | jūsų | jums | jus | jumis | jumyse |
+| jie | jie | jų | jiems | juos | jais | juose |
+| jos | jos | jų | joms | jas | jomis | jose |
+| savęs | — | savęs | sau | save | savimi / savim | savyje / savy |
+
+Источники:
+
+- aš: https://en.wiktionary.org/wiki/aš
+- tu: https://en.wiktionary.org/wiki/tu
+- jis: https://en.wiktionary.org/wiki/jis
+- ji: https://en.wiktionary.org/wiki/ji
+- mes: https://en.wiktionary.org/wiki/mes
+- jūs: https://en.wiktionary.org/wiki/jūs
+- jie: https://en.wiktionary.org/wiki/jie
+- jos: https://en.wiktionary.org/wiki/jos
+- savęs: https://en.wiktionary.org/wiki/savęs
 <!-- ручные пометки: генератор сохраняет всё ниже этой строки -->
 
 ## Разбор отметок ispell-lt (ручная сверка)

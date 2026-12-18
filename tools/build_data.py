@@ -1,4 +1,4 @@
-"""Build public/data/{nouns,adjectives,templates,numerals}.json and report.md from the kaikki subset and the word lists."""
+"""Build public/data/{nouns,adjectives,templates,numerals,pronouns}.json and report.md from the kaikki subset and the word lists."""
 import argparse
 import datetime
 import json
@@ -11,6 +11,7 @@ import yaml
 from kaikki import adj_forms, noun_forms, pick_entry, read_subset
 from patterns import adj_distractors, adj_pattern, noun_distractors, noun_pattern, stem_prefix
 from numerals import CASES, load_numerals, numeral_prefix, validate_numerals
+from pronouns import load_pronouns, validate_pronouns
 from spelling import check_spelling
 from russian import ADJ_CELLS, RU_CASES, adj_ru, loc2_notes, noun_ru, render_ru, ru_lemma
 from templates import (eligible_nouns, fixed_words, has_numeral, load_templates, lt_sentence, sample_fills,
@@ -223,8 +224,22 @@ def _numerals_section(numerals):
     return L
 
 
+def _pronouns_section(pronouns):
+    cell = lambda v: " / ".join(v) if isinstance(v, list) else v
+    L = ["", "## Местоимения", "",
+         "Формы вручную, `data-src/pronouns.yaml`; тест сверяет каждую ячейку с выгрузкой Викисловаря. "
+         "Вариант через «/» — допустимая параллельная форма (первый — основной).",
+         "", "| лемма | V | K | N | G | Į | Vt |", "|---|---|---|---|---|---|---|"]
+    for item in pronouns:
+        L.append("| %s | %s |" % (item["lemma"], " | ".join(cell(item["forms"][c]) if c in item["forms"] else "—"
+                                                          for c in CASES)))
+    L += ["", "Источники:", ""]
+    L += ["- %s: %s" % (item["lemma"], ", ".join(item["source"])) for item in pronouns]
+    return L
+
+
 def _report(synced, meta, table, missing, ambiguous, spelling, variants, hunspell_dict, built, no_tags,
-            templates=(), nouns=(), ru_problems=(), numerals=()):
+            templates=(), nouns=(), ru_problems=(), numerals=(), pronouns=()):
     L = ["# Отчёт генератора", "", "Собрано: %s" % built, "", "## Списки слов", ""]
     if synced:
         L += ["Скопированы из `../wordlists/`:", ""]
@@ -256,6 +271,7 @@ def _report(synced, meta, table, missing, ambiguous, spelling, variants, hunspel
     L += _russian_section(ru_problems)
     L += _templates_section(templates, nouns)
     L += _numerals_section(numerals)
+    L += _pronouns_section(pronouns)
     return "\n".join(L) + "\n"
 
 
@@ -331,6 +347,14 @@ def main(argv=None):
             for case, cell in item["forms"][g].items():
                 checks += [(item["lemma"], "%s/%s" % (g, case), v) for v in ([cell] if isinstance(cell, str) else cell)]
 
+    pronouns = load_pronouns("data-src/pronouns.yaml")
+    problems = validate_pronouns(pronouns)
+    if problems:
+        sys.exit("pronoun problems:\n" + "\n".join("- " + p for p in problems))
+    for item in pronouns:
+        for case, cell in item["forms"].items():
+            checks += [(item["lemma"], "pron/%s" % case, v) for v in ([cell] if isinstance(cell, str) else cell)]
+
     no_tags = [r["lemma_m"] for r in items["adj"] if not r["tags"]]
     spelling = []
     if a.hunspell_dict is not None:
@@ -356,13 +380,15 @@ def main(argv=None):
     _write_json(out / "adjectives.json", items["adj"], built)
     _write_json(out / "templates.json", templates, built)
     _write_json(out / "numerals.json", [{k: v for k, v in n.items() if k != "source"} for n in numerals], built)
+    _write_json(out / "pronouns.json", [{k: v for k, v in p.items() if k != "source"} for p in pronouns], built)
     report = _report(synced, meta, table, missing, ambiguous, spelling, variants, a.hunspell_dict, built, no_tags,
-                     templates, items["noun"], ru_problems, numerals)
+                     templates, items["noun"], ru_problems, numerals, pronouns)
     report = with_manual_notes(report, a.report)
     with open(a.report, "w", encoding="utf-8") as f:
         f.write(report)
-    print("nouns: %d, adjectives: %d, templates: %d, numerals: %d, missing: %d, spelling flags: %d"
-          % (len(items["noun"]), len(items["adj"]), len(templates), len(numerals), len(missing), len(spelling)))
+    print("nouns: %d, adjectives: %d, templates: %d, numerals: %d, pronouns: %d, missing: %d, spelling flags: %d"
+          % (len(items["noun"]), len(items["adj"]), len(templates), len(numerals), len(pronouns), len(missing),
+             len(spelling)))
 
 
 if __name__ == "__main__":
