@@ -1697,8 +1697,7 @@
      "number": "any",
      "demonstrative": true,
      "demonstratives": [
-      "koks",
-      "kuris"
+      "koks"
      ],
      "rule": "patikti: kas? → Vardininkas"
     }
@@ -1739,11 +1738,10 @@
       "dovana",
       "lova"
      ],
-     "number": "any",
+     "number": "sg",
      "demonstrative": true,
      "demonstratives": [
-      "koks",
-      "kuris"
+      "koks"
      ],
      "rule": "ieškoti ko? → Kilmininkas"
     }
@@ -1836,8 +1834,7 @@
      "number": "any",
      "demonstrative": true,
      "demonstratives": [
-      "koks",
-      "kuris"
+      "koks"
      ],
      "rule": "pirkti ką? → Galininkas"
     }
@@ -1860,8 +1857,7 @@
      "number": "sg",
      "demonstrative": true,
      "demonstratives": [
-      "koks",
-      "kuris"
+      "koks"
      ],
      "rule": "į + Galininkas — куда?"
     }
@@ -1946,8 +1942,7 @@
      "number": "sg",
      "demonstrative": true,
      "demonstratives": [
-      "koks",
-      "kuris"
+      "koks"
      ],
      "rule": "kur? → Vietininkas"
     }
@@ -1967,8 +1962,7 @@
      "number": "sg",
      "demonstrative": true,
      "demonstratives": [
-      "koks",
-      "kuris"
+      "koks"
      ],
      "rule": "kur? → Vietininkas"
     }

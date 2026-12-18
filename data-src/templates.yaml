@@ -196,11 +196,11 @@
 - {id: q_kame, lt: "{a} problema?", ru: 'В {a="чём"} проблема?', question: true,
    slots: {a: {case: Vt, pronouns: [kas], rule: "kame? → Vietininkas"}}}
 - {id: q_patinka, lt: "{a} tau patinka?", ru: "{a:им} тебе {нравится|нравятся:a}?", question: true,
-   slots: {a: {case: V, nouns: [knyga, gėlė, parkas, koncertas, dovana], number: any, demonstrative: true, demonstratives: [koks, kuris], rule: "patikti: kas? → Vardininkas"}}}
+   slots: {a: {case: V, nouns: [knyga, gėlė, parkas, koncertas, dovana], number: any, demonstrative: true, demonstratives: [koks], rule: "patikti: kas? → Vardininkas"}}}
 - {id: q_gauna, lt: "{a} gauna dovaną.", ru: "{a:им} {получает|получают:a} подарок.", question: true,
    slots: {a: {case: V, nouns: [mergaitė, draugas, kolega], number: sg, demonstrative: true, demonstratives: [kiekvienas], rule: "kas? → Vardininkas"}}}
 - {id: q_ieskai, lt: "{a} ieškai?", ru: "{a:вин} ты ищешь?", question: true,
-   slots: {a: {case: K, nouns: [knyga, dovana, lova], number: any, demonstrative: true, demonstratives: [koks, kuris], rule: "ieškoti ko? → Kilmininkas"}}}
+   slots: {a: {case: K, nouns: [knyga, dovana, lova], number: sg, demonstrative: true, demonstratives: [koks], rule: "ieškoti ko? → Kilmininkas"}}}
 - {id: q_is, lt: "Iš {a} grįžai?", ru: "{из|с@a} {a:род} ты вернулся?", question: true,
    slots: {a: {case: K, nouns: [parduotuvė, mokykla, parkas, miškas], number: sg, demonstrative: true, demonstratives: [koks, kuris], rule: "iš + Kilmininkas — откуда?"}}}
 - {id: q_kuriam, lt: "{a} paskambinai?", ru: "{a:дат} ты позвонил?", question: true,
@@ -208,9 +208,9 @@
 - {id: q_kiekvienam, lt: "Nupirkau dovaną {a}.", ru: "Я купил подарок {a:дат}.", question: true,
    slots: {a: {case: N, nouns: [draugas, kolega, mergaitė], number: sg, demonstrative: true, demonstratives: [kiekvienas], rule: "nupirkti kam? → Naudininkas"}}}
 - {id: q_pirksi, lt: "{a} pirksi?", ru: "{a:вин} ты купишь?", question: true,
-   slots: {a: {case: G, nouns: [knyga, dovana, gėlė, lova, stalas], number: any, demonstrative: true, demonstratives: [koks, kuris], rule: "pirkti ką? → Galininkas"}}}
+   slots: {a: {case: G, nouns: [knyga, dovana, gėlė, lova, stalas], number: any, demonstrative: true, demonstratives: [koks], rule: "pirkti ką? → Galininkas"}}}
 - {id: q_i, lt: "Į {a} eini?", ru: "{в|на@a} {a:вин} ты идёшь?", question: true,
-   slots: {a: {case: G, nouns: [parduotuvė, mokykla, parkas, koncertas], number: sg, demonstrative: true, demonstratives: [koks, kuris], rule: "į + Galininkas — куда?"}}}
+   slots: {a: {case: G, nouns: [parduotuvė, mokykla, parkas, koncertas], number: sg, demonstrative: true, demonstratives: [koks], rule: "į + Galininkas — куда?"}}}
 - {id: q_diena, lt: "{a} einu į parką.", ru: "{a:вин} я хожу в парк.", question: true,
    slots: {a: {case: G, nouns: [diena], number: sg, demonstrative: true, demonstratives: [kiekvienas], rule: "kada? → Galininkas (kiekvieną dieną)"}}}
 - {id: q_su, lt: "Su {a} kalbėjai?", ru: "С {a:тв} ты говорил?", question: true,
@@ -218,6 +218,6 @@
 - {id: q_kokiu, lt: "{a} važiuosi?", ru: "На {a:пр} ты поедешь?", question: true,
    slots: {a: {case: Į, nouns: [autobusas, traukinys], number: sg, demonstrative: true, demonstratives: [koks, kuris], rule: "važiuoti kuo? → Įnagininkas"}}}
 - {id: q_gyveni, lt: "{a} gyveni?", ru: "В {a:мест} ты живёшь?", question: true,
-   slots: {a: {case: Vt, nouns: [namas], number: sg, demonstrative: true, demonstratives: [koks, kuris], rule: "kur? → Vietininkas"}}}
+   slots: {a: {case: Vt, nouns: [namas], number: sg, demonstrative: true, demonstratives: [koks], rule: "kur? → Vietininkas"}}}
 - {id: q_mokaisi, lt: "{a} mokaisi?", ru: "В {a:мест} ты учишься?", question: true,
-   slots: {a: {case: Vt, nouns: [mokykla], number: sg, demonstrative: true, demonstratives: [koks, kuris], rule: "kur? → Vietininkas"}}}
+   slots: {a: {case: Vt, nouns: [mokykla], number: sg, demonstrative: true, demonstratives: [koks], rule: "kur? → Vietininkas"}}}

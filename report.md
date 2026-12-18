@@ -831,10 +831,10 @@
 
 ### 92. q_patinka: {a} tau patinka?
 
-Вопросительные + сущ. (koks, kuris). Слова: knyga, gėlė, parkas, koncertas, dovana. Число: any. Правило: patikti: kas? → Vardininkas
+Вопросительные + сущ. (koks). Слова: knyga, gėlė, parkas, koncertas, dovana. Число: any. Правило: patikti: kas? → Vardininkas
 
-- Kurios knygos tau patinka? — (Которые книги) тебе нравятся?
-- Kuri gėlė tau patinka? — (Который цветок) тебе нравится?
+- Kokios knygos tau patinka? — (Какие книги) тебе нравятся?
+- Kokia gėlė tau patinka? — (Какой цветок) тебе нравится?
 - Koks parkas tau patinka? — (Какой парк) тебе нравится?
 - Kokie koncertai tau patinka? — (Какие концерты) тебе нравятся?
 - Kokia dovana tau patinka? — (Какой подарок) тебе нравится?
@@ -849,11 +849,11 @@
 
 ### 94. q_ieskai: {a} ieškai?
 
-Вопросительные + сущ. (koks, kuris). Слова: knyga, dovana, lova. Число: any. Правило: ieškoti ko? → Kilmininkas
+Вопросительные + сущ. (koks). Слова: knyga, dovana, lova. Число: sg. Правило: ieškoti ko? → Kilmininkas
 
 - Kokios knygos ieškai? — (Какую книгу) ты ищешь?
-- Kurių dovanų ieškai? — (Которые подарки) ты ищешь?
-- Kokių lovų ieškai? — (Какие кровати) ты ищешь?
+- Kokios dovanos ieškai? — (Какой подарок) ты ищешь?
+- Kokios lovos ieškai? — (Какую кровать) ты ищешь?
 
 ### 95. q_is: Iš {a} grįžai?
 
@@ -882,19 +882,19 @@
 
 ### 98. q_pirksi: {a} pirksi?
 
-Вопросительные + сущ. (koks, kuris). Слова: knyga, dovana, gėlė, lova, stalas. Число: any. Правило: pirkti ką? → Galininkas
+Вопросительные + сущ. (koks). Слова: knyga, dovana, gėlė, lova, stalas. Число: any. Правило: pirkti ką? → Galininkas
 
 - Kokias knygas pirksi? — (Какие книги) ты купишь?
-- Kurias dovanas pirksi? — (Которые подарки) ты купишь?
-- Kurią gėlę pirksi? — (Который цветок) ты купишь?
+- Kokias dovanas pirksi? — (Какие подарки) ты купишь?
+- Kokią gėlę pirksi? — (Какой цветок) ты купишь?
 - Kokias lovas pirksi? — (Какие кровати) ты купишь?
 - Kokius stalus pirksi? — (Какие столы) ты купишь?
 
 ### 99. q_i: Į {a} eini?
 
-Вопросительные + сущ. (koks, kuris). Слова: parduotuvė, mokykla, parkas, koncertas. Число: sg. Правило: į + Galininkas — куда?
+Вопросительные + сущ. (koks). Слова: parduotuvė, mokykla, parkas, koncertas. Число: sg. Правило: į + Galininkas — куда?
 
-- Į kurią parduotuvę eini? — В (который магазин) ты идёшь?
+- Į kokią parduotuvę eini? — В (какой магазин) ты идёшь?
 - Į kokią mokyklą eini? — В (какую школу) ты идёшь?
 - Į kokį parką eini? — В (какой парк) ты идёшь?
 - Į kokį koncertą eini? — На (какой концерт) ты идёшь?
@@ -922,13 +922,13 @@
 
 ### 103. q_gyveni: {a} gyveni?
 
-Вопросительные + сущ. (koks, kuris). Слова: namas. Число: sg. Правило: kur? → Vietininkas
+Вопросительные + сущ. (koks). Слова: namas. Число: sg. Правило: kur? → Vietininkas
 
 - Kokiame name gyveni? — В (каком доме) ты живёшь?
 
 ### 104. q_mokaisi: {a} mokaisi?
 
-Вопросительные + сущ. (koks, kuris). Слова: mokykla. Число: sg. Правило: kur? → Vietininkas
+Вопросительные + сущ. (koks). Слова: mokykla. Число: sg. Правило: kur? → Vietininkas
 
 - Kokioje mokykloje mokaisi? — В (какой школе) ты учишься?
 
