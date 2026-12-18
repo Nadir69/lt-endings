@@ -166,3 +166,19 @@ test("pronoun kind is kept, unknown kinds still dropped", () => {
   const s = loadSettings(fakeStore({ [KEY]: JSON.stringify({ kinds: ["pronoun", "verb"] }) }));
   assert.deepEqual(s.kinds, ["pronoun"]);
 });
+test("a pronoun batch survives save and load", () => {
+  const DP = index({ nouns: load("nouns"), adjectives: load("adjectives"), templates: load("templates"),
+                     pronouns: load("pronouns") });
+  const spec = { key: "pr_pas|pronoun|a|a=pron_jis", templateId: "pr_pas", kind: "pronoun", blanks: ["a"],
+                 fills: { a: { pronounId: "pron_jis" } } };
+  const store = fakeStore();
+  const session = createSession([resolve(spec, DP)]);
+  answerCurrent(session, { mode: "word", values: ["jį"] });
+  saveSession(session, store);
+  const back = loadSession(DP, store);
+  assert.ok(back, "pronoun session dropped on load");
+  assert.deepEqual(back.specs, [spec]);
+  const broken = { ...spec, fills: { a: { pronounId: "pron_mano" } } };
+  store.setItem(SESSION_KEY, JSON.stringify({ version: 1, specs: [broken], index: 0, answers: [null] }));
+  assert.equal(loadSession(DP, store), null);
+});

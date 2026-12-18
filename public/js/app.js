@@ -273,7 +273,9 @@ function init() {
       input.setAttribute("autocorrect", "off");
       input.setAttribute("spellcheck", "false");
       input.setAttribute("lang", "lt");
-      input.setAttribute("aria-label", `Окончание${twoBlanks ? ` ${SUPERSCRIPT[slots.indexOf(p.slot)]}` : ""}: ${p.prefix}`);
+      const mark = twoBlanks ? ` ${SUPERSCRIPT[slots.indexOf(p.slot)]}` : "";
+      // a pronoun has no stem: the whole form is typed
+      input.setAttribute("aria-label", p.pronoun ? `Форма${mark}: ${task.hints[bi].base}` : `Окончание${mark}: ${p.prefix}`);
       input.addEventListener("focus", () => { state.lastInput = input; });
       row.append(num, prefix, input);
       if (sameSlot.length > 1) {
@@ -469,10 +471,10 @@ function init() {
     if (!r.ok) throw new Error(`${name}.json: ${r.status}`);
     return r.json();
   });
-  Promise.all([load("nouns"), load("adjectives"), load("numerals"), load("templates")])
-    .then(([nouns, adjectives, numerals, templates]) => {
+  Promise.all([load("nouns"), load("adjectives"), load("numerals"), load("pronouns"), load("templates")])
+    .then(([nouns, adjectives, numerals, pronouns, templates]) => {
       state.data = index({ nouns: nouns.items, adjectives: adjectives.items, numerals: numerals.items,
-                           templates: templates.items });
+                           pronouns: pronouns.items, templates: templates.items });
       startBtn.disabled = false;
       offerResume();
     })

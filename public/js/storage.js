@@ -52,12 +52,17 @@ export const SESSION_KEY = "lt-endings:session";
 const isTemplate = (r) => !!r && typeof r.lt === "string" && !!r.slots && typeof r.slots === "object";
 const isNoun = (r) => !!r && !!r.forms && typeof r.gender === "string";
 const isAdjective = (r) => !!r && !!r.forms && typeof r.lemma_m === "string";
+const isPronoun = (r) => !!r && !!r.forms && typeof r.lemma === "string" && "person" in r;
 
 function specResolves(spec, data) {
   try {
     if (!spec || typeof spec !== "object" || !spec.fills || typeof spec.fills !== "object") return false;
     if (!isTemplate(data.byId.get(spec.templateId))) return false;
     for (const fill of Object.values(spec.fills)) {
+      if (fill && fill.pronounId !== undefined) {
+        if (!isPronoun(data.byId.get(fill.pronounId))) return false;
+        continue;
+      }
       if (!fill || !isNoun(data.byId.get(fill.nounId))) return false;
       if (fill.adjId != null && !isAdjective(data.byId.get(fill.adjId))) return false;
     }
