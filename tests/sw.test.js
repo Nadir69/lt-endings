@@ -26,3 +26,9 @@ test("sw.js precache list matches the files in public/ (except sw.js itself)", (
   assert.equal(new Set(listed).size, listed.length, "no duplicates");
   for (const p of listed) assert.ok(!p.startsWith("/"), `relative path expected: ${p}`);
 });
+
+test("cache name is versioned and old caches are deleted on activate", () => {
+  const src = readFileSync(join(PUBLIC, "sw.js"), "utf8");
+  assert.match(src, /const CACHE = "lt-endings-v\d+";/);
+  assert.match(src, /keys\.filter\(\(k\) => k !== CACHE\)/);
+});

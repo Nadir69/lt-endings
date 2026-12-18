@@ -62,6 +62,8 @@ def noun_pattern(forms):
         v, n = forms["pl"]["V"][0], forms["pl"]["N"][0]
         if v.endswith("ys") and n.endswith("ims"):
             return "n_is3"
+        if v.endswith("ūs") and n.endswith("ums"):
+            return "n_us"
         for end, pattern in (("ės", "n_e"), ("os", "n_a"), ("ai", "n_as")):
             if v.endswith(end):
                 return pattern

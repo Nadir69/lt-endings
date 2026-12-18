@@ -6,7 +6,10 @@ from patterns import adj_distractors, adj_pattern, noun_distractors, noun_patter
 
 SUBSET = Path(__file__).parents[2] / "data-src" / "kaikki-subset.jsonl"
 DATA = read_subset(SUBSET)
-SLICE = sorted(DATA)
+# The subset holds the whole dictionary since stage 2a; these tests stay on the stage-1 slice (rule precision over
+# all words is checked in stage 2a task 2).
+STAGE1 = set((SUBSET.parent / "stage1-words.txt").read_text(encoding="utf-8").split())
+SLICE = sorted(k for k in DATA if k[0] in STAGE1)
 
 
 def forms_of(key):
@@ -128,3 +131,11 @@ def test_distractor_coverage(key):
 def test_soft_stem_distractors_drop_softening():
     d = noun_distractors("kelias", "n_as", noun("kelias"))
     assert "kelo" in d["sg"]["K"] and "kelui" in d["sg"]["N"]
+
+
+def test_noun_pattern_plural_only_us():
+    forms = {"pl": {"V": ["pietūs"], "N": ["pietums"]}}
+    assert noun_pattern(forms) == "n_us"
+    cells = {"pl": {c: ["x"] for c in "V K N G Į Vt Š".split()}}
+    d = noun_distractors("pietūs", "n_us", cells)
+    assert "sg" not in d and d["pl"]["N"]

@@ -169,7 +169,7 @@ def _cells(forms, prefix=()):
 
 def _write_json(path, items, built):
     with open(str(path), "w", encoding="utf-8") as f:
-        json.dump({"version": 1, "built": built, "items": items}, f, ensure_ascii=False, indent=1)
+        json.dump({"version": 1, "built": built, "items": items}, f, ensure_ascii=False, separators=(",", ":"))
         f.write("\n")
 
 
@@ -277,7 +277,7 @@ def _demonstratives_section(demonstratives):
 
 
 def _report(synced, meta, table, missing, ambiguous, spelling, variants, hunspell_dict, built, no_tags,
-            templates=(), nouns=(), ru_problems=(), numerals=(), pronouns=(), demonstratives=()):
+            templates=(), nouns=(), ru_problems=(), numerals=(), pronouns=(), demonstratives=(), failed=(), stats=None):
     L = ["# Отчёт генератора", "", "Собрано: %s" % built, "", "## Списки слов", ""]
     if synced:
         L += ["Скопированы из `../wordlists/`:", ""]
@@ -288,7 +288,10 @@ def _report(synced, meta, table, missing, ambiguous, spelling, variants, hunspel
           "- URL: %s" % meta["source_url"], "- скачано: %s" % meta["downloaded"], "- sha256: `%s`" % meta["sha256"],
           "", "## Слова", "", "| лемма | часть речи | тип | число | слой 1 |", "|---|---|---|---|---|"]
     L += ["| %s | %s | %s | %s | %s |" % row for row in table]
+    if stats:
+        L += ["", "Из Викисловаря: сущ. %d, прил. %d; не найдено: %d; не удалось разобрать: %d." % stats]
     L += ["", "## Не найдено в Викисловаре", ""] + (["- %s (%s)" % m for m in missing] or ["(пусто)"])
+    L += ["", "## Не удалось разобрать", ""] + (["- %s (%s): %s" % f for f in failed] or ["(пусто)"])
     L += ["", "## Неоднозначные статьи", ""] + (["- %s (%s)" % a for a in ambiguous] or ["(пусто)"])
     L += ["", "## Не прошли ispell-lt", ""]
     if hunspell_dict is None:
@@ -316,28 +319,35 @@ def _report(synced, meta, table, missing, ambiguous, spelling, variants, hunspel
 
 def main(argv=None):
     p = argparse.ArgumentParser(description="Build the trainer data files")
-    p.add_argument("--only", required=True, help="file with one lemma per line")
+    p.add_argument("--only", help="file with one lemma per line (exactly one of --all / --only)")
+    p.add_argument("--all", action="store_true", help="build every lemma of the word lists 01 and 02")
     p.add_argument("--hunspell-dict", default=None, help="dictionary path without .aff/.dic")
     p.add_argument("--wordlists-src", default="../wordlists")
     p.add_argument("--subset", default="data-src/kaikki-subset.jsonl")
     p.add_argument("--out", default="public/data")
     p.add_argument("--report", default="report.md")
     a = p.parse_args(argv)
+    if a.all == (a.only is not None):
+        p.error("exactly one of --all or --only FILE is required")
 
     wl_dir = Path("data-src/wordlists")
-    synced = sync_wordlists(a.wordlists_src, wl_dir)
+    # Copy the source word lists only when writing the published data; a trial build to another folder keeps them.
+    synced = sync_wordlists(a.wordlists_src, wl_dir) if Path(a.out) == Path("public/data") else []
     nouns = parse_nouns(wl_dir / "01_nouns.md")
     adjs = parse_adjectives(wl_dir / "02_adjectives.md")
     check_duplicates(nouns)
     check_duplicates(adjs)
 
-    with open(a.only, encoding="utf-8") as f:
-        only = [w.strip() for w in f if w.strip()]
     known = {r.lemma for r in nouns} | {r.lemma_m for r in adjs}
-    unknown = [w for w in only if w not in known]
-    if unknown:
-        sys.exit("lemmas from --only not in the word lists: %s" % ", ".join(unknown))
-    only = set(only)
+    if a.all:
+        only = known
+    else:
+        with open(a.only, encoding="utf-8") as f:
+            only = [w.strip() for w in f if w.strip()]
+        unknown = [w for w in only if w not in known]
+        if unknown:
+            sys.exit("lemmas from --only not in the word lists: %s" % ", ".join(unknown))
+        only = set(only)
 
     with open("data-src/overrides.yaml", encoding="utf-8") as f:
         ov = yaml.safe_load(f) or {}
@@ -349,7 +359,7 @@ def main(argv=None):
     subset = read_subset(a.subset)
 
     items = {"noun": [], "adj": []}
-    table, missing, ambiguous, variants, checks, ru_problems = [], [], [], [], [], []
+    table, missing, ambiguous, variants, checks, ru_problems, failed = [], [], [], [], [], [], []
     for pos, rows, build in (("noun", nouns, build_noun), ("adj", adjs, build_adj)):
         for row in rows:
             lemma = row[0]
@@ -361,10 +371,14 @@ def main(argv=None):
                 continue
             if amb:
                 ambiguous.append((lemma, pos))
-            rec = build(row, entry, ov)
+            try:
+                rec = build(row, entry, ov)
+                forms = noun_forms(entry) if pos == "noun" else adj_forms(entry)
+            except Exception as e:          # one bad entry must not stop the whole build; it goes to the report
+                failed.append((lemma, pos, "%s: %s" % (type(e).__name__, e)))
+                continue
             ru_problems += [(lemma, ru_lemma(row.ru), p) for p in rec.pop("ru_problems")]
             items[pos].append(rec)
-            forms = noun_forms(entry) if pos == "noun" else adj_forms(entry)
             kind = rec["pattern"] + (" (irregular)" if rec["irregular"] else "")
             number = rec["number"] if pos == "noun" else "both"
             table.append((lemma, pos, kind, number, "да"))
@@ -437,13 +451,14 @@ def main(argv=None):
     _write_json(out / "demonstratives.json", [{k: v for k, v in d.items() if k != "source"} for d in demonstratives],
                 built)
     report = _report(synced, meta, table, missing, ambiguous, spelling, variants, a.hunspell_dict, built, no_tags,
-                     templates, items["noun"], ru_problems, numerals, pronouns, demonstratives)
+                     templates, items["noun"], ru_problems, numerals, pronouns, demonstratives, failed,
+                     (len(items["noun"]), len(items["adj"]), len(missing), len(failed)))
     report = with_manual_notes(report, a.report)
     with open(a.report, "w", encoding="utf-8") as f:
         f.write(report)
-    print("nouns: %d, adjectives: %d, templates: %d, numerals: %d, pronouns: %d, missing: %d, spelling flags: %d"
+    print("nouns: %d, adjectives: %d, templates: %d, numerals: %d, pronouns: %d, missing: %d, failed: %d, spelling flags: %d"
           % (len(items["noun"]), len(items["adj"]), len(templates), len(numerals), len(pronouns), len(missing),
-             len(spelling)))
+             len(failed), len(spelling)))
 
 
 if __name__ == "__main__":

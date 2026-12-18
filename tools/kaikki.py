@@ -74,13 +74,28 @@ def _cell(args, pos):
     return split_variants(args.get(str(pos), ""))
 
 
+def _noun_gender(entry):
+    """(gender, plural-only flag) from the `lt-noun` head template, else from the `g` argument of the plain `head`
+    template (m, f, m-p ...); entries with neither (ledai) get it from the plural V ending of the table."""
+    heads = entry.get("head_templates") or []
+    arg = next((t["args"]["1"] for t in heads if t["name"] == "lt-noun" and t["args"].get("1")), None)
+    if arg is None:
+        arg = next((t["args"]["g"] for t in heads if t["name"] == "head" and t["args"].get("g")), None)
+    if arg is not None:
+        gender, _, suffix = arg.partition("-")
+        return gender, suffix == "p"
+    args = _template(entry)["args"]
+    for word in split_variants(args.get("1", "")):
+        for end, gender in (("ai", "m"), ("ūs", "m"), ("os", "f"), ("ės", "f")):
+            if word.endswith(end):
+                return gender, False
+    raise ValueError("cannot determine gender: no lt-noun template or head `g`")
+
+
 def noun_forms(entry):
     tpl = _template(entry)
     name, args = tpl["name"], tpl["args"]
-    head = next(t for t in entry["head_templates"] if t["name"] == "lt-noun")
-    gender_arg = head["args"]["1"]
-    gender, _, suffix = gender_arg.partition("-")
-    plural_only = suffix == "p"
+    gender, plural_only = _noun_gender(entry)
     if name == "lt-decl-noun":
         sg = {c: _cell(args, 1 + 2 * i) for i, c in enumerate(CASES7)}
         pl = {c: _cell(args, 2 + 2 * i) for i, c in enumerate(CASES7)}

@@ -1,8 +1,9 @@
+import json
 from pathlib import Path
 
 import pytest
 import yaml
-from build_data import WORDLIST_FILES, build_adj, build_noun, check_duplicates, check_ru_overrides, sync_wordlists
+from build_data import WORDLIST_FILES, build_adj, build_noun, check_duplicates, check_ru_overrides, main, sync_wordlists
 from kaikki import pick_entry, read_subset
 from wordlists import AdjRow, NounRow
 
@@ -147,3 +148,52 @@ def test_adj_without_tags_fails_closed():
     a = build_adj(AdjRow("geras", "-a", "хороший"), ENTRY_GERAS, {"adjective_tags": {"didelis": ["any"]}})
     assert a["tags"] == []
     assert build_adj(AdjRow("geras", "-a", "хороший"), ENTRY_GERAS, {})["tags"] == []
+
+
+def run_main(monkeypatch, *args):
+    monkeypatch.chdir(ROOT)
+    main(list(args))
+
+
+def test_all_and_only_are_exclusive(monkeypatch, tmp_path):
+    with pytest.raises(SystemExit):
+        run_main(monkeypatch, "--out", str(tmp_path / "o"), "--report", str(tmp_path / "r.md"))
+    with pytest.raises(SystemExit):
+        run_main(monkeypatch, "--all", "--only", "data-src/stage1-words.txt", "--out", str(tmp_path / "o"),
+                 "--report", str(tmp_path / "r.md"))
+
+
+def test_trial_build_keeps_wordlists_copy(monkeypatch, tmp_path):
+    wl = ROOT / "data-src" / "wordlists"
+    before = {p.name: p.read_bytes() for p in wl.iterdir()}
+    run_main(monkeypatch, "--only", "data-src/stage1-words.txt", "--out", str(tmp_path / "o"),
+             "--report", str(tmp_path / "r.md"))
+    assert {p.name: p.read_bytes() for p in wl.iterdir()} == before
+    assert "Копия не обновлялась" in (tmp_path / "r.md").read_text(encoding="utf-8")
+
+
+def test_json_is_compact(monkeypatch, tmp_path):
+    run_main(monkeypatch, "--only", "data-src/stage1-words.txt", "--out", str(tmp_path / "o"),
+             "--report", str(tmp_path / "r.md"))
+    text = (tmp_path / "o" / "nouns.json").read_text(encoding="utf-8")
+    assert "\n " not in text and '": ' not in text and text.endswith("}\n")
+
+
+def test_unparsable_word_goes_to_report(monkeypatch, tmp_path, capsys):
+    subset = tmp_path / "subset.jsonl"
+    lines = []
+    for line in (ROOT / "data-src" / "kaikki-subset.jsonl").read_text(encoding="utf-8").splitlines():
+        d = json.loads(line)
+        if (d["word"], d["pos"]) == ("didelis", "adj"):
+            d["inflection_templates"][0]["name"] = "lt-decl-dalyvis"      # wrong table layout: cells come out empty
+        lines.append(json.dumps(d, ensure_ascii=False))
+    subset.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (tmp_path / "subset.meta.json").write_text((ROOT / "data-src" / "kaikki-subset.meta.json").read_text())
+    run_main(monkeypatch, "--only", "data-src/stage1-words.txt", "--subset", str(subset),
+             "--out", str(tmp_path / "o"), "--report", str(tmp_path / "r.md"))
+    report = (tmp_path / "r.md").read_text(encoding="utf-8")
+    section = report.split("## Не удалось разобрать")[1].split("##")[0]
+    assert "didelis" in section and "Error" in section in section
+    ids = [n["id"] for n in json.loads((tmp_path / "o" / "adjectives.json").read_text(encoding="utf-8"))["items"]]
+    assert "a_didelis" not in ids and "a_geras" in ids
+    assert "failed: 1" in capsys.readouterr().out
