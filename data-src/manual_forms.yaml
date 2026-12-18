@@ -333,6 +333,20 @@
     sg: {V: vedėjas, K: vedėjo, N: vedėjui, G: vedėją, Į: vedėju, Vt: vedėjuje}
     pl: {V: vedėjai, K: vedėjų, N: vedėjams, G: vedėjus, Į: vedėjais, Vt: vedėjuose}
 
+# en.wiktionary = lt.wiktionary во всех клетках, кроме Vt ед. ч.: обе дают «darbuotoje» — VDU читает её только как
+# прил. ж. р., сущ. — лишь «darbuotojuje» (ispell-lt тоже); -tojas → -tojuje в таблицах en.wiktionary mokytojas,
+# gydytojas, vairuotojas (lt.wiktionary: mokytojuje, но gydytoje — сам непоследователен). Решение контролёра.
+- lemma: darbuotojas
+  gender: m
+  number: both
+  pattern: n_as
+  irregular: false
+  replaces_wiktionary: "Vt ед. ч. «darbuotoje» (VDU: только прил. ж. р.; сущ. — darbuotojuje, как mokytojuje, gydytojuje)"
+  source: [https://en.wiktionary.org/wiki/darbuotojas, https://lt.wiktionary.org/wiki/darbuotojas, https://kalbu.vdu.lt/mokymosi-priemones/kirciuoklis/, https://en.wiktionary.org/wiki/mokytojas, https://en.wiktionary.org/wiki/gydytojas, https://en.wiktionary.org/wiki/vairuotojas]
+  forms:
+    sg: {V: darbuotojas, K: darbuotojo, N: darbuotojui, G: darbuotoją, Į: darbuotoju, Vt: darbuotojuje}
+    pl: {V: darbuotojai, K: darbuotojų, N: darbuotojams, G: darbuotojus, Į: darbuotojais, Vt: darbuotojuose}
+
 # en.wiktionary после исправления совпала с lt.wiktionary; VDU
 - lemma: minutė
   gender: f
