@@ -267,10 +267,10 @@ test("numeral: every template x eligible noun x number gives 3-5 options with on
   }
   assert.ok(checked.length > 500);
 });
-test("numeral: Vardininkas task shows the numeral's V form as placeholder, not a dash", () => {
+test("numeral: Vardininkas task shows the V forms of both words, even the answer", () => {
   const t = numTask("sk_mieste", "parduotuvė", 19);
   assert.deepEqual(placeholderWords(t), ["devyniolika", "parduotuvė"]);
-  assert.deepEqual(placeholderWords(numTask("sk_kambaryje", "knyga", 21)), ["viena", "—"]);   // the noun keeps its dash: knyga is the answer
+  assert.deepEqual(placeholderWords(numTask("sk_kambaryje", "knyga", 21)), ["viena", "knyga"]);   // knyga is the answer, shown anyway (2026-12-18)
 });
 test("nounGenders: lemma and gender of each blank's noun", () => {
   assert.deepEqual(resolve(KNYGA_STALAS, D).nounGenders, [{ lemma: "knyga", gender: "f" }, { lemma: "stalas", gender: "m" }]);
