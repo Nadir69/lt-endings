@@ -1,6 +1,6 @@
 // Forms table for a wrong answer: pure data (no DOM). Every form is read from the JSON, nothing is declined here.
 import { asList, splitEnding } from "./answer.js";
-import { CASE_NAMES } from "./fill.js";
+import { CASES, CASE_NAMES } from "./fill.js";
 import { nounTarget } from "./numerals.js";
 
 const NUMBERS = ["sg", "pl"];
@@ -39,6 +39,15 @@ function numeralTables(task, slot, blank, partsCorrect, data, noun, num) {
   return out;
 }
 
+// A pronoun: every case it has, one column, whole words (no stem to split off).
+function pronounTable(pron, taskCase, blank) {
+  const rows = CASES.filter((c) => pron.forms[c] !== undefined).map((c) => ({
+    caseId: c, caseName: CASE_NAMES[c], isTaskCase: c === taskCase,
+    cells: { all: [{ forms: asList(pron.forms[c]).map((f) => ({ stem: "", ending: f })) }] },
+  }));
+  return { blank, title: pron.lemma, columns: ["all"], labels: { all: "" }, rows };
+}
+
 // One table per blank where at least one word is wrong, in blank order.
 export function paradigmTables(task, partsCorrect, data) {
   const template = data.byId.get(task.spec.templateId);
@@ -48,6 +57,10 @@ export function paradigmTables(task, partsCorrect, data) {
     const own = task.parts.filter((p) => p.slot === slot);
     if (own.every((p) => partsCorrect[task.parts.indexOf(p)])) return;
     const fill = task.spec.fills[slot];
+    if (fill.pronounId !== undefined) {
+      tables.push(pronounTable(data.byId.get(fill.pronounId), template.slots[slot].case, blank));
+      return;
+    }
     const noun = data.byId.get(fill.nounId);
     if (fill.num !== undefined) {
       numeralTables(task, slot, blank, partsCorrect, data, noun, fill.num).forEach((t) => tables.push(t));

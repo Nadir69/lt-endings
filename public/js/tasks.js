@@ -18,7 +18,16 @@ const RU_CHOICE = /^([^|:@]*(?:\|[^|:@]*)+)([:@])([A-Za-z0-9_]+)$/;
 
 const ruNumber = (fill, noun) => noun.ru_number || fill.number;
 
+// A pronoun place: `дат` → ru_forms, `дат+н` → ru_forms_n (3rd person after a preposition) if present.
+function ruPronoun(fill, arg, data) {
+  const pron = data.byId.get(fill.pronounId);
+  const [caseRu, mark] = arg.split("+");
+  const forms = mark && pron.ru_forms_n ? pron.ru_forms_n : pron.ru_forms;
+  return `(${forms[caseRu]})`;
+}
+
 function ruPhrase(fill, caseRu, data) {
+  if (fill.pronounId !== undefined) return ruPronoun(fill, caseRu, data);
   const noun = data.byId.get(fill.nounId);
   if (fill.num !== undefined) {   // numeral: digits + the noun form by Russian rules
     const cell = ruNounCell(fill.num, caseRu, noun.ru_animate);
@@ -51,8 +60,14 @@ function renderRu(template, fills, data) {
 
 // Words of one slot in sentence order: [adjective, noun] for a combo, [noun] otherwise.
 function slotWords(template, name, fill, data) {
-  const noun = data.byId.get(fill.nounId);
   const caseId = template.slots[name].case;
+  if (fill.pronounId !== undefined) {
+    const pron = data.byId.get(fill.pronounId);
+    // the frame shows the nominative; savęs has none and shows its dictionary form (Kilmininkas)
+    const vForm = primary(pron.forms.V ?? pron.forms.K);
+    return { noun: null, pron, caseId, words: [{ word: pron, isAdj: false, pronoun: true, cell: pron.forms[caseId], vForm }] };
+  }
+  const noun = data.byId.get(fill.nounId);
   if (fill.num !== undefined) return numeralSlotWords(template.slots[name], fill, noun, data);
   const words = [];
   if (fill.adjId) {
@@ -123,6 +138,7 @@ export function resolve(spec, data) {
 
   const hints = blanks.map((name) => {
     const { noun, caseId, words } = slots[name];
+    if (slots[name].pron) return { base: slots[name].pron.lemma, number: null, caseName: CASE_NAMES[caseId] };
     if (slots[name].num !== undefined) {
       return { base: `${slots[name].num} + ${noun.lemma}`, number: null, caseName: CASE_NAMES[caseId] };
     }
@@ -143,6 +159,10 @@ export function resolve(spec, data) {
       part.numeral = true;
     }
     if (w.target) part.target = w.target;
+    if (w.pronoun) {
+      part.prefix = "";     // no common stem: the whole form is typed or picked
+      part.pronoun = true;
+    }
     return part;
   }));
 
@@ -153,7 +173,8 @@ export function resolve(spec, data) {
     ru,
     parts,
     rules: blanks.map((name) => template.slots[name].rule),
-    nounGenders: blanks.map((name) => ({ lemma: slots[name].noun.lemma, gender: slots[name].noun.gender })),
+    nounGenders: blanks.map((name) => (slots[name].noun
+      ? { lemma: slots[name].noun.lemma, gender: slots[name].noun.gender } : null)),
     numeralRule: blanks.map((name) => slots[name].num).filter((n) => n !== undefined).map(ruleText)[0] ?? null,
     primaryFull: joinParts(parts, parts.map((p) => p.primary)),
   };
@@ -166,6 +187,7 @@ function wrongWords(task, part, data, rng) {
   const fill = task.spec.fills[part.slot];
   const caseId = template.slots[part.slot].case;
   if (fill.num !== undefined) return numeralWrongWords(part, caseId, fill, data, rng);
+  if (fill.pronounId !== undefined) return pronounWrongWords(part, caseId, data.byId.get(fill.pronounId), data, rng);
   const number = fill.number;
   const word = data.byId.get(part.wordId);
   const isAdj = part.wordId === fill.adjId;
@@ -211,6 +233,30 @@ function numeralWrongWords(part, caseId, fill, data, rng) {
   const seen = new Set(part.accepted.map(normalize));
   const out = [];
   for (const w of groups.flatMap((g) => shuffle(g, rng))) {
+    const n = normalize(w);
+    if (seen.has(n)) continue;
+    seen.add(n);
+    out.push(w);
+  }
+  return out;
+}
+
+// Pronoun: first the Kilmininkas ↔ Galininkas pair of the same pronoun (the likeliest confusion), then the same
+// case of the other gender (jį ↔ ją), then the other cases; never Vardininkas (it is already in the frame).
+// The first two groups are not shuffled behind the third, so the 4-word cut keeps them.
+const PAIR = { K: "G", G: "K" };
+function pronounWrongWords(part, caseId, pron, data, rng) {
+  const other = pron.person === 3
+    ? data.pronouns.find((p) => p.person === 3 && p.number === pron.number && p.gender !== pron.gender) : null;
+  const groups = [
+    PAIR[caseId] && pron.forms[PAIR[caseId]] !== undefined ? [primary(pron.forms[PAIR[caseId]])] : [],
+    other ? [primary(other.forms[caseId])] : [],
+    shuffle(CASES.filter((c) => c !== "V" && c !== caseId && c !== PAIR[caseId] && pron.forms[c] !== undefined)
+      .map((c) => primary(pron.forms[c])), rng),
+  ];
+  const seen = new Set(part.accepted.map(normalize));
+  const out = [];
+  for (const w of groups.flat()) {
     const n = normalize(w);
     if (seen.has(n)) continue;
     seen.add(n);

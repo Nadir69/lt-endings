@@ -82,3 +82,22 @@ test("old tables carry sg/pl labels", () => {
     fills: { a: { nounId: "n_knyga", number: "sg" } } }, D);
   assert.deepEqual(paradigmTables(t, [false], D)[0].labels, { sg: "Vns.", pl: "Dgs." });
 });
+
+const DP = index({ nouns: load("nouns"), adjectives: load("adjectives"), templates: load("templates"),
+                   pronouns: load("pronouns") });
+const pron = (templateId, lemma) => resolve({ key: "k", templateId, kind: "pronoun", blanks: ["a"],
+  fills: { a: { pronounId: `pron_${lemma}` } } }, DP);
+
+test("pronoun table: all cases, one column, task case marked", () => {
+  const t = pron("pr_myli", "aš");
+  const [tb] = paradigmTables(t, [false], DP);
+  assert.equal(tb.title, "aš");
+  assert.deepEqual(tb.columns, ["all"]);
+  assert.deepEqual(tb.rows.map((r) => r.caseId), ["V", "K", "N", "G", "Į", "Vt"]);
+  assert.deepEqual(tb.rows.filter((r) => r.isTaskCase).map((r) => r.caseId), ["G"]);
+  assert.equal(text(tb.rows.find((r) => r.caseId === "Į").cells.all), "manimi / manim");
+  assert.deepEqual(tb.rows[0].cells.all[0].forms[0], { stem: "", ending: "aš" });
+  const [sv] = paradigmTables(pron("pr_nemato", "savęs"), [false], DP);
+  assert.deepEqual(sv.rows.map((r) => r.caseId), ["K", "N", "G", "Į", "Vt"]);
+  assert.deepEqual(paradigmTables(t, [true], DP), []);
+});

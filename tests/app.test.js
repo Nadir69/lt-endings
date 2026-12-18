@@ -47,3 +47,9 @@ test("feedbackLines: numeral rule once, no marks for one place", () => {
   assert.deepEqual(feedbackLines(t, [true, true]),
     ["yra + Vardininkas — что есть?", "mokykla — ж. р.", "71: последнее слово — 1 → ед. ч., тот же падеж"]);
 });
+
+test("feedbackLines: pronoun place has a rule line and no gender line", () => {
+  const task = { parts: [{ slot: "a" }], rules: ["pas + Galininkas — к кому?"], nounGenders: [null], numeralRule: null };
+  assert.deepEqual(feedbackLines(task, [true]), ["pas + Galininkas — к кому?"]);
+  assert.deepEqual(feedbackLines(task, [false]), ["pas + Galininkas — к кому?"]);
+});

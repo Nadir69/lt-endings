@@ -279,3 +279,60 @@ test("nounGenders: lemma and gender of each blank's noun", () => {
   assert.deepEqual(combo.nounGenders, [{ lemma: "dėdė", gender: "m" }]);
   assert.deepEqual(numTask("sk_mieste", "parduotuvė", 19).nounGenders, [{ lemma: "parduotuvė", gender: "f" }]);
 });
+
+// ---- pronouns ----
+const DP = index({ nouns: load("nouns"), adjectives: load("adjectives"), templates: load("templates"),
+                   pronouns: load("pronouns") });
+const pron = (templateId, lemma) => resolve({ key: "k", templateId, kind: "pronoun", blanks: ["a"],
+  fills: { a: { pronounId: `pron_${lemma}` } } }, DP);
+
+test("pronoun task: parts, hint, placeholder, translation", () => {
+  const t = pron("pr_pas", "jis");
+  assert.deepEqual(t.parts[0].accepted, ["jį"]);
+  assert.equal(t.parts[0].prefix, "");
+  assert.equal(t.parts[0].vForm, "jis");
+  assert.equal(t.parts[0].pronoun, true);
+  assert.equal(t.parts[0].wordId, "pron_jis");
+  assert.deepEqual(t.hints[0], { base: "jis", number: null, caseName: "Galininkas" });
+  assert.deepEqual(placeholderWords(t), ["jis"]);
+  assert.equal(t.ru, "Иду к (нему).");
+  assert.deepEqual(t.nounGenders, [null]);
+  assert.deepEqual(t.rules, ["pas + Galininkas — к кому?"]);
+  assert.equal(pron("pr_laukiu", "tu").ru, "Жду (тебя).");
+});
+test("savęs placeholder is savęs", () => {
+  assert.deepEqual(placeholderWords(pron("pr_nemato", "savęs")), ["savęs"]);
+});
+test("pronoun options: K/G pair and other gender are always there, no V, no variant of the answer", () => {
+  for (let seed = 1; seed <= 50; seed++) {
+    const t = pron("pr_pas", "jis");
+    const [list] = formOptions(t, DP, mulberry32(seed));
+    assert.equal(list.length, 5);
+    for (const w of ["jį", "jo", "ją"]) assert.ok(list.includes(w), `${seed}: ${list}`);
+    assert.ok(!list.includes("jis"));
+    const [mine] = formOptions(pron("pr_didziuojasi", "aš"), DP, mulberry32(seed));
+    assert.ok(mine.includes("manimi") && !mine.includes("manim") && !mine.includes("aš"), `${seed}: ${mine}`);
+  }
+});
+test("pronoun ending mode takes the whole word and every variant", () => {
+  const t = pron("pr_didziuojasi", "aš");
+  assert.ok(checkAnswer(t, { mode: "ending", values: ["manim"] }).correct);
+  assert.ok(checkAnswer(t, { mode: "ending", values: ["manimi"] }).correct);
+  assert.ok(!checkAnswer(t, { mode: "ending", values: ["mane"] }).correct);
+});
+test("sentence-initial pronoun blank", () => {
+  const t = pron("pr_ypatingo", "tu");
+  assert.deepEqual(t.tokens[0], { blank: 0 });
+  assert.equal(t.primaryFull, "tavyje");
+  assert.equal(t.ru, "В (тебе) есть что-то особенное.");
+});
+test("every pronoun template x allowed pronoun gives 3-5 options with one accepted", () => {
+  for (const tpl of DP.templates.filter((t) => Object.values(t.slots).some((s) => s.pronouns))) {
+    for (const lemma of tpl.slots.a.pronouns) {
+      const t = pron(tpl.id, lemma);
+      const [list] = formOptions(t, DP, mulberry32(7));
+      assert.ok(list.length >= 3 && list.length <= 5, `${tpl.id} ${lemma}: ${list}`);
+      assert.equal(list.filter((w) => isAccepted(w, t.parts[0].accepted)).length, 1, `${tpl.id} ${lemma}`);
+    }
+  }
+});

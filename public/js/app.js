@@ -27,7 +27,7 @@ export function genderText({ lemma, gender }) {
   return `${lemma} — ${GENDER_RU[gender] ?? gender}`;
 }
 
-// Lines under the verdict: rule and noun gender of every place on a right answer, of places with a mistake on a
+// Lines under the verdict: rule and noun gender (none for a pronoun) of every place on a right answer, of places with a mistake on a
 // wrong one; then the numeral rule. Places are marked ¹ ² when there are two.
 export function feedbackLines(task, partsCorrect) {
   const slots = [...new Set(task.parts.map((p) => p.slot))];
@@ -38,7 +38,7 @@ export function feedbackLines(task, partsCorrect) {
     if (!allRight && !wrong) return;
     const mark = slots.length > 1 ? `${SUPERSCRIPT[bi]} ` : "";
     if (task.rules[bi]) lines.push(mark + task.rules[bi]);
-    lines.push(mark + genderText(task.nounGenders[bi]));
+    if (task.nounGenders[bi]) lines.push(mark + genderText(task.nounGenders[bi]));   // a pronoun has none
   });
   if (task.numeralRule) lines.push(task.numeralRule);
   return lines;
