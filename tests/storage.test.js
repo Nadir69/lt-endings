@@ -182,3 +182,19 @@ test("a pronoun batch survives save and load", () => {
   store.setItem(SESSION_KEY, JSON.stringify({ version: 1, specs: [broken], index: 0, answers: [null] }));
   assert.equal(loadSession(DP, store), null);
 });
+test("demonstrative kind is kept in settings", () => {
+  const s = loadSettings(fakeStore({ [KEY]: JSON.stringify({ kinds: ["demonstrative"] }) }));
+  assert.deepEqual(s.kinds, ["demonstrative"]);
+});
+test("a demonstrative batch: unknown demId is dropped, known one is restored", () => {
+  const DD = index({ nouns: load("nouns"), adjectives: load("adjectives"), templates: load("templates"),
+                     demonstratives: load("demonstratives") });
+  const spec = { key: "dm_dirba|demonstrative|a|a=n_knyga/sg/dem_tas", templateId: "dm_dirba", kind: "demonstrative",
+                 blanks: ["a"], fills: { a: { nounId: "n_knyga", number: "sg", demId: "dem_tas" } } };
+  const store = fakeStore();
+  store.setItem(SESSION_KEY, JSON.stringify({ version: 1, specs: [spec], index: 0, answers: [null] }));
+  assert.deepEqual(loadSession(DD, store).specs, [spec]);
+  const broken = { ...spec, fills: { a: { ...spec.fills.a, demId: "dem_nėra" } } };
+  store.setItem(SESSION_KEY, JSON.stringify({ version: 1, specs: [broken], index: 0, answers: [null] }));
+  assert.equal(loadSession(DD, store), null);
+});

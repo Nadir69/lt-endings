@@ -8,7 +8,7 @@ export const DEFAULT_SETTINGS = {
   size: 10, irregular: false, showCase: false, showTranslation: false,
 };
 
-const KINDS = ["noun", "combo", "numeral", "pronoun"];
+const KINDS = ["noun", "combo", "numeral", "pronoun", "demonstrative"];
 
 const subset = (v, allowed) => {
   if (!Array.isArray(v)) return null;
@@ -52,6 +52,7 @@ export const SESSION_KEY = "lt-endings:session";
 const isTemplate = (r) => !!r && typeof r.lt === "string" && !!r.slots && typeof r.slots === "object";
 const isNoun = (r) => !!r && !!r.forms && typeof r.gender === "string";
 const isAdjective = (r) => !!r && !!r.forms && typeof r.lemma_m === "string";
+const isDemonstrative = (r) => !!r && !!r.forms && r.demonstrative === true;
 const isPronoun = (r) => !!r && !!r.forms && typeof r.lemma === "string" && "person" in r;
 
 function specResolves(spec, data) {
@@ -64,6 +65,7 @@ function specResolves(spec, data) {
         continue;
       }
       if (!fill || !isNoun(data.byId.get(fill.nounId))) return false;
+      if (fill.demId != null && !isDemonstrative(data.byId.get(fill.demId))) return false;
       if (fill.adjId != null && !isAdjective(data.byId.get(fill.adjId))) return false;
     }
     resolve(spec, data);

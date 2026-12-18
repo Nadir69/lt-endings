@@ -292,3 +292,52 @@ test("pronoun kind respects the case filter", () => {
 test("pronoun kind with only Vardininkas gives an empty batch", () => {
   assert.deepEqual(makeBatch(DPR, { ...PR, cases: ["V"] }, 10, mulberry32(1)), []);
 });
+
+// ---- demonstrative kind ----
+const DDM = index({ nouns: load("nouns"), adjectives: load("adjectives"), numerals: load("numerals"),
+                    templates: load("templates"), pronouns: load("pronouns"),
+                    demonstratives: load("demonstratives") });
+const DM = { ...DEF, kinds: ["demonstrative"] };
+const dmBatches = (settings, count) => {
+  const specs = [];
+  for (let seed = 1; specs.length < count; seed++) specs.push(...makeBatch(DDM, settings, 10, mulberry32(seed)));
+  return specs;
+};
+
+test("demonstrative kind uses only demonstrative templates", () => {
+  for (const spec of dmBatches(DM, 200)) {
+    const template = DDM.byId.get(spec.templateId);
+    assert.ok(hasDemonstrative(template), spec.templateId);
+    assert.equal(spec.kind, "demonstrative");
+    const [name] = spec.blanks;
+    const fill = spec.fills[name];
+    assert.ok(["dem_tas", "dem_šis", "dem_šitas"].includes(fill.demId), fill.demId);
+    assert.ok(template.slots[name].nouns.includes(DDM.byId.get(fill.nounId).lemma));
+    assert.equal(spec.key, `${spec.templateId}|demonstrative|${name}|${name}=${fill.nounId}/${fill.number}/${fill.demId}`);
+  }
+});
+test("all three demonstratives and both numbers occur", () => {
+  const ids = new Set(), numbers = new Set();
+  for (const spec of dmBatches(DM, 300)) {
+    const fill = Object.values(spec.fills)[0];
+    ids.add(fill.demId);
+    numbers.add(fill.number);
+  }
+  assert.deepEqual([...ids].sort(), ["dem_tas", "dem_šis", "dem_šitas"].sort());
+  assert.deepEqual([...numbers].sort(), ["pl", "sg"]);
+});
+test("demonstrative kind respects number and case filters", () => {
+  const numberAny = (t) => Object.values(t.slots).every((s) => s.number === "any");
+  for (const spec of dmBatches({ ...DM, number: "pl" }, 100)) {
+    assert.equal(Object.values(spec.fills)[0].number, "pl");
+    assert.ok(numberAny(DDM.byId.get(spec.templateId)), spec.templateId);
+  }
+  assert.equal(makeBatch(DDM, { ...DM, number: "pl" }, 10, mulberry32(1)).length, 10);
+  const ids = new Set(dmBatches({ ...DM, cases: ["Vt"] }, 100).map((s) => s.templateId));
+  assert.deepEqual([...ids].sort(), ["dm_buvai", "dm_dirba", "dm_zmoniu"]);
+});
+test("index without demonstratives still works", () => {
+  const d = index({ nouns: load("nouns"), adjectives: load("adjectives"), templates: load("templates") });
+  assert.deepEqual(d.demonstratives, []);
+  assert.deepEqual(makeBatch(d, DM, 10, mulberry32(1)), []);
+});

@@ -12,13 +12,14 @@ export function index(raw) {
   const byId = new Map();
   const numerals = raw.numerals || [];
   const pronouns = raw.pronouns || [];
-  for (const item of [...raw.nouns, ...raw.adjectives, ...numerals, ...pronouns, ...raw.templates]) {
+  const demonstratives = raw.demonstratives || [];
+  for (const item of [...raw.nouns, ...raw.adjectives, ...numerals, ...pronouns, ...demonstratives, ...raw.templates]) {
     byId.set(item.id, item);
   }
   const numeralByValue = new Map(numerals.map((n) => [n.value, n]));
   const pronounByLemma = new Map(pronouns.map((p) => [p.lemma, p]));
   return { nouns: raw.nouns, adjectives: raw.adjectives, templates: raw.templates, numerals, numeralByValue,
-           pronouns, pronounByLemma, byId };
+           pronouns, pronounByLemma, demonstratives, byId };
 }
 
 // Same rule as slot_numbers in tools/templates.py.
@@ -60,7 +61,7 @@ function specKey(templateId, kind, blanks, fills) {
     return `${templateId}|pronoun|${name}|${name}=${f.pronounId}`;
   }
   const slots = Object.entries(fills)
-    .map(([name, f]) => `${name}=${f.nounId}/${f.num !== undefined ? "#" + f.num : f.number}${f.adjId ? "/" + f.adjId : ""}`);
+    .map(([name, f]) => `${name}=${f.nounId}/${f.num !== undefined ? "#" + f.num : f.number}${f.adjId ? "/" + f.adjId : ""}${f.demId ? "/" + f.demId : ""}`);
   return `${templateId}|${kind}|${blanks.join(",")}|${slots.join(";")}`;
 }
 
@@ -96,9 +97,26 @@ function makePronounTask(template, data, settings, rng) {
            blanks: [name], fills };
 }
 
+// "demonstrative" task: the one demonstrative + noun place; a noun from its list, a number allowed by the place
+// and the number filter, a random demonstrative.
+function makeDemonstrativeTask(template, data, settings, rng) {
+  if (!hasDemonstrative(template)) return null;
+  const [[name, slot]] = Object.entries(template.slots);
+  if (!settings.cases.includes(slot.case)) return null;
+  const allowed = settings.number === "both" ? ["sg", "pl"] : [settings.number];
+  const numbersOf = (noun) => slotNumbers(slot, noun).filter((n) => allowed.includes(n));
+  const noun = pick(eligible(slot, data, settings).filter((n) => numbersOf(n).length > 0), rng);
+  const dem = pick(data.demonstratives, rng);
+  if (!noun || !dem) return null;
+  const fills = { [name]: { nounId: noun.id, number: pick(numbersOf(noun), rng), demId: dem.id } };
+  return { key: specKey(template.id, "demonstrative", [name], fills), templateId: template.id,
+           kind: "demonstrative", blanks: [name], fills };
+}
+
 export function makeTask(template, kind, data, settings, rng) {
   if (kind === "numeral") return makeNumeralTask(template, data, settings, rng);
   if (kind === "pronoun") return makePronounTask(template, data, settings, rng);
+  if (kind === "demonstrative") return makeDemonstrativeTask(template, data, settings, rng);
   if (hasNumeral(template)) return null;   // numeral places belong to the numeral kind only
   if (hasPronoun(template)) return null;   // pronoun places belong to the pronoun kind only
   if (hasDemonstrative(template)) return null;   // demonstrative places belong to the demonstrative kind only
@@ -159,10 +177,13 @@ export function makeBatch(data, settings, size, rng) {
   const withNumeral = data.templates.filter((t) => hasNumeral(t) && Object.values(t.slots).every((s) => settings.cases.includes(s.case)));
   const withPronoun = data.templates.filter((t) => hasPronoun(t)
     && Object.values(t.slots).every((s) => settings.cases.includes(s.case)));
+  const withDemonstrative = data.templates.filter((t) => hasDemonstrative(t)
+    && Object.values(t.slots).every((s) => settings.cases.includes(s.case)));
   if (!settings.kinds.length) return batch;
   for (let attempt = 0; attempt < 20 * size && batch.length < size; attempt++) {
     const kind = pick(settings.kinds, rng);
-    const templates = kind === "numeral" ? withNumeral : kind === "pronoun" ? withPronoun : plain;
+    const templates = kind === "numeral" ? withNumeral : kind === "pronoun" ? withPronoun
+      : kind === "demonstrative" ? withDemonstrative : plain;
     if (!templates.length) continue;
     const spec = makeTask(pick(templates, rng), kind, data, settings, rng);
     if (!spec || seen.has(spec.key)) continue;
