@@ -11,6 +11,7 @@ import yaml
 from kaikki import adj_forms, noun_forms, pick_entry, read_subset
 from patterns import adj_distractors, adj_pattern, noun_distractors, noun_pattern, stem_prefix
 from numerals import CASES, load_numerals, numeral_prefix, validate_numerals
+from demonstratives import load_demonstratives, validate_demonstratives
 from pronouns import load_pronouns, validate_pronouns
 from spelling import check_spelling
 from russian import ADJ_CELLS, RU_CASES, adj_ru, loc2_notes, noun_ru, render_ru, ru_lemma
@@ -246,8 +247,24 @@ def _pronouns_section(pronouns):
     return L
 
 
+def _demonstratives_section(demonstratives):
+    cell = lambda v: " / ".join(v) if isinstance(v, list) else v
+    L = ["", "## Указательные местоимения", "",
+         "Формы вручную, `data-src/demonstratives.yaml`; тест сверяет каждую ячейку с выгрузкой Викисловаря. "
+         "Вариант через «/» — допустимая параллельная форма (первый — основной).",
+         "", "| лемма | род | число | V | K | N | G | Į | Vt |", "|---|---|---|---|---|---|---|---|---|"]
+    for item in demonstratives:
+        for g in ("m", "f"):
+            for n in ("sg", "pl"):
+                L.append("| %s | %s | %s | %s |" % (item["lemma_m"] if g == "m" else item["lemma_f"], g, n, " | ".join(
+                    cell(item["forms"][g][n][c]) for c in CASES)))
+    L += ["", "Источники:", ""]
+    L += ["- %s: %s" % (item["lemma_m"], ", ".join(item["source"])) for item in demonstratives]
+    return L
+
+
 def _report(synced, meta, table, missing, ambiguous, spelling, variants, hunspell_dict, built, no_tags,
-            templates=(), nouns=(), ru_problems=(), numerals=(), pronouns=()):
+            templates=(), nouns=(), ru_problems=(), numerals=(), pronouns=(), demonstratives=()):
     L = ["# Отчёт генератора", "", "Собрано: %s" % built, "", "## Списки слов", ""]
     if synced:
         L += ["Скопированы из `../wordlists/`:", ""]
@@ -280,6 +297,7 @@ def _report(synced, meta, table, missing, ambiguous, spelling, variants, hunspel
     L += _templates_section(templates, nouns, pronouns)
     L += _numerals_section(numerals)
     L += _pronouns_section(pronouns)
+    L += _demonstratives_section(demonstratives)
     return "\n".join(L) + "\n"
 
 
@@ -363,6 +381,20 @@ def main(argv=None):
         for case, cell in item["forms"].items():
             checks += [(item["lemma"], "pron/%s" % case, v) for v in ([cell] if isinstance(cell, str) else cell)]
 
+    demonstratives = load_demonstratives("data-src/demonstratives.yaml")
+    problems = validate_demonstratives(demonstratives)
+    if problems:
+        sys.exit("demonstrative problems:\n" + "\n".join("- " + p for p in problems))
+    for item in demonstratives:
+        ru = adj_ru(ru_lemma(item["ru"]))
+        item["ru_forms"] = ru["ru_forms"]
+        ru_problems += [(item["lemma_m"], ru_lemma(item["ru"]), p) for p in ru["problems"]]
+        for g in ("m", "f"):
+            for n in ("sg", "pl"):
+                for case, cell in item["forms"][g][n].items():
+                    checks += [(item["lemma_m"], "dem/%s/%s/%s" % (g, n, case), v)
+                               for v in ([cell] if isinstance(cell, str) else cell)]
+
     no_tags = [r["lemma_m"] for r in items["adj"] if not r["tags"]]
     spelling = []
     if a.hunspell_dict is not None:
@@ -389,8 +421,10 @@ def main(argv=None):
     _write_json(out / "templates.json", templates, built)
     _write_json(out / "numerals.json", [{k: v for k, v in n.items() if k != "source"} for n in numerals], built)
     _write_json(out / "pronouns.json", [{k: v for k, v in p.items() if k != "source"} for p in pronouns], built)
+    _write_json(out / "demonstratives.json", [{k: v for k, v in d.items() if k != "source"} for d in demonstratives],
+                built)
     report = _report(synced, meta, table, missing, ambiguous, spelling, variants, a.hunspell_dict, built, no_tags,
-                     templates, items["noun"], ru_problems, numerals, pronouns)
+                     templates, items["noun"], ru_problems, numerals, pronouns, demonstratives)
     report = with_manual_notes(report, a.report)
     with open(a.report, "w", encoding="utf-8") as f:
         f.write(report)

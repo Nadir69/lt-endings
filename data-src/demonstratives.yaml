@@ -1,0 +1,44 @@
+# Указательные местоимения tas/ta, šis/ši, šitas/šita (этап «Местоимения», подэтап B); порядок падежей V K N G Į Vt.
+# Формы — из таблиц склонения Викисловаря (en.wiktionary.org), без ударений; тест tools/tests/test_demonstratives.py
+# сверяет каждую ячейку с выгрузкой kaikki (.cache/kaikki-lt.jsonl). Двойственное число не берётся.
+# Ячейка — строка или список вариантов (первый — основной, полная форма).
+# Русские формы генератор строит сам (russian.adj_ru) по полю ru. Запись в JSON — той же формы, что у прилагательного.
+
+- lemma_m: tas
+  lemma_f: ta
+  ru: тот
+  stem_prefix: t
+  source: [https://en.wiktionary.org/wiki/tas]
+  forms:
+    m:
+      sg: {V: tas, K: to, N: tam, G: tą, Į: tuo, Vt: tame}
+      pl: {V: tie, K: tų, N: tiems, G: tuos, Į: tais, Vt: tuose}
+    f:
+      sg: {V: ta, K: tos, N: tai, G: tą, Į: ta, Vt: toje}
+      pl: {V: tos, K: tų, N: toms, G: tas, Į: tomis, Vt: tose}
+
+- lemma_m: šis
+  lemma_f: ši
+  ru: этот
+  stem_prefix: š
+  source: [https://en.wiktionary.org/wiki/šis]
+  forms:
+    m:
+      sg: {V: šis, K: šio, N: šiam, G: šį, Į: šiuo, Vt: šiame}
+      pl: {V: šie, K: šių, N: šiems, G: šiuos, Į: šiais, Vt: šiuose}
+    f:
+      sg: {V: ši, K: šios, N: šiai, G: šią, Į: šia, Vt: šioje}
+      pl: {V: šios, K: šių, N: šioms, G: šias, Į: šiomis, Vt: šiose}
+
+- lemma_m: šitas
+  lemma_f: šita
+  ru: этот
+  stem_prefix: šit
+  source: [https://en.wiktionary.org/wiki/šitas]
+  forms:
+    m:
+      sg: {V: šitas, K: šito, N: šitam, G: šitą, Į: šituo, Vt: [šitame, šitam]}
+      pl: {V: šitie, K: šitų, N: šitiems, G: šituos, Į: šitais, Vt: šituose}
+    f:
+      sg: {V: šita, K: šitos, N: šitai, G: šitą, Į: šita, Vt: [šitoje, šitoj]}
+      pl: {V: šitos, K: šitų, N: šitoms, G: šitas, Į: šitomis, Vt: šitose}

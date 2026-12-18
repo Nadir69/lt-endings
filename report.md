@@ -667,6 +667,31 @@
 - jie: https://en.wiktionary.org/wiki/jie
 - jos: https://en.wiktionary.org/wiki/jos
 - savęs: https://en.wiktionary.org/wiki/savęs
+
+## Указательные местоимения
+
+Формы вручную, `data-src/demonstratives.yaml`; тест сверяет каждую ячейку с выгрузкой Викисловаря. Вариант через «/» — допустимая параллельная форма (первый — основной).
+
+| лемма | род | число | V | K | N | G | Į | Vt |
+|---|---|---|---|---|---|---|---|---|
+| tas | m | sg | tas | to | tam | tą | tuo | tame |
+| tas | m | pl | tie | tų | tiems | tuos | tais | tuose |
+| ta | f | sg | ta | tos | tai | tą | ta | toje |
+| ta | f | pl | tos | tų | toms | tas | tomis | tose |
+| šis | m | sg | šis | šio | šiam | šį | šiuo | šiame |
+| šis | m | pl | šie | šių | šiems | šiuos | šiais | šiuose |
+| ši | f | sg | ši | šios | šiai | šią | šia | šioje |
+| ši | f | pl | šios | šių | šioms | šias | šiomis | šiose |
+| šitas | m | sg | šitas | šito | šitam | šitą | šituo | šitame / šitam |
+| šitas | m | pl | šitie | šitų | šitiems | šituos | šitais | šituose |
+| šita | f | sg | šita | šitos | šitai | šitą | šita | šitoje / šitoj |
+| šita | f | pl | šitos | šitų | šitoms | šitas | šitomis | šitose |
+
+Источники:
+
+- tas: https://en.wiktionary.org/wiki/tas
+- šis: https://en.wiktionary.org/wiki/šis
+- šitas: https://en.wiktionary.org/wiki/šitas
 <!-- ручные пометки: генератор сохраняет всё ниже этой строки -->
 
 ## Разбор отметок ispell-lt (ручная сверка)
