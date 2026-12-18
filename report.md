@@ -88,6 +88,9 @@
 | aš | pron/Vt | many |
 | tu | pron/Vt | tavy |
 | savęs | pron/Vt | savy |
+| niekas | pron/Vt | niekame |
+| kuris | dem/f/pl/N | kuriom |
+| kuris | dem/f/pl/Į | kuriom |
 
 ## Прилагательные без тегов (не участвуют в сочетаниях)
 
@@ -822,6 +825,8 @@
 | jie | jie | jų | jiems | juos | jais | juose |
 | jos | jos | jų | joms | jas | jomis | jose |
 | savęs | — | savęs | sau | save | savimi / savim | savyje / savy |
+| kas | kas | ko | kam | ką | kuo | kame |
+| niekas | niekas | nieko | niekam | nieką | niekuo / nieku | niekame |
 
 Источники:
 
@@ -834,6 +839,8 @@
 - jie: https://en.wiktionary.org/wiki/jie
 - jos: https://en.wiktionary.org/wiki/jos
 - savęs: https://en.wiktionary.org/wiki/savęs
+- kas: https://en.wiktionary.org/wiki/kas
+- niekas: https://en.wiktionary.org/wiki/niekas
 
 ## Указательные местоимения
 
@@ -853,12 +860,27 @@
 | šitas | m | pl | šitie | šitų | šitiems | šituos | šitais | šituose |
 | šita | f | sg | šita | šitos | šitai | šitą | šita | šitoje / šitoj |
 | šita | f | pl | šitos | šitų | šitoms | šitas | šitomis | šitose |
+| koks | m | sg | koks | kokio | kokiam | kokį | kokiu | kokiame |
+| koks | m | pl | kokie | kokių | kokiems | kokius | kokiais | kokiuose |
+| kokia | f | sg | kokia | kokios | kokiai | kokią | kokia | kokioje |
+| kokia | f | pl | kokios | kokių | kokioms | kokias | kokiomis | kokiose |
+| kuris | m | sg | kuris | kurio | kuriam | kurį | kuriuo | kuriame |
+| kuris | m | pl | kurie | kurių | kuriems | kuriuos | kuriais | kuriuose |
+| kuri | f | sg | kuri | kurios | kuriai | kurią | kuria | kurioje |
+| kuri | f | pl | kurios | kurių | kurioms / kuriom | kurias | kuriomis / kuriom | kuriose |
+| kiekvienas | m | sg | kiekvienas | kiekvieno | kiekvienam | kiekvieną | kiekvienu | kiekviename / kiekvienam |
+| kiekvienas | m | pl | kiekvieni | kiekvienų | kiekvieniems | kiekvienus | kiekvienais | kiekvienuose |
+| kiekviena | f | sg | kiekviena | kiekvienos | kiekvienai | kiekvieną | kiekviena | kiekvienoje |
+| kiekviena | f | pl | kiekvienos | kiekvienų | kiekvienoms | kiekvienas | kiekvienomis | kiekvienose |
 
 Источники:
 
 - tas: https://en.wiktionary.org/wiki/tas
 - šis: https://en.wiktionary.org/wiki/šis
 - šitas: https://en.wiktionary.org/wiki/šitas
+- koks: https://en.wiktionary.org/wiki/koks
+- kuris: https://en.wiktionary.org/wiki/kuris
+- kiekvienas: https://en.wiktionary.org/wiki/kiekvienas, https://elon.io/learn-lithuanian/lesson/'every'-'all'-'other'-and-'-self'-(kiekvienas-visas-kitas-pats)
 <!-- ручные пометки: генератор сохраняет всё ниже этой строки -->
 
 ## Разбор отметок ispell-lt (ручная сверка)

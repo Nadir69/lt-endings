@@ -1,4 +1,4 @@
-"""Demonstratives tas/šis/šitas: loading, validation, comparison with the kaikki dump (pronouns stage B)."""
+"""Demonstratives tas/šis/šitas, koks/kuris/kiekvienas: loading, validation, kaikki comparison (stages B, C)."""
 import json
 import os
 
@@ -6,7 +6,7 @@ import yaml
 from lt_text import strip_accents
 
 CASES = ("V", "K", "N", "G", "Į", "Vt")
-LEMMAS = ("tas", "šis", "šitas")
+LEMMAS = ("tas", "šis", "šitas", "koks", "kuris", "kiekvienas")
 _KAIKKI_CASES = {"nominative": "V", "genitive": "K", "dative": "N", "accusative": "G", "instrumental": "Į",
                  "locative": "Vt"}
 _KAIKKI_GENDERS = {"masculine": "m", "feminine": "f"}
@@ -74,16 +74,17 @@ def validate_demonstratives(items):
 def kaikki_demonstrative_forms(dump_path, lemma):
     """{(gender, number, case): [forms]} of the declension table of `lemma` in the kaikki dump.
 
-    The entry is the one with word == lemma and pos pron/det that has the most forms (tas, šis: pron; šitas: det).
+    The entry is the one with word == lemma and pos pron/det/adj that has the most forms (tas, šis, kuris,
+    kiekvienas: pron; šitas: det; koks: adj).
     Cells carry gender, number and case tags; others are dropped. Accents stripped, order kept, duplicates removed.
     """
     best = None
     with open(str(dump_path), encoding="utf-8") as f:
         for line in f:
-            if lemma not in line or not ('"pron"' in line or '"det"' in line):
+            if lemma not in line or not ('"pron"' in line or '"det"' in line or '"adj"' in line):
                 continue
             d = json.loads(line)
-            if d.get("word") != lemma or d.get("pos") not in ("pron", "det"):
+            if d.get("word") != lemma or d.get("pos") not in ("pron", "det", "adj"):
                 continue
             if best is None or len(d.get("forms", [])) > len(best.get("forms", [])):
                 best = d

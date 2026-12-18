@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { ruleOf } from "../public/js/numerals.js";
 import { mulberry32, shuffle, pick, sample } from "../public/js/rng.js";
-import { CASES, CASE_NAMES, index, slotNumbers, eligible, adjectivesFor, makeTask, makeBatch, hasNumeral, hasPronoun, hasDemonstrative, fitsPlace, pronounFitsNumber } from "../public/js/fill.js";
+import { CASES, CASE_NAMES, index, slotNumbers, eligible, adjectivesFor, makeTask, makeBatch, hasNumeral, hasPronoun, hasDemonstrative, DEFAULT_DEMONSTRATIVES, fitsPlace, pronounFitsNumber } from "../public/js/fill.js";
 
 const load = (name) => JSON.parse(fs.readFileSync(new URL(`../public/data/${name}.json`, import.meta.url), "utf8")).items;
 const D = index({ nouns: load("nouns"), adjectives: load("adjectives"), templates: load("templates") });
@@ -237,7 +237,7 @@ const PR = { ...DEF, kinds: ["pronoun"] };
 const lemmaOf = (spec) => DPR.byId.get(Object.values(spec.fills)[0].pronounId).lemma;
 
 test("index: pronouns, pronounByLemma, byId", () => {
-  assert.equal(DPR.pronouns.length, 9);
+  assert.equal(DPR.pronouns.length, 11);
   assert.equal(DPR.pronounByLemma.get("aš").id, "pron_aš");
   assert.equal(DPR.byId.get("pron_savęs").lemma, "savęs");
 });
@@ -325,6 +325,12 @@ test("all three demonstratives and both numbers occur", () => {
   }
   assert.deepEqual([...ids].sort(), ["dem_tas", "dem_šis", "dem_šitas"].sort());
   assert.deepEqual([...numbers].sort(), ["pl", "sg"]);
+});
+test("demonstrative kind picks only the default list even with koks, kuris, kiekvienas in the data", () => {
+  assert.deepEqual(DEFAULT_DEMONSTRATIVES, ["tas", "šis", "šitas"]);
+  assert.ok(DDM.demonstratives.some((d) => d.lemma_m === "koks"));
+  const ids = new Set(dmBatches(DM, 600).map((s) => Object.values(s.fills)[0].demId));
+  assert.deepEqual([...ids].sort(), ["dem_tas", "dem_šis", "dem_šitas"].sort());
 });
 test("demonstrative kind respects number and case filters", () => {
   const numberAny = (t) => Object.values(t.slots).every((s) => s.number === "any");

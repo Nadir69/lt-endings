@@ -6,7 +6,7 @@ from build_data import MANUAL_MARKER, with_manual_notes
 from demonstratives import load_demonstratives
 from pronouns import load_pronouns
 from russian import adj_ru, render_ru
-from templates import (eligible_nouns, fixed_words, has_demonstrative, has_numeral, has_pronoun, load_templates,
+from templates import (DEFAULT_DEMONSTRATIVES, eligible_nouns, fixed_words, has_demonstrative, has_numeral, has_pronoun, load_templates,
                        lt_sentence, sample_fills, sample_sentences, slot_numbers, validate_templates)
 
 import json
@@ -247,6 +247,18 @@ def test_nouns_list_in_plain_slot():
     both = {**slot, "sem": ["object"]}
     t["slots"]["a"] = both
     assert any("sem" in p and "nouns" in p for p in validate_templates([t], NOUNS, PRONOUNS))
+
+
+def test_demonstrative_places_use_only_the_default_list():
+    assert DEFAULT_DEMONSTRATIVES == ("tas", "šis", "šitas")
+    assert "koks" in {d["lemma_m"] for d in DEMS}
+    used = set()
+    for t in TEMPLATES:
+        if has_demonstrative(t):
+            for seed in range(20):
+                for f in sample_fills(t, NOUNS, random.Random(seed), demonstratives=DEMS):
+                    used.add(f[next(iter(f))]["adj"]["lemma_m"])
+    assert used == {"tas", "šis", "šitas"}
 
 
 def test_every_demonstrative_template_samples():

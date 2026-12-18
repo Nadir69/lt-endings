@@ -97,6 +97,9 @@ function makePronounTask(template, data, settings, rng) {
            blanks: [name], fills };
 }
 
+// Words of the "demonstrative" kind (the data also holds koks, kuris, kiekvienas).
+export const DEFAULT_DEMONSTRATIVES = ["tas", "šis", "šitas"];
+
 // "demonstrative" task: the one demonstrative + noun place; a noun from its list, a number allowed by the place
 // and the number filter, a random demonstrative.
 function makeDemonstrativeTask(template, data, settings, rng) {
@@ -106,7 +109,7 @@ function makeDemonstrativeTask(template, data, settings, rng) {
   const allowed = settings.number === "both" ? ["sg", "pl"] : [settings.number];
   const numbersOf = (noun) => slotNumbers(slot, noun).filter((n) => allowed.includes(n));
   const noun = pick(eligible(slot, data, settings).filter((n) => numbersOf(n).length > 0), rng);
-  const dem = pick(data.demonstratives, rng);
+  const dem = pick(data.demonstratives.filter((d) => DEFAULT_DEMONSTRATIVES.includes(d.lemma_m)), rng);
   if (!noun || !dem) return null;
   const fills = { [name]: { nounId: noun.id, number: pick(numbersOf(noun), rng), demId: dem.id } };
   return { key: specKey(template.id, "demonstrative", [name], fills), templateId: template.id,

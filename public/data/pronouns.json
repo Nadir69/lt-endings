@@ -252,6 +252,39 @@
     "пр": "себе"
    },
    "id": "pron_savęs"
+  },
+  {
+   "lemma": "kas",
+   "person": null,
+   "number": null,
+   "gender": null,
+   "forms": {
+    "V": "kas",
+    "K": "ko",
+    "N": "kam",
+    "G": "ką",
+    "Į": "kuo",
+    "Vt": "kame"
+   },
+   "id": "pron_kas"
+  },
+  {
+   "lemma": "niekas",
+   "person": null,
+   "number": null,
+   "gender": null,
+   "forms": {
+    "V": "niekas",
+    "K": "nieko",
+    "N": "niekam",
+    "G": "nieką",
+    "Į": [
+     "niekuo",
+     "nieku"
+    ],
+    "Vt": "niekame"
+   },
+   "id": "pron_niekas"
   }
  ]
 }

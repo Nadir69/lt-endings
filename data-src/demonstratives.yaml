@@ -42,3 +42,46 @@
     f:
       sg: {V: šita, K: šitos, N: šitai, G: šitą, Į: šita, Vt: [šitoje, šitoj]}
       pl: {V: šitos, K: šitų, N: šitoms, G: šitas, Į: šitomis, Vt: šitose}
+
+# koks, kuris, kiekvienas (подэтап C): вопросительные и определительные, согласуются с существительным.
+- lemma_m: koks
+  lemma_f: kokia
+  ru: какой
+  stem_prefix: kok
+  source: [https://en.wiktionary.org/wiki/koks]
+  forms:
+    m:
+      sg: {V: koks, K: kokio, N: kokiam, G: kokį, Į: kokiu, Vt: kokiame}
+      pl: {V: kokie, K: kokių, N: kokiems, G: kokius, Į: kokiais, Vt: kokiuose}
+    f:
+      sg: {V: kokia, K: kokios, N: kokiai, G: kokią, Į: kokia, Vt: kokioje}
+      pl: {V: kokios, K: kokių, N: kokioms, G: kokias, Į: kokiomis, Vt: kokiose}
+
+- lemma_m: kuris
+  lemma_f: kuri
+  ru: который
+  stem_prefix: kur
+  source: [https://en.wiktionary.org/wiki/kuris]
+  forms:
+    m:
+      sg: {V: kuris, K: kurio, N: kuriam, G: kurį, Į: kuriuo, Vt: kuriame}
+      pl: {V: kurie, K: kurių, N: kuriems, G: kuriuos, Į: kuriais, Vt: kuriuose}
+    f:
+      sg: {V: kuri, K: kurios, N: kuriai, G: kurią, Į: kuria, Vt: kurioje}
+      pl: {V: kurios, K: kurių, N: [kurioms, kuriom], G: kurias, Į: [kuriomis, kuriom], Vt: kuriose}
+
+# kiekviename (Vt м. ед.) нет в Викисловаре (там только kiekvienam); полная форма — по уроку
+# https://elon.io/learn-lithuanian/lesson/'every'-'all'-'other'-and-'-self'-(kiekvienas-visas-kitas-pats)
+# (исключение EXTRA в tools/tests/test_demonstratives.py).
+- lemma_m: kiekvienas
+  lemma_f: kiekviena
+  ru: каждый
+  stem_prefix: kiekvien
+  source: [https://en.wiktionary.org/wiki/kiekvienas, "https://elon.io/learn-lithuanian/lesson/'every'-'all'-'other'-and-'-self'-(kiekvienas-visas-kitas-pats)"]
+  forms:
+    m:
+      sg: {V: kiekvienas, K: kiekvieno, N: kiekvienam, G: kiekvieną, Į: kiekvienu, Vt: [kiekviename, kiekvienam]}
+      pl: {V: kiekvieni, K: kiekvienų, N: kiekvieniems, G: kiekvienus, Į: kiekvienais, Vt: kiekvienuose}
+    f:
+      sg: {V: kiekviena, K: kiekvienos, N: kiekvienai, G: kiekvieną, Į: kiekviena, Vt: kiekvienoje}
+      pl: {V: kiekvienos, K: kiekvienų, N: kiekvienoms, G: kiekvienas, Į: kiekvienomis, Vt: kiekvienose}

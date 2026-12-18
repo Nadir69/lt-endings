@@ -80,3 +80,19 @@
   source: [https://en.wiktionary.org/wiki/savęs]
   forms: {K: savęs, N: sau, G: save, Į: [savimi, savim], Vt: [savyje, savy]}
   ru_forms: {род: себя, дат: себе, вин: себя, тв: собой, пр: себе}
+
+# kas, niekas (подэтап C): без лица, числа и рода, без русских форм (перевод — в шаблоне готовым текстом).
+# Дополнительные родительные kieno, niekieno из Викисловаря не берутся (тест их отбрасывает).
+- lemma: kas
+  person: null
+  number: null
+  gender: null
+  source: [https://en.wiktionary.org/wiki/kas]
+  forms: {V: kas, K: ko, N: kam, G: ką, Į: kuo, Vt: kame}
+
+- lemma: niekas
+  person: null
+  number: null
+  gender: null
+  source: [https://en.wiktionary.org/wiki/niekas]
+  forms: {V: niekas, K: nieko, N: niekam, G: nieką, Į: [niekuo, nieku], Vt: niekame}

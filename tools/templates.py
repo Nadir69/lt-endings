@@ -11,6 +11,7 @@ NUMBER_RULES = ("any", "sg", "pl", "daug")
 PRONOUN_CASES = ("K", "N", "G", "Į", "Vt")
 PRONOUN_RU_CASES = ("род", "дат", "вин", "тв", "пр")
 MAX_SLOTS = 2
+DEFAULT_DEMONSTRATIVES = ("tas", "šis", "šitas")   # words of a "+ noun" place unless it lists its own
 
 _PLACEHOLDER = re.compile(r"\{(\w+)\}")
 _AVAILABLE = {"both": ["sg", "pl"], "sg_only": ["sg"], "pl_only": ["pl"]}
@@ -270,13 +271,14 @@ def sample_fills(template, nouns, rng, n=3, pronouns=(), demonstratives=()):
 
     A pronoun template gets one filling {slot: {"pronoun": rec}} per allowed pronoun, in list order (n ignored).
     A demonstrative template gets one filling {slot: {"noun", "number", "adj"}} per listed word, in list order
-    (n ignored); the demonstrative and the number are random.
+    (n ignored); the demonstrative (tas, šis, šitas) and the number are random.
     """
     if has_demonstrative(template):
         (name, slot), = template["slots"].items()
         by_lemma = {w["lemma"]: w for w in eligible_nouns(slot, nouns)}
+        words = [d for d in demonstratives if d["lemma_m"] in DEFAULT_DEMONSTRATIVES]
         return [{name: {"noun": by_lemma[lemma], "number": rng.choice(slot_numbers(slot, by_lemma[lemma])),
-                        "adj": rng.choice(list(demonstratives))}}
+                        "adj": rng.choice(words)}}
                 for lemma in slot["nouns"] if lemma in by_lemma]
     if has_pronoun(template):
         by_lemma = {p["lemma"]: p for p in pronouns}
