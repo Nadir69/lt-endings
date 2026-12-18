@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { capitalizeFirst, genderText, hintText } from "../public/js/app.js";
+import { capitalizeFirst, feedbackLines, genderText, hintText } from "../public/js/app.js";
 
 const hint = { base: "knyga", number: "sg", caseName: "Kilmininkas" };
 
@@ -26,4 +26,24 @@ test("hintText: numeral hint prints no number", () => {
 test("genderText: noun lemma with its gender", () => {
   assert.equal(genderText({ lemma: "parduotuvė", gender: "f" }), "parduotuvė — ж. р.");
   assert.equal(genderText({ lemma: "dėdė", gender: "m" }), "dėdė — м. р.");
+});
+
+const two = { parts: [{ slot: "a" }, { slot: "b" }], rules: ["padėti ką? → Galininkas", "ant + Kilmininkas — на чём?"],
+              nounGenders: [{ lemma: "knyga", gender: "f" }, { lemma: "stalas", gender: "m" }], numeralRule: null };
+
+test("feedbackLines: right answer lists every place", () => {
+  assert.deepEqual(feedbackLines(two, [true, true]),
+    ["¹ padėti ką? → Galininkas", "¹ knyga — ж. р.", "² ant + Kilmininkas — на чём?", "² stalas — м. р."]);
+});
+
+test("feedbackLines: wrong answer lists only places with a mistake", () => {
+  assert.deepEqual(feedbackLines(two, [true, false]), ["² ant + Kilmininkas — на чём?", "² stalas — м. р."]);
+});
+
+test("feedbackLines: numeral rule once, no marks for one place", () => {
+  const t = { parts: [{ slot: "a", numeral: true }, { slot: "a" }], rules: ["yra + Vardininkas — что есть?"],
+              nounGenders: [{ lemma: "mokykla", gender: "f" }],
+              numeralRule: "71: последнее слово — 1 → ед. ч., тот же падеж" };
+  assert.deepEqual(feedbackLines(t, [true, true]),
+    ["yra + Vardininkas — что есть?", "mokykla — ж. р.", "71: последнее слово — 1 → ед. ч., тот же падеж"]);
 });

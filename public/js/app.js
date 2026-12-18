@@ -26,6 +26,23 @@ export function genderText({ lemma, gender }) {
   return `${lemma} — ${GENDER_RU[gender] ?? gender}`;
 }
 
+// Lines under the verdict: rule and noun gender of every place on a right answer, of places with a mistake on a
+// wrong one; then the numeral rule. Places are marked ¹ ² when there are two.
+export function feedbackLines(task, partsCorrect) {
+  const slots = [...new Set(task.parts.map((p) => p.slot))];
+  const allRight = partsCorrect.every(Boolean);
+  const lines = [];
+  slots.forEach((slot, bi) => {
+    const wrong = task.parts.some((p, i) => p.slot === slot && !partsCorrect[i]);
+    if (!allRight && !wrong) return;
+    const mark = slots.length > 1 ? `${SUPERSCRIPT[bi]} ` : "";
+    if (task.rules[bi]) lines.push(mark + task.rules[bi]);
+    lines.push(mark + genderText(task.nounGenders[bi]));
+  });
+  if (task.numeralRule) lines.push(task.numeralRule);
+  return lines;
+}
+
 export function capitalizeFirst(s) {
   return /^\p{L}/u.test(s) ? s[0].toUpperCase() + s.slice(1) : s;
 }
@@ -379,49 +396,35 @@ function init() {
     sentence.textContent = "";
     rules.textContent = "";
     $("paradigms").textContent = "";
+    const slots = [...new Set(task.parts.map((p) => p.slot))];
+    const nodes = [];
+    for (const t of task.tokens) {
+      if (typeof t === "string") { nodes.push(t); continue; }
+      const own = task.parts.filter((p) => p.slot === slots[t.blank]);
+      own.forEach((p, k) => {
+        if (k > 0) nodes.push(" ");
+        const { stem, ending } = splitEnding(p.primary, p.prefix);
+        const mark = document.createElement("mark");
+        mark.textContent = ending;
+        nodes.push(stem, mark);
+      });
+    }
+    if (typeof task.tokens[0] !== "string") {
+      // sentence starts with a blank: capitalize the first filled-in letter
+      const i = nodes.findIndex((n) => typeof n === "string" ? n : n.textContent);
+      const n = nodes[i];
+      if (typeof n === "string") nodes[i] = capitalizeFirst(n);
+      else n.textContent = capitalizeFirst(n.textContent);
+    }
+    sentence.append(...nodes.filter((n) => n !== ""));
     if (!result.correct) {
-      const slots = [...new Set(task.parts.map((p) => p.slot))];
-      const nodes = [];
-      for (const t of task.tokens) {
-        if (typeof t === "string") { nodes.push(t); continue; }
-        const own = task.parts.filter((p) => p.slot === slots[t.blank]);
-        own.forEach((p, k) => {
-          if (k > 0) nodes.push(" ");
-          const { stem, ending } = splitEnding(p.primary, p.prefix);
-          const mark = document.createElement("mark");
-          mark.textContent = ending;
-          nodes.push(stem, mark);
-        });
-      }
-      if (typeof task.tokens[0] !== "string") {
-        // sentence starts with a blank: capitalize the first filled-in letter
-        const i = nodes.findIndex((n) => typeof n === "string" ? n : n.textContent);
-        const n = nodes[i];
-        if (typeof n === "string") nodes[i] = capitalizeFirst(n);
-        else n.textContent = capitalizeFirst(n.textContent);
-      }
-      sentence.append(...nodes.filter((n) => n !== ""));
       const tables = paradigmTables(task, result.partsCorrect, state.data);
       $("paradigms").append(...tables.map((tb) => paradigmTable(tb, slots.length > 1)));
-      slots.forEach((slot, bi) => {
-        const wrong = task.parts.some((p, i) => p.slot === slot && !result.partsCorrect[i]);
-        const mark = slots.length > 1 ? `${SUPERSCRIPT[bi]} ` : "";
-        if (wrong && task.rules[bi]) {
-          const li = document.createElement("li");
-          li.textContent = mark + task.rules[bi];
-          rules.append(li);
-        }
-        if (wrong) {
-          const li = document.createElement("li");
-          li.textContent = mark + genderText(task.nounGenders[bi]);
-          rules.append(li);
-        }
-      });
-      if (task.numeralRule) {
-        const li = document.createElement("li");
-        li.textContent = task.numeralRule;
-        rules.append(li);
-      }
+    }
+    for (const line of feedbackLines(task, result.partsCorrect)) {
+      const li = document.createElement("li");
+      li.textContent = line;
+      rules.append(li);
     }
     $("feedback").hidden = false;
     $("translation").hidden = false;
