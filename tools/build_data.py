@@ -15,7 +15,7 @@ from demonstratives import load_demonstratives, validate_demonstratives
 from pronouns import load_pronouns, validate_pronouns
 from spelling import check_spelling
 from russian import ADJ_CELLS, RU_CASES, adj_ru, loc2_notes, noun_ru, render_ru, ru_lemma
-from templates import (eligible_nouns, fixed_words, has_numeral, has_pronoun, load_templates, lt_sentence,
+from templates import (eligible_nouns, fixed_words, has_demonstrative, has_numeral, has_pronoun, load_templates, lt_sentence,
                        sample_fills, validate_templates)
 from wordlists import parse_adjectives, parse_nouns
 
@@ -193,11 +193,20 @@ def _russian_section(ru_problems):
     return L + (["- %s (%s): %s" % p for p in ru_problems] or ["нет"])
 
 
-def _templates_section(templates, nouns, pronouns=()):
+def _templates_section(templates, nouns, pronouns=(), demonstratives=()):
     L = ["", "## Шаблоны", "",
          "Шаблонов: %d. Подходящих слов по местам и 3 примера (основные формы) с переводом; у шаблонов с "
-         "местоимением — пример с каждым допустимым местоимением." % len(templates)]
+         "местоимением — пример с каждым допустимым местоимением; у шаблонов с указательным — пример с каждым "
+         "словом списка." % len(templates)]
     for i, t in enumerate(templates, 1):
+        if has_demonstrative(t):
+            (slot,) = t["slots"].values()
+            L += ["", "### %d. %s: %s" % (i, t["id"], t["lt"]), "",
+                  "Указательные + сущ. Слова: %s. Число: %s. Правило: %s"
+                  % (", ".join(slot["nouns"]), slot["number"], slot["rule"]), ""]
+            L += ["- %s — %s" % (lt_sentence(t, f), render_ru(t, f))
+                  for f in sample_fills(t, nouns, random.Random(i), demonstratives=demonstratives)]
+            continue
         if has_pronoun(t):
             (slot,) = t["slots"].values()
             L += ["", "### %d. %s: %s" % (i, t["id"], t["lt"]), "",
@@ -294,7 +303,7 @@ def _report(synced, meta, table, missing, ambiguous, spelling, variants, hunspel
     else:
         L.append("(пусто)")
     L += _russian_section(ru_problems)
-    L += _templates_section(templates, nouns, pronouns)
+    L += _templates_section(templates, nouns, pronouns, demonstratives)
     L += _numerals_section(numerals)
     L += _pronouns_section(pronouns)
     L += _demonstratives_section(demonstratives)

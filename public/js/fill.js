@@ -33,12 +33,13 @@ export function slotNumbers(slot, noun) {
   return available;
 }
 
-// Same as eligible_nouns in tools/templates.py, except irregular words pass when settings.irregular is on.
+// Same as eligible_nouns in tools/templates.py (an explicit `nouns` list replaces `sem`), except irregular words pass when settings.irregular is on.
 // One rule for "this noun fits this place" (settings.irregular decides about irregular words).
 export function fitsPlace(slot, noun, settings) {
   // A numeral place has no number rule: only countable nouns that have both numbers fit.
   const fits = slot.numeral ? noun.countable !== false && noun.number === "both" : slotNumbers(slot, noun).length > 0;
-  return fits && noun.sem.some((s) => slot.sem.includes(s))
+  const inClass = slot.nouns ? slot.nouns.includes(noun.lemma) : noun.sem.some((s) => slot.sem.includes(s));
+  return fits && inClass
     && !(slot.exclude || []).includes(noun.lemma)
     && (settings.irregular || !noun.irregular);
 }
@@ -100,6 +101,7 @@ export function makeTask(template, kind, data, settings, rng) {
   if (kind === "pronoun") return makePronounTask(template, data, settings, rng);
   if (hasNumeral(template)) return null;   // numeral places belong to the numeral kind only
   if (hasPronoun(template)) return null;   // pronoun places belong to the pronoun kind only
+  if (hasDemonstrative(template)) return null;   // demonstrative places belong to the demonstrative kind only
   const names = Object.keys(template.slots);
   const allowed = settings.number === "both" ? ["sg", "pl"] : [settings.number];
   const blankNumbers = (slot, noun) => slotNumbers(slot, noun).filter((n) => allowed.includes(n));
@@ -147,11 +149,13 @@ export function makeTask(template, kind, data, settings, rng) {
 export const hasNumeral = (template) => Object.values(template.slots).some((s) => s.numeral === true);
 // A template with a pronoun place ({case, pronouns, rule}): used only by the pronoun kind.
 export const hasPronoun = (template) => Object.values(template.slots).some((s) => Array.isArray(s.pronouns));
+// A template with a demonstrative + noun place ({case, nouns, number, demonstrative: true, rule}).
+export const hasDemonstrative = (t) => Object.values(t.slots).some((s) => s.demonstrative === true);
 
 export function makeBatch(data, settings, size, rng) {
   const batch = [];
   const seen = new Set();
-  const plain = data.templates.filter((t) => !hasNumeral(t) && !hasPronoun(t));   // other kinds' templates
+  const plain = data.templates.filter((t) => !hasNumeral(t) && !hasPronoun(t) && !hasDemonstrative(t));   // other kinds' templates
   const withNumeral = data.templates.filter((t) => hasNumeral(t) && Object.values(t.slots).every((s) => settings.cases.includes(s.case)));
   const withPronoun = data.templates.filter((t) => hasPronoun(t)
     && Object.values(t.slots).every((s) => settings.cases.includes(s.case)));

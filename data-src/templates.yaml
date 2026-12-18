@@ -117,3 +117,45 @@
    slots: {a: {case: Vt, pronouns: [tu, jis, ji, jūs, jie, jos], rule: "kur? → Vietininkas"}}}
 - {id: pr_savyje, lt: "Ji viską laiko {a}.", ru: "Она всё держит в {a:пр}.",
    slots: {a: {case: Vt, pronouns: [savęs], rule: "laikyti kur? → Vietininkas"}}}
+# ---- Указательные + существительное, подэтап B (docs/plans/2026-12-18-pronouns-stageB-design.md) ----
+# Место {case, nouns: [...], number, demonstrative: true, rule}: указательное (tas/šis/šitas) + слово из списка.
+# Предложения, списки слов и число утверждает пользователь; исполнитель их не меняет.
+# Если ispell-lt отклоняет слово предложения — не править самому, а сообщить.
+- {id: dm_patinka, lt: "Man patinka {a}.", ru: "Мне {нравится|нравятся:a} {a:им}.",
+   slots: {a: {case: V, nouns: [knyga, dovana, gėlė, parkas, namas, miškas, koncertas, katė], number: any, demonstrative: true, rule: "patikti: kas? → Vardininkas"}}}
+- {id: dm_kainuoja, lt: "Kiek kainuoja {a}?", ru: "Сколько {стоит|стоят:a} {a:им}?",
+   slots: {a: {case: V, nouns: [knyga, dovana, gėlė, lova, stalas, namas], number: sg, demonstrative: true, rule: "kainuoti: kas? → Vardininkas"}}}
+- {id: dm_gyvena, lt: "{a} gyvena šalia mūsų.", ru: "{a:им} {живёт|живут:a} рядом с нами.",
+   slots: {a: {case: V, nouns: [mergaitė, draugas, kolega, katė], number: any, demonstrative: true, rule: "kas? → Vardininkas"}}}
+- {id: dm_neturiu, lt: "Neturiu {a}.", ru: "У меня нет {a:род}.",
+   slots: {a: {case: K, nouns: [knyga, dovana], number: any, demonstrative: true, rule: "neturėti ko? → Kilmininkas"}}}
+- {id: dm_laukiu, lt: "Laukiu {a}.", ru: "Я жду {a:вин}.",
+   slots: {a: {case: K, nouns: [autobusas, traukinys, koncertas, draugas, kolega], number: sg, demonstrative: true, rule: "laukti ko? → Kilmininkas"}}}
+- {id: dm_is, lt: "Grįžau iš {a}.", ru: "Я вернулся {из|с@a} {a:род}.",
+   slots: {a: {case: K, nouns: [parduotuvė, mokykla, parkas, miškas], number: sg, demonstrative: true, rule: "iš + Kilmininkas — откуда?"}}}
+- {id: dm_paskambink, lt: "Paskambink {a}.", ru: "Позвони {a:дат}.",
+   slots: {a: {case: N, nouns: [draugas, kolega, mergaitė], number: any, demonstrative: true, rule: "paskambinti kam? → Naudininkas"}}}
+- {id: dm_padekok, lt: "Padėkok {a}.", ru: "Поблагодари {a:вин}.",
+   slots: {a: {case: N, nouns: [draugas, kolega, mergaitė], number: any, demonstrative: true, rule: "padėkoti kam? → Naudininkas"}}}
+- {id: dm_ruosiuosi, lt: "Ruošiuosi {a}.", ru: "Я готовлюсь к {a:дат}.",
+   slots: {a: {case: N, nouns: [pamoka, koncertas], number: sg, demonstrative: true, rule: "ruoštis kam? → Naudininkas"}}}
+- {id: dm_matai, lt: "Ar matai {a}?", ru: "Ты видишь {a:вин}?",
+   slots: {a: {case: G, nouns: [medis, namas, katė, gėlė, mokykla, autobusas], number: any, demonstrative: true, rule: "matyti ką? → Galininkas"}}}
+- {id: dm_nupirkau, lt: "Vakar nupirkau {a}.", ru: "Вчера я купил {a:вин}.",
+   slots: {a: {case: G, nouns: [knyga, dovana, gėlė, lova, stalas], number: any, demonstrative: true, rule: "nupirkti ką? → Galininkas"}}}
+- {id: dm_pazisti, lt: "Ar pažįsti {a}?", ru: "Ты знаешь {a:вин}?",
+   slots: {a: {case: G, nouns: [mergaitė, draugas, kolega], number: any, demonstrative: true, rule: "pažinti ką? → Galininkas"}}}
+- {id: dm_einu, lt: "Einu į {a}.", ru: "Иду {в|на@a} {a:вин}.",
+   slots: {a: {case: G, nouns: [parduotuvė, mokykla, parkas, koncertas, pamoka], number: sg, demonstrative: true, rule: "į + Galininkas — куда?"}}}
+- {id: dm_vaziuosiu, lt: "Važiuosiu {a}.", ru: "Я поеду на {a:пр}.",
+   slots: {a: {case: Į, nouns: [autobusas, traukinys], number: sg, demonstrative: true, rule: "važiuoti kuo? → Įnagininkas"}}}
+- {id: dm_kalbejau, lt: "Kalbėjau su {a}.", ru: "Я говорил с {a:тв}.",
+   slots: {a: {case: Į, nouns: [draugas, kolega, mergaitė], number: any, demonstrative: true, rule: "su + Įnagininkas — с кем?"}}}
+- {id: dm_po, lt: "Kas yra po {a}?", ru: "Что под {a:тв}?",
+   slots: {a: {case: Į, nouns: [stalas, lova, medis], number: sg, demonstrative: true, rule: "po + Įnagininkas — под чем?"}}}
+- {id: dm_dirba, lt: "{a} dirba mano mama.", ru: "{в|на@a} {a:мест} работает моя мама.",
+   slots: {a: {case: Vt, nouns: [parduotuvė, mokykla], number: sg, demonstrative: true, rule: "kur? → Vietininkas"}}}
+- {id: dm_buvai, lt: "Ar buvai {a}?", ru: "Ты был {в|на@a} {a:мест}?",
+   slots: {a: {case: Vt, nouns: [parkas, miškas, namas], number: sg, demonstrative: true, rule: "kur? → Vietininkas"}}}
+- {id: dm_zmoniu, lt: "{a} visada daug žmonių.", ru: "{в|на@a} {a:мест} всегда много людей.",
+   slots: {a: {case: Vt, nouns: [parkas, parduotuvė, mokykla], number: sg, demonstrative: true, rule: "kur? → Vietininkas"}}}

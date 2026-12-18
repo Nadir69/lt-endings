@@ -4,6 +4,7 @@ import sys
 from pathlib import Path
 
 from russian import RU_CASES, adj_ru, loc2_notes, noun_ru, render_ru, ru_lemma
+from demonstratives import load_demonstratives
 from pronouns import load_pronouns
 from templates import load_templates, validate_templates
 
@@ -18,6 +19,8 @@ NOUNS = _items("nouns.json")
 ADJS = _items("adjectives.json")
 TEMPLATES = load_templates(ROOT / "data-src/templates.yaml")
 PRON = {p["lemma"]: p for p in load_pronouns(ROOT / "data-src/pronouns.yaml")}
+DEM = {d["lemma_m"]: {**d, "ru_forms": adj_ru(d["ru"])["ru_forms"]}
+       for d in load_demonstratives(ROOT / "data-src/demonstratives.yaml")}
 
 
 def T(tid):
@@ -144,3 +147,12 @@ def test_render_ru_pronoun():
     assert render_ru(T("pr_laukiu"), {"a": {"pronoun": PRON["tu"]}}) == "Жду (тебя)."
     assert render_ru(T("pr_be"), {"a": {"pronoun": PRON["tu"]}}) == "Без (тебя) не могу."
     assert render_ru(T("pr_ypatingo"), {"a": {"pronoun": PRON["jos"]}}) == "В (них) есть что-то особенное."
+
+
+def test_render_ru_demonstrative():
+    def dem(lemma, noun, number="sg"):
+        f = fill(noun, number)
+        f["adj"] = DEM[lemma]
+        return {"a": f}
+    assert render_ru(T("dm_laukiu"), dem("tas", "draugas")) == "Я жду (того друга)."
+    assert render_ru(T("dm_buvai"), dem("šis", "miškas")) == "Ты был в (этом лесу)?"

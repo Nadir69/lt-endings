@@ -115,7 +115,7 @@
 
 ## Шаблоны
 
-Шаблонов: 56. Подходящих слов по местам и 3 примера (основные формы) с переводом; у шаблонов с местоимением — пример с каждым допустимым местоимением.
+Шаблонов: 75. Подходящих слов по местам и 3 примера (основные формы) с переводом; у шаблонов с местоимением — пример с каждым допустимым местоимением; у шаблонов с указательным — пример с каждым словом списка.
 
 ### 1. miega: {a} miega.
 
@@ -562,6 +562,173 @@
 Местоимения: savęs. Правило: laikyti kur? → Vietininkas
 
 - Ji viską laiko savyje. — Она всё держит в (себе).
+
+### 57. dm_patinka: Man patinka {a}.
+
+Указательные + сущ. Слова: knyga, dovana, gėlė, parkas, namas, miškas, koncertas, katė. Число: any. Правило: patikti: kas? → Vardininkas
+
+- Man patinka ši knyga. — Мне нравится (эта книга).
+- Man patinka ta dovana. — Мне нравится (тот подарок).
+- Man patinka šios gėlės. — Мне нравятся (эти цветы).
+- Man patinka šie parkai. — Мне нравятся (эти парки).
+- Man patinka tie namai. — Мне нравятся (те дома).
+- Man patinka šitas miškas. — Мне нравится (этот лес).
+- Man patinka šie koncertai. — Мне нравятся (эти концерты).
+- Man patinka tos katės. — Мне нравятся (те кошки).
+
+### 58. dm_kainuoja: Kiek kainuoja {a}?
+
+Указательные + сущ. Слова: knyga, dovana, gėlė, lova, stalas, namas. Число: sg. Правило: kainuoti: kas? → Vardininkas
+
+- Kiek kainuoja ta knyga? — Сколько стоит (та книга)?
+- Kiek kainuoja ta dovana? — Сколько стоит (тот подарок)?
+- Kiek kainuoja ši gėlė? — Сколько стоит (этот цветок)?
+- Kiek kainuoja ši lova? — Сколько стоит (эта кровать)?
+- Kiek kainuoja šis stalas? — Сколько стоит (этот стол)?
+- Kiek kainuoja šitas namas? — Сколько стоит (этот дом)?
+
+### 59. dm_gyvena: {a} gyvena šalia mūsų.
+
+Указательные + сущ. Слова: mergaitė, draugas, kolega, katė. Число: any. Правило: kas? → Vardininkas
+
+- Ta mergaitė gyvena šalia mūsų. — (Та девочка) живёт рядом с нами.
+- Tie draugai gyvena šalia mūsų. — (Те друзья) живут рядом с нами.
+- Šis kolega gyvena šalia mūsų. — (Этот коллега) живёт рядом с нами.
+- Šita katė gyvena šalia mūsų. — (Эта кошка) живёт рядом с нами.
+
+### 60. dm_neturiu: Neturiu {a}.
+
+Указательные + сущ. Слова: knyga, dovana. Число: any. Правило: neturėti ko? → Kilmininkas
+
+- Neturiu šių knygų. — У меня нет (этих книг).
+- Neturiu šios dovanos. — У меня нет (этого подарка).
+
+### 61. dm_laukiu: Laukiu {a}.
+
+Указательные + сущ. Слова: autobusas, traukinys, koncertas, draugas, kolega. Число: sg. Правило: laukti ko? → Kilmininkas
+
+- Laukiu to autobuso. — Я жду (тот автобус).
+- Laukiu šio traukinio. — Я жду (этот поезд).
+- Laukiu šio koncerto. — Я жду (этот концерт).
+- Laukiu šio draugo. — Я жду (этого друга).
+- Laukiu šio kolegos. — Я жду (этого коллегу).
+
+### 62. dm_is: Grįžau iš {a}.
+
+Указательные + сущ. Слова: parduotuvė, mokykla, parkas, miškas. Число: sg. Правило: iš + Kilmininkas — откуда?
+
+- Grįžau iš tos parduotuvės. — Я вернулся из (того магазина).
+- Grįžau iš šios mokyklos. — Я вернулся из (этой школы).
+- Grįžau iš šito parko. — Я вернулся из (этого парка).
+- Grįžau iš to miško. — Я вернулся из (того леса).
+
+### 63. dm_paskambink: Paskambink {a}.
+
+Указательные + сущ. Слова: draugas, kolega, mergaitė. Число: any. Правило: paskambinti kam? → Naudininkas
+
+- Paskambink šiems draugams. — Позвони (этим друзьям).
+- Paskambink šiems kolegoms. — Позвони (этим коллегам).
+- Paskambink šitoms mergaitėms. — Позвони (этим девочкам).
+
+### 64. dm_padekok: Padėkok {a}.
+
+Указательные + сущ. Слова: draugas, kolega, mergaitė. Число: any. Правило: padėkoti kam? → Naudininkas
+
+- Padėkok tiems draugams. — Поблагодари (тех друзей).
+- Padėkok šitiems kolegoms. — Поблагодари (этих коллег).
+- Padėkok tai mergaitei. — Поблагодари (ту девочку).
+
+### 65. dm_ruosiuosi: Ruošiuosi {a}.
+
+Указательные + сущ. Слова: pamoka, koncertas. Число: sg. Правило: ruoštis kam? → Naudininkas
+
+- Ruošiuosi šiai pamokai. — Я готовлюсь к (этому уроку).
+- Ruošiuosi šitam koncertui. — Я готовлюсь к (этому концерту).
+
+### 66. dm_matai: Ar matai {a}?
+
+Указательные + сущ. Слова: medis, namas, katė, gėlė, mokykla, autobusas. Число: any. Правило: matyti ką? → Galininkas
+
+- Ar matai šį medį? — Ты видишь (это дерево)?
+- Ar matai tuos namus? — Ты видишь (те дома)?
+- Ar matai šias kates? — Ты видишь (этих кошек)?
+- Ar matai šitas gėles? — Ты видишь (эти цветы)?
+- Ar matai šitą mokyklą? — Ты видишь (эту школу)?
+- Ar matai tuos autobusus? — Ты видишь (те автобусы)?
+
+### 67. dm_nupirkau: Vakar nupirkau {a}.
+
+Указательные + сущ. Слова: knyga, dovana, gėlė, lova, stalas. Число: any. Правило: nupirkti ką? → Galininkas
+
+- Vakar nupirkau tą knygą. — Вчера я купил (ту книгу).
+- Vakar nupirkau šias dovanas. — Вчера я купил (эти подарки).
+- Vakar nupirkau šias gėles. — Вчера я купил (эти цветы).
+- Vakar nupirkau šias lovas. — Вчера я купил (эти кровати).
+- Vakar nupirkau tuos stalus. — Вчера я купил (те столы).
+
+### 68. dm_pazisti: Ar pažįsti {a}?
+
+Указательные + сущ. Слова: mergaitė, draugas, kolega. Число: any. Правило: pažinti ką? → Galininkas
+
+- Ar pažįsti šitas mergaites? — Ты знаешь (этих девочек)?
+- Ar pažįsti šitą draugą? — Ты знаешь (этого друга)?
+- Ar pažįsti šį kolegą? — Ты знаешь (этого коллегу)?
+
+### 69. dm_einu: Einu į {a}.
+
+Указательные + сущ. Слова: parduotuvė, mokykla, parkas, koncertas, pamoka. Число: sg. Правило: į + Galininkas — куда?
+
+- Einu į tą parduotuvę. — Иду в (тот магазин).
+- Einu į tą mokyklą. — Иду в (ту школу).
+- Einu į šį parką. — Иду в (этот парк).
+- Einu į šį koncertą. — Иду на (этот концерт).
+- Einu į šitą pamoką. — Иду на (этот урок).
+
+### 70. dm_vaziuosiu: Važiuosiu {a}.
+
+Указательные + сущ. Слова: autobusas, traukinys. Число: sg. Правило: važiuoti kuo? → Įnagininkas
+
+- Važiuosiu šiuo autobusu. — Я поеду на (этом автобусе).
+- Važiuosiu šiuo traukiniu. — Я поеду на (этом поезде).
+
+### 71. dm_kalbejau: Kalbėjau su {a}.
+
+Указательные + сущ. Слова: draugas, kolega, mergaitė. Число: any. Правило: su + Įnagininkas — с кем?
+
+- Kalbėjau su šitais draugais. — Я говорил с (этими друзьями).
+- Kalbėjau su šiuo kolega. — Я говорил с (этим коллегой).
+- Kalbėjau su ta mergaite. — Я говорил с (той девочкой).
+
+### 72. dm_po: Kas yra po {a}?
+
+Указательные + сущ. Слова: stalas, lova, medis. Число: sg. Правило: po + Įnagininkas — под чем?
+
+- Kas yra po šituo stalu? — Что под (этим столом)?
+- Kas yra po šia lova? — Что под (этой кроватью)?
+- Kas yra po šiuo medžiu? — Что под (этим деревом)?
+
+### 73. dm_dirba: {a} dirba mano mama.
+
+Указательные + сущ. Слова: parduotuvė, mokykla. Число: sg. Правило: kur? → Vietininkas
+
+- Toje parduotuvėje dirba mano mama. — В (том магазине) работает моя мама.
+- Šitoje mokykloje dirba mano mama. — В (этой школе) работает моя мама.
+
+### 74. dm_buvai: Ar buvai {a}?
+
+Указательные + сущ. Слова: parkas, miškas, namas. Число: sg. Правило: kur? → Vietininkas
+
+- Ar buvai šiame parke? — Ты был в (этом парке)?
+- Ar buvai šiame miške? — Ты был в (этом лесу)?
+- Ar buvai tame name? — Ты был в (том доме)?
+
+### 75. dm_zmoniu: {a} visada daug žmonių.
+
+Указательные + сущ. Слова: parkas, parduotuvė, mokykla. Число: sg. Правило: kur? → Vietininkas
+
+- Šitame parke visada daug žmonių. — В (этом парке) всегда много людей.
+- Šioje parduotuvėje visada daug žmonių. — В (этом магазине) всегда много людей.
+- Šitoje mokykloje visada daug žmonių. — В (этой школе) всегда много людей.
 
 ## Числительные
 

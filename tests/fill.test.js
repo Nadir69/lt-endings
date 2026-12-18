@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { ruleOf } from "../public/js/numerals.js";
 import { mulberry32, shuffle, pick, sample } from "../public/js/rng.js";
-import { CASES, CASE_NAMES, index, slotNumbers, eligible, adjectivesFor, makeTask, makeBatch, hasNumeral, hasPronoun, pronounFitsNumber } from "../public/js/fill.js";
+import { CASES, CASE_NAMES, index, slotNumbers, eligible, adjectivesFor, makeTask, makeBatch, hasNumeral, hasPronoun, hasDemonstrative, fitsPlace, pronounFitsNumber } from "../public/js/fill.js";
 
 const load = (name) => JSON.parse(fs.readFileSync(new URL(`../public/data/${name}.json`, import.meta.url), "utf8")).items;
 const D = index({ nouns: load("nouns"), adjectives: load("adjectives"), templates: load("templates") });
@@ -202,6 +202,32 @@ test("person numeral templates never offer family nouns, even with irregular on"
     const lemmas = eligible(t.slots.a, DNUM, { irregular: true }).map((n) => n.lemma);
     for (const l of ["mama", "sūnus", "dėdė", "brolis", "duktė"]) assert.ok(!lemmas.includes(l), `${t.id} ${l}`);
   }
+});
+
+test("other kinds never use demonstrative templates", () => {
+  const all = index({ nouns: load("nouns"), adjectives: load("adjectives"), numerals: load("numerals"),
+                      templates: load("templates"), pronouns: load("pronouns") });
+  assert.equal(all.templates.filter(hasDemonstrative).length, 19);
+  for (const kind of ["noun", "combo", "numeral", "pronoun"]) {
+    for (let seed = 1; seed <= 200; seed++) {
+      for (const spec of makeBatch(all, { ...DEF, kinds: [kind] }, 10, mulberry32(seed))) {
+        assert.ok(!hasDemonstrative(all.byId.get(spec.templateId)), `${kind} ${spec.templateId}`);
+      }
+    }
+  }
+  for (const t of all.templates.filter(hasDemonstrative)) {
+    for (const kind of ["noun", "combo", "numeral", "pronoun"]) {
+      assert.equal(makeTask(t, kind, all, DEF, mulberry32(1)), null, `${t.id} ${kind}`);
+    }
+  }
+});
+
+test("fitsPlace: nouns list replaces sem", () => {
+  const slot = { case: "G", nouns: ["knyga", "dovana"], number: "any", rule: "r" };
+  const S = { irregular: false };
+  assert.ok(fitsPlace(slot, N("knyga"), S) && fitsPlace(slot, N("dovana"), S));
+  assert.ok(!fitsPlace(slot, N("stalas"), S));
+  assert.ok(!fitsPlace({ ...slot, number: "pl" }, N("durys"), S));
 });
 
 // ---- pronoun kind ----

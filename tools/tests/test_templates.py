@@ -3,10 +3,11 @@ import re
 from pathlib import Path
 
 from build_data import MANUAL_MARKER, with_manual_notes
+from demonstratives import load_demonstratives
 from pronouns import load_pronouns
-from russian import render_ru
-from templates import (eligible_nouns, fixed_words, has_numeral, has_pronoun, load_templates, sample_fills,
-                       sample_sentences, slot_numbers, validate_templates)
+from russian import adj_ru, render_ru
+from templates import (eligible_nouns, fixed_words, has_demonstrative, has_numeral, has_pronoun, load_templates,
+                       lt_sentence, sample_fills, sample_sentences, slot_numbers, validate_templates)
 
 import json
 
@@ -15,6 +16,10 @@ NOUNS = json.loads((ROOT / "public/data/nouns.json").read_text(encoding="utf-8")
 TEMPLATES = load_templates(ROOT / "data-src/templates.yaml")
 PRONOUNS = load_pronouns(ROOT / "data-src/pronouns.yaml")
 PRON = {p["lemma"]: p for p in PRONOUNS}
+DEMS = load_demonstratives(ROOT / "data-src/demonstratives.yaml")
+for _d in DEMS:
+    _d["ru_forms"] = adj_ru(_d["ru"])["ru_forms"]
+DEM = {d["lemma_m"]: d for d in DEMS}
 RU_PREPOSITIONS = {"к", "с", "без", "о", "в", "у", "для", "от", "до", "за", "про"}
 
 
@@ -31,7 +36,7 @@ def lemmas(nouns):
 
 
 def test_all_templates_valid():
-    assert len(TEMPLATES) == 56
+    assert len(TEMPLATES) == 75
     assert validate_templates(TEMPLATES, NOUNS, PRONOUNS) == []
 
 
@@ -203,3 +208,67 @@ def test_numeral_max_is_validated():
     for bad in (0, "x", 1001, 2.5, True):
         assert any("max" in p for p in validate_templates([numeral_template(max=bad)], NOUNS)), bad
     assert validate_templates([numeral_template(max=30)], NOUNS) == []
+
+
+def _dem_template(**slot):
+    base = {"case": "G", "nouns": ["knyga", "dovana"], "number": "any", "demonstrative": True, "rule": "r"}
+    return {"id": "d", "lt": "Matai {a}.", "ru": "Ты видишь {a:вин}.", "slots": {"a": {**base, **slot}}}
+
+
+def _without(key):
+    t = _dem_template()
+    del t["slots"]["a"][key]
+    return t
+
+
+def test_demonstrative_slot_validation():
+    def problems(t):
+        return " ".join(validate_templates([t], NOUNS, PRONOUNS))
+    assert problems(_dem_template()) == ""
+    assert "nouns" in problems(_dem_template(nouns=[]))
+    assert "stalai" in problems(_dem_template(nouns=["knyga", "stalai"]))
+    assert "повтор" in problems(_dem_template(nouns=["knyga", "dovana", "knyga"]))
+    assert "durys" in problems(_dem_template(nouns=["knyga", "durys"], number="sg"))
+    assert "sem" in problems(_dem_template(sem=["object"]))
+    assert "numeral" in problems(_dem_template(numeral=True))
+    assert "exclude" in problems(_dem_template(exclude=["knyga"]))
+    assert "daug" in problems(_dem_template(number="daug"))
+    two = _dem_template()
+    two["lt"], two["ru"] = "Matai {a} ir {b}.", "Ты видишь {a:вин} и {b:вин}."
+    two["slots"]["b"] = {"case": "G", "sem": ["object"], "number": "any", "rule": "r"}
+    assert "одно место" in problems(two)
+
+
+def test_nouns_list_in_plain_slot():
+    slot = {"case": "G", "nouns": ["knyga", "dovana"], "number": "any", "rule": "r"}
+    t = {"id": "n", "lt": "Matai {a}.", "ru": "Ты видишь {a:вин}.", "slots": {"a": slot}}
+    assert validate_templates([t], NOUNS, PRONOUNS) == []
+    assert lemmas(eligible_nouns(slot, NOUNS)) == {"knyga", "dovana"}
+    both = {**slot, "sem": ["object"]}
+    t["slots"]["a"] = both
+    assert any("sem" in p and "nouns" in p for p in validate_templates([t], NOUNS, PRONOUNS))
+
+
+def test_every_demonstrative_template_samples():
+    dem_templates = [t for t in TEMPLATES if has_demonstrative(t)]
+    assert len(dem_templates) == 19
+    for t in dem_templates:
+        (name, slot), = t["slots"].items()
+        fills = sample_fills(t, NOUNS, random.Random(1), demonstratives=DEMS)
+        assert [f[name]["noun"]["lemma"] for f in fills] == slot["nouns"], t["id"]
+        for f in fills:
+            fill = f[name]
+            assert fill["adj"] in DEMS and fill["number"] in slot_numbers(slot, fill["noun"]), t["id"]
+            g = fill["noun"]["gender"]
+            dem_form = fill["adj"]["forms"][g][fill["number"]][slot["case"]]
+            noun_form = fill["noun"]["forms"][fill["number"]][slot["case"]]
+            dem_form, noun_form = (c[0] if isinstance(c, list) else c for c in (dem_form, noun_form))
+            assert "%s %s" % (dem_form, noun_form) in lt_sentence(t, f).lower(), t["id"]
+            assert "{" not in render_ru(t, f), t["id"]
+
+
+def test_demonstrative_helpers():
+    assert has_demonstrative(template("dm_laukiu")) and not has_demonstrative(template("pr_pas"))
+    assert not has_pronoun(template("dm_laukiu")) and not has_numeral(template("dm_laukiu"))
+    f = sample_fills(template("dm_laukiu"), NOUNS, random.Random(1), demonstratives=DEMS)[0]
+    assert f["a"]["noun"]["lemma"] == "autobusas"

@@ -44,10 +44,12 @@ def slot_numbers(slot, noun):
 
 
 def eligible_nouns(slot, nouns):
-    """Nouns for a slot; a numeral slot takes countable nouns with both numbers (the numeral sets the number)."""
+    """Nouns for a slot (by `sem`, or by the explicit `nouns` list); a numeral slot takes countable nouns with
+    both numbers (the numeral sets the number)."""
     numeral = slot.get("numeral") is True
+    listed = slot.get("nouns")
     return [n for n in nouns
-            if set(n["sem"]) & set(slot["sem"])
+            if (n["lemma"] in listed if listed is not None else set(n["sem"]) & set(slot["sem"]))
             and n["lemma"] not in slot.get("exclude", [])
             and not n["irregular"]
             and (n["number"] == "both" and n.get("countable") is not False if numeral else slot_numbers(slot, n))]
@@ -60,6 +62,11 @@ def has_numeral(template):
 def has_pronoun(template):
     """A place filled with a personal pronoun or savęs: {case, pronouns: [lemma, …], rule}."""
     return any("pronouns" in slot for slot in template["slots"].values())
+
+
+def has_demonstrative(template):
+    """A place filled with a demonstrative + a noun from a list: {case, nouns, number, demonstrative: true, rule}."""
+    return any(slot.get("demonstrative") is True for slot in template["slots"].values())
 
 
 def _fmt(names):
@@ -128,6 +135,46 @@ def _pronoun_slot_problems(where, slot, slot_count, known):
     return problems
 
 
+def _nouns_list_problems(where, slot, nouns):
+    """Problems of an explicit `nouns` list: known words, no repeats, every word fits the place."""
+    lemmas = slot["nouns"]
+    if not isinstance(lemmas, list) or not lemmas:
+        return ["%s: пустой nouns" % where]
+    by_lemma = {n["lemma"]: n for n in nouns}
+    problems = []
+    for lemma in lemmas:
+        if lemma not in by_lemma:
+            problems.append("%s: неизвестное слово '%s' в nouns" % (where, lemma))
+        elif by_lemma[lemma]["irregular"]:
+            problems.append("%s: слово '%s' в nouns нерегулярное" % (where, lemma))
+        elif not slot_numbers(slot, by_lemma[lemma]):
+            problems.append("%s: слово '%s' не подходит месту по числу" % (where, lemma))
+    if len(set(lemmas)) != len(lemmas):
+        problems.append("%s: повтор в nouns" % where)
+    return problems
+
+
+def _demonstrative_slot_problems(where, slot, slot_count, nouns):
+    problems = []
+    if slot.get("case") not in CASES6:
+        problems.append("%s: неизвестный case '%s'" % (where, slot.get("case")))
+    if slot.get("number") not in ("any", "sg", "pl"):
+        problems.append("%s: у места с указательным number — any, sg или pl, а не '%s' (daug не бывает)"
+                        % (where, slot.get("number")))
+    for key in ("sem", "exclude", "numeral"):
+        if key in slot:
+            problems.append("%s: у места с указательным не бывает %s" % (where, key))
+    if slot_count > 1:
+        problems.append("%s: в шаблоне с указательным должно быть ровно одно место" % where)
+    if "nouns" not in slot:
+        problems.append("%s: нет nouns" % where)
+    elif slot.get("number") in ("any", "sg", "pl"):
+        problems += _nouns_list_problems(where, slot, nouns)
+    if not str(slot.get("rule", "")).strip():
+        problems.append("%s: пустой rule" % where)
+    return problems
+
+
 def validate_templates(templates, nouns, pronouns=()):
     problems = []
     known_pronouns = {p["lemma"] for p in pronouns}
@@ -151,10 +198,19 @@ def validate_templates(templates, nouns, pronouns=()):
             if "pronouns" in slot:
                 problems += _pronoun_slot_problems(where, slot, len(slot_set), known_pronouns)
                 continue
+            if slot.get("demonstrative") is True:
+                problems += _demonstrative_slot_problems(where, slot, len(slot_set), nouns)
+                continue
             ok = True
             if slot.get("case") not in CASES6:
                 problems.append("%s: неизвестный case '%s'" % (where, slot.get("case")))
-            if not slot.get("sem"):
+            if "nouns" in slot and "sem" in slot:
+                problems.append("%s: sem и nouns вместе не бывают: нужно ровно одно из двух" % where)
+                ok = False
+            elif "nouns" in slot:
+                problems += _nouns_list_problems(where, slot, nouns)
+                ok = False          # the list is checked word by word; no "at least 2" count
+            elif not slot.get("sem"):
                 problems.append("%s: пустой sem" % where)
                 ok = False
             for cls in slot.get("sem") or []:
@@ -193,24 +249,35 @@ def _primary(cell):
 def _fill_form(fill, case):
     if "pronoun" in fill:
         return _primary(fill["pronoun"]["forms"][case])
-    return _primary(fill["noun"]["forms"][fill["number"]][case])
+    form = _primary(fill["noun"]["forms"][fill["number"]][case])
+    if fill.get("adj"):         # a demonstrative stands before the noun, in the noun's gender
+        form = "%s %s" % (_primary(fill["adj"]["forms"][fill["noun"]["gender"]][fill["number"]][case]), form)
+    return form
 
 
 def lt_sentence(template, fills):
     """Lithuanian sentence with every slot in the primary form of its case; first letter capitalized.
 
-    A slot fill is {"noun": rec, "number": n} or {"pronoun": rec}.
+    A slot fill is {"noun": rec, "number": n[, "adj": demonstrative rec]} or {"pronoun": rec}.
     """
     words = {name: _fill_form(f, template["slots"][name]["case"]) for name, f in fills.items()}
     sentence = _PLACEHOLDER.sub(lambda m: words[m.group(1)], template["lt"])
     return sentence[0].upper() + sentence[1:]
 
 
-def sample_fills(template, nouns, rng, n=3, pronouns=()):
+def sample_fills(template, nouns, rng, n=3, pronouns=(), demonstratives=()):
     """Up to n fillings {slot: {"noun": rec, "number": n}} giving distinct sentences; slots get different nouns.
 
     A pronoun template gets one filling {slot: {"pronoun": rec}} per allowed pronoun, in list order (n ignored).
+    A demonstrative template gets one filling {slot: {"noun", "number", "adj"}} per listed word, in list order
+    (n ignored); the demonstrative and the number are random.
     """
+    if has_demonstrative(template):
+        (name, slot), = template["slots"].items()
+        by_lemma = {w["lemma"]: w for w in eligible_nouns(slot, nouns)}
+        return [{name: {"noun": by_lemma[lemma], "number": rng.choice(slot_numbers(slot, by_lemma[lemma])),
+                        "adj": rng.choice(list(demonstratives))}}
+                for lemma in slot["nouns"] if lemma in by_lemma]
     if has_pronoun(template):
         by_lemma = {p["lemma"]: p for p in pronouns}
         (name, slot), = template["slots"].items()
@@ -238,6 +305,6 @@ def sample_fills(template, nouns, rng, n=3, pronouns=()):
     return result
 
 
-def sample_sentences(template, nouns, rng, n=3, pronouns=()):
+def sample_sentences(template, nouns, rng, n=3, pronouns=(), demonstratives=()):
     """Up to n distinct sentences; each slot gets a different eligible noun in its primary form."""
-    return [lt_sentence(template, f) for f in sample_fills(template, nouns, rng, n, pronouns)]
+    return [lt_sentence(template, f) for f in sample_fills(template, nouns, rng, n, pronouns, demonstratives)]
