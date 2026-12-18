@@ -114,3 +114,25 @@ test("demonstrative table: pronoun in the noun's gender", () => {
   assert.deepEqual(tbs[0].rows[1].cells.sg.map((w) => w.forms.map((f) => [f.stem, f.ending])),
     [[["š", "ią"]], [["ka", "tę"]]]);
 });
+
+const DQ = index({ nouns: load("nouns"), adjectives: load("adjectives"), templates: load("templates"),
+                   pronouns: load("pronouns"), demonstratives: load("demonstratives") });
+test("kas table: six cases, one column", () => {
+  const t = resolve({ key: "k", templateId: "q_matai", kind: "question", blanks: ["a"],
+    fills: { a: { pronounId: "pron_kas" } } }, DQ);
+  const [tb] = paradigmTables(t, [false], DQ);
+  assert.equal(tb.title, "kas");
+  assert.deepEqual(tb.columns, ["all"]);
+  assert.equal(tb.rows.length, 6);
+  assert.deepEqual(tb.rows.filter((r) => r.isTaskCase).map((r) => r.caseId), ["G"]);
+});
+test("kiekvienas table shows kiekviename first", () => {
+  const t = resolve({ key: "k", templateId: "q_kiekvienam", kind: "question", blanks: ["a"],
+    fills: { a: { nounId: "n_draugas", number: "sg", demId: "dem_kiekvienas" } } }, DQ);
+  const [tb] = paradigmTables(t, [false, false], DQ);
+  assert.equal(tb.title, "kiekvienas draugas");
+  assert.deepEqual(tb.rows.map((r) => r.caseId), ["V", "N"]);
+  const dem = DQ.byId.get("dem_kiekvienas");
+  assert.equal(asListText(dem.forms.m.sg.Vt), "kiekviename / kiekvienam");
+});
+const asListText = (c) => [].concat(c).join(" / ");

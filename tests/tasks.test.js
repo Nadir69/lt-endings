@@ -399,3 +399,75 @@ test("literal Russian token: capital after the bracket, no ru_forms needed", () 
   assert.equal(q("q_kalbejai", "kas").ru, "С (кем) ты говорил?");
   assert.equal(q("q_negalvoju", "niekas").ru, "Я (ни о чём) не думаю.");
 });
+
+// ---- question / negative pronouns (kas, niekas, kažkas, viskas; koks, kuris, kiekvienas + noun) ----
+const DQ = index({ nouns: load("nouns"), adjectives: load("adjectives"), templates: load("templates"),
+                   pronouns: load("pronouns"), demonstratives: load("demonstratives") });
+const qp = (templateId, lemma) => resolve({ key: "k", templateId, kind: "question", blanks: ["a"],
+  fills: { a: { pronounId: `pron_${lemma}` } } }, DQ);
+const qd = (templateId, lemma, number, demLemma) => resolve({ key: "k", templateId, kind: "question", blanks: ["a"],
+  fills: { a: { nounId: DQ.nouns.find((n) => n.lemma === lemma).id, number, demId: `dem_${demLemma}` } } }, DQ);
+
+test("kas task: parts, placeholder, translation", () => {
+  const t = qp("q_kalbejai", "kas");
+  assert.deepEqual(t.parts[0].accepted, ["kuo"]);
+  assert.equal(t.parts[0].prefix, "");
+  assert.deepEqual(placeholderWords(t), ["kas"]);
+  assert.equal(t.ru, "С (кем) ты говорил?");
+});
+test("sentence-initial question blank", () => {
+  const t = qp("q_lauki", "kas");
+  assert.deepEqual(t.tokens[0], { blank: 0 });
+  assert.equal(t.primaryFull, "ko");
+  assert.equal(t.ru, "(Кого) ты ждёшь?");
+});
+test("niekas variants: niekuo / nieku, the variant is not offered as a wrong word", () => {
+  const t = qp("q_nekalbejau", "niekas");
+  assert.deepEqual(t.parts[0].accepted, ["niekuo", "nieku"]);
+  for (let seed = 1; seed <= 20; seed++) {
+    const [list] = formOptions(t, DQ, mulberry32(seed));
+    assert.ok(list.includes("niekuo") && !list.includes("nieku") && !list.includes("niekas"), `${seed}: ${list}`);
+  }
+});
+test("koks + noun: parts, stem, hint, translation", () => {
+  const t = qd("q_pirksi", "knyga", "sg", "koks");
+  assert.deepEqual(t.parts.map((p) => p.accepted), [["kokią"], ["knygą"]]);
+  assert.equal(t.parts[0].prefix, "kok");
+  assert.equal(t.hints[0].base, "kokia knyga");
+  assert.equal(t.ru, "(Какую книгу) ты купишь?");
+});
+test("kuris + noun: stem kur", () => {
+  const t = qd("q_is", "parduotuvė", "sg", "kuris");
+  assert.equal(t.parts[0].prefix, "kur");
+  assert.deepEqual(t.parts[0].accepted, ["kurios"]);
+  assert.equal(t.ru, "Из (которого магазина) ты вернулся?");
+});
+test("every question template x allowed word x number: 3-5 options, exactly one accepted", () => {
+  const failures = [];
+  const check = (t, label) => {
+    for (let seed = 1; seed <= 5; seed++) {
+      formOptions(t, DQ, mulberry32(seed)).forEach((list, i) => {
+        const right = list.filter((w) => isAccepted(w, t.parts[i].accepted)).length;
+        const dup = new Set(list.map(normalize)).size !== list.length;
+        if (list.length < 3 || list.length > 5 || right !== 1 || dup) {
+          failures.push(`${label} part ${i} seed ${seed}: ${list.join("|")}`);
+        }
+      });
+    }
+  };
+  const templates = DQ.templates.filter((x) => x.question === true);
+  assert.equal(templates.length, 42);
+  for (const tpl of templates) {
+    const slot = tpl.slots.a;
+    if (slot.pronouns) {
+      for (const lemma of slot.pronouns) check(qp(tpl.id, lemma), `${tpl.id} ${lemma}`);
+      continue;
+    }
+    for (const lemma of slot.nouns) for (const d of DQ.demonstratives.filter((x) => slot.demonstratives.includes(x.lemma_m))) {
+      const noun = DQ.nouns.find((n) => n.lemma === lemma);
+      const numbers = slot.number === "any" ? Object.keys(noun.forms) : [slot.number];
+      for (const number of numbers) check(qd(tpl.id, lemma, number, d.lemma_m), `${tpl.id} ${lemma} ${number} ${d.id}`);
+    }
+  }
+  assert.deepEqual(failures, []);
+});
