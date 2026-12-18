@@ -389,3 +389,13 @@ test("every demonstrative template x noun x demonstrative x number: 3-5 options,
   }
   assert.deepEqual(failures, []);
 });
+
+test("literal Russian token: capital after the bracket, no ru_forms needed", () => {
+  const dq = index({ nouns: load("nouns"), adjectives: load("adjectives"), templates: load("templates"),
+                     pronouns: load("pronouns"), demonstratives: load("demonstratives") });
+  const q = (templateId, lemma) => resolve({ key: "k", templateId, kind: "pronoun", blanks: ["a"],
+    fills: { a: { pronounId: `pron_${lemma}` } } }, dq);
+  assert.equal(q("q_lauki", "kas").ru, "(Кого) ты ждёшь?");
+  assert.equal(q("q_kalbejai", "kas").ru, "С (кем) ты говорил?");
+  assert.equal(q("q_negalvoju", "niekas").ru, "Я (ни о чём) не думаю.");
+});

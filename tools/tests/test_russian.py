@@ -3,7 +3,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from russian import RU_CASES, adj_ru, loc2_notes, noun_ru, render_ru, ru_lemma
+from russian import RU_CASES, adj_ru, loc2_notes, noun_ru, parse_ru_token, render_ru, ru_lemma
 from demonstratives import load_demonstratives
 from pronouns import load_pronouns
 from templates import load_templates, validate_templates
@@ -156,3 +156,12 @@ def test_render_ru_demonstrative():
         return {"a": f}
     assert render_ru(T("dm_laukiu"), dem("tas", "draugas")) == "Я жду (того друга)."
     assert render_ru(T("dm_buvai"), dem("šis", "miškas")) == "Ты был в (этом лесу)?"
+
+
+def test_render_ru_literal_token():
+    assert render_ru(T("q_kalbejai"), {"a": {"pronoun": PRON["kas"]}}) == "С (кем) ты говорил?"
+    assert render_ru(T("q_lauki"), {"a": {"pronoun": PRON["kas"]}}) == "(Кого) ты ждёшь?"
+    f = fill("draugas", "sg")
+    f["adj"] = DEM["kuris"]
+    assert render_ru(T("q_kuriam"), {"a": f}) == "(Которому другу) ты позвонил?"
+    assert parse_ru_token('a="кем"') == ("literal", "a", "кем")

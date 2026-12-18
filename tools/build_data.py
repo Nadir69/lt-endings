@@ -16,7 +16,7 @@ from pronouns import load_pronouns, validate_pronouns
 from spelling import check_spelling
 from russian import ADJ_CELLS, RU_CASES, adj_ru, loc2_notes, noun_ru, render_ru, ru_lemma
 from templates import (eligible_nouns, fixed_words, has_demonstrative, has_numeral, has_pronoun, load_templates, lt_sentence,
-                       sample_fills, validate_templates)
+                       sample_fills, slot_demonstratives, validate_templates)
 from wordlists import parse_adjectives, parse_nouns
 
 MANUAL_MARKER = "<!-- ручные пометки: генератор сохраняет всё ниже этой строки -->"
@@ -197,20 +197,24 @@ def _templates_section(templates, nouns, pronouns=(), demonstratives=()):
     L = ["", "## Шаблоны", "",
          "Шаблонов: %d. Подходящих слов по местам и 3 примера (основные формы) с переводом; у шаблонов с "
          "местоимением — пример с каждым допустимым местоимением; у шаблонов с указательным — пример с каждым "
-         "словом списка." % len(templates)]
+         "словом списка; у шаблонов подэтапа C (question) — со всеми словами списка места." % len(templates)]
     for i, t in enumerate(templates, 1):
         if has_demonstrative(t):
             (slot,) = t["slots"].values()
             L += ["", "### %d. %s: %s" % (i, t["id"], t["lt"]), "",
-                  "Указательные + сущ. Слова: %s. Число: %s. Правило: %s"
-                  % (", ".join(slot["nouns"]), slot["number"], slot["rule"]), ""]
+                  ("Вопросительные + сущ. (%s). Слова: %s. Число: %s. Правило: %s"
+                   % (", ".join(slot_demonstratives(slot)), ", ".join(slot["nouns"]), slot["number"], slot["rule"])
+                   if t.get("question") else
+                   "Указательные + сущ. Слова: %s. Число: %s. Правило: %s"
+                   % (", ".join(slot["nouns"]), slot["number"], slot["rule"])), ""]
             L += ["- %s — %s" % (lt_sentence(t, f), render_ru(t, f))
                   for f in sample_fills(t, nouns, random.Random(i), demonstratives=demonstratives)]
             continue
         if has_pronoun(t):
             (slot,) = t["slots"].values()
             L += ["", "### %d. %s: %s" % (i, t["id"], t["lt"]), "",
-                  "Местоимения: %s. Правило: %s" % (", ".join(slot["pronouns"]), slot["rule"]), ""]
+                  "%s: %s. Правило: %s" % ("Вопросительные и отрицательные" if t.get("question") else "Местоимения",
+                                           ", ".join(slot["pronouns"]), slot["rule"]), ""]
             L += ["- %s — %s" % (lt_sentence(t, f), render_ru(t, f))
                   for f in sample_fills(t, nouns, random.Random(i), pronouns=pronouns)]
             continue
@@ -411,7 +415,7 @@ def main(argv=None):
         spelling = [c for c in checks if c[2] in bad]
 
     templates = load_templates("data-src/templates.yaml")
-    problems = validate_templates(templates, items["noun"], pronouns)
+    problems = validate_templates(templates, items["noun"], pronouns, demonstratives)
     if problems:
         sys.exit("template problems:\n" + "\n".join("- " + p for p in problems))
     if a.hunspell_dict is not None:

@@ -17,6 +17,7 @@ _ADJ_KEYS = {"m": {"masc", "sing"}, "f": {"femn", "sing"}, "n": {"neut", "sing"}
 
 RU_TOKEN = re.compile(r"\{([^{}]*)\}")
 _RU_SLOT = re.compile(r"([A-Za-z0-9_]+):([^|:@]+)")
+_RU_LITERAL = re.compile(r'([A-Za-z0-9_]+)="([^"]*)"')
 _RU_CHOICE = re.compile(r"([^|:@]*(?:\|[^|:@]*)+)([:@])([A-Za-z0-9_]+)")
 
 
@@ -191,10 +192,14 @@ def adj_ru(word):
 
 
 def parse_ru_token(body):
-    """`a:вин` → ("slot", "a", "вин"); `спит|спят:a` → (":", "a", [...]); `в|на@a` → ("@", "a", [...])."""
+    """`a:вин` → ("slot", "a", "вин"); `спит|спят:a` → (":", "a", [...]); `в|на@a` → ("@", "a", [...]);
+    `a="кем"` → ("literal", "a", "кем"): ready Russian text for a place without ru_forms (kas, niekas)."""
     m = _RU_SLOT.fullmatch(body)
     if m:
         return "slot", m.group(1), m.group(2)
+    m = _RU_LITERAL.fullmatch(body)
+    if m:
+        return "literal", m.group(1), m.group(2)
     m = _RU_CHOICE.fullmatch(body)
     if m:
         return m.group(2), m.group(3), m.group(1).split("|")
@@ -207,6 +212,8 @@ def ru_number(fill):
 
 def _pronoun_phrase(rec, arg):
     """`дат` → ru_forms; `дат+н` → ru_forms_n (3rd person after a preposition), else ru_forms."""
+    if "ru_forms" not in rec:
+        raise ValueError("у местоимения %s нет ru_forms: перевод — готовым текстом {a=\"…\"}" % rec["lemma"])
     case, plus, _ = arg.partition("+")
     forms = rec.get("ru_forms_n") if plus and rec.get("ru_forms_n") else rec["ru_forms"]
     return "(%s)" % forms[case]
@@ -234,6 +241,8 @@ def render_ru(template, fills):
             return m.group(0)
         kind, name, arg = parsed
         fill = fills[name]
+        if kind == "literal":
+            return "(%s)" % arg
         if kind == "slot":
             return _phrase(fill, arg)
         if kind == ":":

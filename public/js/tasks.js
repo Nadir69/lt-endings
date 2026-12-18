@@ -17,6 +17,7 @@ const modifierId = (fill) => fill.adjId ?? fill.demId;
 // `{спит|спят:a}` → by the Russian number of slot a, `{в|на@a}` → second variant if the noun has ru_na.
 const RU_TOKEN = /\{([^{}]*)\}/g;
 const RU_SLOT = /^([A-Za-z0-9_]+):([^|:@]+)$/;
+const RU_LITERAL = /^([A-Za-z0-9_]+)="([^"]*)"$/;   // ready Russian text for a place without ru_forms (kas, niekas)
 const RU_CHOICE = /^([^|:@]*(?:\|[^|:@]*)+)([:@])([A-Za-z0-9_]+)$/;
 
 const ruNumber = (fill, noun) => noun.ru_number || fill.number;
@@ -24,6 +25,7 @@ const ruNumber = (fill, noun) => noun.ru_number || fill.number;
 // A pronoun place: `дат` → ru_forms, `дат+н` → ru_forms_n (3rd person after a preposition) if present.
 function ruPronoun(fill, arg, data) {
   const pron = data.byId.get(fill.pronounId);
+  if (!pron.ru_forms) throw new Error(`pronoun ${pron.lemma} has no ru_forms: use a literal {a="…"} token`);
   const [caseRu, mark] = arg.split("+");
   const forms = mark && pron.ru_forms_n ? pron.ru_forms_n : pron.ru_forms;
   return `(${forms[caseRu]})`;
@@ -48,6 +50,8 @@ function ruPhrase(fill, caseRu, data) {
 
 function renderRu(template, fills, data) {
   const text = template.ru.replace(RU_TOKEN, (token, body) => {
+    const literal = body.match(RU_LITERAL);
+    if (literal) return `(${literal[2]})`;
     const slot = body.match(RU_SLOT);
     if (slot) return ruPhrase(fills[slot[1]], slot[2], data);
     const choice = body.match(RU_CHOICE);

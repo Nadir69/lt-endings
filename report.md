@@ -118,7 +118,7 @@
 
 ## Шаблоны
 
-Шаблонов: 75. Подходящих слов по местам и 3 примера (основные формы) с переводом; у шаблонов с местоимением — пример с каждым допустимым местоимением; у шаблонов с указательным — пример с каждым словом списка.
+Шаблонов: 104. Подходящих слов по местам и 3 примера (основные формы) с переводом; у шаблонов с местоимением — пример с каждым допустимым местоимением; у шаблонов с указательным — пример с каждым словом списка; у шаблонов подэтапа C (question) — со всеми словами списка места.
 
 ### 1. miega: {a} miega.
 
@@ -732,6 +732,205 @@
 - Šitame parke visada daug žmonių. — В (этом парке) всегда много людей.
 - Šioje parduotuvėje visada daug žmonių. — В (этом магазине) всегда много людей.
 - Šitoje mokykloje visada daug žmonių. — В (этой школе) всегда много людей.
+
+### 76. q_lauki: {a} lauki?
+
+Вопросительные и отрицательные: kas. Правило: laukti ko? → Kilmininkas
+
+- Ko lauki? — (Кого) ты ждёшь?
+
+### 77. q_be: Be {a} negali gyventi?
+
+Вопросительные и отрицательные: kas. Правило: be + Kilmininkas — без чего?
+
+- Be ko negali gyventi? — Без (чего) ты не можешь жить?
+
+### 78. q_nemaciau: {a} nemačiau.
+
+Вопросительные и отрицательные: niekas. Правило: nematyti ko? → Kilmininkas
+
+- Nieko nemačiau. — Я (ничего) не видел.
+
+### 79. q_nelaukiu: {a} nelaukiu.
+
+Вопросительные и отрицательные: niekas. Правило: nelaukti ko? → Kilmininkas
+
+- Nieko nelaukiu. — Я (никого) не жду.
+
+### 80. q_paskambinai: {a} paskambinai?
+
+Вопросительные и отрицательные: kas. Правило: paskambinti kam? → Naudininkas
+
+- Kam paskambinai? — (Кому) ты позвонил?
+
+### 81. q_ruosiesi: {a} ruošiesi?
+
+Вопросительные и отрицательные: kas. Правило: ruoštis kam? → Naudininkas
+
+- Kam ruošiesi? — К (чему) ты готовишься?
+
+### 82. q_nesakiau: {a} nesakiau.
+
+Вопросительные и отрицательные: niekas. Правило: sakyti kam? → Naudininkas
+
+- Niekam nesakiau. — Я (никому) не сказал.
+
+### 83. q_matai: {a} matai?
+
+Вопросительные и отрицательные: kas. Правило: matyti ką? → Galininkas
+
+- Ką matai? — (Что) ты видишь?
+
+### 84. q_galvoji: Apie {a} galvoji?
+
+Вопросительные и отрицательные: kas. Правило: apie + Galininkas — о чём?
+
+- Apie ką galvoji? — О (чём) ты думаешь?
+
+### 85. q_pas: Pas {a} eini?
+
+Вопросительные и отрицательные: kas. Правило: pas + Galininkas — к кому?
+
+- Pas ką eini? — К (кому) ты идёшь?
+
+### 86. q_negalvoju: Apie {a} negalvoju.
+
+Вопросительные и отрицательные: niekas. Правило: apie + Galininkas — о чём?
+
+- Apie nieką negalvoju. — Я (ни о чём) не думаю.
+
+### 87. q_kalbejai: Su {a} kalbėjai?
+
+Вопросительные и отрицательные: kas. Правило: su + Įnagininkas — с кем?
+
+- Su kuo kalbėjai? — С (кем) ты говорил?
+
+### 88. q_vaziuoji: {a} važiuoji?
+
+Вопросительные и отрицательные: kas. Правило: važiuoti kuo? → Įnagininkas
+
+- Kuo važiuoji? — На (чём) ты едешь?
+
+### 89. q_nekalbejau: Su {a} nekalbėjau.
+
+Вопросительные и отрицательные: niekas. Правило: su + Įnagininkas — с кем?
+
+- Su niekuo nekalbėjau. — Я (ни с кем) не говорил.
+
+### 90. q_nesidomiu: {a} nesidomiu.
+
+Вопросительные и отрицательные: niekas. Правило: domėtis kuo? → Įnagininkas
+
+- Niekuo nesidomiu. — Я (ничем) не интересуюсь.
+
+### 91. q_kame: {a} problema?
+
+Вопросительные и отрицательные: kas. Правило: kame? → Vietininkas
+
+- Kame problema? — В (чём) проблема?
+
+### 92. q_patinka: {a} tau patinka?
+
+Вопросительные + сущ. (koks, kuris). Слова: knyga, gėlė, parkas, koncertas, dovana. Число: any. Правило: patikti: kas? → Vardininkas
+
+- Kurios knygos tau patinka? — (Которые книги) тебе нравятся?
+- Kuri gėlė tau patinka? — (Который цветок) тебе нравится?
+- Koks parkas tau patinka? — (Какой парк) тебе нравится?
+- Kokie koncertai tau patinka? — (Какие концерты) тебе нравятся?
+- Kokia dovana tau patinka? — (Какой подарок) тебе нравится?
+
+### 93. q_gauna: {a} gauna dovaną.
+
+Вопросительные + сущ. (kiekvienas). Слова: mergaitė, draugas, kolega. Число: sg. Правило: kas? → Vardininkas
+
+- Kiekviena mergaitė gauna dovaną. — (Каждая девочка) получает подарок.
+- Kiekvienas draugas gauna dovaną. — (Каждый друг) получает подарок.
+- Kiekvienas kolega gauna dovaną. — (Каждый коллега) получает подарок.
+
+### 94. q_ieskai: {a} ieškai?
+
+Вопросительные + сущ. (koks, kuris). Слова: knyga, dovana, lova. Число: any. Правило: ieškoti ko? → Kilmininkas
+
+- Kokios knygos ieškai? — (Какую книгу) ты ищешь?
+- Kurių dovanų ieškai? — (Которые подарки) ты ищешь?
+- Kokių lovų ieškai? — (Какие кровати) ты ищешь?
+
+### 95. q_is: Iš {a} grįžai?
+
+Вопросительные + сущ. (koks, kuris). Слова: parduotuvė, mokykla, parkas, miškas. Число: sg. Правило: iš + Kilmininkas — откуда?
+
+- Iš kurios parduotuvės grįžai? — Из (которого магазина) ты вернулся?
+- Iš kokios mokyklos grįžai? — Из (какой школы) ты вернулся?
+- Iš kokio parko grįžai? — Из (какого парка) ты вернулся?
+- Iš kokio miško grįžai? — Из (какого леса) ты вернулся?
+
+### 96. q_kuriam: {a} paskambinai?
+
+Вопросительные + сущ. (koks, kuris). Слова: draugas, kolega, mergaitė. Число: any. Правило: paskambinti kam? → Naudininkas
+
+- Kuriems draugams paskambinai? — (Которым друзьям) ты позвонил?
+- Kokiems kolegoms paskambinai? — (Каким коллегам) ты позвонил?
+- Kuriai mergaitei paskambinai? — (Которой девочке) ты позвонил?
+
+### 97. q_kiekvienam: Nupirkau dovaną {a}.
+
+Вопросительные + сущ. (kiekvienas). Слова: draugas, kolega, mergaitė. Число: sg. Правило: nupirkti kam? → Naudininkas
+
+- Nupirkau dovaną kiekvienam draugui. — Я купил подарок (каждому другу).
+- Nupirkau dovaną kiekvienam kolegai. — Я купил подарок (каждому коллеге).
+- Nupirkau dovaną kiekvienai mergaitei. — Я купил подарок (каждой девочке).
+
+### 98. q_pirksi: {a} pirksi?
+
+Вопросительные + сущ. (koks, kuris). Слова: knyga, dovana, gėlė, lova, stalas. Число: any. Правило: pirkti ką? → Galininkas
+
+- Kokias knygas pirksi? — (Какие книги) ты купишь?
+- Kurias dovanas pirksi? — (Которые подарки) ты купишь?
+- Kurią gėlę pirksi? — (Который цветок) ты купишь?
+- Kokias lovas pirksi? — (Какие кровати) ты купишь?
+- Kokius stalus pirksi? — (Какие столы) ты купишь?
+
+### 99. q_i: Į {a} eini?
+
+Вопросительные + сущ. (koks, kuris). Слова: parduotuvė, mokykla, parkas, koncertas. Число: sg. Правило: į + Galininkas — куда?
+
+- Į kurią parduotuvę eini? — В (который магазин) ты идёшь?
+- Į kokią mokyklą eini? — В (какую школу) ты идёшь?
+- Į kokį parką eini? — В (какой парк) ты идёшь?
+- Į kokį koncertą eini? — На (какой концерт) ты идёшь?
+
+### 100. q_diena: {a} einu į parką.
+
+Вопросительные + сущ. (kiekvienas). Слова: diena. Число: sg. Правило: kada? → Galininkas (kiekvieną dieną)
+
+- Kiekvieną dieną einu į parką. — (Каждый день) я хожу в парк.
+
+### 101. q_su: Su {a} kalbėjai?
+
+Вопросительные + сущ. (koks, kuris). Слова: draugas, kolega, mergaitė. Число: any. Правило: su + Įnagininkas — с кем?
+
+- Su kuriuo draugu kalbėjai? — С (которым другом) ты говорил?
+- Su kokiais kolegomis kalbėjai? — С (какими коллегами) ты говорил?
+- Su kokia mergaite kalbėjai? — С (какой девочкой) ты говорил?
+
+### 102. q_kokiu: {a} važiuosi?
+
+Вопросительные + сущ. (koks, kuris). Слова: autobusas, traukinys. Число: sg. Правило: važiuoti kuo? → Įnagininkas
+
+- Kuriuo autobusu važiuosi? — На (котором автобусе) ты поедешь?
+- Kokiu traukiniu važiuosi? — На (каком поезде) ты поедешь?
+
+### 103. q_gyveni: {a} gyveni?
+
+Вопросительные + сущ. (koks, kuris). Слова: namas. Число: sg. Правило: kur? → Vietininkas
+
+- Kokiame name gyveni? — В (каком доме) ты живёшь?
+
+### 104. q_mokaisi: {a} mokaisi?
+
+Вопросительные + сущ. (koks, kuris). Слова: mokykla. Число: sg. Правило: kur? → Vietininkas
+
+- Kokioje mokykloje mokaisi? — В (какой школе) ты учишься?
 
 ## Числительные
 

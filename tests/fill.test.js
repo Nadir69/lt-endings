@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { ruleOf } from "../public/js/numerals.js";
 import { mulberry32, shuffle, pick, sample } from "../public/js/rng.js";
-import { CASES, CASE_NAMES, index, slotNumbers, eligible, adjectivesFor, makeTask, makeBatch, hasNumeral, hasPronoun, hasDemonstrative, DEFAULT_DEMONSTRATIVES, fitsPlace, pronounFitsNumber } from "../public/js/fill.js";
+import { CASES, CASE_NAMES, index, slotNumbers, eligible, adjectivesFor, makeTask, makeBatch, hasNumeral, hasPronoun, hasDemonstrative, DEFAULT_DEMONSTRATIVES, isQuestion, fitsPlace, pronounFitsNumber } from "../public/js/fill.js";
 
 const load = (name) => JSON.parse(fs.readFileSync(new URL(`../public/data/${name}.json`, import.meta.url), "utf8")).items;
 const D = index({ nouns: load("nouns"), adjectives: load("adjectives"), templates: load("templates") });
@@ -207,7 +207,8 @@ test("person numeral templates never offer family nouns, even with irregular on"
 test("other kinds never use demonstrative templates", () => {
   const all = index({ nouns: load("nouns"), adjectives: load("adjectives"), numerals: load("numerals"),
                       templates: load("templates"), pronouns: load("pronouns") });
-  assert.equal(all.templates.filter(hasDemonstrative).length, 19);
+  assert.equal(all.templates.filter((t) => hasDemonstrative(t) && !isQuestion(t)).length, 19);
+  assert.equal(all.templates.filter(hasDemonstrative).length, 32);   // 13 more in the question kind
   for (const kind of ["noun", "combo", "numeral", "pronoun"]) {
     for (let seed = 1; seed <= 200; seed++) {
       for (const spec of makeBatch(all, { ...DEF, kinds: [kind] }, 10, mulberry32(seed))) {
@@ -346,4 +347,34 @@ test("index without demonstratives still works", () => {
   const d = index({ nouns: load("nouns"), adjectives: load("adjectives"), templates: load("templates") });
   assert.deepEqual(d.demonstratives, []);
   assert.deepEqual(makeBatch(d, DM, 10, mulberry32(1)), []);
+});
+
+// ---- question templates ----
+test("pronoun and demonstrative kinds never use question templates", () => {
+  assert.ok(DDM.templates.some(isQuestion));
+  assert.ok(!isQuestion(T("dm_laukiu")) && !isQuestion(T("pr_pas")));
+  for (const kind of ["pronoun", "demonstrative"]) {
+    const settings = { ...DEF, kinds: [kind] };
+    let checked = 0;
+    for (let seed = 1; checked < 300; seed++) {
+      for (const spec of makeBatch(DDM, settings, 10, mulberry32(seed))) {
+        assert.ok(!isQuestion(DDM.byId.get(spec.templateId)), `${kind}: ${spec.templateId}`);
+        checked++;
+      }
+    }
+  }
+  for (const t of DDM.templates.filter(isQuestion)) {
+    for (const kind of ["pronoun", "demonstrative", "noun", "combo"]) {
+      assert.equal(makeTask(t, kind, DDM, { ...DEF, kinds: [kind] }, mulberry32(1)), null, `${t.id} ${kind}`);
+    }
+  }
+});
+test("a place with its own demonstratives list overrides the default", () => {
+  const t = { id: "x", lt: "{a} x", ru: "{a:вин}",
+              slots: { a: { case: "G", nouns: ["knyga", "dovana"], number: "sg", demonstrative: true,
+                            demonstratives: ["kiekvienas"], rule: "r" } } };
+  for (let seed = 1; seed < 30; seed++) {
+    const spec = makeTask(t, "demonstrative", DDM, { ...DM }, mulberry32(seed));
+    assert.equal(spec.fills.a.demId, "dem_kiekvienas");
+  }
 });

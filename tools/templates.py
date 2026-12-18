@@ -10,6 +10,8 @@ CLASSES = ("person", "animal", "place", "building", "room", "container", "furnit
 NUMBER_RULES = ("any", "sg", "pl", "daug")
 PRONOUN_CASES = ("K", "N", "G", "Į", "Vt")
 PRONOUN_RU_CASES = ("род", "дат", "вин", "тв", "пр")
+LITERAL_PRONOUNS = ("kas", "niekas")        # no ru_forms: the translation is a ready text {a="кем"}
+QUESTION_DEMONSTRATIVES = ("koks", "kuris", "kiekvienas")
 MAX_SLOTS = 2
 DEFAULT_DEMONSTRATIVES = ("tas", "šis", "šitas")   # words of a "+ noun" place unless it lists its own
 
@@ -70,6 +72,15 @@ def has_demonstrative(template):
     return any(slot.get("demonstrative") is True for slot in template["slots"].values())
 
 
+def is_question(template):
+    return template.get("question") is True
+
+
+def slot_demonstratives(slot):
+    """Words of a "+ noun" place: its own list, else the default three."""
+    return tuple(slot.get("demonstratives", DEFAULT_DEMONSTRATIVES))
+
+
 def _fmt(names):
     return ", ".join("{%s}" % n for n in sorted(names)) or "нет"
 
@@ -84,7 +95,19 @@ def _ru_problems(t):
             continue
         kind, name, arg = parsed
         pronoun = "pronouns" in (t["slots"].get(name) or {})
-        if kind == "slot" and pronoun:
+        literal_place = pronoun and set(t["slots"][name]["pronouns"] or ()) & set(LITERAL_PRONOUNS)
+        if kind == "literal":
+            uses.setdefault(name, []).append(token)
+            if not literal_place:
+                problems.append("%s: ru: готовый текст %s разрешён только у места с %s"
+                                % (t["id"], token, " / ".join(LITERAL_PRONOUNS)))
+            if not arg.strip():
+                problems.append("%s: ru: пустой готовый текст в %s" % (t["id"], token))
+        elif kind == "slot" and literal_place:
+            uses.setdefault(name, []).append(token)
+            problems.append("%s: ru: у места с %s перевод только готовым текстом {%s=\"…\"}, а не %s"
+                            % (t["id"], " / ".join(LITERAL_PRONOUNS), name, token))
+        elif kind == "slot" and pronoun:
             uses.setdefault(name, []).append(token)
             case, plus, mark = arg.partition("+")
             if case not in PRONOUN_RU_CASES or (plus and mark != "н"):
@@ -105,6 +128,10 @@ def _ru_problems(t):
                 problems.append("%s: ru: в %s нужно ровно два варианта" % (t["id"], token))
             if any(not v.strip() for v in arg):
                 problems.append("%s: ru: в %s пустой вариант" % (t["id"], token))
+    for name, slot in t["slots"].items():
+        if set(slot.get("pronouns") or ()) & set(LITERAL_PRONOUNS) and name not in uses:
+            problems.append("%s: ru: у места %s с %s нужен готовый текст {%s=\"…\"}"
+                            % (t["id"], name, " / ".join(LITERAL_PRONOUNS), name))
     for name, tokens in uses.items():
         if len(tokens) > 1:
             problems.append("%s: ru: место %s встречается %d раза: %s"
@@ -155,8 +182,24 @@ def _nouns_list_problems(where, slot, nouns):
     return problems
 
 
-def _demonstrative_slot_problems(where, slot, slot_count, nouns):
-    problems = []
+def _demonstratives_list_problems(where, slot, known):
+    """Problems of the optional `demonstratives` list of a "+ noun" place (known=None: lemmas are not checked)."""
+    if "demonstratives" not in slot:
+        return []
+    lemmas = slot["demonstratives"]
+    if not isinstance(lemmas, list) or not lemmas:
+        return ["%s: пустой demonstratives" % where]
+    problems = ["%s: неизвестное слово '%s' в demonstratives" % (where, lemma)
+                for lemma in lemmas if known is not None and lemma not in known]
+    if len(set(lemmas)) != len(lemmas):
+        problems.append("%s: повтор в demonstratives" % where)
+    if "kiekvienas" in lemmas and slot.get("number") != "sg":
+        problems.append("%s: kiekvienas — только в предложениях с number: sg" % where)
+    return problems
+
+
+def _demonstrative_slot_problems(where, slot, slot_count, nouns, known=None):
+    problems = _demonstratives_list_problems(where, slot, known)
     if slot.get("case") not in CASES6:
         problems.append("%s: неизвестный case '%s'" % (where, slot.get("case")))
     if slot.get("number") not in ("any", "sg", "pl"):
@@ -176,9 +219,43 @@ def _demonstrative_slot_problems(where, slot, slot_count, nouns):
     return problems
 
 
-def validate_templates(templates, nouns, pronouns=()):
+def _question_problems(t, tid):
+    """The question flag: a template of the "question" kind has exactly one place with kas / niekas
+    (one lemma) or with koks, kuris, kiekvienas + a noun; other templates never use these words."""
+    flag = t.get("question")
+    if flag is not None and flag is not True:
+        return ["%s: question — только true" % tid]
+    slots = list(t["slots"].values())
+    used = set()
+    for slot in slots:
+        used |= set(slot.get("pronouns") or ()) & set(LITERAL_PRONOUNS)
+        if slot.get("demonstrative") is True:
+            used |= set(slot.get("demonstratives") or ()) & set(QUESTION_DEMONSTRATIVES)
+    if flag is not True:
+        return ["%s: слова %s только в шаблонах с question: true" % (tid, ", ".join(sorted(used)))] if used else []
+    problems = []
+    if len(slots) != 1:
+        return ["%s: у question-шаблона ровно одно место" % tid]
+    slot = slots[0]
+    if "pronouns" in slot:
+        lemmas = slot["pronouns"]
+        if not (isinstance(lemmas, list) and len(lemmas) == 1 and lemmas[0] in LITERAL_PRONOUNS):
+            problems.append("%s: у question-шаблона в pronouns одна лемма из %s" % (tid, " / ".join(LITERAL_PRONOUNS)))
+    elif slot.get("demonstrative") is True:
+        lemmas = slot.get("demonstratives")
+        if not (isinstance(lemmas, list) and lemmas and all(d in QUESTION_DEMONSTRATIVES for d in lemmas)):
+            problems.append("%s: у question-шаблона demonstratives — слова из %s"
+                            % (tid, " ".join(QUESTION_DEMONSTRATIVES)))
+    else:
+        problems.append("%s: question-шаблон без местоимения и без указательного + сущ." % tid)
+    return problems
+
+
+def validate_templates(templates, nouns, pronouns=(), demonstratives=None):
+    """demonstratives: records of demonstratives.yaml (known lemmas for `demonstratives` lists); None skips that check."""
     problems = []
     known_pronouns = {p["lemma"] for p in pronouns}
+    known_dems = None if demonstratives is None else {d["lemma_m"] for d in demonstratives}
     seen = set()
     for t in templates:
         tid = t.get("id")
@@ -189,6 +266,7 @@ def validate_templates(templates, nouns, pronouns=()):
         ru_problems, ru_set = _ru_problems(t)
         problems += ru_problems
         slot_set = set(t["slots"])
+        problems += _question_problems(t, tid)
         if lt_set != ru_set or lt_set != slot_set:
             problems.append("%s: места не совпадают: в lt %s, в ru %s, в slots %s"
                             % (tid, _fmt(lt_set), _fmt(ru_set), _fmt(slot_set)))
@@ -200,7 +278,7 @@ def validate_templates(templates, nouns, pronouns=()):
                 problems += _pronoun_slot_problems(where, slot, len(slot_set), known_pronouns)
                 continue
             if slot.get("demonstrative") is True:
-                problems += _demonstrative_slot_problems(where, slot, len(slot_set), nouns)
+                problems += _demonstrative_slot_problems(where, slot, len(slot_set), nouns, known_dems)
                 continue
             ok = True
             if slot.get("case") not in CASES6:
@@ -271,12 +349,12 @@ def sample_fills(template, nouns, rng, n=3, pronouns=(), demonstratives=()):
 
     A pronoun template gets one filling {slot: {"pronoun": rec}} per allowed pronoun, in list order (n ignored).
     A demonstrative template gets one filling {slot: {"noun", "number", "adj"}} per listed word, in list order
-    (n ignored); the demonstrative (tas, šis, šitas) and the number are random.
+    (n ignored); the demonstrative (from the place's list, default tas, šis, šitas) and the number are random.
     """
     if has_demonstrative(template):
         (name, slot), = template["slots"].items()
         by_lemma = {w["lemma"]: w for w in eligible_nouns(slot, nouns)}
-        words = [d for d in demonstratives if d["lemma_m"] in DEFAULT_DEMONSTRATIVES]
+        words = [d for d in demonstratives if d["lemma_m"] in slot_demonstratives(slot)]
         return [{name: {"noun": by_lemma[lemma], "number": rng.choice(slot_numbers(slot, by_lemma[lemma])),
                         "adj": rng.choice(words)}}
                 for lemma in slot["nouns"] if lemma in by_lemma]

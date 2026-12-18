@@ -36,8 +36,8 @@ def lemmas(nouns):
 
 
 def test_all_templates_valid():
-    assert len(TEMPLATES) == 75
-    assert validate_templates(TEMPLATES, NOUNS, PRONOUNS) == []
+    assert len(TEMPLATES) == 104
+    assert validate_templates(TEMPLATES, NOUNS, PRONOUNS, DEMS) == []
 
 
 def _pron_template(**slot):
@@ -63,7 +63,7 @@ def test_pronoun_slot_validation():
 
 def test_every_pronoun_template_translates():
     checked = 0
-    for t in (t for t in TEMPLATES if has_pronoun(t)):
+    for t in (t for t in TEMPLATES if has_pronoun(t) and not t.get("question")):
         (name, slot), = t["slots"].items()
         token = next(m for m in re.finditer(r"\{([^{}]*)\}", t["ru"]) if m.group(1).startswith(name + ":"))
         before = t["ru"][:token.start()].split()
@@ -201,7 +201,7 @@ def test_real_numeral_templates():
         assert len(mine) >= 2, case
         assert all(len(eligible_nouns(t["slots"]["a"], NOUNS)) >= 2 for t in mine)
     assert all(t["id"].startswith("sk_") and len(t["slots"]) == 1 for t in numeral)
-    assert validate_templates(TEMPLATES, NOUNS, PRONOUNS) == []
+    assert validate_templates(TEMPLATES, NOUNS, PRONOUNS, DEMS) == []
 
 
 def test_numeral_max_is_validated():
@@ -254,7 +254,7 @@ def test_demonstrative_places_use_only_the_default_list():
     assert "koks" in {d["lemma_m"] for d in DEMS}
     used = set()
     for t in TEMPLATES:
-        if has_demonstrative(t):
+        if has_demonstrative(t) and not t.get("question"):
             for seed in range(20):
                 for f in sample_fills(t, NOUNS, random.Random(seed), demonstratives=DEMS):
                     used.add(f[next(iter(f))]["adj"]["lemma_m"])
@@ -262,7 +262,7 @@ def test_demonstrative_places_use_only_the_default_list():
 
 
 def test_every_demonstrative_template_samples():
-    dem_templates = [t for t in TEMPLATES if has_demonstrative(t)]
+    dem_templates = [t for t in TEMPLATES if has_demonstrative(t) and not t.get("question")]
     assert len(dem_templates) == 19
     for t in dem_templates:
         (name, slot), = t["slots"].items()
@@ -284,3 +284,57 @@ def test_demonstrative_helpers():
     assert not has_pronoun(template("dm_laukiu")) and not has_numeral(template("dm_laukiu"))
     f = sample_fills(template("dm_laukiu"), NOUNS, random.Random(1), demonstratives=DEMS)[0]
     assert f["a"]["noun"]["lemma"] == "autobusas"
+
+
+def _q_pron(**slot):
+    base = {"case": "K", "pronouns": ["kas"], "rule": "r"}
+    return {"id": "q", "lt": "{a} lauki?", "ru": '{a="кого"} ты ждёшь?', "question": True,
+            "slots": {"a": {**base, **slot}}}
+
+
+def _q_dem(**slot):
+    base = {"case": "G", "nouns": ["knyga", "dovana"], "number": "any", "demonstrative": True,
+            "demonstratives": ["koks", "kuris"], "rule": "r"}
+    return {"id": "q", "lt": "{a} pirksi?", "ru": "{a:вин} ты купишь?", "question": True,
+            "slots": {"a": {**base, **slot}}}
+
+
+def test_question_validation():
+    def problems(t):
+        return " ".join(validate_templates([t], NOUNS, PRONOUNS, DEMS))
+    assert problems(_q_pron()) == ""
+    assert problems(_q_dem()) == ""
+    no_flag = {k: v for k, v in _q_pron().items() if k != "question"}
+    assert "kas" in problems(no_flag)
+    assert "koks" in problems(_dem_template(demonstratives=["tas", "koks"]))
+    assert problems(_dem_template(demonstratives=["tas", "šis"])) == ""
+    assert "pronouns" in problems(_q_pron(pronouns=["kas", "niekas"]))
+    assert "{a:дат}" in problems({**_q_pron(case="N"), "ru": "{a:дат} ты позвонил?"})
+    assert "кем" in problems({**_pron_template(), "ru": 'Иду к {a="кем"}.'})
+    assert "mano" in problems(_q_dem(demonstratives=["koks", "mano"]))
+    assert "повтор" in problems(_q_dem(demonstratives=["koks", "koks"]))
+    assert "kiekvienas" in problems(_q_dem(demonstratives=["kiekvienas"], number="any"))
+    assert problems(_q_dem(demonstratives=["kiekvienas"], number="sg")) == ""
+    assert "question" in problems({**_q_dem(), "question": "yes"})
+    assert "demonstratives" in problems(_q_dem(demonstratives=[]))
+    assert "question" in problems({**_dem_template(), "question": True})
+
+
+def test_default_demonstratives():
+    for t in TEMPLATES:
+        if has_demonstrative(t) and not t.get("question"):
+            fills = sample_fills(t, NOUNS, random.Random(3), demonstratives=DEMS)
+            assert fills and {f["a"]["adj"]["lemma_m"] for f in fills} <= set(DEFAULT_DEMONSTRATIVES), t["id"]
+    fills = sample_fills(template("q_kiekvienam"), NOUNS, random.Random(3), demonstratives=DEMS)
+    assert fills and {f["a"]["adj"]["lemma_m"] for f in fills} == {"kiekvienas"}
+
+
+def test_question_samples():
+    questions = [t for t in TEMPLATES if t.get("question")]
+    assert len(questions) == 29
+    for t in questions:
+        fills = sample_fills(t, NOUNS, random.Random(1), pronouns=PRONOUNS, demonstratives=DEMS)
+        assert fills, t["id"]
+        for f in fills:
+            assert "{" not in render_ru(t, f), t["id"]
+            assert "{" not in lt_sentence(t, f), t["id"]

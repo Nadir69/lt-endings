@@ -86,7 +86,7 @@ export function pronounFitsNumber(pron, number) {
 
 // "pronoun" task: the one pronoun place of the template, a pronoun from its list that passes the number filter.
 function makePronounTask(template, data, settings, rng) {
-  if (!hasPronoun(template)) return null;
+  if (!hasPronoun(template) || isQuestion(template)) return null;
   const [[name, slot]] = Object.entries(template.slots);
   if (!settings.cases.includes(slot.case)) return null;
   const pron = pick(slot.pronouns.map((l) => data.pronounByLemma.get(l))
@@ -97,19 +97,19 @@ function makePronounTask(template, data, settings, rng) {
            blanks: [name], fills };
 }
 
-// Words of the "demonstrative" kind (the data also holds koks, kuris, kiekvienas).
+// Words of a "+ noun" place that has no `demonstratives` list (the data also holds koks, kuris, kiekvienas).
 export const DEFAULT_DEMONSTRATIVES = ["tas", "šis", "šitas"];
 
 // "demonstrative" task: the one demonstrative + noun place; a noun from its list, a number allowed by the place
-// and the number filter, a random demonstrative.
+// and the number filter, a random demonstrative from the place's list (default tas, šis, šitas).
 function makeDemonstrativeTask(template, data, settings, rng) {
-  if (!hasDemonstrative(template)) return null;
+  if (!hasDemonstrative(template) || isQuestion(template)) return null;
   const [[name, slot]] = Object.entries(template.slots);
   if (!settings.cases.includes(slot.case)) return null;
   const allowed = settings.number === "both" ? ["sg", "pl"] : [settings.number];
   const numbersOf = (noun) => slotNumbers(slot, noun).filter((n) => allowed.includes(n));
   const noun = pick(eligible(slot, data, settings).filter((n) => numbersOf(n).length > 0), rng);
-  const dem = pick(data.demonstratives.filter((d) => DEFAULT_DEMONSTRATIVES.includes(d.lemma_m)), rng);
+  const dem = pick(data.demonstratives.filter((d) => (slot.demonstratives ?? DEFAULT_DEMONSTRATIVES).includes(d.lemma_m)), rng);
   if (!noun || !dem) return null;
   const fills = { [name]: { nounId: noun.id, number: pick(numbersOf(noun), rng), demId: dem.id } };
   return { key: specKey(template.id, "demonstrative", [name], fills), templateId: template.id,
@@ -172,15 +172,17 @@ export const hasNumeral = (template) => Object.values(template.slots).some((s) =
 export const hasPronoun = (template) => Object.values(template.slots).some((s) => Array.isArray(s.pronouns));
 // A template with a demonstrative + noun place ({case, nouns, number, demonstrative: true, rule}).
 export const hasDemonstrative = (t) => Object.values(t.slots).some((s) => s.demonstrative === true);
+// A template of the question / negative pronoun training (kas, niekas, koks, kuris, kiekvienas): only its own kind takes it.
+export const isQuestion = (t) => t.question === true;
 
 export function makeBatch(data, settings, size, rng) {
   const batch = [];
   const seen = new Set();
   const plain = data.templates.filter((t) => !hasNumeral(t) && !hasPronoun(t) && !hasDemonstrative(t));   // other kinds' templates
   const withNumeral = data.templates.filter((t) => hasNumeral(t) && Object.values(t.slots).every((s) => settings.cases.includes(s.case)));
-  const withPronoun = data.templates.filter((t) => hasPronoun(t)
+  const withPronoun = data.templates.filter((t) => hasPronoun(t) && !isQuestion(t)
     && Object.values(t.slots).every((s) => settings.cases.includes(s.case)));
-  const withDemonstrative = data.templates.filter((t) => hasDemonstrative(t)
+  const withDemonstrative = data.templates.filter((t) => hasDemonstrative(t) && !isQuestion(t)
     && Object.values(t.slots).every((s) => settings.cases.includes(s.case)));
   if (!settings.kinds.length) return batch;
   for (let attempt = 0; attempt < 20 * size && batch.length < size; attempt++) {
