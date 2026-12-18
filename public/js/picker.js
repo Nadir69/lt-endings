@@ -18,7 +18,18 @@ export function menuShift(left, width, viewport, margin = 8) {
   return dx;
 }
 
-let open = null;   // { wrap, button, menu } of the one open list
+// Screen-reader name of a picker: aria-label replaces a button's text, so the word goes into the name too.
+export function accessibleName(label, value) {
+  return `${label} — ${value || "не выбрано"}`;
+}
+
+// A list closes on resize only when the width changed: on phones the toolbar hiding during a scroll changes
+// only the height.
+export function closesOnResize(openWidth, width) {
+  return openWidth !== width;
+}
+
+let open = null;   // { wrap, button, menu, width } of the one open list
 let wired = false;
 
 export function closePicker({ focus = false } = {}) {
@@ -34,7 +45,9 @@ function wireDocument() {
   if (wired) return;
   wired = true;
   document.addEventListener("pointerdown", (e) => { if (open && !open.wrap.contains(e.target)) closePicker(); });
-  window.addEventListener("resize", () => closePicker());
+  window.addEventListener("resize", () => {
+    if (open && closesOnResize(open.width, document.documentElement.clientWidth)) closePicker();
+  });
 }
 
 // <span class="blank"><button class="pick unset">placeholder</button></span>; button.value is "" until a word is
@@ -50,7 +63,7 @@ export function createPicker({ id, label, placeholder, options, onChange }) {
   button.value = "";
   button.textContent = placeholder;
   button.setAttribute("lang", "lt");
-  button.setAttribute("aria-label", label);
+  button.setAttribute("aria-label", accessibleName(label, ""));
   button.setAttribute("aria-haspopup", "listbox");
   button.setAttribute("aria-expanded", "false");
 
@@ -58,11 +71,14 @@ export function createPicker({ id, label, placeholder, options, onChange }) {
     button.textContent = word;
     button.value = word;
     button.classList.remove("unset");
+    button.setAttribute("aria-label", accessibleName(label, word));
     closePicker({ focus: true });
     onChange?.();
   }
 
-  function openMenu() {
+  // focusRow: opened from the keyboard — focus goes to the picked row (or the first); a tap leaves focus on the
+  // button so no row looks pre-selected.
+  function openMenu(focusRow) {
     if (button.disabled) return;
     closePicker();
     const menu = document.createElement("ul");
@@ -98,24 +114,29 @@ export function createPicker({ id, label, placeholder, options, onChange }) {
     });
     wrap.append(menu);
     button.setAttribute("aria-expanded", "true");
-    open = { wrap, button, menu };
+    const width = document.documentElement.clientWidth;
+    open = { wrap, button, menu, width };
     const r = menu.getBoundingClientRect();
-    const dx = menuShift(r.left, r.width, document.documentElement.clientWidth);
+    const dx = menuShift(r.left, r.width, width);
     if (dx) menu.style.left = `${dx}px`;
     menu.scrollIntoView({ block: "nearest" });
-    const items = [...menu.children];
+    if (focusRow) focusFirstRow();
+  }
+
+  function focusFirstRow() {
+    const items = [...open.menu.children];
     (items.find((li) => li.getAttribute("aria-selected") === "true") ?? items[0])?.focus({ preventScroll: true });
   }
 
-  button.addEventListener("click", () => {
+  button.addEventListener("click", (e) => {
     if (open?.button === button) closePicker();
-    else openMenu();
+    else openMenu(e.detail === 0);   // detail 0: Enter/Space, not a pointer
   });
   button.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowDown" && open?.button !== button) {
-      e.preventDefault();
-      openMenu();
-    }
+    if (e.key !== "ArrowDown") return;
+    e.preventDefault();
+    if (open?.button === button) focusFirstRow();
+    else openMenu(true);
   });
   wrap.append(button);
   return wrap;
