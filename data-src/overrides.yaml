@@ -1,4 +1,5 @@
 irregular: [žmogus, šuo, mėnuo, sesuo, duktė, moteris, miegamasis, kitoks]
+plural_only: [sultys]    # лемма на -ys без таблицы — ж. р., только мн. ч. (иначе -ys = м. р. ед. ч.: kepsnys)
 countable: {}            # лемма: false — для неисчисляемых, если Викисловарь даёт им мн. ч.
 sem:                     # заменяет классы по разделу; для среза задано явно у всех 34 сущ.
   draugas: [person]

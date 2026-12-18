@@ -42,7 +42,7 @@ ADJ_ENDINGS = {
 }
 
 NEIGHBOURS = {
-    "n_is": ["n_is3", "n_as"], "n_is3": ["n_is"], "n_as": ["n_is"],
+    "n_is": ["n_is3", "n_as"], "n_is3": ["n_is", "n_e"], "n_as": ["n_is"],
     "n_a": ["n_e"], "n_e": ["n_a"],
     "n_us": ["n_ius"], "n_ius": ["n_us"],
     "n_uo": ["n_er"], "n_er": ["n_uo"],
@@ -53,7 +53,8 @@ MAX_DISTRACTORS = 2
 
 # V endings to strip when taking the base of a lemma (extra alternatives of a cell).
 _NOUN_V_STRIP = {"n_is": ("is", "ys"), "n_er": ("ė", "uo", "is")}
-_NOUN_PL_V_STRIP = {"n_as": ("ai", "iai"), "n_is": ("iai",)}
+# Plural-only -iai keeps the "i" in the base (akini-), so the hard endings without it give "akinų" (cf. kelias).
+_NOUN_PL_V_STRIP = {"n_as": ("ai",), "n_is": ("iai",)}
 
 
 def noun_pattern(forms):

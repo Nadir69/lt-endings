@@ -18,55 +18,71 @@
 
 ## Слова
 
-| лемма | часть речи | тип | число | слой 1 |
+| лемма | часть речи | тип | число | источник |
 |---|---|---|---|---|
-| mergaitė | noun | n_e | both | да |
-| draugas | noun | n_as | both | да |
-| mama | noun | n_a | both | да |
-| sūnus | noun | n_us | both | да |
-| duktė | noun | n_er (irregular) | both | да |
-| brolis | noun | n_is | both | да |
-| dėdė | noun | n_e | both | да |
-| kolega | noun | n_a | both | да |
-| galva | noun | n_a | both | да |
-| dantis | noun | n_is3 | both | да |
-| vaisius | noun | n_ius | both | да |
-| namas | noun | n_as | both | да |
-| virtuvė | noun | n_e | both | да |
-| langas | noun | n_as | both | да |
-| durys | noun | n_is3 | pl_only | да |
-| stalas | noun | n_as | both | да |
-| lova | noun | n_a | both | да |
-| parkas | noun | n_as | both | да |
-| parduotuvė | noun | n_e | both | да |
-| autobusas | noun | n_as | both | да |
-| traukinys | noun | n_is | both | да |
-| kelias | noun | n_as | both | да |
-| mokykla | noun | n_a | both | да |
-| pamoka | noun | n_a | both | да |
-| knyga | noun | n_a | both | да |
-| diena | noun | n_a | both | да |
-| naktis | noun | n_is3 | both | да |
-| akmuo | noun | n_uo | both | да |
-| miškas | noun | n_as | both | да |
-| medis | noun | n_is | both | да |
-| gėlė | noun | n_e | both | да |
-| katė | noun | n_e | both | да |
-| koncertas | noun | n_as | both | да |
-| dovana | noun | n_a | both | да |
-| geras | adj | a_as | both | да |
-| didelis | adj | a_is | both | да |
-| gražus | adj | a_us | both | да |
-| pavargęs | adj | a_part | both | да |
-| medinis | adj | a_is | both | да |
+| mergaitė | noun | n_e | both | Викисловарь |
+| draugas | noun | n_as | both | Викисловарь |
+| mama | noun | n_a | both | Викисловарь |
+| sūnus | noun | n_us | both | Викисловарь |
+| duktė | noun | n_er (irregular) | both | Викисловарь |
+| brolis | noun | n_is | both | Викисловарь |
+| dėdė | noun | n_e | both | Викисловарь |
+| kolega | noun | n_a | both | Викисловарь |
+| galva | noun | n_a | both | Викисловарь |
+| dantis | noun | n_is3 | both | Викисловарь |
+| vaisius | noun | n_ius | both | Викисловарь |
+| namas | noun | n_as | both | Викисловарь |
+| virtuvė | noun | n_e | both | Викисловарь |
+| langas | noun | n_as | both | Викисловарь |
+| durys | noun | n_is3 | pl_only | Викисловарь |
+| stalas | noun | n_as | both | Викисловарь |
+| lova | noun | n_a | both | Викисловарь |
+| parkas | noun | n_as | both | Викисловарь |
+| parduotuvė | noun | n_e | both | Викисловарь |
+| autobusas | noun | n_as | both | Викисловарь |
+| traukinys | noun | n_is | both | Викисловарь |
+| kelias | noun | n_as | both | Викисловарь |
+| mokykla | noun | n_a | both | Викисловарь |
+| pamoka | noun | n_a | both | Викисловарь |
+| knyga | noun | n_a | both | Викисловарь |
+| diena | noun | n_a | both | Викисловарь |
+| naktis | noun | n_is3 | both | Викисловарь |
+| akmuo | noun | n_uo | both | Викисловарь |
+| miškas | noun | n_as | both | Викисловарь |
+| medis | noun | n_is | both | Викисловарь |
+| gėlė | noun | n_e | both | Викисловарь |
+| katė | noun | n_e | both | Викисловарь |
+| koncertas | noun | n_as | both | Викисловарь |
+| dovana | noun | n_a | both | Викисловарь |
+| geras | adj | a_as | both | Викисловарь |
+| didelis | adj | a_is | both | Викисловарь |
+| gražus | adj | a_us | both | Викисловарь |
+| pavargęs | adj | a_part | both | Викисловарь |
+| medinis | adj | a_is | both | Викисловарь |
 
-Из Викисловаря: сущ. 34, прил. 5; не найдено: 0; не удалось разобрать: 0.
+Из Викисловаря: сущ. 34, прил. 5; без таблицы: 0; не удалось разобрать: 0; по образцу: сущ. 0, прил. 0; отложено: 0.
 
 ## Не найдено в Викисловаре
+
+Эти слова идут по образцу или в «Отложены» (ниже).
 
 (пусто)
 
 ## Не удалось разобрать
+
+Таблица Викисловаря не разобрана; слово идёт по образцу или в «Отложены».
+
+(пусто)
+
+## Слова по образцу
+
+Слова без таблицы Викисловаря: формы по окончаниям приложений A и B (`tools/rules.py`), каждая форма принята ispell-lt; Š не строится. «производное» — ne- + основа с таблицей Викисловаря.
+
+(пусто)
+
+## Отложены
+
+Формы не подтверждены — слова нет в данных (п. 5.2). Причины по группам; предлагаемая таблица (V K N G Į Vt) — для сверки со вторым источником.
 
 (пусто)
 

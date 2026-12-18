@@ -3,11 +3,11 @@ from pathlib import Path
 import pytest
 from kaikki import adj_forms, noun_forms, pick_entry, read_subset
 from patterns import adj_distractors, adj_pattern, noun_distractors, noun_pattern, stem_prefix
+from rules import feminine_lemma, rule_adj, rule_noun
+from wordlists import parse_adjectives, parse_nouns
 
 SUBSET = Path(__file__).parents[2] / "data-src" / "kaikki-subset.jsonl"
 DATA = read_subset(SUBSET)
-# The subset holds the whole dictionary since stage 2a; these tests stay on the stage-1 slice (rule precision over
-# all words is checked in stage 2a task 2).
 STAGE1 = set((SUBSET.parent / "stage1-words.txt").read_text(encoding="utf-8").split())
 SLICE = sorted(k for k in DATA if k[0] in STAGE1)
 
@@ -90,10 +90,50 @@ def test_distractors_shape_follows_forms():
     assert set(g) == {"m", "f"} and set(g["f"]["pl"]) == set(GERAS["f"]["pl"])
 
 
+def _built_wiktionary(key):
+    """Forms, distractors of a Wiktionary word as the generator builds it; None if the build would not take it."""
+    if pick_entry(DATA[key])[0] is None:
+        return None
+    try:
+        forms = forms_of(key).forms
+        if any(not cell for cell in iter_cells(forms)) or "—" in all_strings(forms):
+            return None
+        return forms, distractors_of(key)
+    except (ValueError, IndexError, TypeError):
+        return None
+
+
+def _rule_words():
+    """Words of lists 01/02 without a Wiktionary table whose forms the rules give without notes (ispell-lt, which the
+    build also runs, can only defer more of them)."""
+    wl = Path(__file__).parents[2] / "data-src" / "wordlists"
+    out = {}
+    for row in parse_nouns(wl / "01_nouns.md"):
+        if pick_entry(DATA.get((row.lemma, "noun"), []))[0] is None:
+            r = rule_noun(row.lemma, row.ru, {"plural_only": ["sultys"]})
+            if r is not None and not r.notes:
+                out[(row.lemma, "noun")] = (r.forms, noun_distractors(row.lemma, r.pattern, r.forms))
+    for row in parse_adjectives(wl / "02_adjectives.md"):
+        lemma_f = feminine_lemma(row.lemma_m, row.f_suffix)
+        if pick_entry(DATA.get((row.lemma_m, "adj"), []))[0] is None and lemma_f:
+            r = rule_adj(row.lemma_m, lemma_f, {})
+            if r is not None and not r.notes:
+                out[(row.lemma_m, "adj")] = (r.forms, adj_distractors(row.lemma_m, r.pattern, r.forms))
+    return out
+
+
+BUILT = {k: v for k, v in ((k, _built_wiktionary(k)) for k in sorted(DATA)) if v is not None}
+BUILT.update(_rule_words())
+
+
+def test_built_words_cover_the_dictionary():
+    assert len(BUILT) > 900
+
+
 def test_distractors_never_correct():
-    for key in SLICE:
-        correct = all_strings(forms_of(key).forms)
-        for cell in iter_cells(distractors_of(key)):
+    for key, (forms, distractors) in BUILT.items():
+        correct = all_strings(forms)
+        for cell in iter_cells(distractors):
             assert len(cell) <= 2 and len(set(cell)) == len(cell), key
             assert not (set(cell) & correct), key
 
@@ -116,16 +156,32 @@ def test_stem_prefix():
     assert stem_prefix(GERAS) == "ger"
 
 
-# Empty cells are legal for "never correct", so pin coverage separately. Worst words today: gražus (22/28 cells
-# non-empty), naktis, dantis (11/14), both about 79%; 75% is the largest round threshold that holds.
+# Empty cells are legal for "never correct", so pin coverage separately, over every built word (Wiktionary and by
+# rule). Worst words: gražus-type a_us (22/28 cells non-empty) and the n_is3 nouns (13/14); 75% is the largest round
+# threshold that holds.
 MIN_NON_EMPTY_SHARE = 0.75
 
 
-@pytest.mark.parametrize("key", SLICE)
-def test_distractor_coverage(key):
-    cells = list(iter_cells(distractors_of(key)))
-    non_empty = sum(1 for cell in cells if cell)
-    assert non_empty >= MIN_NON_EMPTY_SHARE * len(cells), key
+def test_distractor_coverage():
+    weak = []
+    for key, (forms, distractors) in sorted(BUILT.items()):
+        cells = list(iter_cells(distractors))
+        non_empty = sum(1 for cell in cells if cell)
+        if non_empty < MIN_NON_EMPTY_SHARE * len(cells):
+            weak.append("%s %d/%d" % (key[0], non_empty, len(cells)))
+    assert not weak, "few distractors: " + ", ".join(weak)
+
+
+def test_plural_only_soft_distractors():
+    d = noun_distractors("akiniai", "n_as", noun("akiniai"))
+    assert all(d["pl"][c] for c in d["pl"])
+    assert "akinų" in d["pl"]["K"]
+
+
+def test_third_declension_distractors():
+    d = noun_distractors("akis", "n_is3", noun("akis"))
+    assert sum(1 for c in iter_cells(d) if c) >= 13
+    assert "akė" in d["sg"]["V"] and "akę" in d["sg"]["G"]
 
 
 def test_soft_stem_distractors_drop_softening():
