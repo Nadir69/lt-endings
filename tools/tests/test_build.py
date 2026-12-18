@@ -209,9 +209,10 @@ def test_unparsable_word_goes_to_report(monkeypatch, tmp_path, capsys):
 
 DICT = ".cache/hunspell/myspell-lt-1.3.2/lt_LT"
 HAVE_HUNSPELL = shutil.which("hunspell") is not None and (ROOT / (DICT + ".dic")).exists()
-# kaimynė, nepatogus: no Wiktionary table, by rule / from the base patogus; tėtė: -ė with the Russian «папа»
-# (gender unclear) and šuo (irregular): deferred.
-EXTRA = ["kaimynė", "nepatogus", "tėtė", "šuo"]
+# kaimynė, nepatogus: no Wiktionary table, by rule / from the base patogus; giminės: -ės with the Russian
+# «родственники» (gender unclear) and meniu (indeclinable): deferred. (tėtė and šuo, deferred in Task 2, now have
+# manual tables.)
+EXTRA = ["kaimynė", "nepatogus", "giminės", "meniu"]
 
 
 def build_with_rules(monkeypatch, tmp_path, *extra_args):
@@ -243,15 +244,15 @@ def test_rule_words_and_deferred(monkeypatch, tmp_path):
     assert n["lemma_f"] == "nepatogi" and "Š" not in n["forms"]["f"]["sg"]
 
     # deferred words: only in «Отложены», nowhere else
-    for word in ("tėtė", "šuo"):
+    for word in ("giminės", "meniu"):
         assert word not in nouns
     deferred = section(report, "Отложены")
-    assert "tėtė" in deferred and "папа" in deferred and "tėtės" in deferred      # reason and proposed table
-    assert "šuo" in deferred
+    assert "giminės" in deferred and "родственники" in deferred and "giminių" in deferred   # reason, proposed table
+    assert "meniu" in deferred
     templates_json = (tmp_path / "o" / "templates.json").read_text(encoding="utf-8")
     examples = section(report, "Шаблоны")
     words_table = section(report, "Слова")
-    for form in ("tėtė", "tėtės", "tėtei", "tėtę", "tėtėje", "tėčių"):
+    for form in ("giminės", "giminių", "giminėms", "gimines", "giminėmis", "giminėse", "meniu"):
         assert form not in templates_json and form not in examples and form not in words_table
 
     by_rule = section(report, "Слова по образцу")

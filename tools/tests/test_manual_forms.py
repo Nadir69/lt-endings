@@ -1,0 +1,270 @@
+import copy
+import json
+import shutil
+from pathlib import Path
+
+import pytest
+import yaml
+from build_data import main
+from manual_forms import load_manual_forms, manual_distractors, validate_manual_forms
+from wordlists import parse_adjectives, parse_nouns
+
+ROOT = Path(__file__).parents[2]
+MANUAL = ROOT / "data-src" / "manual_forms.yaml"
+WL = ROOT / "data-src" / "wordlists"
+NOUNS = {r.lemma for r in parse_nouns(WL / "01_nouns.md")}
+ADJS = {r.lemma_m for r in parse_adjectives(WL / "02_adjectives.md")}
+
+NOUN = {
+    "lemma": "šuo", "gender": "m", "number": "both", "pattern": "n_uo", "irregular": True,
+    "forms": {"sg": {"V": "šuo", "K": "šuns", "N": "šuniui", "G": "šunį", "Į": "šunimi", "Vt": "šunyje"},
+              "pl": {"V": "šunys", "K": "šunų", "N": "šunims", "G": "šunis", "Į": "šunimis", "Vt": "šunyse"}},
+    "source": ["https://en.wiktionary.org/wiki/%C5%A1uo", "https://kalbu.vdu.lt/mokymosi-priemones/kirciuoklis/"],
+}
+ADJ = {
+    "lemma_m": "kitoks", "lemma_f": "kitokia", "pattern": "a_as", "irregular": True,
+    "forms": {g: {n: {c: "x" + g + n + c for c in ("V", "K", "N", "G", "Į", "Vt")} for n in ("sg", "pl")}
+              for g in ("m", "f")},
+    "source": ["https://lt.wiktionary.org/wiki/kitoks", "https://kalbu.vdu.lt/mokymosi-priemones/kirciuoklis/"],
+}
+ADJ["forms"]["m"]["sg"]["V"], ADJ["forms"]["f"]["sg"]["V"] = "kitoks", "kitokia"
+
+
+def problems(items, wiktionary=frozenset()):
+    return validate_manual_forms(items, NOUNS, ADJS, wiktionary)
+
+
+def test_good_records_pass():
+    assert problems([NOUN, ADJ]) == []
+
+
+def test_empty_cell_is_caught():
+    bad = copy.deepcopy(NOUN)
+    bad["forms"]["pl"]["Vt"] = ""
+    assert any("pl.Vt" in p for p in problems([bad]))
+    bad = copy.deepcopy(NOUN)
+    del bad["forms"]["sg"]["Į"]
+    assert any("sg.Į" in p for p in problems([bad]))
+    bad = copy.deepcopy(ADJ)
+    bad["forms"]["f"]["pl"]["K"] = []
+    assert any("f.pl.K" in p for p in problems([bad]))
+
+
+def test_source_is_required():
+    for source in (None, [], ["not a link"]):
+        bad = copy.deepcopy(NOUN)
+        bad["source"] = source
+        assert any("source" in p for p in problems([bad])), source
+
+
+def test_rules_table_needs_a_link():
+    ok = dict(NOUN, source=["tools/rules.py", "https://kalbu.vdu.lt/mokymosi-priemones/kirciuoklis/"])
+    assert problems([ok]) == []
+    bad = dict(NOUN, source=["tools/rules.py"])
+    assert any("source" in p for p in problems([bad]))
+
+
+def test_second_source_is_required():
+    bad = copy.deepcopy(NOUN)
+    bad["source"] = bad["source"][:1]
+    assert any("source" in p for p in problems([bad]))
+
+
+def test_unknown_lemma_is_caught():
+    bad = copy.deepcopy(NOUN)
+    bad["lemma"] = "šunelis"
+    assert any("šunelis" in p for p in problems([bad]))
+    bad = copy.deepcopy(ADJ)
+    bad["lemma_m"] = "kitokis"
+    assert any("kitokis" in p for p in problems([bad]))
+
+
+def test_unknown_pattern_gender_number_vocative():
+    for key, value in (("pattern", "n_xx"), ("gender", "n"), ("number", "dual")):
+        bad = copy.deepcopy(NOUN)
+        bad[key] = value
+        assert any(key in p for p in problems([bad])), key
+    bad = copy.deepcopy(NOUN)
+    bad["forms"]["sg"]["Š"] = "šunie"
+    assert any("Š" in p for p in problems([bad]))
+    bad = copy.deepcopy(NOUN)
+    bad["number"] = "pl_only"
+    assert any("sg" in p for p in problems([bad]))
+
+
+def test_lemma_must_match_forms():
+    bad = copy.deepcopy(NOUN)
+    bad["forms"]["sg"]["V"] = "šunis"
+    assert any("V" in p for p in problems([bad]))
+    bad = copy.deepcopy(ADJ)
+    bad["lemma_f"] = "kitoka"
+    assert any("lemma_f" in p for p in problems([bad]))
+
+
+def test_wiktionary_table_needs_replaces_note():
+    assert any("Викисловар" in p for p in problems([NOUN], wiktionary={("šuo", "noun")}))
+    ok = dict(NOUN, replaces_wiktionary="K мн. ч. — опечатка")
+    assert problems([ok], wiktionary={("šuo", "noun")}) == []
+
+
+def test_duplicates_are_caught():
+    assert any("повтор" in p for p in problems([NOUN, NOUN]))
+
+
+def test_real_file_is_valid():
+    items = load_manual_forms(MANUAL)
+    assert problems(items, wiktionary=set()) == []
+
+
+def by_lemma():
+    return {i.get("lemma") or i.get("list_lemma") or i.get("lemma_m"): i for i in load_manual_forms(MANUAL)}
+
+
+def test_irregular_tables():
+    items = by_lemma()
+    assert items["žmogus"]["forms"]["pl"]["K"] == "žmonių"
+    assert items["šuo"]["forms"]["sg"]["K"] == "šuns"
+    for lemma in ("žmogus", "žmonės", "šuo", "mėnuo", "miegamasis", "miręs", "vedęs", "ištekėjusi", "kitoks"):
+        assert items[lemma]["irregular"] is True, lemma
+    assert items["žmonės"]["number"] == "pl_only" and "sg" not in items["žmonės"]["forms"]
+
+
+def test_manual_distractors_never_correct():
+    for item in load_manual_forms(MANUAL):
+        d = manual_distractors(item)
+        correct = set()
+
+        def walk(x, out):
+            for v in x.values():
+                if isinstance(v, dict):
+                    walk(v, out)
+                else:
+                    out.update([v] if isinstance(v, str) else v)
+        walk(item["forms"], correct)
+        cells = []
+
+        def cells_of(x):
+            for v in x.values():
+                if isinstance(v, dict):
+                    cells_of(v)
+                else:
+                    cells.append(v)
+        cells_of(d)
+        assert cells, item.get("lemma") or item.get("lemma_m")
+        for cell in cells:
+            assert isinstance(cell, list) and len(cell) <= 2 and not (set(cell) & correct)
+
+
+def test_oks_pronoun_gets_distractors():
+    d = manual_distractors(by_lemma()["kitoks"])
+    cells = [c for g in d.values() for n in g.values() for c in n.values()]
+    assert sum(1 for c in cells if c) >= 0.75 * len(cells)
+    assert "kitoko" in d["m"]["sg"]["K"]          # the dropped softening, cf. kelo for kelio
+
+
+def test_pronominal_distractors_are_short_forms():
+    d = manual_distractors(by_lemma()["miegamasis"])
+    assert "miegamo" in d["sg"]["K"] and "miegamam" in d["sg"]["N"]
+
+
+# ---------------------------------------------------------------- build
+
+DICT = ".cache/hunspell/myspell-lt-1.3.2/lt_LT"
+HAVE_HUNSPELL = shutil.which("hunspell") is not None and (ROOT / (DICT + ".dic")).exists()
+
+
+def build(monkeypatch, tmp_path, extra, *args):
+    monkeypatch.chdir(ROOT)
+    words = tmp_path / "words.txt"
+    words.write_text((ROOT / "data-src" / "stage1-words.txt").read_text(encoding="utf-8") + "\n".join(extra) + "\n",
+                     encoding="utf-8")
+    main(["--only", str(words), "--out", str(tmp_path / "o"), "--report", str(tmp_path / "r.md")] + list(args))
+    items = {name: {i.get("lemma") or i.get("lemma_m"): i for i in json.loads(
+        (tmp_path / "o" / name).read_text(encoding="utf-8"))["items"]} for name in ("nouns.json", "adjectives.json")}
+    return items["nouns.json"], items["adjectives.json"], (tmp_path / "r.md").read_text(encoding="utf-8")
+
+
+def section(report, title):
+    return report.split("## " + title + "\n")[1].split("\n## ")[0]
+
+
+def test_manual_words_are_built(monkeypatch, tmp_path):
+    nouns, adjs, report = build(monkeypatch, tmp_path, ["šuo", "žmonės", "miegamasis", "kitoks", "ištekėjusi"])
+    s = nouns["šuo"]
+    assert s["source"] == "manual" and s["irregular"] is True and s["gender"] == "m" and s["number"] == "both"
+    assert s["forms"]["sg"]["K"] == "šuns" and "Š" not in s["forms"]["sg"]
+    assert s["id"] == "n_šuo" and s["stem_prefix"] == "šu" and s["sem"] == ["animal"]
+    z = nouns["žmonės"]
+    assert z["number"] == "pl_only" and z["gender"] == "m" and z["forms"]["pl"]["K"] == "žmonių"
+    assert nouns["miegamasis"]["distractors"]["sg"]["K"]
+    k = adjs["kitoks"]
+    assert k["source"] == "manual" and k["irregular"] is True and k["lemma_f"] == "kitokia"
+    assert k["forms"]["m"]["pl"]["V"] == "kitokie"
+    i = adjs["ištekėjusi"]
+    assert i["id"] == "a_ištekėjusi" and i["forms"]["f"]["sg"]["V"] == "ištekėjusi"
+    deferred = section(report, "Отложены")
+    for word in ("šuo", "žmonės", "miegamasis", "kitoks", "ištekėjusi"):
+        assert word not in deferred
+    words = section(report, "Слова")
+    assert "| šuo | noun | n_uo (irregular) | both | вручную |" in words
+    manual = section(report, "Ручные формы")
+    assert "šuo" in manual and "kalbu.vdu.lt" in manual
+
+
+def corrupt_subset(tmp_path, word, number, case_pos, value):
+    """Copy of the subset with one cell of a lt-decl-noun table replaced."""
+    lines = []
+    for line in (ROOT / "data-src" / "kaikki-subset.jsonl").read_text(encoding="utf-8").splitlines():
+        d = json.loads(line)
+        if (d["word"], d["pos"]) == (word, "noun"):
+            d["inflection_templates"][0]["args"][str(case_pos)] = value
+        lines.append(json.dumps(d, ensure_ascii=False))
+    subset = tmp_path / "subset.jsonl"
+    subset.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (tmp_path / "subset.meta.json").write_text((ROOT / "data-src" / "kaikki-subset.meta.json").read_text())
+    return subset
+
+
+@pytest.mark.skipif(not HAVE_HUNSPELL, reason="hunspell or dictionary not installed")
+def test_guard_holds_back_wiktionary_word_against_rule(monkeypatch, tmp_path):
+    # brolis sg K (lt-decl-noun position 3): «brolllio» — ispell-lt rejects it, the rule form «brolio» is accepted
+    subset = corrupt_subset(tmp_path, "brolis", "sg", 3, "brolllio")
+    nouns, _, report = build(monkeypatch, tmp_path, [], "--subset", str(subset), "--hunspell-dict", DICT)
+    assert "brolis" not in nouns and "draugas" in nouns
+    # irregular words are not compared with the rule: duktė Į «dukteria» (ispell-lt rejects it, the rule gives «dukte»)
+    assert nouns["duktė"]["source"] == "wiktionary" and nouns["duktė"]["forms"]["sg"]["Į"][0] == "dukteria"
+    guard = section(report, "Викисловарь расходится с правилом")
+    assert "brolis" in guard and "brolllio" in guard and "brolio" in guard
+    assert "brolllio" not in section(report, "Слова") and "brolllio" not in section(report, "Шаблоны")
+
+
+@pytest.mark.skipif(not HAVE_HUNSPELL, reason="hunspell or dictionary not installed")
+def test_manual_record_replaces_wrong_wiktionary_word(monkeypatch, tmp_path):
+    subset = corrupt_subset(tmp_path, "brolis", "sg", 3, "brolllio")
+    manual = yaml.safe_load(MANUAL.read_text(encoding="utf-8"))
+    manual.append({
+        "lemma": "brolis", "gender": "m", "number": "both", "pattern": "n_is", "irregular": False,
+        "replaces_wiktionary": "K ед. ч. «brolllio» — опечатка",
+        "forms": {"sg": {"V": "brolis", "K": "brolio", "N": "broliui", "G": "brolį", "Į": "broliu", "Vt": "brolyje"},
+                  "pl": {"V": "broliai", "K": "brolių", "N": "broliams", "G": "brolius", "Į": "broliais",
+                         "Vt": "broliuose"}},
+        "source": ["https://en.wiktionary.org/wiki/brolis", "https://kalbu.vdu.lt/mokymosi-priemones/kirciuoklis/"],
+    })
+    path = tmp_path / "manual.yaml"
+    path.write_text(yaml.safe_dump(manual, allow_unicode=True), encoding="utf-8")
+    nouns, _, report = build(monkeypatch, tmp_path, [], "--subset", str(subset), "--hunspell-dict", DICT,
+                             "--manual", str(path))
+    assert nouns["brolis"]["source"] == "manual" and nouns["brolis"]["forms"]["sg"]["K"] == "brolio"
+    guard = section(report, "Викисловарь расходится с правилом")
+    assert "brolis" in guard and "опечатка" in guard
+
+
+def test_manual_without_replaces_note_stops_build(monkeypatch, tmp_path):
+    manual = [dict(NOUN, lemma="brolis", forms={
+        "sg": {"V": "brolis", "K": "brolio", "N": "broliui", "G": "brolį", "Į": "broliu", "Vt": "brolyje"},
+        "pl": {"V": "broliai", "K": "brolių", "N": "broliams", "G": "brolius", "Į": "broliais", "Vt": "broliuose"}})]
+    path = tmp_path / "manual.yaml"
+    path.write_text(yaml.safe_dump(manual, allow_unicode=True), encoding="utf-8")
+    with pytest.raises(SystemExit) as e:
+        build(monkeypatch, tmp_path, [], "--manual", str(path))
+    assert "brolis" in str(e.value)

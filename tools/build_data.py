@@ -17,10 +17,11 @@ from spelling import check_spelling
 from russian import ADJ_CELLS, RU_CASES, adj_ru, loc2_notes, noun_ru, render_ru, ru_lemma
 from templates import (eligible_nouns, fixed_words, has_demonstrative, has_numeral, has_pronoun, is_question, load_templates,
                        lt_sentence, sample_fills, slot_demonstratives, validate_templates)
-from rules import RuleResult, derive_ne, feminine_lemma, rule_adj, rule_noun, spelling_notes
+from rules import CASES6, RuleResult, derive_ne, feminine_lemma, rule_adj, rule_noun, spelling_notes
+from manual_forms import as_lists, load_manual_forms, manual_distractors, validate_manual_forms
 from wordlists import parse_adjectives, parse_nouns
 
-SOURCE_LABEL = {"wiktionary": "Викисловарь", "rule": "по образцу", "derived": "производное"}
+SOURCE_LABEL = {"wiktionary": "Викисловарь", "rule": "по образцу", "derived": "производное", "manual": "вручную"}
 MANUAL_MARKER = "<!-- ручные пометки: генератор сохраняет всё ниже этой строки -->"
 WORDLIST_FILES = ("01_nouns.md", "02_adjectives.md", "14_sekmes_a1_phrases.md")
 
@@ -100,7 +101,8 @@ def check_ru_overrides(ov, noun_rows, adj_rows):
     return problems
 
 
-def _noun_record(row, forms, pattern, gender, number, countable, lemma, ov, source):
+def _noun_record(row, forms, pattern, gender, number, countable, lemma, ov, source, irregular=False,
+                 distractors=None):
     sem = (ov.get("sem") or {}).get(row.lemma)
     if sem is None:
         sem = TOPIC_SEM.get(row.topic, [])
@@ -115,13 +117,13 @@ def _noun_record(row, forms, pattern, gender, number, countable, lemma, ov, sour
         "pattern": pattern,
         "number": number,
         "countable": countable,
-        "irregular": row.lemma in (ov.get("irregular") or []),
+        "irregular": irregular or row.lemma in (ov.get("irregular") or []),
         "topic": row.topic,
         "sem": list(sem),
         "source": source,
         "stem_prefix": stem_prefix(forms),
         "forms": _collapse(forms),
-        "distractors": noun_distractors(lemma, pattern, forms),
+        "distractors": noun_distractors(lemma, pattern, forms) if distractors is None else distractors,
         "ru_forms": ru["ru_forms"],
         "ru_gender": ru["ru_gender"],
         "ru_animate": ru["ru_animate"],
@@ -143,7 +145,7 @@ def build_rule_noun(row, result, ov, source="rule"):
     return _noun_record(row, result.forms, result.pattern, result.gender, result.number, True, row.lemma, ov, source)
 
 
-def _adj_record(row, forms, pattern, ov, source):
+def _adj_record(row, forms, pattern, ov, source, irregular=False, distractors=None):
     ru = adj_ru(ru_lemma(row.ru))
     _with_manual_ru(ru, row.lemma_m, ov)
     return {
@@ -152,12 +154,12 @@ def _adj_record(row, forms, pattern, ov, source):
         "lemma_f": forms["f"]["sg"]["V"][0],
         "ru": row.ru,
         "pattern": pattern,
-        "irregular": row.lemma_m in (ov.get("irregular") or []),
+        "irregular": irregular or row.lemma_m in (ov.get("irregular") or []),
         "tags": list((ov.get("adjective_tags") or {}).get(row.lemma_m, [])),
         "source": source,
         "stem_prefix": stem_prefix(forms),
         "forms": _collapse(forms),
-        "distractors": adj_distractors(row.lemma_m, pattern, forms),
+        "distractors": adj_distractors(row.lemma_m, pattern, forms) if distractors is None else distractors,
         "ru_forms": ru["ru_forms"],
         "ru_problems": ru["problems"],        # for the report; main() removes it before writing JSON
     }
@@ -171,6 +173,38 @@ def build_adj(row, entry, ov):
 def build_rule_adj(row, result, ov, source="rule"):
     """Record of an adjective whose forms come from `rules.rule_adj` or `rules.derive_ne` (no vocative)."""
     return _adj_record(row, result.forms, result.pattern, ov, source)
+
+
+def build_manual(pos, row, item, ov):
+    """Record of a word from `data-src/manual_forms.yaml` (no vocative)."""
+    forms = as_lists(item["forms"])
+    if pos == "noun":
+        return _noun_record(row, forms, item["pattern"], item["gender"], item["number"], item.get("countable", True),
+                            row.lemma, ov, "manual", item["irregular"], manual_distractors(item))
+    return _adj_record(row, forms, item["pattern"], ov, "manual", item["irregular"], manual_distractors(item))
+
+
+def wiktionary_vs_rule(words, dict_base):
+    """Cells where a Wiktionary form is rejected by ispell-lt while the rule form of the cell is accepted and differs.
+
+    `words`: {key: (Wiktionary forms, RuleResult or None)}. Returns {key: [(cell, Wiktionary form, rule form)]};
+    keys without such cells are absent. One Hunspell run for all words; Š is not compared (rules do not build it).
+    """
+    pairs = {}
+    for k, (forms, result) in words.items():
+        if result is None:
+            continue
+        rule_cells = dict(_cells(result.forms))
+        pairs[k] = [(path, vs, rule_cells[path][0]) for path, vs in _cells(forms)
+                    if path[-1] in CASES6 and rule_cells.get(path)]
+    strings = sorted({w for cells in pairs.values() for _, vs, r in cells for w in vs + [r]})
+    bad = check_spelling(strings, dict_base) if strings else set()
+    out = {}
+    for k, cells in pairs.items():
+        found = [("/".join(path), v, r) for path, vs, r in cells for v in vs if v in bad and r not in bad and r != v]
+        if found:
+            out[k] = found
+    return out
 
 
 def _blank_cells(forms):
@@ -352,10 +386,12 @@ def _demonstratives_section(demonstratives):
     return L
 
 
-def _stats(items, missing, failed, by_rule, deferred):
+def _stats(items, missing, failed, by_rule, deferred, against_rule=()):
     wikt = {pos: sum(1 for r in items[pos] if r["source"] == "wiktionary") for pos in ("noun", "adj")}
     rule = {pos: sum(1 for w in by_rule if w[1] == pos) for pos in ("noun", "adj")}
-    return (wikt["noun"], wikt["adj"], len(missing), len(failed), rule["noun"], rule["adj"], len(deferred))
+    manual = sum(1 for pos in ("noun", "adj") for r in items[pos] if r["source"] == "manual")
+    return (wikt["noun"], wikt["adj"], len(missing), len(failed), rule["noun"], rule["adj"], manual,
+            len(against_rule), len(deferred))
 
 
 def _flat(cells):
@@ -373,6 +409,35 @@ def _proposed(result):
     else:
         parts = [(label, forms[n]) for n, label in (("sg", "ед."), ("pl", "мн.")) if n in forms]
     return " — %s: %s" % (result.pattern, "; ".join("%s %s" % (label, _flat(cells)) for label, cells in parts))
+
+
+def _against_rule_section(against_rule, replaced):
+    L = ["", "## Викисловарь расходится с правилом", "",
+         "Форму таблицы Викисловаря ispell-lt не принимает, а форму той же клетки по образцу (`tools/rules.py`) "
+         "принимает — слово не публикуется, пока его не заменит ручная запись (`data-src/manual_forms.yaml`, "
+         "поле `replaces_wiktionary`).", ""]
+    if against_rule:
+        L += ["### Не опубликованы (%d)" % len(against_rule), ""]
+        for (lemma, pos), cells in sorted(against_rule.items()):
+            L.append("- %s (%s): %s" % (lemma, pos, "; ".join("%s: Викисловарь «%s», по образцу «%s»" % c
+                                                                 for c in cells)))
+    else:
+        L.append("Не опубликованных нет.")
+    L += ["", "### Заменены ручной записью (%d)" % len(replaced), ""]
+    L += ["- %s (%s): %s" % r for r in replaced] or ["(пусто)"]
+    return L
+
+
+def _manual_section(manual_rows):
+    L = ["", "## Ручные формы", "",
+         "Таблицы вручную, `data-src/manual_forms.yaml`: каждая клетка сверена со вторым источником (ссылки). "
+         "Š не строится.", ""]
+    if not manual_rows:
+        return L + ["(пусто)"]
+    L += ["| слово | часть речи | тип | источники |", "|---|---|---|---|"]
+    L += ["| %s | %s | %s | %s |" % (lemma, pos, pattern, ", ".join(source))
+          for lemma, pos, pattern, source in manual_rows]
+    return L
 
 
 def _rules_section(by_rule, deferred):
@@ -403,7 +468,7 @@ def _rules_section(by_rule, deferred):
 
 def _report(synced, meta, table, missing, ambiguous, spelling, variants, hunspell_dict, built, no_tags,
             templates=(), nouns=(), ru_problems=(), numerals=(), pronouns=(), demonstratives=(), failed=(), stats=None,
-            by_rule=(), deferred=()):
+            by_rule=(), deferred=(), against_rule=None, replaced=(), manual_rows=()):
     L = ["# Отчёт генератора", "", "Собрано: %s" % built, "", "## Списки слов", ""]
     if synced:
         L += ["Скопированы из `../wordlists/`:", ""]
@@ -416,13 +481,18 @@ def _report(synced, meta, table, missing, ambiguous, spelling, variants, hunspel
     L += ["| %s | %s | %s | %s | %s |" % row for row in table]
     if stats:
         L += ["", "Из Викисловаря: сущ. %d, прил. %d; без таблицы: %d; не удалось разобрать: %d; по образцу: сущ. %d, "
-                  "прил. %d; отложено: %d." % stats]
+                  "прил. %d; вручную: %d; Викисловарь расходится с правилом: %d; отложено: %d." % stats]
     L += ["", "## Не найдено в Викисловаре", "", "Эти слова идут по образцу или в «Отложены» (ниже).", ""]
     L += ["- %s (%s)" % m for m in missing] or ["(пусто)"]
     L += ["", "## Не удалось разобрать", "",
           "Таблица Викисловаря не разобрана; слово идёт по образцу или в «Отложены».", ""]
     L += ["- %s (%s): %s" % f for f in failed] or ["(пусто)"]
+    L += _manual_section(manual_rows)
     L += _rules_section(by_rule, deferred)
+    if against_rule is None:
+        L += ["", "## Викисловарь расходится с правилом", "", "Проверка пропущена: не задан `--hunspell-dict`."]
+    else:
+        L += _against_rule_section(against_rule, replaced)
     L += ["", "## Неоднозначные статьи", ""] + (["- %s (%s)" % a for a in ambiguous] or ["(пусто)"])
     L += ["", "## Не прошли ispell-lt", ""]
     if hunspell_dict is None:
@@ -457,6 +527,7 @@ def main(argv=None):
     p.add_argument("--subset", default="data-src/kaikki-subset.jsonl")
     p.add_argument("--out", default="public/data")
     p.add_argument("--report", default="report.md")
+    p.add_argument("--manual", default="data-src/manual_forms.yaml", help="hand-written declension tables")
     a = p.parse_args(argv)
     if a.all == (a.only is not None):
         p.error("exactly one of --all or --only FILE is required")
@@ -489,14 +560,29 @@ def main(argv=None):
         meta = json.load(f)
     subset = read_subset(a.subset)
 
+    manual_items = load_manual_forms(a.manual)
+    with_table = {(r[0], pos) for pos, rows in (("noun", nouns), ("adj", adjs)) for r in rows
+                  if _usable_table(subset.get((r[0], pos), []), pos) is not None}
+    problems = validate_manual_forms(manual_items, {r.lemma for r in nouns}, {r.lemma_m for r in adjs}, with_table)
+    if problems:
+        sys.exit("manual form problems:\n" + "\n".join("- " + p for p in problems))
+    manual = {}
+    for item in manual_items:
+        lemma = item.get("list_lemma") or item.get("lemma_m") or item.get("lemma")
+        manual[(lemma, "adj" if "lemma_m" in item else "noun")] = item
+
     items = {"noun": [], "adj": []}
     table, missing, ambiguous, variants, checks, ru_problems, failed = [], [], [], [], [], [], []
     pending, deferred, by_rule = {}, [], []   # (lemma, pos) -> (source, RuleResult); (lemma, pos, reasons, result)
-    order = []                                # (pos, row, Wiktionary record or None) in word-list order
+    order = []                                # (pos, row, record or None, forms) in word-list order
     for pos, rows, build in (("noun", nouns, build_noun), ("adj", adjs, build_adj)):
         for row in rows:
             lemma = row[0]
             if lemma not in only:
+                continue
+            if (lemma, pos) in manual:      # a hand-written table wins over Wiktionary and the rules
+                item = manual[(lemma, pos)]
+                order.append((pos, row, build_manual(pos, row, item, ov), as_lists(item["forms"])))
                 continue
             entry, amb = pick_entry(subset.get((lemma, pos), []))
             rec = None
@@ -518,21 +604,31 @@ def main(argv=None):
                     deferred.append((lemma, pos, reasons, result))
                     continue
                 pending[(lemma, pos)] = (source, result)
-            else:
-                for path, vs in _cells(forms.forms):
-                    cell = "/".join(path)
-                    if len(vs) > 1:
-                        variants.append((lemma, cell, ", ".join(vs)))
-                    checks += [(lemma, cell, v) for v in vs]
-            order.append((pos, row, rec))
+            order.append((pos, row, rec, None if rec is None else forms.forms))
 
     # Forms by pattern are published only when ispell-lt accepts every one of them (design 5.2).
     if a.hunspell_dict is None:
         rule_notes = {key: [REASON_NO_ISPELL] for key in pending}
     else:
         rule_notes = spelling_notes({key: (key[0], result) for key, (_, result) in pending.items()}, a.hunspell_dict)
-    for pos, row, rec in order:
+
+    # A Wiktionary table whose form ispell-lt rejects where the rule form is accepted is not published (Wiktionary
+    # typos: pussesserė, šlapii, darbuotoje); a manual record with `replaces_wiktionary` takes its place.
+    against_rule = {}
+    if a.hunspell_dict is not None:
+        wikt = {}
+        for pos, row, rec, forms in order:
+            # Irregular words (duktė: dukteria) do not follow the rule; only regular ones are compared with it.
+            if rec is not None and rec["source"] == "wiktionary" and not rec["irregular"]:
+                lemma = row[0]
+                result = rule_noun(lemma, row.ru, ov) if pos == "noun" else rule_adj(lemma, rec["lemma_f"], ov)
+                wikt[(lemma, pos)] = (forms, result)
+        against_rule = wiktionary_vs_rule(wikt, a.hunspell_dict)
+
+    for pos, row, rec, forms in order:
         lemma = row[0]
+        if (lemma, pos) in against_rule:
+            continue
         if rec is None:
             source, result = pending[(lemma, pos)]
             if (lemma, pos) in rule_notes:
@@ -540,6 +636,12 @@ def main(argv=None):
                 continue
             rec = (build_rule_noun if pos == "noun" else build_rule_adj)(row, result, ov, source)
             by_rule.append((lemma, pos, rec["pattern"], source))
+        else:
+            for path, vs in _cells(forms):
+                cell = "/".join(path)
+                if len(vs) > 1:
+                    variants.append((lemma, cell, ", ".join(vs)))
+                checks += [(lemma, cell, v) for v in vs]
         ru_problems += [(lemma, ru_lemma(row.ru), p) for p in rec.pop("ru_problems")]
         items[pos].append(rec)
         kind = rec["pattern"] + (" (irregular)" if rec["irregular"] else "")
@@ -580,6 +682,11 @@ def main(argv=None):
                     checks += [(item["lemma_m"], "dem/%s/%s/%s" % (g, n, case), v)
                                for v in ([cell] if isinstance(cell, str) else cell)]
 
+    manual_rows = [(lemma, pos, r["pattern"], manual[(lemma, pos)]["source"])
+                   for pos in ("noun", "adj") for r in items[pos] if r["source"] == "manual"
+                   for lemma in [r.get("lemma") or r["lemma_m"]]]
+    replaced = [(lemma, pos, item["replaces_wiktionary"]) for (lemma, pos), item in sorted(manual.items())
+                if item.get("replaces_wiktionary") and lemma in only]
     no_tags = [r["lemma_m"] for r in items["adj"] if not r["tags"]]
     spelling = []
     if a.hunspell_dict is not None:
@@ -610,10 +717,12 @@ def main(argv=None):
                 built)
     report = _report(synced, meta, table, missing, ambiguous, spelling, variants, a.hunspell_dict, built, no_tags,
                      templates, items["noun"], ru_problems, numerals, pronouns, demonstratives, failed,
-                     _stats(items, missing, failed, by_rule, deferred), by_rule, deferred)
+                     _stats(items, missing, failed, by_rule, deferred, against_rule), by_rule, deferred,
+                     against_rule if a.hunspell_dict is not None else None, replaced, manual_rows)
     report = with_manual_notes(report, a.report)
     with open(a.report, "w", encoding="utf-8") as f:
         f.write(report)
+    print("manual: %d, wiktionary vs rule: %d" % (len(manual_rows), len(against_rule)))
     print("nouns: %d, adjectives: %d, templates: %d, numerals: %d, pronouns: %d, missing: %d, failed: %d, "
           "by rule: %d, deferred: %d, spelling flags: %d"
           % (len(items["noun"]), len(items["adj"]), len(templates), len(numerals), len(pronouns), len(missing),
