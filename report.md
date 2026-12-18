@@ -658,13 +658,13 @@
 
 ### 67. dm_nupirkau: Vakar nupirkau {a}.
 
-Указательные + сущ. Слова: knyga, dovana, gėlė, lova, stalas. Число: any. Правило: nupirkti ką? → Galininkas
+Указательные + сущ. Слова: knyga, dovana, gėlė, lova, stalas. Число: sg. Правило: nupirkti ką? → Galininkas
 
 - Vakar nupirkau tą knygą. — Вчера я купил (ту книгу).
-- Vakar nupirkau šias dovanas. — Вчера я купил (эти подарки).
-- Vakar nupirkau šias gėles. — Вчера я купил (эти цветы).
-- Vakar nupirkau šias lovas. — Вчера я купил (эти кровати).
-- Vakar nupirkau tuos stalus. — Вчера я купил (те столы).
+- Vakar nupirkau šią dovaną. — Вчера я купил (этот подарок).
+- Vakar nupirkau šią gėlę. — Вчера я купил (этот цветок).
+- Vakar nupirkau šią lovą. — Вчера я купил (эту кровать).
+- Vakar nupirkau tą stalą. — Вчера я купил (тот стол).
 
 ### 68. dm_pazisti: Ar pažįsti {a}?
 

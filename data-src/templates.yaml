@@ -142,7 +142,7 @@
 - {id: dm_matai, lt: "Ar matai {a}?", ru: "Ты видишь {a:вин}?",
    slots: {a: {case: G, nouns: [medis, namas, katė, gėlė, mokykla, autobusas], number: any, demonstrative: true, rule: "matyti ką? → Galininkas"}}}
 - {id: dm_nupirkau, lt: "Vakar nupirkau {a}.", ru: "Вчера я купил {a:вин}.",
-   slots: {a: {case: G, nouns: [knyga, dovana, gėlė, lova, stalas], number: any, demonstrative: true, rule: "nupirkti ką? → Galininkas"}}}
+   slots: {a: {case: G, nouns: [knyga, dovana, gėlė, lova, stalas], number: sg, demonstrative: true, rule: "nupirkti ką? → Galininkas"}}}
 - {id: dm_pazisti, lt: "Ar pažįsti {a}?", ru: "Ты знаешь {a:вин}?",
    slots: {a: {case: G, nouns: [mergaitė, draugas, kolega], number: any, demonstrative: true, rule: "pažinti ką? → Galininkas"}}}
 - {id: dm_einu, lt: "Einu į {a}.", ru: "Иду {в|на@a} {a:вин}.",
