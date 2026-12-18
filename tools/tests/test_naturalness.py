@@ -1,0 +1,296 @@
+import copy
+import json
+import random
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+import yaml
+from naturalness import (adj_candidates, approved, candidates, doubt_notes, gate_adjectives, gate_templates,
+                         load_naturalness, text_key, validate_naturalness)
+from templates import load_templates, sample_fills
+
+ROOT = Path(__file__).parents[2]
+NOUNS = json.loads((ROOT / "public/data/nouns.json").read_text(encoding="utf-8"))["items"]
+ADJS = json.loads((ROOT / "public/data/adjectives.json").read_text(encoding="utf-8"))["items"]
+TEMPLATES = load_templates(ROOT / "data-src/templates.yaml")
+HAVE_NODE = shutil.which("node") is not None
+
+
+def template(tid):
+    return copy.deepcopy(next(t for t in TEMPLATES if t["id"] == tid))
+
+
+def lemmas(entries):
+    return [e["lemma"] for e in entries]
+
+
+def data_for(*templates, adjectives=None, **slots):
+    """Naturalness data: {template_id: {"text": key, slot: lists}} for the given templates."""
+    data = {"templates": {}, "adjectives": adjectives or {}, "notes": {}}
+    for t in templates:
+        data["templates"][t["id"]] = {"text": text_key(t), **slots}
+    return data
+
+
+def test_text_key_is_8_hex_of_lt_and_ru():
+    t = template("miega")
+    key = text_key(t)
+    assert len(key) == 8 and all(c in "0123456789abcdef" for c in key)
+    assert text_key({**t, "ru": t["ru"] + "!"}) != key and text_key({**t, "lt": t["lt"] + "!"}) != key
+
+
+def test_candidates_include_irregular_nouns():
+    slot = template("padekojau")["slots"]["a"]          # person, any
+    assert "duktė" in lemmas(candidates(slot, NOUNS))
+    assert "kelias" not in lemmas(candidates(template("po_g")["slots"]["a"], NOUNS))      # exclude still applies
+
+
+def test_approved_takes_only_ok():
+    slot = template("padekojau")["slots"]["a"]
+    decisions = {"ok": ["mergaitė", "draugas", "duktė"], "no": ["mama"], "doubt": ["kolega"]}
+    got = approved(slot, NOUNS, decisions)
+    assert sorted(lemmas(got)) == ["draugas", "duktė", "mergaitė"]       # irregular duktė approved too
+    assert all(e["numbers"] == ["sg", "pl"] for e in got)
+    assert approved(slot, NOUNS, None) == []
+
+
+def test_number_restriction():
+    slot = template("padekojau")["slots"]["a"]
+    got = approved(slot, NOUNS, {"ok": [{"draugas": "sg"}, "mama"]})
+    assert {e["lemma"]: e["numbers"] for e in got} == {"draugas": ["sg"], "mama": ["sg", "pl"]}
+
+
+def test_gate_sets_approved_and_drops_templates_without_words():
+    miega, daug, pas = template("miega"), template("daug"), template("pas")
+    dm = template("dm_patinka")                                      # a nouns-list place: never gated
+    data = data_for(miega, a={"ok": ["mergaitė", {"draugas": "sg"}, "duktė"], "no": ["mama"], "doubt": ["katė"]})
+    data["templates"]["pas"] = {"text": text_key(pas), "a": {"ok": ["mama"]}}      # one word: not enough
+    kept, info = gate_templates([miega, daug, pas, dm], NOUNS, data)
+    assert [t["id"] for t in kept] == ["miega", "dm_patinka"]
+    slot = kept[0]["slots"]["a"]
+    assert {e["lemma"]: e["numbers"] for e in slot["approved"]} == {
+        "mergaitė": ["sg", "pl"], "draugas": ["sg"], "duktė": ["sg", "pl"]}
+    assert "approved" not in kept[1]["slots"]["a"]
+    assert [tid for tid, _ in info["no_words"]] == ["daug", "pas"]
+    unreviewed = dict(info["unreviewed"])
+    assert "mama" not in unreviewed["miega"]["a"] and "katė" not in unreviewed["miega"]["a"]
+    assert "sūnus" in unreviewed["miega"]["a"] and "dm_patinka" not in unreviewed
+
+
+def test_samples_come_from_approved_words_only():
+    miega = template("miega")
+    kept, _ = gate_templates([miega], NOUNS, data_for(miega, a={"ok": ["mergaitė", "draugas"]}))
+    for f in sample_fills(kept[0], NOUNS, random.Random(1), n=5):
+        assert f["a"]["noun"]["lemma"] in ("mergaitė", "draugas")
+
+
+def test_changed_text_voids_decisions():
+    miega = template("miega")
+    data = data_for(miega, a={"ok": ["mergaitė", "draugas"]})
+    changed = {**miega, "lt": "{a} dar miega."}
+    kept, info = gate_templates([copy.deepcopy(changed)], NOUNS, data)
+    assert kept == [] and info["text_changed"] == ["miega"]
+    assert "mergaitė" in dict(info["unreviewed"])["miega"]["a"]
+
+
+def test_validation():
+    miega = template("miega")
+    data = data_for(miega, a={"ok": ["mergaitė", "knyga", "draugas"], "no": ["draugas"], "doubt": []})
+    data["templates"]["nera"] = {"text": "00000000"}
+    data["templates"]["pas"] = {"text": text_key(template("pas")), "z": {"ok": ["mama"]}}
+    data["templates"]["dm_patinka"] = {"text": text_key(template("dm_patinka")), "a": {"ok": ["knyga"]}}
+    data["adjectives"] = {"a_nera": {"ok": ["knyga"]}, "a_pavargęs": {"ok": ["knyga", "mama"], "no": ["mama"]}}
+    problems = "\n".join(validate_naturalness(data, TEMPLATES, NOUNS, ADJS))
+    assert "draugas" in problems and "двух" in problems                          # in two lists
+    assert "knyga" in problems and "miega" in problems                           # not a candidate: stale
+    assert "nera" in problems and "z" in problems and "a_nera" in problems
+    assert "dm_patinka" in problems                                              # nouns-list place is not gated
+    assert "a_pavargęs" in problems                                              # knyga stale, mama twice
+    ok = data_for(miega, a={"ok": ["mergaitė"]})
+    assert validate_naturalness(ok, TEMPLATES, NOUNS, ADJS) == []
+
+
+def test_validation_of_entries_and_unbuilt_words():
+    miega = template("miega")
+    bad = data_for(miega, a={"ok": [{"draugas": "du"}, {"mama": "sg", "draugas": "pl"}, 5], "maybe": []})
+    problems = "\n".join(validate_naturalness(bad, TEMPLATES, NOUNS, ADJS))
+    assert "du" in problems and "maybe" in problems and "5" in problems
+    num = template("sk_laukiu")
+    assert validate_naturalness(data_for(num, a={"ok": [{"draugas": "sg"}]}), TEMPLATES, NOUNS, ADJS)
+    durys = data_for(template("pro"), a={"ok": [{"durys": "sg"}]})                 # durys has no singular
+    assert validate_naturalness(durys, TEMPLATES, NOUNS, ADJS)
+    # a word of the word list that this build did not make (a slice build) is skipped; an unknown word is not
+    unbuilt = data_for(miega, a={"ok": ["kaimynė"]})
+    assert validate_naturalness(unbuilt, TEMPLATES, NOUNS, ADJS, known_nouns={"kaimynė", "mama"}) == []
+    assert validate_naturalness(unbuilt, TEMPLATES, NOUNS, ADJS, known_nouns={"mama"})
+    assert validate_naturalness({**unbuilt, "adjectives": {"a_naujas": {"ok": ["mama"]}}}, TEMPLATES, NOUNS, ADJS,
+                                known_nouns={"kaimynė"}, known_adjs={"a_naujas"}) == []
+
+
+def test_adjectives_exclude_everything_but_ok():
+    adjs = copy.deepcopy(ADJS)
+    data = {"templates": {}, "notes": {}, "adjectives": {
+        "a_pavargęs": {"ok": ["mama", "katė"], "no": ["draugas"], "doubt": ["kolega"]}}}
+    unreviewed = dict(gate_adjectives(adjs, NOUNS, data))
+    pav = next(a for a in adjs if a["id"] == "a_pavargęs")
+    cands = lemmas(adj_candidates(pav, NOUNS))
+    assert set(cands) >= {"mama", "katė", "draugas", "kolega", "mergaitė"} and "knyga" not in cands
+    assert set(pav["exclude"]) == set(cands) - {"mama", "katė"}
+    assert "mergaitė" in unreviewed["a_pavargęs"] and "draugas" not in unreviewed["a_pavargęs"]
+    geras = next(a for a in adjs if a["id"] == "a_geras")
+    assert len(geras["exclude"]) == len(NOUNS) and len(unreviewed["a_geras"]) == len(NOUNS)
+
+
+def test_load_merges_files_and_rejects_duplicates(tmp_path):
+    main = tmp_path / "naturalness.yaml"
+    main.write_text("miega:\n  text: abc\n  a:\n    ok: [mama]\n    no: [katė]\nadjectives:\n"
+                    "  a_geras: {ok: [mama], no: [on]}\n", encoding="utf-8")
+    (tmp_path / "naturalness").mkdir()
+    (tmp_path / "naturalness" / "b1.yaml").write_text(
+        "daug:\n  text: def\n  a:\n    doubt: [katė]   # katės — неисчисл.?\n"
+        "adjectives:\n  a_didelis: {ok: [namas]}\n",
+        encoding="utf-8")
+    data = load_naturalness(main, tmp_path / "naturalness")
+    assert set(data["templates"]) == {"miega", "daug"} and set(data["adjectives"]) == {"a_geras", "a_didelis"}
+    assert data["notes"][("daug", "a", "katė")] == "katės — неисчисл.?"
+    assert data["templates"]["miega"]["a"]["no"] == ["katė"]                  # `no` is a key, not false
+    assert data["adjectives"]["a_geras"] == {"ok": ["mama"], "no": ["on"]}
+    (tmp_path / "naturalness" / "b2.yaml").write_text("miega:\n  text: abc\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="miega"):
+        load_naturalness(main, tmp_path / "naturalness")
+    (tmp_path / "naturalness" / "b2.yaml").write_text("adjectives:\n  a_geras: {ok: []}\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="a_geras"):
+        load_naturalness(main, tmp_path / "naturalness")
+    assert load_naturalness(tmp_path / "missing.yaml", tmp_path / "missing")["templates"] == {}
+
+
+def test_doubt_notes_from_comments():
+    text = "\n".join([
+        "miega:",
+        "  text: abc",
+        "  a:",
+        "    ok: [mama]  # не сомнение",
+        "    doubt: [katė, šuo]   # о животных",
+        "einu_su:",
+        "  b:",
+        "    doubt:",
+        "      # кот с собакой?",
+        "      - katė",
+        "      - {draugas: pl}  # друзья — ок?",
+        "      - kolega",
+        "adjectives:",
+        "  a_geras:",
+        "    doubt: [gripas]  # хороший грипп",
+    ])
+    assert doubt_notes(text) == {
+        ("miega", "a", "katė"): "о животных", ("miega", "a", "šuo"): "о животных",
+        ("einu_su", "b", "katė"): "кот с собакой?", ("einu_su", "b", "draugas"): "друзья — ок?",
+        ("adjectives", "a_geras", "gripas"): "хороший грипп"}
+
+
+def test_real_naturalness_file_keeps_published_pairs():
+    """The seed: every place of the slice build keeps exactly its sem candidates; every adjective keeps its pairs."""
+    data = load_naturalness(ROOT / "data-src/naturalness.yaml", ROOT / "data-src/naturalness")
+    assert validate_naturalness(data, TEMPLATES, NOUNS, ADJS) == []
+    kept, info = gate_templates(copy.deepcopy(TEMPLATES), NOUNS, data)
+    assert len(kept) == len(TEMPLATES) and info["no_words"] == [] and info["text_changed"] == []
+    for t in kept:
+        for slot in t["slots"].values():
+            if "approved" in slot:
+                assert lemmas(slot["approved"]) == lemmas(candidates(slot, NOUNS)), t["id"]
+    adjs = copy.deepcopy(ADJS)
+    assert all(not v for _, v in gate_adjectives(adjs, NOUNS, data))
+    assert all(a["exclude"] == [] for a in adjs)
+
+
+@pytest.mark.skipif(not HAVE_NODE, reason="node not installed")
+def test_review_dump(tmp_path):
+    miega, sk = template("miega_po"), template("sk_laukiu")
+    nat = tmp_path / "naturalness.yaml"
+    nat.write_text(yaml.safe_dump({
+        "miega_po": {"text": text_key(miega), "a": {"ok": ["mama", "draugas"], "no": ["dėdė"]},
+                     "b": {"ok": ["stalas", "medis"]}},
+        "sk_laukiu": {"text": text_key(sk), "a": {"ok": ["draugas", "kolega"]}},
+        "adjectives": {"a_pavargęs": {"ok": ["mama"], "no": ["katė"]}},
+    }, allow_unicode=True), encoding="utf-8")
+    out = tmp_path / "dump"
+    subprocess.run([sys.executable, str(ROOT / "tools/review_dump.py"), "--out", str(out), "--naturalness", str(nat),
+                    "--templates", "miega_po,sk_laukiu,dm_patinka"], cwd=ROOT, check=True)
+    files = sorted(p.name for p in out.iterdir())
+    assert files == ["adjectives.md", "miega_po.md", "sk_laukiu.md"]
+    text = (out / "miega_po.md").read_text(encoding="utf-8")
+    assert "- mergaitė (sg): Mergaitė miega po stalu." in text or "- mergaitė (sg): Mergaitė miega po medžiu." in text
+    assert "dėdė" not in text and "\n- mama" not in text                  # reviewed words are not listed
+    assert "спит под" in text
+    num = (out / "sk_laukiu.md").read_text(encoding="utf-8")
+    assert "- mergaitė (1): Laukiu vienos mergaitės." in num
+    assert "- mergaitė (30): Laukiu trisdešimties mergaičių." in num
+    assert "- mama" not in num and "- draugas" not in num    # mama is excluded by the template, draugas approved
+    assert sum("- mergaitė (%d): " % n in num for n in range(2, 10)) == 1
+    adj = (out / "adjectives.md").read_text(encoding="utf-8")
+    pav = adj.split("## pavargęs")[1].split("\n## ")[0]
+    assert "- pavargęs draugas — уставший друг" in pav and "mama" not in pav and "katė" not in pav
+    assert "- geras draugas — хороший друг" in adj
+
+
+def build(monkeypatch, tmp_path, naturalness):
+    from build_data import main
+    monkeypatch.chdir(ROOT)
+    main(["--only", "data-src/stage1-words.txt", "--out", str(tmp_path / "o"), "--report", str(tmp_path / "r.md"),
+          "--naturalness", str(naturalness)])
+    out = {name: json.loads((tmp_path / "o" / ("%s.json" % name)).read_text(encoding="utf-8"))["items"]
+           for name in ("templates", "adjectives")}
+    return out, (tmp_path / "r.md").read_text(encoding="utf-8")
+
+
+def section(report, title):
+    return report.split("## " + title + "\n")[1].split("\n## ")[0]
+
+
+def test_build_writes_the_gate(monkeypatch, tmp_path):
+    nat = tmp_path / "nat" / "naturalness.yaml"
+    nat.parent.mkdir()
+    seed = (ROOT / "data-src/naturalness.yaml").read_text(encoding="utf-8")
+    # drop the decisions of `pas`, void those of `miega` by a stale key, put one doubt with a note
+    seed = seed.replace("pas:\n", "pas_old:\n").replace("miega:\n  text: '%s'" % text_key(template("miega")),
+                                                        "miega:\n  text: 'deadbeef'")
+    nat.write_text(seed.replace("pas_old:", "pas_gone:"), encoding="utf-8")
+    with pytest.raises(SystemExit):                     # an unknown template id is a build error
+        build(monkeypatch, tmp_path, nat)
+    lines = seed.split("\n")
+    i = lines.index("pas_old:")
+    del lines[i:i + 4]
+    nat.write_text("\n".join(lines), encoding="utf-8")
+    (nat.parent / "naturalness").mkdir()
+    (nat.parent / "naturalness" / "b1.yaml").write_text(
+        "adjectives:\n  a_pavargęs:\n    ok: [mama, draugas]\n    doubt: [katė]  # кошка устала?\n", encoding="utf-8")
+    with pytest.raises(SystemExit):                     # a_pavargęs is in the main file too
+        build(monkeypatch, tmp_path, nat)
+    nat.write_text("\n".join(lines).replace("  a_pavargęs:\n", "  a_pavargęs_old:\n"), encoding="utf-8")
+    with pytest.raises(SystemExit):                     # unknown adjective id
+        build(monkeypatch, tmp_path, nat)
+    lines2 = "\n".join(lines).split("\n")
+    j = lines2.index("  a_pavargęs:")
+    del lines2[j:j + 2]
+    nat.write_text("\n".join(lines2), encoding="utf-8")
+    out, report = build(monkeypatch, tmp_path, nat)
+
+    ids = [t["id"] for t in out["templates"]]
+    assert "pas" not in ids and "miega" not in ids and "padekojau" in ids and "dm_patinka" in ids
+    pad = next(t for t in out["templates"] if t["id"] == "padekojau")["slots"]["a"]
+    assert {"lemma": "duktė", "numbers": ["sg", "pl"]} in pad["approved"]
+    assert "approved" not in next(t for t in out["templates"] if t["id"] == "dm_patinka")["slots"]["a"]
+    adjs = {a["id"]: a for a in out["adjectives"]}
+    assert adjs["a_geras"]["exclude"] == []
+    assert set(adjs["a_pavargęs"]["exclude"]) == {"mergaitė", "sūnus", "duktė", "brolis", "dėdė", "kolega", "katė"}
+
+    no_words = section(report, "Шаблоны без слов")
+    assert "pas" in no_words and "miega" in no_words and "padekojau" not in no_words
+    assert "miega" in section(report, "Текст изменился")
+    todo = section(report, "Непроверенные сочетания")
+    assert "pas" in todo and "a_pavargęs: 6" in todo and "padekojau" not in todo
+    assert "katė" in section(report, "Сомнительные") and "кошка устала?" in section(report, "Сомнительные")
+    assert ". pas: Einu pas {a}." not in section(report, "Шаблоны")

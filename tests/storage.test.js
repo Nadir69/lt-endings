@@ -217,3 +217,24 @@ test("a question batch of both shapes is restored, a broken one is dropped", () 
   store.setItem(SESSION_KEY, JSON.stringify({ version: 1, specs: broken, index: 0, answers: specs.map(() => null) }));
   assert.equal(loadSession(DQ, store), null);
 });
+
+test("a saved batch with a template or pair the data no longer has is dropped, never throws", () => {
+  const DN = index({ nouns: load("nouns"), adjectives: load("adjectives"), numerals: load("numerals"),
+                     templates: load("templates") });
+  const rec = (spec) => JSON.stringify({ version: 1, specs: [spec], index: 0, answers: [null] });
+  const gone = { ...KNYGA_SPEC, templateId: "uz_g_removed" };
+  // the template exists but knyga is no longer approved in its place / only in the plural / the adjective excludes it
+  const templates = load("templates").map((t) => (t.id === "uz_g"
+    ? { ...t, slots: { a: { ...t.slots.a, approved: [{ lemma: "dovana", numbers: ["sg", "pl"] },
+                                                         { lemma: "knyga", numbers: ["pl"] }] } } } : t));
+  const adjectives = load("adjectives").map((a) => (a.id === "a_geras" ? { ...a, exclude: ["knyga"] } : a));
+  const DG = index({ nouns: load("nouns"), adjectives, numerals: load("numerals"), templates });
+  const withAdj = { ...KNYGA_SPEC2, kind: "combo",
+                    fills: { a: { nounId: "n_knyga", number: "pl", adjId: "a_geras" } } };
+  for (const [data, spec] of [[DN, gone], [DG, KNYGA_SPEC], [DG, withAdj]]) {
+    const store = fakeStore({ [SESSION_KEY]: rec(spec) });
+    assert.doesNotThrow(() => loadSession(data, store));
+    assert.equal(loadSession(data, fakeStore({ [SESSION_KEY]: rec(spec) })), null, JSON.stringify(spec));
+  }
+  assert.notEqual(loadSession(DG, fakeStore({ [SESSION_KEY]: rec(KNYGA_SPEC2) })), null);   // knyga pl still approved
+});

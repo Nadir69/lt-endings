@@ -30,12 +30,20 @@ def load_templates(path):
     return templates
 
 
+def _approved_entry(slot, noun):
+    return next((a for a in slot["approved"] if a["lemma"] == noun["lemma"]), None)
+
+
 def slot_numbers(slot, noun):
-    """Numbers (sg/pl) the noun may take in the slot. The same rule lives in the JS app."""
+    """Numbers (sg/pl) the noun may take in the slot; a place with `approved` also keeps only the word's approved
+    numbers. The same rule lives in the JS app."""
     available = list(_AVAILABLE[noun["number"]])
     countable = noun.get("countable") is not False
     if not countable:
         available = [n for n in available if n == "sg"]
+    if "approved" in slot:
+        entry = _approved_entry(slot, noun)
+        available = [n for n in available if entry and n in entry["numbers"]]
     rule = slot["number"]
     if rule == "sg":
         return [n for n in available if n == "sg"]
@@ -46,16 +54,32 @@ def slot_numbers(slot, noun):
     return available
 
 
-def eligible_nouns(slot, nouns):
-    """Nouns for a slot (by `sem`, or by the explicit `nouns` list); a numeral slot takes countable nouns with
-    both numbers (the numeral sets the number)."""
-    numeral = slot.get("numeral") is True
+def _fits_number(slot, noun):
+    """A numeral slot takes countable nouns with both numbers (the numeral sets the number)."""
+    if slot.get("numeral") is True:
+        return noun["number"] == "both" and noun.get("countable") is not False
+    return bool(slot_numbers(slot, noun))
+
+
+def candidates(slot, nouns):
+    """Nouns the slot's `sem` (or explicit `nouns` list) and number rule allow, irregular ones included; the
+    `approved` list is ignored. Only reviewed candidates reach a task (tools/naturalness.py)."""
+    slot = {k: v for k, v in slot.items() if k != "approved"}
     listed = slot.get("nouns")
     return [n for n in nouns
             if (n["lemma"] in listed if listed is not None else set(n["sem"]) & set(slot["sem"]))
             and n["lemma"] not in slot.get("exclude", [])
-            and not n["irregular"]
-            and (n["number"] == "both" and n.get("countable") is not False if numeral else slot_numbers(slot, n))]
+            and _fits_number(slot, n)]
+
+
+def eligible_nouns(slot, nouns):
+    """Regular nouns for a slot: from its `approved` list if it has one (the JS fitsPlace rule), else the
+    candidates by `sem` / `nouns`."""
+    if "approved" in slot:
+        return [n for n in nouns
+                if _approved_entry(slot, n) and n["lemma"] not in slot.get("exclude", [])
+                and not n["irregular"] and _fits_number(slot, n)]
+    return [n for n in candidates(slot, nouns) if not n["irregular"]]
 
 
 def has_numeral(template):

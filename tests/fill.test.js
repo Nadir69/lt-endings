@@ -423,3 +423,66 @@ test("pronoun lemma and demonstrative come from the place's lists", () => {
     else assert.ok(slot.demonstratives.includes(DDM.byId.get(f.demId).lemma_m), spec.templateId);
   }
 });
+
+// ---- naturalness gate: `approved` places and adjective `exclude` (stage 2a) ----
+const approvedData = (patch) => {
+  const templates = load("templates").map((t) => (patch[t.id]
+    ? { ...t, slots: Object.fromEntries(Object.entries(t.slots).map(([k, s]) => [k, { ...s, ...patch[t.id][k] }])) }
+    : t));
+  return index({ nouns: load("nouns"), adjectives: load("adjectives"), numerals: load("numerals"), templates });
+};
+
+test("fitsPlace: approved replaces sem", () => {
+  const slot = { case: "G", sem: ["object"], number: "any", rule: "r",
+                 approved: [{ lemma: "mama", numbers: ["sg", "pl"] }, { lemma: "duktė", numbers: ["sg"] }] };
+  const S = { irregular: false };
+  assert.ok(fitsPlace(slot, N("mama"), S));
+  assert.ok(!fitsPlace(slot, N("knyga"), S));                // in sem, not approved
+  assert.ok(!fitsPlace(slot, N("duktė"), S));                // approved, irregular hidden by the flag
+  assert.ok(fitsPlace(slot, N("duktė"), { irregular: true }));
+  assert.deepEqual(slotNumbers(slot, N("duktė")), ["sg"]);
+  assert.deepEqual(slotNumbers(slot, N("knyga")), []);
+  assert.deepEqual(slotNumbers({ ...slot, number: "pl" }, N("duktė")), []);
+  const num = { case: "K", numeral: true, sem: ["object"], approved: [{ lemma: "mama", numbers: ["sg", "pl"] }] };
+  assert.ok(fitsPlace(num, N("mama"), S) && !fitsPlace(num, N("knyga"), S));
+});
+
+test("approved places: only approved words in their numbers, in 300 tasks", () => {
+  const approved = [{ lemma: "draugas", numbers: ["sg"] }, { lemma: "mama", numbers: ["pl"] },
+                    { lemma: "mergaitė", numbers: ["sg", "pl"] }];
+  const D2 = approvedData({ padekojau: { a: { approved } },
+    einu_su: { a: { approved: [{ lemma: "parkas", numbers: ["sg"] }, { lemma: "mokykla", numbers: ["sg"] }] },
+               b: { approved } } });
+  const only = { ...D2, templates: D2.templates.filter((t) => ["padekojau", "einu_su"].includes(t.id)) };
+  const allowed = new Map([["draugas", ["sg"]], ["mama", ["pl"]], ["mergaitė", ["sg", "pl"]],
+                           ["parkas", ["sg"]], ["mokykla", ["sg"]]]);
+  let n = 0;
+  const seen = new Set();
+  for (let seed = 1; n < 300; seed++) {
+    for (const spec of makeBatch(only, { ...DEF, irregular: true }, 10, mulberry32(seed))) {
+      for (const fill of Object.values(spec.fills)) {
+        const noun = D2.byId.get(fill.nounId);
+        assert.ok(allowed.has(noun.lemma), noun.lemma);
+        assert.ok(allowed.get(noun.lemma).includes(fill.number), `${noun.lemma} ${fill.number}`);
+        seen.add(`${noun.lemma}/${fill.number}`);
+      }
+      n++;
+    }
+  }
+  for (const k of ["draugas/sg", "mama/pl", "mergaitė/sg", "mergaitė/pl", "parkas/sg"]) assert.ok(seen.has(k), k);
+});
+
+test("adjectivesFor skips nouns in the adjective's exclude", () => {
+  const adjectives = load("adjectives").map((a) => (a.id === "a_medinis" ? { ...a, exclude: ["durys"] } : a));
+  const D3 = index({ nouns: load("nouns"), adjectives, templates: load("templates") });
+  const forDurys = adjectivesFor(N("durys"), D3, DEF).map((a) => a.id);
+  assert.ok(!forDurys.includes("a_medinis") && forDurys.includes("a_geras"));
+  assert.ok(adjectivesFor(N("stalas"), D3, DEF).some((a) => a.id === "a_medinis"));
+  for (let seed = 1; seed <= 100; seed++) {
+    for (const spec of makeBatch(D3, { ...DEF, kinds: ["combo"] }, 10, mulberry32(seed))) {
+      for (const f of Object.values(spec.fills)) {
+        assert.ok(!(f.adjId === "a_medinis" && f.nounId === "n_durys"));
+      }
+    }
+  }
+});

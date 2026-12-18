@@ -19,6 +19,7 @@ from templates import (eligible_nouns, fixed_words, has_demonstrative, has_numer
                        lt_sentence, sample_fills, slot_demonstratives, validate_templates)
 from rules import CASES6, RuleResult, derive_ne, feminine_lemma, rule_adj, rule_noun, spelling_notes
 from manual_forms import as_lists, load_manual_forms, manual_distractors, validate_manual_forms
+from naturalness import doubts, gate_adjectives, gate_templates, load_naturalness, validate_naturalness
 from wordlists import parse_adjectives, parse_nouns
 
 SOURCE_LABEL = {"wiktionary": "Викисловарь", "rule": "по образцу", "derived": "производное", "manual": "вручную"}
@@ -357,6 +358,29 @@ def _templates_section(templates, nouns, pronouns=(), demonstratives=()):
     return L
 
 
+def _naturalness_section(gate, adj_todo, doubtful):
+    """Sections of the naturalness gate (tools/naturalness.py): unreviewed pairs, doubts, templates left out."""
+    todo = gate["unreviewed"]
+    total = sum(len(v) for _, places in todo for v in places.values())
+    adj_total = sum(len(v) for _, v in adj_todo)
+    L = ["", "## Непроверенные сочетания", "",
+         "Кандидаты по `sem` (у прилагательных — по тегам), которых нет ни в ok, ни в no, ни в doubt "
+         "(`data-src/naturalness*.yaml`); в задания не попадают. Материал для проверки — "
+         "`tools/review_dump.py`. Шаблон × место: %d; прилагательное × сущ.: %d." % (total, adj_total), ""]
+    L += ["- %s: %s" % (tid, ", ".join("%s — %d" % (name, len(v)) for name, v in places.items()))
+          for tid, places in todo] or ["шаблоны: нет"]
+    L += [""] + (["- %s: %d" % (aid, len(v)) for aid, v in adj_todo if v] or ["прилагательные: нет"])
+    L += ["", "## Сомнительные", "", "Пары из doubt (в задания не попадают) с пояснением из комментария.", ""]
+    L += ["- %s: %s%s" % (where, lemma, " — " + note if note else "") for where, lemma, note in doubtful] or ["нет"]
+    L += ["", "## Шаблоны без слов", "",
+          "У места меньше 2 одобренных обычных слов: шаблон не попадает в templates.json.", ""]
+    L += ["- %s (одобрено: %s)" % (tid, ", ".join("%s — %d" % c for c in counts.items()))
+          for tid, counts in gate["no_words"]] or ["нет"]
+    L += ["", "## Текст изменился", "", "Текст шаблона не совпадает с ключом text: прежние решения не действуют.", ""]
+    L += ["- %s" % tid for tid in gate["text_changed"]] or ["нет"]
+    return L
+
+
 def _numerals_section(numerals):
     cell = lambda v: " / ".join(v) if isinstance(v, list) else v
     L = ["", "## Числительные", "",
@@ -493,7 +517,7 @@ def _rules_section(by_rule, deferred):
 def _report(synced, meta, table, missing, ambiguous, spelling, variants, hunspell_dict, built, no_tags,
             templates=(), nouns=(), ru_problems=(), numerals=(), pronouns=(), demonstratives=(), failed=(), stats=None,
             by_rule=(), deferred=(), against_rule=None, replaced=(), manual_rows=(),
-            dropped_distractors=()):
+            dropped_distractors=(), gate=None, adj_todo=(), doubtful=()):
     L = ["# Отчёт генератора", "", "Собрано: %s" % built, "", "## Списки слов", ""]
     if synced:
         L += ["Скопированы из `../wordlists/`:", ""]
@@ -536,6 +560,8 @@ def _report(synced, meta, table, missing, ambiguous, spelling, variants, hunspel
     else:
         L.append("(пусто)")
     L += _russian_section(ru_problems)
+    if gate is not None:
+        L += _naturalness_section(gate, adj_todo, doubtful)
     L += _templates_section(templates, nouns, pronouns, demonstratives)
     L += _numerals_section(numerals)
     L += _pronouns_section(pronouns)
@@ -553,6 +579,8 @@ def main(argv=None):
     p.add_argument("--out", default="public/data")
     p.add_argument("--report", default="report.md")
     p.add_argument("--manual", default="data-src/manual_forms.yaml", help="hand-written declension tables")
+    p.add_argument("--naturalness", default="data-src/naturalness.yaml",
+                   help="reviewed pairs; *.yaml in the folder of the same name (data-src/naturalness/) are added")
     a = p.parse_args(argv)
     if a.all == (a.only is not None):
         p.error("exactly one of --all or --only FILE is required")
@@ -732,6 +760,18 @@ def main(argv=None):
                      for w in sorted(bad)]
             sys.exit("fixed template words rejected by ispell-lt: " + "; ".join(where))
 
+    # The naturalness gate: only reviewed `ok` pairs reach templates.json (`approved`) and adjectives.json (`exclude`).
+    try:
+        nat = load_naturalness(a.naturalness, Path(a.naturalness).with_suffix(""))
+    except ValueError as e:
+        sys.exit("naturalness problems:\n- %s" % e)
+    problems = validate_naturalness(nat, templates, items["noun"], items["adj"], known_nouns={r.lemma for r in nouns},
+                                    known_adjs={"a_" + r.lemma_m for r in adjs})
+    if problems:
+        sys.exit("naturalness problems:\n" + "\n".join("- " + p for p in problems))
+    templates, gate = gate_templates(templates, items["noun"], nat)
+    adj_todo = gate_adjectives(items["adj"], items["noun"], nat)
+
     built = datetime.date.today().isoformat()
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -746,11 +786,14 @@ def main(argv=None):
                      templates, items["noun"], ru_problems, numerals, pronouns, demonstratives, failed,
                      _stats(items, missing, failed, by_rule, deferred, against_rule), by_rule, deferred,
                      against_rule if a.hunspell_dict is not None else None, replaced, manual_rows,
-                     dropped_distractors)
+                     dropped_distractors, gate, adj_todo, doubts(nat))
     report = with_manual_notes(report, a.report)
     with open(a.report, "w", encoding="utf-8") as f:
         f.write(report)
     print("manual: %d, wiktionary vs rule: %d" % (len(manual_rows), len(against_rule)))
+    print("naturalness: unreviewed place pairs %d, adjective pairs %d; templates without words: %d"
+          % (sum(len(v) for _, places in gate["unreviewed"] for v in places.values()),
+             sum(len(v) for _, v in adj_todo), len(gate["no_words"])))
     print("nouns: %d, adjectives: %d, templates: %d, numerals: %d, pronouns: %d, missing: %d, failed: %d, "
           "by rule: %d, deferred: %d, spelling flags: %d"
           % (len(items["noun"]), len(items["adj"]), len(templates), len(numerals), len(pronouns), len(missing),
