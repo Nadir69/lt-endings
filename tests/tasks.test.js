@@ -336,3 +336,56 @@ test("every pronoun template x allowed pronoun gives 3-5 options with one accept
     }
   }
 });
+
+// ---- demonstratives + noun ----
+const DD = index({ nouns: load("nouns"), adjectives: load("adjectives"), templates: load("templates"),
+                   demonstratives: load("demonstratives") });
+const dem = (templateId, lemma, number, demLemma) => resolve({ key: "k", templateId, kind: "demonstrative",
+  blanks: ["a"], fills: { a: { nounId: DD.nouns.find((n) => n.lemma === lemma).id, number, demId: `dem_${demLemma}` } } }, DD);
+
+test("demonstrative task: parts, hint, placeholder, translation", () => {
+  const t = dem("dm_nupirkau", "knyga", "sg", "tas");
+  assert.deepEqual(t.parts.map((p) => p.accepted), [["tą"], ["knygą"]]);
+  assert.equal(t.parts[0].prefix, "t");
+  assert.equal(t.hints[0].base, "ta knyga");
+  assert.deepEqual(placeholderWords(t), ["ta", "knyga"]);
+  assert.equal(t.ru, "Вчера я купил (ту книгу).");
+  assert.deepEqual(t.nounGenders, [{ lemma: "knyga", gender: "f" }]);
+});
+test("demonstrative ru: animate accusative and place case", () => {
+  assert.equal(dem("dm_laukiu", "draugas", "sg", "tas").ru, "Я жду (того друга).");
+  assert.equal(dem("dm_buvai", "miškas", "sg", "šis").ru, "Ты был в (этом лесу)?");
+});
+test("demonstrative variants: šitam accepted in Vietininkas", () => {
+  const t = dem("dm_buvai", "parkas", "sg", "šitas");
+  assert.deepEqual(t.parts[0].accepted, ["šitame", "šitam"]);
+  assert.ok(checkAnswer(t, { mode: "ending", values: ["am", "e"] }).partsCorrect[0]);
+});
+test("sentence-initial demonstrative blank", () => {
+  const t = dem("dm_dirba", "mokykla", "sg", "tas");
+  assert.deepEqual(t.tokens[0], { blank: 0 });
+  assert.equal(t.primaryFull, "toje mokykloje");
+});
+test("every demonstrative template x noun x demonstrative x number: 3-5 options, exactly one accepted", () => {
+  const failures = [];
+  for (const tpl of DD.templates.filter((x) => Object.values(x.slots).some((s) => s.demonstrative))) {
+    const slot = tpl.slots.a;
+    for (const lemma of slot.nouns) for (const d of DD.demonstratives) {
+      const noun = DD.nouns.find((n) => n.lemma === lemma);
+      const numbers = slot.number === "any" ? Object.keys(noun.forms) : [slot.number];
+      for (const number of numbers) {
+        const t = resolve({ key: "k", templateId: tpl.id, kind: "demonstrative", blanks: ["a"],
+          fills: { a: { nounId: noun.id, number, demId: d.id } } }, DD);
+        for (let seed = 1; seed <= 5; seed++) {
+          formOptions(t, DD, mulberry32(seed)).forEach((list, i) => {
+            const right = list.filter((w) => isAccepted(w, t.parts[i].accepted)).length;
+            if (list.length < 3 || list.length > 5 || right !== 1) {
+              failures.push(`${tpl.id} ${lemma} ${number} ${d.id} part ${i} seed ${seed}: ${list.join("|")}`);
+            }
+          });
+        }
+      }
+    }
+  }
+  assert.deepEqual(failures, []);
+});

@@ -10,6 +10,9 @@ const OTHER = { sg: "pl", pl: "sg", m: "f", f: "m" };
 
 const primary = (cell) => asList(cell)[0];
 
+// The word that agrees with the noun in a combo: an adjective, or a demonstrative (same record shape).
+const modifierId = (fill) => fill.adjId ?? fill.demId;
+
 // Russian translation (spec 3.4), the same rule as tools/russian.py render_ru: `{a:вин}` → "(form)",
 // `{спит|спят:a}` → by the Russian number of slot a, `{в|на@a}` → second variant if the noun has ru_na.
 const RU_TOKEN = /\{([^{}]*)\}/g;
@@ -35,10 +38,10 @@ function ruPhrase(fill, caseRu, data) {
   }
   const number = ruNumber(fill, noun);
   const words = [noun.ru_forms[number][caseRu]];
-  if (fill.adjId) {
+  if (modifierId(fill)) {
     let cell = caseRu === "мест" ? "пр" : caseRu;
     if (cell === "вин") cell = noun.ru_animate ? "вин_од" : "вин_неод";
-    words.unshift(data.byId.get(fill.adjId).ru_forms[number === "pl" ? "pl" : noun.ru_gender][cell]);
+    words.unshift(data.byId.get(modifierId(fill)).ru_forms[number === "pl" ? "pl" : noun.ru_gender][cell]);
   }
   return `(${words.join(" ")})`;
 }
@@ -70,8 +73,8 @@ function slotWords(template, name, fill, data) {
   const noun = data.byId.get(fill.nounId);
   if (fill.num !== undefined) return numeralSlotWords(template.slots[name], fill, noun, data);
   const words = [];
-  if (fill.adjId) {
-    const adj = data.byId.get(fill.adjId);
+  if (modifierId(fill)) {
+    const adj = data.byId.get(modifierId(fill));
     const forms = adj.forms[noun.gender][fill.number];
     words.push({ word: adj, isAdj: true, cell: forms[caseId], vForm: primary(forms.V) });
   }
@@ -190,7 +193,7 @@ function wrongWords(task, part, data, rng) {
   if (fill.pronounId !== undefined) return pronounWrongWords(part, caseId, data.byId.get(fill.pronounId), data, rng);
   const number = fill.number;
   const word = data.byId.get(part.wordId);
-  const isAdj = part.wordId === fill.adjId;
+  const isAdj = part.wordId === modifierId(fill);
   const gender = isAdj ? data.byId.get(fill.nounId).gender : null;
   const forms = isAdj ? word.forms[gender] : word.forms;
   const distractors = (isAdj ? word.distractors?.[gender] : word.distractors) || {};

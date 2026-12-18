@@ -101,3 +101,16 @@ test("pronoun table: all cases, one column, task case marked", () => {
   assert.deepEqual(sv.rows.map((r) => r.caseId), ["K", "N", "G", "Į", "Vt"]);
   assert.deepEqual(paradigmTables(t, [true], DP), []);
 });
+
+test("demonstrative table: pronoun in the noun's gender", () => {
+  const DD = index({ nouns: load("nouns"), adjectives: load("adjectives"), templates: load("templates"),
+                     demonstratives: load("demonstratives") });
+  const t = resolve({ key: "k", templateId: "dm_matai", kind: "demonstrative", blanks: ["a"],
+    fills: { a: { nounId: "n_katė", number: "sg", demId: "dem_šis" } } }, DD);
+  const tbs = paradigmTables(t, [false, false], DD);
+  assert.equal(tbs.length, 1);
+  assert.equal(tbs[0].title, "ši katė");
+  assert.deepEqual(tbs[0].rows.map((r) => r.caseId), ["V", "G"]);
+  assert.deepEqual(tbs[0].rows[1].cells.sg.map((w) => w.forms.map((f) => [f.stem, f.ending])),
+    [[["š", "ią"]], [["ka", "tę"]]]);
+});

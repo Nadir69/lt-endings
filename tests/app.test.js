@@ -1,7 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { capitalizeFirst, feedbackLines, genderText, hintText } from "../public/js/app.js";
+import fs from "node:fs";
+import { index } from "../public/js/fill.js";
+import { resolve } from "../public/js/tasks.js";
 
+const load = (name) => JSON.parse(fs.readFileSync(new URL(`../public/data/${name}.json`, import.meta.url), "utf8")).items;
 const hint = { base: "knyga", number: "sg", caseName: "Kilmininkas" };
 
 test("hintText: base and number", () => {
@@ -52,4 +56,12 @@ test("feedbackLines: pronoun place has a rule line and no gender line", () => {
   const task = { parts: [{ slot: "a" }], rules: ["pas + Galininkas — к кому?"], nounGenders: [null], numeralRule: null };
   assert.deepEqual(feedbackLines(task, [true]), ["pas + Galininkas — к кому?"]);
   assert.deepEqual(feedbackLines(task, [false]), ["pas + Galininkas — к кому?"]);
+});
+
+test("feedbackLines: demonstrative place has a rule line and a gender line", () => {
+  const DD = index({ nouns: load("nouns"), adjectives: load("adjectives"), templates: load("templates"),
+                     demonstratives: load("demonstratives") });
+  const t = resolve({ key: "k", templateId: "dm_matai", kind: "demonstrative", blanks: ["a"],
+    fills: { a: { nounId: "n_katė", number: "sg", demId: "dem_tas" } } }, DD);
+  assert.deepEqual(feedbackLines(t, [true, true]), ["matyti ką? → Galininkas", "katė — ж. р."]);
 });
