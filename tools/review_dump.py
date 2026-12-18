@@ -150,7 +150,7 @@ def main(argv=None):
     p.add_argument("--templates", help="comma-separated template ids (default: all)")
     p.add_argument("--data", default=str(ROOT / "public" / "data"), help="built data folder (nouns.json, ...)")
     p.add_argument("--naturalness", default=str(ROOT / "data-src" / "naturalness.yaml"),
-                   help="main decisions file; *.yaml in the folder of the same name are added")
+                   help="main decisions file; *.yaml / *.yml in the folder of the same name are added")
     p.add_argument("--seed", type=int, default=1)
     a = p.parse_args(argv)
 

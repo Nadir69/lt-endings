@@ -294,3 +294,37 @@ def test_build_writes_the_gate(monkeypatch, tmp_path):
     assert "pas" in todo and "a_pavargęs: 6" in todo and "padekojau" not in todo
     assert "katė" in section(report, "Сомнительные") and "кошка устала?" in section(report, "Сомнительные")
     assert ". pas: Einu pas {a}." not in section(report, "Шаблоны")
+
+
+def test_duplicate_key_in_one_file_is_an_error(tmp_path):
+    main = tmp_path / "naturalness.yaml"
+    main.write_text("miega:\n  text: abc\nmiega:\n  text: def\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="miega"):
+        load_naturalness(main)
+    main.write_text("adjectives:\n  a_geras: {ok: [mama]}\n  a_geras: {ok: [katė]}\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="a_geras"):
+        load_naturalness(main)
+    main.write_text("miega:\n  text: abc\n  a:\n    ok: [mama]\n    ok: [katė]\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="ok"):
+        load_naturalness(main)
+
+
+def test_yml_files_load_too(tmp_path):
+    main = tmp_path / "naturalness.yaml"
+    main.write_text("miega:\n  text: abc\n", encoding="utf-8")
+    (tmp_path / "naturalness").mkdir()
+    (tmp_path / "naturalness" / "b1.yml").write_text("daug:\n  text: def\n", encoding="utf-8")
+    assert set(load_naturalness(main, tmp_path / "naturalness")["templates"]) == {"miega", "daug"}
+    (tmp_path / "naturalness" / "b2.yaml").write_text("daug:\n  text: x\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="daug"):
+        load_naturalness(main, tmp_path / "naturalness")
+
+
+def test_published_gated_places_carry_approved():
+    published = json.loads((ROOT / "public/data/templates.json").read_text(encoding="utf-8"))["items"]
+    gated = [(t["id"], name, slot) for t in published for name, slot in t["slots"].items()
+             if "sem" in slot and "nouns" not in slot and "pronouns" not in slot]
+    assert len(gated) >= 40
+    for tid, name, slot in gated:
+        assert isinstance(slot.get("approved"), list) and len(slot["approved"]) >= 2, (tid, name)
+        assert all(set(e) == {"lemma", "numbers"} and e["numbers"] for e in slot["approved"]), (tid, name)

@@ -1,8 +1,8 @@
 """The naturalness gate (stage 2a): a word enters a sentence, and an adjective stands with a noun, only when that
 combination was reviewed and approved.
 
-Decisions live in `data-src/naturalness.yaml` plus every `data-src/naturalness/*.yaml` (one file per review batch;
-the same template or adjective in two files is an error):
+Decisions live in `data-src/naturalness.yaml` plus every `data-src/naturalness/*.yaml` / `*.yml` (one file per
+review batch; the same template or adjective in two files, or a key repeated in one file, is an error):
 
     miega:                        # template id
       text: 1a2b3c4d              # text_key(template): decisions of a template whose text changed do not count
@@ -220,7 +220,17 @@ def validate_naturalness(data, templates, nouns, adjectives, known_nouns=None, k
 
 
 class _Loader(yaml.SafeLoader):
-    """YAML without implicit booleans: `no:` is the list name, not false (YAML 1.1 reads no / on / yes as bool)."""
+    """YAML without implicit booleans: `no:` is the list name, not false (YAML 1.1 reads no / on / yes as bool);
+    a key repeated in one mapping is an error, not "the last one wins"."""
+
+    def construct_mapping(self, node, deep=False):
+        seen = set()
+        for key_node, _ in node.value:
+            key = self.construct_object(key_node, deep=True)
+            if key in seen:
+                raise yaml.constructor.ConstructorError(None, None, "повтор ключа '%s'" % key, key_node.start_mark)
+            seen.add(key)
+        return super().construct_mapping(node, deep)
 
 
 _Loader.yaml_implicit_resolvers = {
@@ -296,16 +306,20 @@ def doubt_notes(text):
 
 
 def load_naturalness(path, dir_path=None):
-    """Decisions of `path` plus every *.yaml in dir_path (missing files are fine). Returns {"templates": {id: rec},
-    "adjectives": {id: rec}, "notes": {(id, place, lemma): comment}, "files": {id: file}}. Raises ValueError when a
-    template or an adjective is in two files, or a file is not a mapping."""
+    """Decisions of `path` plus every *.yaml / *.yml in dir_path (missing files are fine). Returns
+    {"templates": {id: rec}, "adjectives": {id: rec}, "notes": {(id, place, lemma): comment}, "files": {id: file}}.
+    Raises ValueError when a template or an adjective is in two files, a key repeats inside one file, or a file is
+    not a mapping."""
     files = [Path(path)] if Path(path).is_file() else []
     if dir_path is not None and Path(dir_path).is_dir():
-        files += sorted(Path(dir_path).glob("*.yaml"))
+        files += sorted(f for f in Path(dir_path).iterdir() if f.suffix in (".yaml", ".yml"))
     data = {"templates": {}, "adjectives": {}, "notes": {}, "files": {}}
     for f in files:
         text = f.read_text(encoding="utf-8")
-        raw = _yaml(text) or {}
+        try:
+            raw = _yaml(text) or {}
+        except yaml.YAMLError as e:
+            raise ValueError("%s: %s" % (f, e))
         if not isinstance(raw, dict):
             raise ValueError("%s: нужен словарь {id шаблона: решения}" % f)
         for key, rec in raw.items():

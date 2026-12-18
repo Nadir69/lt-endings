@@ -580,7 +580,8 @@ def main(argv=None):
     p.add_argument("--report", default="report.md")
     p.add_argument("--manual", default="data-src/manual_forms.yaml", help="hand-written declension tables")
     p.add_argument("--naturalness", default="data-src/naturalness.yaml",
-                   help="reviewed pairs; *.yaml in the folder of the same name (data-src/naturalness/) are added")
+                   help="reviewed pairs; *.yaml / *.yml in the folder of the same name (data-src/naturalness/) "
+                        "are added")
     a = p.parse_args(argv)
     if a.all == (a.only is not None):
         p.error("exactly one of --all or --only FILE is required")
