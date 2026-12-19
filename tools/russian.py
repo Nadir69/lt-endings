@@ -255,14 +255,17 @@ def render_ru(template, fills):
 
 # Preposition euphony (Розенталь; project 6.3, moved into 2a): only a one-letter preposition right before a filled
 # word «(…)», its capital kept. с/в → со/во before the same group of letters + consonant (с, з, ш, ж / в, ф); с, к, в →
-# со, ко, во before мн-, forms of весь, второй, лёд, лоб, рот, ров and whole forms of день, двор, дворец, сон (not
-# «снег», «дни», «дворник»); о → об before а, о, у, э, и, обо before мне, всём, всех, всё. к before к/г + consonant
-# stays («к кровати»); «с днём» stays.
+# со, ко, во before the whole words of _EUPHONY_WORDS only (the case matters: «ко дню», but «к дням», «в дне»,
+# «к дворцу», «с дворцом», «в сон»); о → об before а, о, у, э, и, обо before мне, всём, всех, всё. к before к/г +
+# consonant stays («к кровати»).
 _CONSONANTS = "бвгджзйклмнпрстфхцчшщ"
 _EUPHONY_GROUP = {"с": "сзшж", "в": "вф", "к": ""}
-_EUPHONY_WORD = re.compile(r"(мн|втор|льд|лб|рт|рв|двор(а|у|е|ом|ы|ов|ам|ах|ами)?$|двор(ец|ца|цу|це|цом|цы|цов)$"
-                           r"|дн(я|ю|ём|е|ей|ям|ях|ями)$|сн(а|у|ом|е|ы|ов|ам|ах)$"
-                           r"|вс(ё|е|ем|ём|ех|еми|ему|его|я|ю|ей)$)")
+_EUPHONY_WORDS = {
+    "к": set("дню сну снам двору мне всему всем всей второму второй".split()),
+    "в": set("сне снах сны дворе дворах двор двора дворы дворце дворцах "
+             "мне всём всей всех всё вторник второй втором второе вторую".split()),
+    "с": set("сном снами двором дворами мной всем всеми всей всего всех".split()),
+}
 _EUPHONY = re.compile(r"(?<![\w-])([сСкКвВоО]) \(([^\W\d_][\w-]*)")
 
 
@@ -274,7 +277,7 @@ def _euphonic(prep, word):
         return "об" if w[0] in "аоуэи" else "о"
     if len(w) > 1 and w[0] in _EUPHONY_GROUP[p] and w[1] in _CONSONANTS:
         return p + "о"
-    if _EUPHONY_WORD.match(w) and not (p == "с" and w in ("днём", "днями")):
+    if w in _EUPHONY_WORDS[p]:
         return p + "о"
     return p
 

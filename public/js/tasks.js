@@ -66,14 +66,17 @@ function renderRu(template, fills, data) {
 }
 
 // Preposition euphony, the same rule as tools/russian.py euphony: only a one-letter preposition right before a filled
-// word «(…)», its capital kept. с/в → со/во before с, з, ш, ж / в, ф + consonant; с, к, в → со, ко, во before мн-,
-// forms of весь, второй, лёд, лоб, рот, ров and whole forms of день, двор, дворец, сон (not «снег», «дни», «дворник»);
-// о → об before а, о, у, э, и, обо before мне, всём, всех, всё. к before к/г + consonant stays («к кровати»); «с днём»
-// stays.
+// word «(…)», its capital kept. с/в → со/во before с, з, ш, ж / в, ф + consonant; с, к, в → со, ко, во before the whole
+// words of EUPHONY_WORDS only (the case matters: «ко дню», but «к дням», «в дне», «к дворцу», «с дворцом», «в сон»);
+// о → об before а, о, у, э, и, обо before мне, всём, всех, всё. к before к/г + consonant stays («к кровати»).
 const CONSONANTS = "бвгджзйклмнпрстфхцчшщ";
 const EUPHONY_GROUP = { с: "сзшж", в: "вф", к: "" };
-const EUPHONY_WORD = new RegExp("^(мн|втор|льд|лб|рт|рв|двор(а|у|е|ом|ы|ов|ам|ах|ами)?$|двор(ец|ца|цу|це|цом|цы|цов)$"
-  + "|дн(я|ю|ём|е|ей|ям|ях|ями)$|сн(а|у|ом|е|ы|ов|ам|ах)$|вс(ё|е|ем|ём|ех|еми|ему|его|я|ю|ей)$)");
+const EUPHONY_WORDS = {
+  к: new Set("дню сну снам двору мне всему всем всей второму второй".split(" ")),
+  в: new Set(("сне снах сны дворе дворах двор двора дворы дворце дворцах "
+    + "мне всём всей всех всё вторник второй втором второе вторую").split(" ")),
+  с: new Set("сном снами двором дворами мной всем всеми всей всего всех".split(" ")),
+};
 const EUPHONY = /(?<![\p{L}\p{N}_-])([сСкКвВоО]) \((\p{L}[\p{L}\p{N}_-]*)/gu;
 
 function euphonic(prep, word) {
@@ -84,7 +87,7 @@ function euphonic(prep, word) {
     return "аоуэи".includes(w[0]) ? "об" : "о";
   }
   if (w.length > 1 && EUPHONY_GROUP[p].includes(w[0]) && CONSONANTS.includes(w[1])) return p + "о";
-  if (EUPHONY_WORD.test(w) && !(p === "с" && ["днём", "днями"].includes(w))) return p + "о";
+  if (EUPHONY_WORDS[p].has(w)) return p + "о";
   return p;
 }
 
