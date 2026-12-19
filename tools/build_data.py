@@ -15,8 +15,8 @@ from demonstratives import load_demonstratives, validate_demonstratives
 from pronouns import load_pronouns, validate_pronouns
 from spelling import check_spelling
 from russian import ADJ_CELLS, RU_CASES, adj_ru, loc2_notes, noun_ru, render_ru, ru_lemma
-from templates import (eligible_nouns, fixed_words, has_demonstrative, has_numeral, has_pronoun, is_question, load_templates,
-                       lt_sentence, sample_fills, slot_demonstratives, validate_templates)
+from templates import (CLASSES, eligible_nouns, fixed_words, has_demonstrative, has_numeral, has_pronoun, is_question,
+                       load_templates, lt_sentence, sample_fills, slot_demonstratives, validate_templates)
 from rules import CASES6, RuleResult, derive_ne, feminine_lemma, rule_adj, rule_noun, spelling_notes
 from manual_forms import as_lists, load_manual_forms, manual_distractors, validate_manual_forms
 from naturalness import doubts, gate_adjectives, gate_templates, load_naturalness, validate_naturalness
@@ -72,7 +72,8 @@ def _with_manual_ru(ru, lemma, ov):
 
 
 def check_ru_overrides(ov, noun_rows, adj_rows):
-    """Problems of ru_forms / ru_na / ru_number in overrides: unknown lemma, cell or number."""
+    """Problems of ru_forms / ru_na / ru_number / ru_gender / ru_animate in overrides: unknown lemma, cell, number,
+    gender or animacy."""
     nouns, adjs = {r.lemma for r in noun_rows}, {r.lemma_m for r in adj_rows}
     problems = []
     for lemma, part in (ov.get("ru_forms") or {}).items():
@@ -99,6 +100,37 @@ def check_ru_overrides(ov, noun_rows, adj_rows):
             problems.append("ru_number: %s нет в списке сущ." % lemma)
         if number not in ("sg", "pl"):
             problems.append("ru_number: %s: число %s, нужно sg или pl" % (lemma, number))
+    for lemma, gender in (ov.get("ru_gender") or {}).items():
+        if lemma not in nouns:
+            problems.append("ru_gender: %s нет в списке сущ." % lemma)
+        if gender not in ("m", "f", "n"):
+            problems.append("ru_gender: %s: род %s, нужно m, f или n" % (lemma, gender))
+    for lemma, animate in (ov.get("ru_animate") or {}).items():
+        if lemma not in nouns:
+            problems.append("ru_animate: %s нет в списке сущ." % lemma)
+        if animate not in (True, False):
+            problems.append("ru_animate: %s: нужно true или false" % lemma)
+    return problems
+
+
+def check_class_overrides(ov, noun_rows, adj_rows):
+    """Problems of sem / adjective_tags / countable in overrides: unknown lemma or class, a value of the wrong kind."""
+    nouns, adjs = {r.lemma for r in noun_rows}, {r.lemma_m for r in adj_rows}
+    problems = []
+    for key, known, extra in (("sem", nouns, ()), ("adjective_tags", adjs, ("any",))):
+        for lemma, classes in (ov.get(key) or {}).items():
+            if lemma not in known:
+                problems.append("%s: %s нет в списке %s" % (key, lemma, "сущ." if key == "sem" else "прил."))
+            if not isinstance(classes, list):
+                problems.append("%s: %s — нужен список классов" % (key, lemma))
+                continue
+            problems += ["%s: %s: неизвестный класс '%s'" % (key, lemma, c) for c in classes
+                         if c not in CLASSES and c not in extra]
+    for lemma, value in (ov.get("countable") or {}).items():
+        if lemma not in nouns:
+            problems.append("countable: %s нет в списке сущ." % lemma)
+        if value is not False:
+            problems.append("countable: %s: только false" % lemma)
     return problems
 
 
@@ -110,6 +142,14 @@ def _noun_record(row, forms, pattern, gender, number, countable, lemma, ov, sour
     countable = (ov.get("countable") or {}).get(row.lemma, countable)
     ru = noun_ru(ru_lemma(row.ru))
     ru["problems"] += loc2_notes(ru["ru_forms"], skip=_with_manual_ru(ru, row.lemma, ov))
+    ru_gender = (ov.get("ru_gender") or {}).get(row.lemma)
+    if ru_gender is not None:           # common gender («коллега» for kolegė) or forms of another word in ru_forms
+        ru["ru_gender"] = ru_gender
+        ru["problems"].append("род из overrides.ru_gender: %s" % ru_gender)
+    ru_animate = (ov.get("ru_animate") or {}).get(row.lemma)
+    if ru_animate is not None:          # a gloss pymorphy3 does not parse as a noun («люди», «больной»)
+        ru["ru_animate"] = ru_animate
+        ru["problems"].append("одушевлённость из overrides.ru_animate: %s" % ru_animate)
     return {
         "id": "n_" + row.lemma,
         "lemma": row.lemma,
@@ -517,7 +557,7 @@ def _rules_section(by_rule, deferred):
 def _report(synced, meta, table, missing, ambiguous, spelling, variants, hunspell_dict, built, no_tags,
             templates=(), nouns=(), ru_problems=(), numerals=(), pronouns=(), demonstratives=(), failed=(), stats=None,
             by_rule=(), deferred=(), against_rule=None, replaced=(), manual_rows=(),
-            dropped_distractors=(), gate=None, adj_todo=(), doubtful=()):
+            dropped_distractors=(), gate=None, adj_todo=(), doubtful=(), no_sem=()):
     L = ["# Отчёт генератора", "", "Собрано: %s" % built, "", "## Списки слов", ""]
     if synced:
         L += ["Скопированы из `../wordlists/`:", ""]
@@ -552,6 +592,9 @@ def _report(synced, meta, table, missing, ambiguous, spelling, variants, hunspel
             L += ["| слово | ячейка | форма |", "|---|---|---|"] + ["| %s | %s | %s |" % s for s in spelling]
         else:
             L.append("(пусто)")
+    L += ["", "## Существительные без явного sem", "",
+          "Класс взят по разделу словаря; разметка — `sem` в `data-src/overrides.yaml` (может быть пустой).", ""]
+    L += ["- %s" % w for w in no_sem] or ["нет"]
     L += ["", "## Прилагательные без тегов (не участвуют в сочетаниях)", ""]
     L += ["- %s" % w for w in no_tags] or ["нет"]
     L += ["", "## Варианты форм", ""]
@@ -607,7 +650,7 @@ def main(argv=None):
 
     with open("data-src/overrides.yaml", encoding="utf-8") as f:
         ov = yaml.safe_load(f) or {}
-    ov_problems = check_ru_overrides(ov, nouns, adjs)
+    ov_problems = check_ru_overrides(ov, nouns, adjs) + check_class_overrides(ov, nouns, adjs)
     if ov_problems:
         sys.exit("overrides problems:\n" + "\n".join("- " + p for p in ov_problems))
     with open(a.subset.replace(".jsonl", ".meta.json"), encoding="utf-8") as f:
@@ -744,6 +787,7 @@ def main(argv=None):
     replaced = [(lemma, pos, item["replaces_wiktionary"]) for (lemma, pos), item in sorted(manual.items())
                 if item.get("replaces_wiktionary") and lemma in only]
     no_tags = [r["lemma_m"] for r in items["adj"] if not r["tags"]]
+    no_sem = [r["lemma"] for r in items["noun"] if r["lemma"] not in (ov.get("sem") or {})]
     spelling = []
     if a.hunspell_dict is not None:
         bad = check_spelling(sorted({c[2] for c in checks}), a.hunspell_dict)
@@ -787,7 +831,7 @@ def main(argv=None):
                      templates, items["noun"], ru_problems, numerals, pronouns, demonstratives, failed,
                      _stats(items, missing, failed, by_rule, deferred, against_rule), by_rule, deferred,
                      against_rule if a.hunspell_dict is not None else None, replaced, manual_rows,
-                     dropped_distractors, gate, adj_todo, doubts(nat))
+                     dropped_distractors, gate, adj_todo, doubts(nat), no_sem)
     report = with_manual_notes(report, a.report)
     with open(a.report, "w", encoding="utf-8") as f:
         f.write(report)

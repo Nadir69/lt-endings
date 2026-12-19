@@ -1,20 +1,39 @@
 import copy
 import json
+import os
 import random
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 import pytest
 import yaml
+from build_data import main as build_main
 from naturalness import (adj_candidates, approved, candidates, doubt_notes, gate_adjectives, gate_templates,
                          load_naturalness, text_key, validate_naturalness)
 from templates import load_templates, sample_fills
 
 ROOT = Path(__file__).parents[2]
-NOUNS = json.loads((ROOT / "public/data/nouns.json").read_text(encoding="utf-8"))["items"]
-ADJS = json.loads((ROOT / "public/data/adjectives.json").read_text(encoding="utf-8"))["items"]
+
+
+def _slice_build():
+    """Nouns and adjectives of the slice (data-src/stage1-words.txt), built into a temporary folder: the seeded
+    decisions describe the slice, while public/data holds the whole dictionary."""
+    out = Path(tempfile.mkdtemp(prefix="lt-endings-slice-"))
+    cwd = os.getcwd()
+    os.chdir(ROOT)
+    try:
+        build_main(["--only", "data-src/stage1-words.txt", "--out", str(out), "--report", str(out / "report.md")])
+    finally:
+        os.chdir(cwd)
+    items = [json.loads((out / name).read_text(encoding="utf-8"))["items"] for name in ("nouns.json", "adjectives.json")]
+    shutil.rmtree(out)
+    return items
+
+
+NOUNS, ADJS = _slice_build()
 TEMPLATES = load_templates(ROOT / "data-src/templates.yaml")
 HAVE_NODE = shutil.which("node") is not None
 

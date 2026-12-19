@@ -4,9 +4,10 @@ from pathlib import Path
 
 import pytest
 import yaml
-from build_data import WORDLIST_FILES, build_adj, build_noun, check_duplicates, check_ru_overrides, main, sync_wordlists
+from build_data import (WORDLIST_FILES, build_adj, build_noun, check_class_overrides, check_duplicates,
+                        check_ru_overrides, main, sync_wordlists)
 from kaikki import pick_entry, read_subset
-from wordlists import AdjRow, NounRow
+from wordlists import AdjRow, NounRow, parse_adjectives, parse_nouns
 
 ROOT = Path(__file__).parents[2]
 FIXTURE = read_subset(Path(__file__).parent / "fixtures" / "kaikki-sample.jsonl")
@@ -73,6 +74,39 @@ def test_ru_overrides_checked():
         assert word in text
 
 
+def test_ru_gender_and_animate_overrides():
+    nouns = [NounRow("naktis", "ночь", "time")]
+    assert check_ru_overrides({"ru_gender": {"naktis": "m"}, "ru_animate": {"naktis": True}}, nouns, []) == []
+    text = " ".join(check_ru_overrides({"ru_gender": {"naktis": "x", "lova": "f"},
+                                        "ru_animate": {"naktis": "yes", "stalas": True}}, nouns, []))
+    for word in ("род x", "lova", "true или false", "stalas"):
+        assert word in text
+    n = build_noun(NounRow("naktis", "ночь", "time"), ENTRY_NAKTIS, {"ru_gender": {"naktis": "m"},
+                                                                     "ru_animate": {"naktis": True}})
+    assert n["ru_gender"] == "m" and n["ru_animate"] is True
+    assert any("ru_gender" in p for p in n["ru_problems"]) and any("ru_animate" in p for p in n["ru_problems"])
+
+
+def test_class_overrides_checked():
+    nouns, adjs = [NounRow("naktis", "ночь", "time")], [AdjRow("geras", "-a", "хороший")]
+    good = {"sem": {"naktis": ["time", "man"]}, "adjective_tags": {"geras": ["any", "woman"]},
+            "countable": {"naktis": False}}
+    assert check_class_overrides(good, nouns, adjs) == []
+    bad = {"sem": {"naktis": ["night"], "lova": []}, "adjective_tags": {"geras": "person", "blogas": ["any"]},
+           "countable": {"naktis": True, "stalas": False}}
+    text = " ".join(check_class_overrides(bad, nouns, adjs))
+    for word in ("night", "lova", "нужен список", "blogas", "только false", "stalas"):
+        assert word in text
+    assert "any" in " ".join(check_class_overrides({"sem": {"naktis": ["any"]}}, nouns, adjs))
+
+
+def test_overrides_file_is_valid():
+    """The real overrides: known classes and lemmas (the build stops on these problems)."""
+    wl = ROOT / "data-src" / "wordlists"
+    nouns, adjs = parse_nouns(wl / "01_nouns.md"), parse_adjectives(wl / "02_adjectives.md")
+    assert check_class_overrides(OV, nouns, adjs) == [] and check_ru_overrides(OV, nouns, adjs) == []
+
+
 def test_plural_only_override_checked():
     nouns = [NounRow("durys", "дверь", "home"), NounRow("naktis", "ночь", "time")]
     assert check_ru_overrides({"plural_only": ["durys"]}, nouns, []) == []
@@ -88,7 +122,7 @@ def test_build_adj_russian_forms():
 
 def test_build_noun_flags():
     assert build_noun(NounRow("duktė", "дочь", "family"), ENTRY_DUKTE, OV)["irregular"] is True
-    assert build_noun(NounRow("duktė", "дочь", "family"), ENTRY_DUKTE, OV)["sem"] == ["person"]
+    assert build_noun(NounRow("duktė", "дочь", "family"), ENTRY_DUKTE, OV)["sem"] == ["person", "woman"]
     assert build_noun(NounRow("dėdė", "дядя", "family"), ENTRY_DEDE, OV)["gender"] == "m"
 
 
@@ -118,7 +152,8 @@ def test_countable_from_kaikki_and_override():
 def test_build_adj_geras():
     a = build_adj(AdjRow("geras", "-a", "хороший"), ENTRY_GERAS, OV)
     assert a["id"] == "a_geras" and a["lemma_m"] == "geras"
-    assert a["lemma_f"] == "gera" and a["tags"] == ["any"] and a["pattern"] == "a_as"
+    assert a["lemma_f"] == "gera" and a["pattern"] == "a_as"
+    assert a["tags"] == OV["adjective_tags"]["geras"] and "person" in a["tags"] and "any" not in a["tags"]
     assert a["forms"]["f"]["sg"]["G"] == "gerą"
     assert a["irregular"] is False and a["stem_prefix"] == "ger"
     assert set(a["distractors"]) == {"m", "f"}
@@ -237,7 +272,7 @@ def test_rule_words_and_deferred(monkeypatch, tmp_path):
     k = nouns["kaimynė"]
     assert k["source"] == "rule" and k["pattern"] == "n_e" and k["gender"] == "f" and k["number"] == "both"
     assert k["forms"]["pl"]["K"] == "kaimynių" and "Š" not in k["forms"]["sg"]
-    assert k["sem"] == ["person"] and k["stem_prefix"] == "kaimyn" and k["distractors"]["sg"]["K"]
+    assert k["sem"] == ["person", "woman"] and k["stem_prefix"] == "kaimyn" and k["distractors"]["sg"]["K"]
     assert nouns["naktis"]["source"] == "wiktionary" and adjs["geras"]["source"] == "wiktionary"
     n = adjs["nepatogus"]
     assert n["source"] == "derived" and n["pattern"] == "a_us" and n["forms"]["m"]["sg"]["N"] == "nepatogiam"

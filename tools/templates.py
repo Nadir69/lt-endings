@@ -5,8 +5,10 @@ import yaml
 from russian import RU_CASES, RU_TOKEN, parse_ru_token
 
 CASES6 = ("V", "K", "N", "G", "Į", "Vt")
-CLASSES = ("person", "animal", "place", "building", "room", "container", "furniture", "opening", "plant", "food",
-           "drink", "clothing", "body", "transport", "object", "document", "time", "event", "topic")
+# man / woman: an adult male / female person, besides `person`; no sentence uses them, only adjective tags
+# (vedęs «женатый» → man, ištekėjusi «замужняя» → woman), so that cross-gender pairs are not even candidates.
+CLASSES = ("person", "man", "woman", "animal", "place", "building", "room", "container", "furniture", "opening",
+           "plant", "food", "drink", "clothing", "body", "transport", "object", "document", "time", "event", "topic")
 NUMBER_RULES = ("any", "sg", "pl", "daug")
 PRONOUN_CASES = ("K", "N", "G", "Į", "Vt")
 PRONOUN_RU_CASES = ("род", "дат", "вин", "тв", "пр")

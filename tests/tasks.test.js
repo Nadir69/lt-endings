@@ -135,15 +135,23 @@ test("every noun × number × case and every seed: 3–5 options, exactly one ac
       });
     }
   };
-  for (const noun of D.nouns) for (const number of Object.keys(noun.forms)) for (const caseId of CASES) {
+  const probe = (noun, caseId) => {
     const template = { id: "probe", lt: "{a}.", ru: "{a}.",
                        slots: { a: { case: caseId, sem: noun.sem, number: "any", rule: "-" } } };
-    const data = { ...D, byId: new Map(D.byId).set("probe", template) };
+    return { ...D, byId: new Map(D.byId).set("probe", template) };
+  };
+  for (const noun of D.nouns) for (const number of Object.keys(noun.forms)) for (const caseId of CASES) {
     check({ key: "k", templateId: "probe", kind: "noun", blanks: ["a"], fills: { a: { nounId: noun.id, number } } },
-          data, `${noun.id} ${number} ${caseId}`);
-    for (const adj of D.adjectives) {
+          probe(noun, caseId), `${noun.id} ${number} ${caseId}`);
+  }
+  // An adjective's options depend on its case, number and the noun's gender only: every adjective with one noun of
+  // each gender (all 850 x 191 pairs of the whole dictionary take minutes).
+  for (const gender of ["m", "f"]) {
+    const noun = D.nouns.find((n) => n.gender === gender && n.number === "both");
+    for (const number of ["sg", "pl"]) for (const caseId of CASES) for (const adj of D.adjectives) {
       check({ key: "k", templateId: "probe", kind: "combo", blanks: ["a"],
-              fills: { a: { nounId: noun.id, number, adjId: adj.id } } }, data, `${adj.id} ${noun.id} ${number} ${caseId}`);
+              fills: { a: { nounId: noun.id, number, adjId: adj.id } } }, probe(noun, caseId),
+            `${adj.id} ${noun.id} ${number} ${caseId}`);
     }
   }
   assert.deepEqual(failures, []);
