@@ -272,7 +272,8 @@ def section(report, title):
 def test_build_writes_the_gate(monkeypatch, tmp_path):
     nat = tmp_path / "nat" / "naturalness.yaml"
     nat.parent.mkdir()
-    seed = (ROOT / "data-src/naturalness.yaml").read_text(encoding="utf-8")
+    # the stage-1 slice seed as it was before Task 6 split it into batch files
+    seed = (ROOT / "tools/tests/fixtures/naturalness_seed.yaml").read_text(encoding="utf-8")
     # drop the decisions of `pas`, void those of `miega` by a stale key, put one doubt with a note
     seed = seed.replace("pas:\n", "pas_old:\n").replace("miega:\n  text: '%s'" % text_key(template("miega")),
                                                         "miega:\n  text: 'deadbeef'")
