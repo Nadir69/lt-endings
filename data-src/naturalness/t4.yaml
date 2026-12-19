@@ -1,0 +1,33 @@
+# Порция t4 проверки естественности (этап 2a, задача 6). Формат — см. data-src/naturalness.yaml.
+padejau_ant:
+  text: f1dcf4ee
+  a:
+    ok: [knyga, dovana]
+  b:
+    ok: [stalas, lova]
+miega_po:
+  text: fb9adfca
+  a:
+    ok: [mergaitė, draugas, mama, sūnus, duktė, brolis, dėdė, kolega, katė]
+  b:
+    ok: [stalas, medis]
+sk_kambaryje:
+  text: aed11af5
+  a:
+    ok: [knyga, gėlė, dovana]
+sk_parke:
+  text: 8e15595e
+  a:
+    ok: [akmuo, medis, gėlė]
+sk_mieste:
+  text: caccd443
+  a:
+    ok: [namas, parkas, parduotuvė, mokykla]
+sk_mieste_nera:
+  text: 17afb13b
+  a:
+    ok: [namas, parkas, parduotuvė, mokykla]
+sk_nupirkau:
+  text: b7a22d75
+  a:
+    ok: [vaisius, knyga, dovana]

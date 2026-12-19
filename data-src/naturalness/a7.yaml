@@ -1,0 +1,6 @@
+# Порция a7 проверки естественности (этап 2a, задача 6). Формат — см. data-src/naturalness.yaml.
+adjectives:
+  a_pavargęs:
+    ok: [mergaitė, draugas, mama, sūnus, duktė, brolis, dėdė, kolega, katė]
+  a_medinis:
+    ok: [namas, langas, durys, stalas, lova, parduotuvė, mokykla, knyga, akmuo, dovana]

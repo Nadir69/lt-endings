@@ -1,0 +1,19 @@
+# Порция t3 проверки естественности (этап 2a, задача 6). Формат — см. data-src/naturalness.yaml.
+daug:
+  text: 71c0ad95
+  a:
+    ok: [mergaitė, draugas, mama, sūnus, duktė, brolis, dėdė, kolega, vaisius, knyga, akmuo, medis, gėlė, katė, dovana]
+einu_su:
+  text: 7c8dfb92
+  a:
+    ok: [namas, parkas, parduotuvė, mokykla, miškas]
+  b:
+    ok: [mergaitė, draugas, mama, sūnus, duktė, brolis, dėdė, kolega, katė]
+sk_neturiu:
+  text: ec008afc
+  a:
+    ok: [vaisius, knyga, dovana]
+sk_zaidziau:
+  text: d940ee38
+  a:
+    ok: [mergaitė, draugas, katė]

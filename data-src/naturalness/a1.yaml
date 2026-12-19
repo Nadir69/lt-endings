@@ -1,0 +1,11 @@
+# Порция a1 проверки естественности (этап 2a, задача 6). Формат — см. data-src/naturalness.yaml.
+adjectives:
+  a_geras:
+    ok: [mergaitė, draugas, mama, sūnus, duktė, brolis, dėdė, kolega, galva, dantis, vaisius, namas, virtuvė, langas, durys, stalas, lova, parkas, parduotuvė, autobusas, traukinys, kelias, mokykla, pamoka,
+      knyga, diena, naktis, akmuo, miškas, medis, gėlė, katė, koncertas, dovana]
+  a_didelis:
+    ok: [mergaitė, draugas, mama, sūnus, duktė, brolis, dėdė, kolega, galva, dantis, vaisius, namas, virtuvė, langas, durys, stalas, lova, parkas, parduotuvė, autobusas, traukinys, kelias, mokykla, pamoka,
+      knyga, diena, naktis, akmuo, miškas, medis, gėlė, katė, koncertas, dovana]
+  a_gražus:
+    ok: [mergaitė, draugas, mama, sūnus, duktė, brolis, dėdė, kolega, galva, dantis, vaisius, namas, virtuvė, langas, durys, stalas, lova, parkas, parduotuvė, autobusas, traukinys, kelias, mokykla, pamoka,
+      knyga, diena, naktis, akmuo, miškas, medis, gėlė, katė, koncertas, dovana]

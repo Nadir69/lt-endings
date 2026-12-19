@@ -1,0 +1,17 @@
+# Порция t1 проверки естественности (этап 2a, задача 6). Формат — см. data-src/naturalness.yaml.
+sk_daviau:
+  text: dfb20848
+  a:
+    ok: [mergaitė, draugas, kolega]
+sk_padekojau:
+  text: 8caa3e91
+  a:
+    ok: [mergaitė, draugas, kolega]
+sk_paskambinau:
+  text: '22413204'
+  a:
+    ok: [mergaitė, draugas, kolega]
+sk_kalbejau:
+  text: 4e5ef32f
+  a:
+    ok: [mergaitė, draugas, kolega]

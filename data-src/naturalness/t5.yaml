@@ -1,0 +1,85 @@
+# Порция t5 проверки естественности (этап 2a, задача 6). Формат — см. data-src/naturalness.yaml.
+po_k:
+  text: af69ef62
+  a:
+    ok: [pamoka, koncertas]
+uz_k:
+  text: 59cf12af
+  a:
+    ok: [namas, parduotuvė, mokykla]
+tarp:
+  text: 4d855568
+  a:
+    ok: [medis, gėlė]
+is:
+  text: 8a3871b8
+  a:
+    ok: [virtuvė, parduotuvė, mokykla]
+ruosiuosi:
+  text: 97c652c2
+  a:
+    ok: [pamoka, koncertas]
+i:
+  text: 48e52ed7
+  a:
+    ok: [namas, virtuvė, parduotuvė, mokykla, pamoka, koncertas]
+po_g:
+  text: 708a9b8f
+  a:
+    ok: [parkas, miškas]
+uz_g:
+  text: f5c618ef
+  a:
+    ok: [knyga, dovana]
+pro:
+  text: 1bbd9917
+  a:
+    ok: [langas, durys]
+per:
+  text: 8b4bd6c8
+  a:
+    ok: [diena, naktis]
+skauda:
+  text: ff6080cf
+  a:
+    ok: [galva, dantis]
+vaziuoju:
+  text: 8fd83560
+  a:
+    ok: [autobusas, traukinys]
+esu:
+  text: a73a741d
+  a:
+    ok: [virtuvė, parduotuvė, mokykla]
+zaidzia:
+  text: 72cd766c
+  a:
+    ok: [parkas, miškas]
+sk_nera:
+  text: 9367322c
+  a:
+    ok: [langas, stalas, lova, gėlė]
+sk_ieskau:
+  text: 3c7850f0
+  a:
+    ok: [knyga, dovana]
+sk_radau:
+  text: 3047b8bd
+  a:
+    ok: [knyga, akmuo, gėlė, dovana]
+sk_maciau:
+  text: 321a7f60
+  a:
+    ok: [medis, gėlė, katė]
+sk_buvau:
+  text: c170ba8e
+  a:
+    ok: [namas, parkas, parduotuvė, mokykla, miškas]
+sk_dirbau:
+  text: f8b752a5
+  a:
+    ok: [parduotuvė, mokykla]
+sk_pasivaiksciojau:
+  text: 2d0fe6da
+  a:
+    ok: [parkas, miškas]
