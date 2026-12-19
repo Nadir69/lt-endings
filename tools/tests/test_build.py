@@ -122,7 +122,7 @@ def test_build_adj_russian_forms():
 
 def test_build_noun_flags():
     assert build_noun(NounRow("duktė", "дочь", "family"), ENTRY_DUKTE, OV)["irregular"] is True
-    assert build_noun(NounRow("duktė", "дочь", "family"), ENTRY_DUKTE, OV)["sem"] == ["person", "woman"]
+    assert build_noun(NounRow("duktė", "дочь", "family"), ENTRY_DUKTE, OV)["sem"] == ["person", "kin", "woman"]
     assert build_noun(NounRow("dėdė", "дядя", "family"), ENTRY_DEDE, OV)["gender"] == "m"
 
 

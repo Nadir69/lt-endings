@@ -1680,7 +1680,13 @@ ispell-lt принимает эти формы — они не предлага�
 
 ## Прилагательные без тегов (не участвуют в сочетаниях)
 
-нет
+- teisingas
+- neteisingas
+- tiesus
+- mėnesinis
+- vienkartinis
+- panašus
+- mineralinis
 
 ## Варианты форм
 
@@ -2036,127 +2042,124 @@ ispell-lt принимает эти формы — они не предлага�
 
 ## Непроверенные сочетания
 
-Кандидаты по `sem` (у прилагательных — по тегам), которых нет ни в ok, ни в no, ни в doubt (`data-src/naturalness*.yaml`); в задания не попадают. Материал для проверки — `tools/review_dump.py`. Шаблон × место: 3933; прилагательное × сущ.: 32934.
+Кандидаты по `sem` (у прилагательных — по тегам), которых нет ни в ok, ни в no, ни в doubt (`data-src/naturalness*.yaml`); в задания не попадают. Материал для проверки — `tools/review_dump.py`. Шаблон × место: 3947; прилагательное × сущ.: 30169.
 
 - miega: a — 172
-- daug: a — 399
-- padejau_ant: a — 100, b — 17
-- po_k: a — 43
+- daug: a — 401
+- padejau_ant: a — 102, b — 17
+- po_k: a — 44
 - uz_k: a — 51
 - tarp: a — 6
 - is: a — 67
 - padekojau: a — 155
-- ruosiuosi: a — 31
+- ruosiuosi: a — 32
 - pas: a — 155
-- i: a — 98
-- po_g: a — 22
-- uz_g: a — 100
+- i: a — 99
+- po_g: a — 23
+- uz_g: a — 102
 - pro: a — 1
 - per: a — 7
 - skauda: a — 16
 - miega_po: a — 169, b — 23
-- einu_su: a — 73, b — 172
+- einu_su: a — 74, b — 172
 - vaziuoju: a — 8
 - esu: a — 67
-- zaidzia: a — 22
+- zaidzia: a — 23
 - sk_kambaryje: a — 78
 - sk_parke: a — 78
-- sk_mieste: a — 73
-- sk_neturiu: a — 121
+- sk_mieste: a — 74
+- sk_neturiu: a — 120
 - sk_nera: a — 22
-- sk_mieste_nera: a — 73
+- sk_mieste_nera: a — 74
 - sk_laukiu: a — 151
 - sk_ieskau: a — 73
 - sk_daviau: a — 151
 - sk_padekojau: a — 151
 - sk_paskambinau: a — 151
-- sk_nupirkau: a — 121
+- sk_nupirkau: a — 120
 - sk_radau: a — 78
 - sk_maciau: a — 22
 - sk_atejau: a — 151
 - sk_kalbejau: a — 151
 - sk_zaidziau: a — 168
-- sk_buvau: a — 73
+- sk_buvau: a — 74
 - sk_dirbau: a — 51
-- sk_pasivaiksciojau: a — 22
+- sk_pasivaiksciojau: a — 23
 
-- a_geras: 600
-- a_blogas: 463
-- a_didelis: 586
-- a_mažas: 564
-- a_naujas: 467
-- a_senas: 560
-- a_gražus: 586
-- a_bjaurus: 417
+- a_geras: 603
+- a_blogas: 466
+- a_didelis: 589
+- a_mažas: 566
+- a_naujas: 470
+- a_senas: 562
+- a_gražus: 589
+- a_bjaurus: 181
 - a_jaunas: 190
 - a_protingas: 181
 - a_kvailas: 181
 - a_greitas: 191
 - a_lėtas: 191
-- a_ilgas: 204
-- a_trumpas: 157
-- a_aukštas: 291
+- a_ilgas: 188
+- a_trumpas: 141
+- a_aukštas: 292
 - a_žemas: 247
-- a_platus: 120
-- a_siauras: 102
-- a_sunkus: 301
-- a_lengvas: 301
-- a_stiprus: 215
+- a_platus: 103
+- a_siauras: 103
+- a_sunkus: 180
+- a_lengvas: 180
+- a_stiprus: 199
 - a_silpnas: 215
-- a_šiltas: 286
-- a_šaltas: 250
+- a_šiltas: 269
+- a_šaltas: 233
 - a_karštas: 151
-- a_švarus: 195
-- a_purvinas: 213
-- a_tylus: 216
-- a_garsus: 46
-- a_linksmas: 237
+- a_švarus: 197
+- a_purvinas: 215
+- a_tylus: 217
+- a_garsus: 47
+- a_linksmas: 238
 - a_liūdnas: 191
 - a_laimingas: 191
 - a_piktas: 181
-- a_ramus: 217
+- a_ramus: 218
 - a_drąsus: 181
-- a_baisus: 263
-- a_įdomus: 311
-- a_nuobodus: 266
-- a_sveikas: 322
+- a_baisus: 265
+- a_įdomus: 313
+- a_nuobodus: 268
+- a_sveikas: 199
 - a_ligotas: 190
 - a_gyvas: 190
-- a_tikras: 209
+- a_tikras: 210
 - a_netikras: 193
-- a_teisingas: 26
-- a_neteisingas: 26
 - a_laisvas: 210
 - a_užimtas: 47
-- a_turtingas: 189
-- a_neturtingas: 189
-- a_brangus: 356
-- a_pigus: 356
+- a_turtingas: 163
+- a_neturtingas: 163
+- a_brangus: 359
+- a_pigus: 359
 - a_saldus: 124
 - a_sūrus: 124
 - a_kartus: 124
 - a_rūgštus: 124
 - a_skanus: 124
 - a_šviežias: 132
-- a_sausas: 186
-- a_šlapias: 270
-- a_švelnus: 235
+- a_sausas: 168
+- a_šlapias: 271
+- a_švelnus: 181
 - a_kietas: 144
 - a_minkštas: 180
-- a_tiesus: 44
-- a_kreivas: 73
-- a_apvalus: 142
+- a_kreivas: 29
+- a_apvalus: 23
 - a_patogus: 138
 - a_nepatogus: 138
-- a_naudingas: 191
+- a_naudingas: 192
 - a_kenksmingas: 124
-- a_paprastas: 354
-- a_sudėtingas: 67
-- a_svarbus: 230
-- a_nesvarbus: 230
+- a_paprastas: 231
+- a_sudėtingas: 21
+- a_svarbus: 231
+- a_nesvarbus: 231
 - a_tikslus: 184
-- a_malonus: 219
-- a_nemalonus: 219
+- a_malonus: 220
+- a_nemalonus: 220
 - a_draugiškas: 181
 - a_mandagus: 163
 - a_nemandagus: 163
@@ -2165,37 +2168,37 @@ ispell-lt принимает эти формы — они не предлага�
 - a_gabus: 163
 - a_sąžiningas: 163
 - a_nesąžiningas: 163
-- a_gilus: 40
-- a_seklus: 40
-- a_tolimas: 72
-- a_artimas: 163
+- a_gilus: 14
+- a_seklus: 14
+- a_tolimas: 27
+- a_artimas: 30
 - a_pilnas: 96
-- a_tuščias: 122
+- a_tuščias: 123
 - a_šviesus: 138
-- a_tamsus: 182
-- a_populiarus: 290
-- a_paskutinis: 374
-- a_pirmas: 250
-- a_antras: 250
-- a_vienintelis: 209
-- a_kitoks: 235
-- a_bendras: 247
-- a_baltas: 161
-- a_juodas: 152
-- a_raudonas: 143
-- a_geltonas: 143
-- a_žalias: 143
-- a_mėlynas: 143
-- a_žydras: 143
-- a_rudas: 152
-- a_rausvas: 143
-- a_oranžinis: 143
-- a_violetinis: 143
-- a_auksinis: 103
-- a_sidabrinis: 103
-- a_margas: 74
+- a_tamsus: 165
+- a_populiarus: 292
+- a_paskutinis: 375
+- a_pirmas: 251
+- a_antras: 251
+- a_vienintelis: 210
+- a_kitoks: 237
+- a_bendras: 115
+- a_baltas: 163
+- a_juodas: 154
+- a_raudonas: 145
+- a_geltonas: 145
+- a_žalias: 145
+- a_mėlynas: 145
+- a_žydras: 145
+- a_rudas: 154
+- a_rausvas: 145
+- a_oranžinis: 145
+- a_violetinis: 145
+- a_auksinis: 105
+- a_sidabrinis: 105
+- a_margas: 54
 - a_vienspalvis: 36
-- a_spalvingas: 91
+- a_spalvingas: 92
 - a_alkanas: 181
 - a_sotus: 181
 - a_aštrus: 124
@@ -2203,25 +2206,25 @@ ispell-lt принимает эти формы — они не предлага�
 - a_keptas: 124
 - a_virtas: 124
 - a_rūkytas: 124
-- a_puikus: 424
+- a_puikus: 426
 - a_mielas: 181
 - a_mylimas: 181
 - a_gerbiamas: 163
-- a_jaukus: 98
+- a_jaukus: 99
 - a_normalus: 163
-- a_tvarkingas: 206
-- a_nešvarus: 213
-- a_triukšmingas: 144
+- a_tvarkingas: 207
+- a_nešvarus: 215
+- a_triukšmingas: 146
 - a_madingas: 36
 - a_senamadiškas: 56
-- a_mokamas: 144
-- a_nemokamas: 144
-- a_kitas: 310
+- a_mokamas: 119
+- a_nemokamas: 119
+- a_kitas: 312
 - a_vidurinis: 72
-- a_jaunesnis: 163
-- a_jauniausias: 163
-- a_vyresnis: 163
-- a_vyriausias: 163
+- a_jaunesnis: 30
+- a_jauniausias: 30
+- a_vyresnis: 30
+- a_vyriausias: 30
 - a_pavargęs: 172
 - a_užsiėmęs: 163
 - a_alergiškas: 163
@@ -2231,46 +2234,42 @@ ispell-lt принимает эти формы — они не предлага�
 - a_ištekėjusi: 79
 - a_moteriškas: 36
 - a_vyriškas: 36
-- a_vaikiškas: 73
-- a_vasarinis: 92
+- a_vaikiškas: 56
+- a_vasarinis: 93
 - a_žieminis: 46
-- a_medinis: 169
+- a_medinis: 171
 - a_medvilninis: 36
 - a_vilnonis: 36
 - a_odinis: 67
 - a_sintetinis: 36
-- a_pilkas: 152
-- a_lietuviškas: 191
-- a_nacionalinis: 127
-- a_valstybinis: 122
-- a_tarptautinis: 132
-- a_kalendorinis: 56
-- a_mėnesinis: 21
-- a_vienkartinis: 103
-- a_baigiamasis: 46
+- a_pilkas: 154
+- a_lietuviškas: 192
+- a_nacionalinis: 102
+- a_valstybinis: 123
+- a_tarptautinis: 133
+- a_kalendorinis: 10
+- a_baigiamasis: 47
 - a_vidutinis: 92
-- a_įvairus: 333
-- a_panašus: 181
+- a_įvairus: 171
 - a_natūralus: 124
 - a_nuoširdus: 163
-- a_netvarkingas: 206
-- a_lieknas: 181
-- a_storas: 229
-- a_plonas: 75
+- a_netvarkingas: 207
+- a_lieknas: 163
+- a_storas: 199
+- a_plonas: 54
 - a_stambus: 181
-- a_saulėtas: 53
+- a_saulėtas: 54
 - a_debesuotas: 10
 - a_džiovintas: 124
 - a_pieninis: 124
 - a_šokoladinis: 124
 - a_vaisinis: 124
-- a_mineralinis: 16
 - a_lininis: 36
 - a_šilkinis: 36
 - a_rezervuotas: 37
 - a_užsakytas: 182
-- a_stebuklingas: 82
-- a_šventas: 56
+- a_stebuklingas: 84
+- a_šventas: 57
 
 ## Сомнительные
 

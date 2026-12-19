@@ -21,16 +21,16 @@ ROOT = Path(__file__).parents[2]
 def _slice_build():
     """Nouns and adjectives of the slice (data-src/stage1-words.txt), built into a temporary folder: the seeded
     decisions describe the slice, while public/data holds the whole dictionary."""
-    out = Path(tempfile.mkdtemp(prefix="lt-endings-slice-"))
     cwd = os.getcwd()
-    os.chdir(ROOT)
-    try:
-        build_main(["--only", "data-src/stage1-words.txt", "--out", str(out), "--report", str(out / "report.md")])
-    finally:
-        os.chdir(cwd)
-    items = [json.loads((out / name).read_text(encoding="utf-8"))["items"] for name in ("nouns.json", "adjectives.json")]
-    shutil.rmtree(out)
-    return items
+    with tempfile.TemporaryDirectory(prefix="lt-endings-slice-") as tmp:
+        out = Path(tmp)
+        os.chdir(ROOT)
+        try:
+            build_main(["--only", "data-src/stage1-words.txt", "--out", str(out), "--report", str(out / "report.md")])
+        finally:
+            os.chdir(cwd)
+        return [json.loads((out / name).read_text(encoding="utf-8"))["items"]
+                for name in ("nouns.json", "adjectives.json")]
 
 
 NOUNS, ADJS = _slice_build()
