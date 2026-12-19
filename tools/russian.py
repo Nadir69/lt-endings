@@ -249,5 +249,38 @@ def render_ru(template, fills):
             return arg[0] if ru_number(fill) == "sg" else arg[1]
         return arg[1] if fill["noun"].get("ru_na") else arg[0]
 
-    text = RU_TOKEN.sub(token, template["ru"])
+    text = euphony(RU_TOKEN.sub(token, template["ru"]))
     return re.sub(r"[^\W\d_]", lambda m: m.group().upper(), text, count=1)
+
+
+# Preposition euphony (Розенталь; project 6.3, moved into 2a): only a one-letter preposition right before a filled
+# word «(…)», its capital kept. с/в → со/во before the same group of letters + consonant (с, з, ш, ж / в, ф); с, к, в →
+# со, ко, во before мн-, forms of весь and a few words (второй, день, двор, лёд, лоб, рот, ров, сон); о → об before
+# а, о, у, э, и, обо before мне, всём, всех, всё. к before к/г + consonant stays («к кровати»); «с днём» stays.
+_CONSONANTS = "бвгджзйклмнпрстфхцчшщ"
+_EUPHONY_GROUP = {"с": "сзшж", "в": "вф", "к": ""}
+_EUPHONY_WORD = re.compile(r"(мн|втор|дн|двор|льд|лб|рт|рв|сн|вс(ё|е|ем|ём|ех|еми|ему|его|я|ю|ей)$)")
+_EUPHONY = re.compile(r"(?<![\w-])([сСкКвВоО]) \(([^\W\d_][\w-]*)")
+
+
+def _euphonic(prep, word):
+    p, w = prep.lower(), word.lower()
+    if p == "о":
+        if w in ("мне", "всём", "всех", "всё"):
+            return "обо"
+        return "об" if w[0] in "аоуэи" else "о"
+    if len(w) > 1 and w[0] in _EUPHONY_GROUP[p] and w[1] in _CONSONANTS:
+        return p + "о"
+    if _EUPHONY_WORD.match(w) and not (p == "с" and w in ("днём", "днями")):
+        return p + "о"
+    return p
+
+
+def euphony(text):
+    """«с (студентом)» → «со (студентом)», «о (огурце)» → «об (огурце)»; the rest of the text as is."""
+    def fix(m):
+        prep = _euphonic(m.group(1), m.group(2))
+        if m.group(1).isupper():
+            prep = prep[0].upper() + prep[1:]
+        return "%s (%s" % (prep, m.group(2))
+    return _EUPHONY.sub(fix, text)
