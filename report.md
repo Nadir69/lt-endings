@@ -1686,7 +1686,6 @@ ispell-lt принимает эти формы — они не предлага�
 - mėnesinis
 - vienkartinis
 - panašus
-- mineralinis
 
 ## Варианты форм
 
@@ -2042,7 +2041,7 @@ ispell-lt принимает эти формы — они не предлага�
 
 ## Непроверенные сочетания
 
-Кандидаты по `sem` (у прилагательных — по тегам), которых нет ни в ok, ни в no, ни в doubt (`data-src/naturalness*.yaml`); в задания не попадают. Материал для проверки — `tools/review_dump.py`. Шаблон × место: 3947; прилагательное × сущ.: 30169.
+Кандидаты по `sem` (у прилагательных — по тегам), которых нет ни в ok, ни в no, ни в doubt (`data-src/naturalness*.yaml`); в задания не попадают. Материал для проверки — `tools/review_dump.py`. Шаблон × место: 3947; прилагательное × сущ.: 30212.
 
 - miega: a — 172
 - daug: a — 401
@@ -2168,7 +2167,7 @@ ispell-lt принимает эти формы — они не предлага�
 - a_gabus: 163
 - a_sąžiningas: 163
 - a_nesąžiningas: 163
-- a_gilus: 14
+- a_gilus: 41
 - a_seklus: 14
 - a_tolimas: 27
 - a_artimas: 30
@@ -2264,6 +2263,7 @@ ispell-lt принимает эти формы — они не предлага�
 - a_pieninis: 124
 - a_šokoladinis: 124
 - a_vaisinis: 124
+- a_mineralinis: 16
 - a_lininis: 36
 - a_šilkinis: 36
 - a_rezervuotas: 37

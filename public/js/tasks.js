@@ -67,11 +67,13 @@ function renderRu(template, fills, data) {
 
 // Preposition euphony, the same rule as tools/russian.py euphony: only a one-letter preposition right before a filled
 // word «(…)», its capital kept. с/в → со/во before с, з, ш, ж / в, ф + consonant; с, к, в → со, ко, во before мн-,
-// forms of весь and a few words (второй, день, двор, лёд, лоб, рот, ров, сон); о → об before а, о, у, э, и, обо before
-// мне, всём, всех, всё. к before к/г + consonant stays («к кровати»); «с днём» stays.
+// forms of весь, второй, лёд, лоб, рот, ров and whole forms of день, двор, дворец, сон (not «снег», «дни», «дворник»);
+// о → об before а, о, у, э, и, обо before мне, всём, всех, всё. к before к/г + consonant stays («к кровати»); «с днём»
+// stays.
 const CONSONANTS = "бвгджзйклмнпрстфхцчшщ";
 const EUPHONY_GROUP = { с: "сзшж", в: "вф", к: "" };
-const EUPHONY_WORD = /^(мн|втор|дн|двор|льд|лб|рт|рв|сн|вс(ё|е|ем|ём|ех|еми|ему|его|я|ю|ей)$)/;
+const EUPHONY_WORD = new RegExp("^(мн|втор|льд|лб|рт|рв|двор(а|у|е|ом|ы|ов|ам|ах|ами)?$|двор(ец|ца|цу|це|цом|цы|цов)$"
+  + "|дн(я|ю|ём|е|ей|ям|ях|ями)$|сн(а|у|ом|е|ы|ов|ам|ах)$|вс(ё|е|ем|ём|ех|еми|ему|его|я|ю|ей)$)");
 const EUPHONY = /(?<![\p{L}\p{N}_-])([сСкКвВоО]) \((\p{L}[\p{L}\p{N}_-]*)/gu;
 
 function euphonic(prep, word) {

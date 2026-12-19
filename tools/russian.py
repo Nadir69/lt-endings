@@ -255,11 +255,14 @@ def render_ru(template, fills):
 
 # Preposition euphony (Розенталь; project 6.3, moved into 2a): only a one-letter preposition right before a filled
 # word «(…)», its capital kept. с/в → со/во before the same group of letters + consonant (с, з, ш, ж / в, ф); с, к, в →
-# со, ко, во before мн-, forms of весь and a few words (второй, день, двор, лёд, лоб, рот, ров, сон); о → об before
-# а, о, у, э, и, обо before мне, всём, всех, всё. к before к/г + consonant stays («к кровати»); «с днём» stays.
+# со, ко, во before мн-, forms of весь, второй, лёд, лоб, рот, ров and whole forms of день, двор, дворец, сон (not
+# «снег», «дни», «дворник»); о → об before а, о, у, э, и, обо before мне, всём, всех, всё. к before к/г + consonant
+# stays («к кровати»); «с днём» stays.
 _CONSONANTS = "бвгджзйклмнпрстфхцчшщ"
 _EUPHONY_GROUP = {"с": "сзшж", "в": "вф", "к": ""}
-_EUPHONY_WORD = re.compile(r"(мн|втор|дн|двор|льд|лб|рт|рв|сн|вс(ё|е|ем|ём|ех|еми|ему|его|я|ю|ей)$)")
+_EUPHONY_WORD = re.compile(r"(мн|втор|льд|лб|рт|рв|двор(а|у|е|ом|ы|ов|ам|ах|ами)?$|двор(ец|ца|цу|це|цом|цы|цов)$"
+                           r"|дн(я|ю|ём|е|ей|ям|ях|ями)$|сн(а|у|ом|е|ы|ов|ам|ах)$"
+                           r"|вс(ё|е|ем|ём|ех|еми|ему|его|я|ю|ей)$)")
 _EUPHONY = re.compile(r"(?<![\w-])([сСкКвВоО]) \(([^\W\d_][\w-]*)")
 
 
