@@ -193,6 +193,33 @@ def test_adj_without_tags_fails_closed():
     assert build_adj(AdjRow("geras", "-a", "хороший"), ENTRY_GERAS, {})["tags"] == []
 
 
+def test_adjective_numbers_checked_and_written():
+    """overrides.adjective_numbers: an adjective that stands with one number of the noun only (vienintelis: sg);
+    the record carries `numbers` (both by default)."""
+    nouns, adjs = [NounRow("naktis", "ночь", "time")], [AdjRow("geras", "-a", "хороший")]
+    assert check_class_overrides({"adjective_numbers": {"geras": "sg"}}, nouns, adjs) == []
+    assert check_class_overrides({"adjective_numbers": {"geras": "pl"}}, nouns, adjs) == []
+    text = " ".join(check_class_overrides({"adjective_numbers": {"blogas": "sg", "geras": "both"}}, nouns, adjs))
+    assert "adjective_numbers: blogas" in text and "adjective_numbers: geras" in text
+    assert "adjective_numbers: naktis" in " ".join(
+        check_class_overrides({"adjective_numbers": {"naktis": "sg"}}, nouns, adjs))
+    row = AdjRow("geras", "-a", "хороший")
+    assert build_adj(row, ENTRY_GERAS, {"adjective_numbers": {"geras": "sg"}})["numbers"] == ["sg"]
+    assert build_adj(row, ENTRY_GERAS, {"adjective_numbers": {"didelis": "sg"}})["numbers"] == ["sg", "pl"]
+    assert build_adj(row, ENTRY_GERAS, {})["numbers"] == ["sg", "pl"]
+
+
+def test_singular_only_adjectives_in_overrides_and_published_data():
+    """Ordinals, «последний», «единственный», superlatives of kin: their pairs were reviewed in the singular."""
+    sg_only = {"pirmas", "antras", "paskutinis", "vienintelis", "jauniausias", "vyriausias"}
+    assert sg_only <= {k for k, v in (OV.get("adjective_numbers") or {}).items() if v == "sg"}
+    published = json.loads((ROOT / "public/data/adjectives.json").read_text(encoding="utf-8"))["items"]
+    numbers = {a["lemma_m"]: a["numbers"] for a in published}
+    assert all(numbers[lemma] == ["sg"] for lemma in sg_only)
+    assert numbers["geras"] == ["sg", "pl"]
+    assert all(numbers[k] == [v] for k, v in OV["adjective_numbers"].items())
+
+
 def run_main(monkeypatch, *args):
     monkeypatch.chdir(ROOT)
     main(list(args))

@@ -1,4 +1,4 @@
-import { CASES, fitsPlace, slotNumbers } from "./fill.js";
+import { CASES, adjectiveAllows, fitsPlace, slotNumbers } from "./fill.js";
 import { resolve } from "./tasks.js";
 
 export const SETTINGS_KEY = "lt-endings:settings";
@@ -56,7 +56,8 @@ const isDemonstrative = (r) => !!r && !!r.forms && r.demonstrative === true;
 const isPronoun = (r) => !!r && !!r.forms && typeof r.lemma === "string" && "person" in r;
 
 // A batch saved before a data update may hold a pair that is no longer approved: a noun outside its place's
-// `approved` list (or in a number not approved), an adjective whose `exclude` now has the noun.
+// `approved` list (or in a number not approved), an adjective whose `exclude` now has the noun or whose `numbers`
+// no longer has the noun's number.
 function pairsApproved(spec, data) {
   const template = data.byId.get(spec.templateId);
   return Object.entries(spec.fills).every(([name, fill]) => {
@@ -66,7 +67,9 @@ function pairsApproved(spec, data) {
     if (!slot) return false;
     if (slot.approved && !(fill.num !== undefined ? fitsPlace(slot, noun, { irregular: true })
       : slotNumbers(slot, noun).includes(fill.number))) return false;
-    return fill.adjId == null || !(data.byId.get(fill.adjId).exclude || []).includes(noun.lemma);
+    if (fill.adjId == null) return true;
+    const adj = data.byId.get(fill.adjId);
+    return !(adj.exclude || []).includes(noun.lemma) && adjectiveAllows(adj, fill.number);
   });
 }
 

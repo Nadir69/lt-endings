@@ -238,3 +238,14 @@ test("a saved batch with a template or pair the data no longer has is dropped, n
   }
   assert.notEqual(loadSession(DG, fakeStore({ [SESSION_KEY]: rec(KNYGA_SPEC2) })), null);   // knyga pl still approved
 });
+
+test("a saved spec whose adjective now allows only the other number is dropped", () => {
+  const rec = (spec) => JSON.stringify({ version: 1, specs: [spec], index: 0, answers: [null] });
+  const adjectives = load("adjectives").map((a) => (a.id === "a_geras" ? { ...a, numbers: ["sg"] } : a));
+  const DS = index({ nouns: load("nouns"), adjectives, templates: load("templates") });
+  const spec = (number) => ({ ...KNYGA_SPEC, key: `g-${number}`, kind: "combo",
+                              fills: { a: { nounId: "n_knyga", number, adjId: "a_geras" } } });
+  assert.notEqual(loadSession(D, fakeStore({ [SESSION_KEY]: rec(spec("pl")) })), null);   // old data: kept
+  assert.equal(loadSession(DS, fakeStore({ [SESSION_KEY]: rec(spec("pl")) })), null);
+  assert.notEqual(loadSession(DS, fakeStore({ [SESSION_KEY]: rec(spec("sg")) })), null);
+});
