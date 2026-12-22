@@ -246,9 +246,9 @@ def test_review_dump(tmp_path):
     assert "спит под" in text
     num = (out / "sk_laukiu.md").read_text(encoding="utf-8")
     assert "- mergaitė (1): Laukiu vienos mergaitės." in num
-    assert "- mergaitė (30): Laukiu trisdešimties mergaičių." in num
+    assert "- mergaitė (9): Laukiu devynių mergaičių." in num          # the place's max
     assert "- mama" not in num and "- draugas" not in num    # mama is excluded by the template, draugas approved
-    assert sum("- mergaitė (%d): " % n in num for n in range(2, 10)) == 1
+    assert sum("- mergaitė (%d): " % n in num for n in range(2, 9)) == 1    # a random 2-8, below the max of 9
     adj = (out / "adjectives.md").read_text(encoding="utf-8")
     pav = adj.split("## pavargęs")[1].split("\n## ")[0]
     assert "- pavargęs draugas — уставший друг" in pav and "mama" not in pav and "katė" not in pav

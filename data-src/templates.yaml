@@ -46,37 +46,37 @@
 # Sentences with a numeral place (stage 1c): the number comes from the numeral (1, 2-9, 10+), so there is no `number`.
 # Each sentence must sound natural with any number 1-1000.
 - {id: sk_kambaryje, lt: "Kambaryje yra {a}.", ru: "В комнате есть {a:им}.",
-   slots: {a: {case: V, numeral: true, max: 30, sem: [plant, object], exclude: [akmuo, medis], rule: "yra + Vardininkas — что есть?"}}}
+   slots: {a: {case: V, numeral: true, max: 10, sem: [plant, object], exclude: [akmuo, medis], rule: "yra + Vardininkas — что есть?"}}}
 - {id: sk_parke, lt: "Parke yra {a}.", ru: "В парке есть {a:им}.",
    slots: {a: {case: V, numeral: true, max: 100, sem: [plant, object], exclude: [knyga, dovana], rule: "yra + Vardininkas — что есть?"}}}
 - {id: sk_mieste, lt: "Mieste yra {a}.", ru: "В городе есть {a:им}.",
-   slots: {a: {case: V, numeral: true, max: 100, sem: [building, place], exclude: [kelias, miškas], rule: "yra + Vardininkas — что есть?"}}}
+   slots: {a: {case: V, numeral: true, max: 20, sem: [building, place], exclude: [kelias, miškas], rule: "yra + Vardininkas — что есть?"}}}
 - {id: sk_neturiu, lt: "Neturiu {a}.", ru: "У меня нет {a:род}.",
-   slots: {a: {case: K, numeral: true, sem: [object, food], exclude: [akmuo], rule: "neturėti + Kilmininkas — нет чего?"}}}
+   slots: {a: {case: K, numeral: true, max: 9, sem: [object, food], exclude: [akmuo], rule: "neturėti + Kilmininkas — нет чего?"}}}
 - {id: sk_nera, lt: "Kambaryje nėra {a}.", ru: "В комнате нет {a:род}.",
-   slots: {a: {case: K, numeral: true, max: 30, sem: [furniture, plant, opening], exclude: [medis], rule: "nėra + Kilmininkas — нет чего?"}}}
+   slots: {a: {case: K, numeral: true, max: 10, sem: [furniture, plant, opening], exclude: [medis], rule: "nėra + Kilmininkas — нет чего?"}}}
 - {id: sk_mieste_nera, lt: "Mieste nėra {a}.", ru: "В городе нет {a:род}.",
-   slots: {a: {case: K, numeral: true, max: 100, sem: [building, place], exclude: [kelias, miškas], rule: "nėra + Kilmininkas — нет чего?"}}}
+   slots: {a: {case: K, numeral: true, max: 20, sem: [building, place], exclude: [kelias, miškas], rule: "nėra + Kilmininkas — нет чего?"}}}
 - {id: sk_laukiu, lt: "Laukiu {a}.", ru: "Я жду {a:вин}.",
-   slots: {a: {case: K, numeral: true, max: 30, sem: [person], exclude: [mama, sūnus, dėdė, brolis, duktė], rule: "laukti ko? → Kilmininkas"}}}
+   slots: {a: {case: K, numeral: true, max: 9, sem: [person], exclude: [mama, sūnus, dėdė, brolis, duktė], rule: "laukti ko? → Kilmininkas"}}}
 - {id: sk_ieskau, lt: "Ieškau {a}.", ru: "Я ищу {a:вин}.",
-   slots: {a: {case: K, numeral: true, max: 30, sem: [object], exclude: [akmuo], rule: "ieškoti ko? → Kilmininkas"}}}
+   slots: {a: {case: K, numeral: true, max: 10, sem: [object], exclude: [akmuo], rule: "ieškoti ko? → Kilmininkas"}}}
 - {id: sk_daviau, lt: "Daviau dovanas {a}.", ru: "Я дал подарки {a:дат}.",
    slots: {a: {case: N, numeral: true, max: 30, sem: [person], exclude: [mama, sūnus, dėdė, brolis, duktė], rule: "duoti kam? → Naudininkas"}}}
 - {id: sk_padekojau, lt: "Padėkojau {a}.", ru: "Я поблагодарил {a:вин}.",
    slots: {a: {case: N, numeral: true, max: 30, sem: [person], exclude: [mama, sūnus, dėdė, brolis, duktė], rule: "padėkoti kam? → Naudininkas"}}}
 - {id: sk_paskambinau, lt: "Paskambinau {a}.", ru: "Я позвонил {a:дат}.",
-   slots: {a: {case: N, numeral: true, max: 30, sem: [person], exclude: [mama, sūnus, dėdė, brolis, duktė], rule: "paskambinti kam? → Naudininkas"}}}
+   slots: {a: {case: N, numeral: true, max: 10, sem: [person], exclude: [mama, sūnus, dėdė, brolis, duktė], rule: "paskambinti kam? → Naudininkas"}}}
 - {id: sk_nupirkau, lt: "Nupirkau {a}.", ru: "Я купил {a:вин}.",
-   slots: {a: {case: G, numeral: true, sem: [object, food], exclude: [akmuo], rule: "nupirkti ką? → Galininkas"}}}
+   slots: {a: {case: G, numeral: true, max: 10, sem: [object, food], exclude: [akmuo], rule: "nupirkti ką? → Galininkas"}}}
 - {id: sk_radau, lt: "Radau {a}.", ru: "Я нашёл {a:вин}.",
-   slots: {a: {case: G, numeral: true, sem: [object, plant], exclude: [medis], rule: "rasti ką? → Galininkas"}}}
+   slots: {a: {case: G, numeral: true, max: 10, sem: [object, plant], exclude: [medis], rule: "rasti ką? → Galininkas"}}}
 - {id: sk_maciau, lt: "Mačiau {a}.", ru: "Я видел {a:вин}.",
-   slots: {a: {case: G, numeral: true, max: 100, sem: [plant, animal], rule: "matyti ką? → Galininkas"}}}
+   slots: {a: {case: G, numeral: true, max: 20, sem: [plant, animal], rule: "matyti ką? → Galininkas"}}}
 - {id: sk_atejau, lt: "Atėjau su {a}.", ru: "Я пришёл с {a:тв}.",
-   slots: {a: {case: Į, numeral: true, max: 30, sem: [person], exclude: [mama, sūnus, dėdė, brolis, duktė], rule: "su + Įnagininkas — с кем?"}}}
+   slots: {a: {case: Į, numeral: true, max: 9, sem: [person], exclude: [mama, sūnus, dėdė, brolis, duktė], rule: "su + Įnagininkas — с кем?"}}}
 - {id: sk_kalbejau, lt: "Kalbėjau su {a}.", ru: "Я разговаривал с {a:тв}.",
-   slots: {a: {case: Į, numeral: true, max: 30, sem: [person], exclude: [mama, sūnus, dėdė, brolis, duktė], rule: "su + Įnagininkas — с кем?"}}}
+   slots: {a: {case: Į, numeral: true, max: 10, sem: [person], exclude: [mama, sūnus, dėdė, brolis, duktė], rule: "su + Įnagininkas — с кем?"}}}
 - {id: sk_zaidziau, lt: "Žaidžiau su {a}.", ru: "Я играл с {a:тв}.",
    slots: {a: {case: Į, numeral: true, max: 9, sem: [person, animal], exclude: [brolis, dėdė, kolega, mama, sūnus, duktė], rule: "su + Įnagininkas — с кем?"}}}
 - {id: sk_buvau, lt: "Buvau {a}.", ru: "Я был {в|на@a} {a:мест}.",

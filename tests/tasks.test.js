@@ -189,8 +189,11 @@ test("three words: parts, hints and ru agree per slot", () => {
 
 // ---- numeral + noun tasks ----
 const primaryOf = (c) => asList(c)[0];
+// Composite numerals in Įnagininkas: no published place allows them since the naturalness max (sk_atejau 9), so
+// these tests lift that place's max to 1000.
+const liftMax = (t) => (t.id === "sk_atejau" ? { ...t, slots: { a: { ...t.slots.a, max: 1000 } } } : t);
 const DN = index({ nouns: load("nouns"), adjectives: load("adjectives"), numerals: load("numerals"),
-                   templates: load("templates") });
+                   templates: load("templates").map(liftMax) });
 const numSpec = (templateId, lemma, num) => ({ key: "k", templateId, kind: "numeral", blanks: ["a"],
   fills: { a: { nounId: DN.nouns.find((n) => n.lemma === lemma).id, num } } });
 const numTask = (templateId, lemma, num) => resolve(numSpec(templateId, lemma, num), DN);
@@ -222,7 +225,7 @@ test("numeral: standalone 20 declines in oblique cases", () => {
   }
 });
 test("numeral: a standalone ten shows its undeclined variant as placeholder, not a dash", () => {
-  for (const [tpl, noun] of [["sk_atejau", "mergaitė"], ["sk_nera", "lova"]]) {   // Įnagininkas and Kilmininkas
+  for (const [tpl, noun] of [["sk_atejau", "mergaitė"], ["sk_mieste_nera", "parduotuvė"]]) {   // Įnagininkas and Kilmininkas
     const t = numTask(tpl, noun, 20);
     assert.ok(isAccepted("dvidešimt", t.parts[0].accepted));
     assert.equal(placeholderWords(t)[0], "dvidešimt");
@@ -278,7 +281,7 @@ test("numeral: every template x eligible noun x number gives 3-5 options with on
 test("numeral: Vardininkas task shows the V forms of both words, even the answer", () => {
   const t = numTask("sk_mieste", "parduotuvė", 19);
   assert.deepEqual(placeholderWords(t), ["devyniolika", "parduotuvė"]);
-  assert.deepEqual(placeholderWords(numTask("sk_kambaryje", "knyga", 21)), ["viena", "knyga"]);   // knyga is the answer, shown anyway (2026-12-18)
+  assert.deepEqual(placeholderWords(numTask("sk_parke", "gėlė", 21)), ["viena", "gėlė"]);   // gėlė is the answer, shown anyway (2026-12-18)
 });
 test("nounGenders: lemma and gender of each blank's noun", () => {
   assert.deepEqual(resolve(KNYGA_STALAS, D).nounGenders, [{ lemma: "knyga", gender: "f" }, { lemma: "stalas", gender: "m" }]);

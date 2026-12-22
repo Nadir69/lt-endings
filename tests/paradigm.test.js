@@ -53,8 +53,10 @@ test("variants shown; only blanks with a wrong word; correct answer → no table
 });
 
 test("numeral: tables for wrong numeral and noun", () => {
-  const DN = index({ nouns: load("nouns"), adjectives: load("adjectives"), numerals: load("numerals"),
-                     templates: load("templates") });
+  // 22 and 30 in Įnagininkas: sk_atejau's max (9 since the naturalness review) lifted for the test
+  const templates = load("templates").map((t) => (t.id === "sk_atejau"
+    ? { ...t, slots: { a: { ...t.slots.a, max: 1000 } } } : t));
+  const DN = index({ nouns: load("nouns"), adjectives: load("adjectives"), numerals: load("numerals"), templates });
   const mk = (num) => resolve({ key: "k", templateId: "sk_atejau", kind: "numeral", blanks: ["a"],
     fills: { a: { nounId: "n_mergaitė", num } } }, DN);
   const t22 = mk(22);

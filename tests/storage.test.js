@@ -151,8 +151,8 @@ test("kinds with numeral is saved; numeral sessions validate num", () => {
   assert.deepEqual(s.kinds, ["numeral"]);
   const DN = index({ nouns: load("nouns"), adjectives: load("adjectives"), numerals: load("numerals"),
                      templates: load("templates") });
-  const numSpec = (num) => ({ key: "k", templateId: "sk_nupirkau", kind: "numeral", blanks: ["a"],
-    fills: { a: { nounId: "n_knyga", num } } });
+  const numSpec = (num) => ({ key: "k", templateId: "sk_daviau", kind: "numeral", blanks: ["a"],
+    fills: { a: { nounId: "n_mergaitė", num } } });
   const rec = (spec) => ({ version: 1, specs: [spec], index: 0, answers: [null] });
   // a stage 1b batch (no num) still loads, also with the numeral data present
   assert.notEqual(loadSession(DN, memStore({ [SESSION_KEY]: JSON.stringify(rec(KNYGA_SPEC)) })), null);
