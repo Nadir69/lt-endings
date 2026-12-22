@@ -2,7 +2,9 @@
 
 One file per template with unreviewed candidates (<template id>.md): every candidate of a gated place in each
 number the place allows (a numeral place: with 1, a random 2-9 and the place's max), the other place filled with a
-random approved word; and adjectives.md: every unreviewed adjective + noun pair in the nominative singular.
+random approved word; and adjectives.md: every unreviewed adjective + noun pair in the nominative singular (plural
+for a plural-only noun or a plural-only adjective; a pair the adjective's `numbers` rules out is left out: the app
+never makes it).
 Sentences are rendered by the app's own code (tools/render_specs.mjs, needs node).
 
 --approved writes every approved combination instead (each approved word in each approved number, same sentences),
@@ -132,9 +134,24 @@ def template_file(template, rows, sentences, nat, which="unreviewed"):
     return "\n".join(L) + "\n"
 
 
+def pair_numbers(adj, noun):
+    """The numbers the pair can stand in: the noun's own (plural-only; an uncountable noun only in the singular);
+    for a noun with both numbers, those the adjective's `numbers` (overrides.adjective_numbers: vienintelis — sg)
+    allows ([] if none). A one-number noun keeps its number (pirmieji metai: one year), as in the app."""
+    if noun["number"] != "both":
+        return ["pl"] if noun["number"] == "pl_only" else ["sg"]
+    own = ["sg"] if noun.get("countable") is False else ["sg", "pl"]
+    return [n for n in own if n in adj.get("numbers", ("sg", "pl"))]
+
+
+def _possible(adj, nouns):
+    """Tag candidates the adjective can stand with in some number."""
+    return [n for n in adj_candidates(adj, nouns) if pair_numbers(adj, n)]
+
+
 def adjective_pair(adj, noun):
-    """'geras gripas — хороший грипп': nominative singular (plural for a plural-only noun)."""
-    number = "pl" if noun["number"] == "pl_only" else "sg"
+    """'geras gripas — хороший грипп': nominative singular (plural for a plural-only noun or adjective)."""
+    number = pair_numbers(adj, noun)[0]
     lt = "%s %s" % (_primary(adj["forms"][noun["gender"]][number]["V"]), _primary(noun["forms"][number]["V"]))
     ru_number = noun.get("ru_number") or number
     ru_adj = adj["ru_forms"]["pl" if ru_number == "pl" else noun["ru_gender"]]["им"]
@@ -144,6 +161,8 @@ def adjective_pair(adj, noun):
 def adjectives_file(adjectives, nouns, nat):
     by_lemma = {n["lemma"]: n for n in nouns}
     todo = dict(gate_adjectives([dict(a) for a in adjectives], nouns, nat))
+    todo = {key: [lemma for lemma in left if pair_numbers(a, by_lemma[lemma])]
+            for a in adjectives for key, left in [(a["id"], todo.get(a["id"], []))]}
     L = ["# Прилагательное + существительное: непроверенные пары", "",
          "Решения: `adjectives: {<id>: {ok: [...], no: [...], doubt: [...]}}` в data-src/naturalness*.yaml "
          "(леммы существительных). В задание попадает только пара из ok.", ""]
@@ -154,7 +173,7 @@ def adjectives_file(adjectives, nouns, nat):
         left = todo.get(a["id"], [])
         total += len(left)
         L += ["## %s (%s) — %s, теги: %s; непроверенных %d / %d" % (
-            a["lemma_m"], _ru_gloss(a), a["id"], ", ".join(a["tags"]), len(left), len(adj_candidates(a, nouns))), ""]
+            a["lemma_m"], _ru_gloss(a), a["id"], ", ".join(a["tags"]), len(left), len(_possible(a, nouns))), ""]
         L += ["- %s" % adjective_pair(a, by_lemma[lemma]) for lemma in left] or ["нет"]
         L.append("")
     L.insert(2, "Всего непроверенных пар: %d." % total)
@@ -171,7 +190,7 @@ def approved_adjectives_file(adjectives, nouns, nat):
     total = 0
     for a in gated:
         exclude = set(a["exclude"])
-        pairs = [n["lemma"] for n in adj_candidates(a, nouns) if n["lemma"] not in exclude]
+        pairs = [n["lemma"] for n in _possible(a, nouns) if n["lemma"] not in exclude]
         if not pairs:
             continue
         total += len(pairs)

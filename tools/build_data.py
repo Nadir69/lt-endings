@@ -114,7 +114,8 @@ def check_ru_overrides(ov, noun_rows, adj_rows):
 
 
 def check_class_overrides(ov, noun_rows, adj_rows):
-    """Problems of sem / adjective_tags / countable in overrides: unknown lemma or class, a value of the wrong kind."""
+    """Problems of sem / adjective_tags / countable / adjective_numbers in overrides: unknown lemma or class, a value
+    of the wrong kind."""
     nouns, adjs = {r.lemma for r in noun_rows}, {r.lemma_m for r in adj_rows}
     problems = []
     for key, known, extra in (("sem", nouns, ()), ("adjective_tags", adjs, ("any",))):
@@ -131,6 +132,11 @@ def check_class_overrides(ov, noun_rows, adj_rows):
             problems.append("countable: %s нет в списке сущ." % lemma)
         if value is not False:
             problems.append("countable: %s: только false" % lemma)
+    for lemma, number in (ov.get("adjective_numbers") or {}).items():
+        if lemma not in adjs:
+            problems.append("adjective_numbers: %s нет в списке прил." % lemma)
+        if number not in ("sg", "pl"):
+            problems.append("adjective_numbers: %s: число %s, нужно sg или pl" % (lemma, number))
     return problems
 
 
@@ -197,6 +203,8 @@ def _adj_record(row, forms, pattern, ov, source, irregular=False, distractors=No
         "pattern": pattern,
         "irregular": irregular or row.lemma_m in (ov.get("irregular") or []),
         "tags": list((ov.get("adjective_tags") or {}).get(row.lemma_m, [])),
+        # the noun numbers the adjective stands with (overrides.adjective_numbers: vienintelis «единственный» — sg)
+        "numbers": [n for n in ("sg", "pl") if (ov.get("adjective_numbers") or {}).get(row.lemma_m, n) == n],
         "source": source,
         "stem_prefix": stem_prefix(forms),
         "forms": _collapse(forms),

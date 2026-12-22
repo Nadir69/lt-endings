@@ -340,6 +340,28 @@ def test_review_dump_approved(tmp_path):
             assert word not in body, (name, word)
 
 
+def test_review_dump_adjective_pairs_respect_adjective_numbers():
+    """An adjective with `numbers` (overrides.adjective_numbers) binds only nouns with both numbers: an sg-only
+    adjective is shown in the singular, a plural-only noun keeps its plural (medinės durys: one door), a pl-only
+    adjective is shown in the plural."""
+    import review_dump
+    medinis = dict(next(a for a in ADJS if a["lemma_m"] == "medinis"), tags=["opening", "object"])
+    knyga = next(n for n in NOUNS if n["lemma"] == "knyga")
+    nat = {"templates": {}, "adjectives": {medinis["id"]: {"ok": ["durys", "knyga", "akmuo"]}}}
+    nobody = {"templates": {}, "adjectives": {}}
+    sg_only = dict(medinis, numbers=["sg"])
+    for text in (review_dump.approved_adjectives_file([sg_only], NOUNS, nat),
+                 review_dump.adjectives_file([sg_only], NOUNS, nobody)):
+        assert "- medinė knyga — " in text and "- medinės durys — " in text
+    possible = len(adj_candidates(sg_only, NOUNS))
+    assert "непроверенных %d / %d" % (possible, possible) in review_dump.adjectives_file([sg_only], NOUNS, nobody)
+    pl_only = dict(medinis, numbers=["pl"])
+    text = review_dump.approved_adjectives_file([pl_only], NOUNS, nat)
+    assert "- medinės knygos — " in text and "- medinės durys — " in text
+    assert review_dump.adjective_pair(pl_only, knyga).startswith("medinės knygos — ")
+    assert review_dump.adjective_pair(medinis, knyga).startswith("medinė knyga — ")     # no `numbers`: both
+
+
 def test_approved_specs_never_borrow_unapproved_words():
     """--approved fills the other place with approved words only: no approved word there, no sentence."""
     import review_dump

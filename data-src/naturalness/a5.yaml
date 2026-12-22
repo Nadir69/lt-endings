@@ -612,17 +612,17 @@ adjectives:
   a_paskutinis:
     ok: [svečias, viešnia, direktorius, direktorė, klientas, klientė, mokinys, mokinė, prezidentas,
       prezidentė, studentas, studentė, vedėjas, vedėja, ligonis, ligonė, receptas, batonas, bandelė, pyragaitis,
-      spurga, blynai, blynelis, sumuštinis, cepelinai, pica, patiekalas, dešra, dešrelės, žuvis, kiaušinis,
+      spurga, blynelis, sumuštinis, pica, patiekalas, dešra, žuvis, kiaušinis,
       omletas, morka, agurkas, pomidoras, baklažanas, cukinija, moliūgas, vaisius,
-      obuolys, kriaušė, bananas, apelsinas, citrina, vynuogės, vyšnios, uogos, braškės, avietės, serbentai,
-      saldainis, ledai, desertas, gėrimas, arbata, kava, kokteilis, alus, pusryčiai, pietūs, vakarienė, sąskaita,
-      grybas, paprika, ananasas, slyva, spanguolės, koldūnai, balandėliai, riestainis, sausainis, autobusas,
+      obuolys, kriaušė, bananas, apelsinas, citrina,
+      saldainis, desertas, gėrimas, arbata, kava, kokteilis, alus, pusryčiai, pietūs, vakarienė, sąskaita,
+      grybas, paprika, ananasas, slyva, riestainis, sausainis, autobusas,
       troleibusas, traukinys, bilietas, keleivis, keleivė, kelionė, tramvajus, mikroautobusas, keltas, paskaita,
       seminaras, pamoka, egzaminas, testas, taisyklė, tekstas, knyga, vadovėlis, referatas, programa, darbas,
       komandiruotė, susirinkimas, susitikimas, dokumentas, sutartis, kopija, laiškas, pokalbis, pertrauka, anketa,
       skelbimas, diena, naktis, rytas, vakaras, savaitė, mėnuo, metai, valanda, minutė, atostogos, vakarėlis,
       koncertas, opera, baletas, spektaklis, filmas, paroda, konkursas, žaidimas, ekskursija, žygis, šventė, Kalėdos,
-      Kūčios, kūčiukai, Velykos, gimtadienis, Užgavėnės, Joninės, Vėlinės, vestuvės, kalėdaitis, mišios]
+      Kūčios, Velykos, gimtadienis, Užgavėnės, Joninės, Vėlinės, vestuvės, kalėdaitis, mišios]
     no: [berniukas, mergaitė, kaimynas, kaimynė, ponas, ponia, jaunimas, narys, narė, vegetaras, vegetarė, tinginys,
       tinginė, pensininkas, pensininkė, tėvai, tėvas, tėtis, motina, mama, brolis, sesuo, senelis, senelė, močiutė,
       dėdė, teta, pusbrolis, pusseserė, seneliai, mamytė, tėtė, sesė, patėvis, pamotė, įbrolis, įseserė, našlys,
@@ -700,8 +700,22 @@ adjectives:
       - valgis  # независимая проверка: ru «последняя еда» неуклюже, естественно «последний приём пищи» (только для пары); решение порции: ok — lt пара естественна
       - žmogus  # независимая проверка: lt и ru «paskutinis žmogus / последний человек» — идиома «никчёмный»; решение порции: ok — буквально «последний (в очереди)» естественно
       - žmonės  # независимая проверка: «paskutiniai žmonės» вне контекста странно / идиоматично («отбросы»); решение порции: ok — «последние (ушедшие) люди» естественно
+      - blynai  # независимая проверка (финальная рецензия): ru: «последние блины» — во мн. ч. это много штук / масса, не один предмет; «последние» — как «последние яблоки» (у слов с ед. ч. — только ед. ч.)
+      - cepelinai  # независимая проверка (финальная рецензия): ru: «последние цеппелины» — во мн. ч. это много штук / масса, не один предмет; «последние» — как «последние яблоки» (у слов с ед. ч. — только ед. ч.)
+      - dešrelės  # независимая проверка (финальная рецензия): ru: «последние сосиски» — во мн. ч. это много штук / масса, не один предмет; «последние» — как «последние яблоки» (у слов с ед. ч. — только ед. ч.)
+      - vynuogės  # независимая проверка (финальная рецензия): ru: «последний виноград» — во мн. ч. это много штук / масса, не один предмет; «последние» — как «последние яблоки» (у слов с ед. ч. — только ед. ч.)
+      - vyšnios  # независимая проверка (финальная рецензия): ru: «последняя вишня» — во мн. ч. это много штук / масса, не один предмет; «последние» — как «последние яблоки» (у слов с ед. ч. — только ед. ч.)
+      - uogos  # независимая проверка (финальная рецензия): ru: «последние ягоды» — во мн. ч. это много штук / масса, не один предмет; «последние» — как «последние яблоки» (у слов с ед. ч. — только ед. ч.)
+      - braškės  # независимая проверка (финальная рецензия): ru: «последняя клубника» — во мн. ч. это много штук / масса, не один предмет; «последние» — как «последние яблоки» (у слов с ед. ч. — только ед. ч.)
+      - avietės  # независимая проверка (финальная рецензия): ru: «последняя малина» — во мн. ч. это много штук / масса, не один предмет; «последние» — как «последние яблоки» (у слов с ед. ч. — только ед. ч.)
+      - serbentai  # независимая проверка (финальная рецензия): ru: «последняя смородина» — во мн. ч. это много штук / масса, не один предмет; «последние» — как «последние яблоки» (у слов с ед. ч. — только ед. ч.)
+      - ledai  # независимая проверка (финальная рецензия): ru: «последнее мороженое» — во мн. ч. это много штук / масса, не один предмет; «последние» — как «последние яблоки» (у слов с ед. ч. — только ед. ч.)
+      - spanguolės  # независимая проверка (финальная рецензия): ru: «последняя клюква» — во мн. ч. это много штук / масса, не один предмет; «последние» — как «последние яблоки» (у слов с ед. ч. — только ед. ч.)
+      - koldūnai  # независимая проверка (финальная рецензия): ru: «последние пельмени» — во мн. ч. это много штук / масса, не один предмет; «последние» — как «последние яблоки» (у слов с ед. ч. — только ед. ч.)
+      - balandėliai  # независимая проверка (финальная рецензия): ru: «последние голубцы» — во мн. ч. это много штук / масса, не один предмет; «последние» — как «последние яблоки» (у слов с ед. ч. — только ед. ч.)
+      - kūčiukai  # независимая проверка (финальная рецензия): ru: «последние кучюкай» — во мн. ч. это много штук / масса, не один предмет; «последние» — как «последние яблоки» (у слов с ед. ч. — только ед. ч.)
   a_pirmas:
-    ok: [žmogus, vaikas, vaikinas, mergina, draugas, draugė, svečias, žmonės, viešnia, žmona, sūnus, dukra, duktė,
+    ok: [žmogus, vaikas, vaikinas, mergina, draugas, draugė, svečias, viešnia, žmona, sūnus, dukra, duktė,
       anūkas, anūkė, sūnėnas, dukterėčia, direktorius, direktorė, klientas, klientė, mokinys, mokinė, mokytojas,
       mokytoja, prezidentas, prezidentė, studentas, studentė, vedėjas, vedėja, ligonis, ligonė, receptas, pusryčiai,
       pietūs, vakarienė, sąskaita, autobusas, troleibusas, traukinys, automobilis, mašina, dviratis, paspirtukas,
@@ -744,6 +758,7 @@ adjectives:
       - vardadienis  # именины/юбилей по счёту — редко
       - jubiliejus  # именины/юбилей по счёту — редко
       - valanda  # независимая проверка: lt «pirma valanda» обычно = 1 часа на часах, ru «первый час» = промежуток до него — сбивает; решение порции: ok — «первый час (урока)» тоже верно
+      - žmonės  # независимая проверка (финальная рецензия): «pirmieji žmonės / первые люди» — настоящее мн. ч. (много людей), не один; вне контекста странно
   a_antras:
     ok: [žmogus, vaikas, svečias, viešnia, žmona, sūnus, dukra, duktė, anūkas, anūkė, sūnėnas, dukterėčia,
       direktorius, direktorė, klientas, klientė, mokinys, mokinė, prezidentas, prezidentė, studentas, studentė,
@@ -753,7 +768,7 @@ adjectives:
       programa, darbas, komandiruotė, susirinkimas, susitikimas, dokumentas, sutartis, kopija, laiškas, pokalbis,
       pertrauka, anketa, skelbimas, diena, naktis, rytas, vakaras, savaitė, mėnuo, metai, minutė, atostogos,
       vakarėlis, koncertas, opera, baletas, spektaklis, filmas, paroda, konkursas, žaidimas, ekskursija, žygis,
-      šventė, gimtadienis, vestuvės, krikštynos, mišios]
+      šventė, gimtadienis, vestuvės, mišios]
     no: [moteris, berniukas, mergaitė, draugas, draugė, kaimynas, kaimynė, ponas, ponia, žmonės, jaunimas, lietuvis,
       lietuvė, narys, narė, vegetaras, vegetarė, tinginys, tinginė, pensininkas, pensininkė, tėvai, tėvas, tėtis,
       motina, mama, senelis, senelė, močiutė, dėdė, teta, pusbrolis, pusseserė, seneliai, mamytė, tėtė, patėvis,
@@ -791,9 +806,10 @@ adjectives:
       - Joninės  # «вторые Joninės (вместе)» — возможно, редко
       - Vėlinės  # «вторые Joninės (вместе)» — возможно, редко
       - valanda  # независимая проверка: lt «antra valanda» обычно = 2 часа на часах, ru «второй час» = промежуток до него — сбивает; решение порции: ok — «первый час (урока)» тоже верно
+      - krikštynos  # независимая проверка (финальная рецензия): «antros krikštynos / вторые крестины» — крестины у человека одни; один предмет «второй» не читается
   a_vienintelis:
     ok: [žmogus, vyras, moteris, vaikas, berniukas, mergaitė, vaikinas, mergina, draugas, draugė, kaimynas, kaimynė,
-      svečias, žmonės, lietuvis, lietuvė, viešnia, vegetaras, vegetarė, pensininkas, pensininkė, sūnus, dukra, duktė,
+      svečias, lietuvis, lietuvė, viešnia, vegetaras, vegetarė, pensininkas, pensininkė, sūnus, dukra, duktė,
       brolis, sesuo, anūkas, anūkė, dėdė, teta, pusbrolis, pusseserė, sūnėnas, dukterėčia, sesė, įbrolis, įseserė,
       administratorius, administratorė, aktorius, aktorė, architektas, architektė, bendradarbis, bendradarbė,
       buhalteris, buhalterė, dainininkas, dainininkė, darbuotojas, darbuotoja, dėstytojas, dėstytoja, direktorius,
@@ -806,7 +822,7 @@ adjectives:
       ekonomistas, ekonomistė, filologas, filologė, istorikas, istorikė, kioskininkas, kioskininkė, kontrolierius,
       kontrolierė, mikrochirurgas, mikrochirurgė, politologas, politologė, režisierius, režisierė, ūkininkas,
       ūkininkė, vaistininkas, vaistininkė, vedėjas, vedėja, vertėjas, vertėja, ligonis, ligonė, keleivis, keleivė,
-      kelionė, paskaita, seminaras, pamoka, egzaminas, testas, kursai, darbas, komandiruotė, susirinkimas,
+      kelionė, paskaita, seminaras, pamoka, egzaminas, testas, darbas, komandiruotė, susirinkimas,
       susitikimas, pokalbis, atostogos, vakarėlis, koncertas, opera, baletas, spektaklis, filmas, paroda,
       konkursas, žaidimas, ekskursija, žygis, šventė, mišios]
     no: [jaunimas, narys, narė, tėvai, tėvas, tėtis, motina, mama, mamytė, tėtė, patėvis, pamotė, atidarymas,
@@ -833,6 +849,8 @@ adjectives:
       - vestuvės  # возможно в контексте, не как правило
       - krikštynos  # возможно в контексте, не как правило
       - sportas  # независимая проверка: ru «единственный спорт» неестественно, нужно «вид спорта» (только для пары); решение порции: ok — lt пара естественна
+      - žmonės  # независимая проверка (финальная рецензия): «vieninteliai žmonės / единственные люди» — настоящее мн. ч. (много людей), без придаточного не звучит
+      - kursai  # независимая проверка (финальная рецензия): «vieninteliai kursai / единственные курсы» — во мн. ч. читается как несколько курсов, не один
   a_kitoks:
     no: [svečias, ponas, ponia, lietuvis, lietuvė, narys, narė, viešnia, vegetaras, vegetarė, tinginys, tinginė,
       pensininkas, pensininkė, tėvai, tėvas, tėtis, motina, mama, žmona, sūnus, dukra, duktė, brolis, sesuo, senelis,

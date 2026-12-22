@@ -68,10 +68,17 @@ const excludes = (adj, noun) => {
   return set.has(noun.lemma);
 };
 
-export function adjectivesFor(noun, data, settings) {
+// An adjective's `numbers`: the noun numbers it stands with (overrides.adjective_numbers: vienintelis — sg only).
+// It binds only a noun with both numbers: a plural-only noun names one thing (pirmieji metai, paskutinės atostogos).
+export const adjectiveAllows = (adj, number, noun) => noun.number !== "both"
+  || (adj.numbers ?? ["sg", "pl"]).includes(number);
+
+// Adjectives that may stand with the noun; with `number`, only those that allow it.
+export function adjectivesFor(noun, data, settings, number) {
   return data.adjectives.filter((a) => (a.tags.includes("any") || a.tags.some((t) => noun.sem.includes(t)))
     && !excludes(a, noun)
-    && (settings.irregular || !a.irregular));
+    && (settings.irregular || !a.irregular)
+    && (number === undefined || adjectiveAllows(a, number, noun)));
 }
 
 function specKey(templateId, kind, blanks, fills) {
@@ -151,14 +158,18 @@ export function makeTask(template, kind, data, settings, rng) {
   const names = Object.keys(template.slots);
   const allowed = settings.number === "both" ? ["sg", "pl"] : [settings.number];
   const blankNumbers = (slot, noun) => slotNumbers(slot, noun).filter((n) => allowed.includes(n));
+  // Numbers of a blank with an adjective: those some fitting adjective allows (vienintelis keeps the noun sg).
+  const adjNumbers = (slot, noun) => {
+    const adjs = adjectivesFor(noun, data, settings);
+    return blankNumbers(slot, noun).filter((num) => adjs.some((a) => adjectiveAllows(a, num, noun)));
+  };
   const pools = {};
   for (const name of names) pools[name] = eligible(template.slots[name], data, settings);
-  // Nouns that can stand in a blank; withAdj keeps only those that have a fitting adjective.
+  // Nouns that can stand in a blank; withAdj keeps only those that have a fitting adjective in an allowed number.
   const blankPool = (name, withAdj = kind === "combo") => {
     const slot = template.slots[name];
     if (!settings.cases.includes(slot.case)) return [];
-    return pools[name].filter((n) => blankNumbers(slot, n).length > 0
-      && (!withAdj || adjectivesFor(n, data, settings).length > 0));
+    return pools[name].filter((n) => (withAdj ? adjNumbers(slot, n) : blankNumbers(slot, n)).length > 0);
   };
 
   const sets = names.map((n) => [n]).filter((set) => blankPool(set[0]).length > 0);
@@ -182,8 +193,10 @@ export function makeTask(template, kind, data, settings, rng) {
     const noun = pick((isBlank ? blankPool(name, name === adjSlot) : pools[name]).filter((n) => !used.has(n.id)), rng);
     if (!noun) return null;
     used.add(noun.id);
-    const fill = { nounId: noun.id, number: pick(isBlank ? blankNumbers(slot, noun) : slotNumbers(slot, noun), rng) };
-    if (name === adjSlot) fill.adjId = pick(adjectivesFor(noun, data, settings), rng).id;
+    const numbers = name === adjSlot ? adjNumbers(slot, noun) : isBlank ? blankNumbers(slot, noun)
+      : slotNumbers(slot, noun);
+    const fill = { nounId: noun.id, number: pick(numbers, rng) };
+    if (name === adjSlot) fill.adjId = pick(adjectivesFor(noun, data, settings, fill.number), rng).id;
     chosen[name] = fill;
   }
   const fills = {};
