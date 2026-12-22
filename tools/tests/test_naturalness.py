@@ -255,6 +255,43 @@ def test_review_dump(tmp_path):
     assert "- geras draugas — хороший друг" in adj
 
 
+@pytest.mark.skipif(not HAVE_NODE, reason="node not installed")
+def test_review_dump_approved(tmp_path):
+    """--approved: every approved combination, as sentences, with no word about decisions or reasons."""
+    miega, sk = template("miega_po"), template("sk_laukiu")
+    nat = tmp_path / "naturalness.yaml"
+    nat.write_text(yaml.safe_dump({
+        "miega_po": {"text": text_key(miega), "a": {"ok": ["mama", {"draugas": "sg"}], "no": ["dėdė"],
+                                                   "doubt": ["kolega"]},
+                     "b": {"ok": ["stalas"], "no": ["medis"]}},
+        "sk_laukiu": {"text": text_key(sk), "a": {"ok": ["draugas"], "no": ["mergaitė"]}},
+        "adjectives": {"a_pavargęs": {"ok": ["mama"], "no": ["katė"], "doubt": ["kolega"]}},
+    }, allow_unicode=True), encoding="utf-8")
+    nat.with_suffix("").mkdir()
+    out = tmp_path / "dump"
+    subprocess.run([sys.executable, str(ROOT / "tools/review_dump.py"), "--approved", "--out", str(out),
+                    "--naturalness", str(nat), "--templates", "miega_po,sk_laukiu,dm_patinka,miega"],
+                   cwd=ROOT, check=True)
+    assert sorted(p.name for p in out.iterdir()) == ["adjectives.md", "miega_po.md", "sk_laukiu.md"]
+    text = (out / "miega_po.md").read_text(encoding="utf-8")
+    assert "- mama (sg): Mama miega po stalu. — (Мама) спит под (столом)." in text
+    assert "- draugas (sg): Draugas miega po stalu." in text
+    assert "- stalas (sg): " in text and ("Mama miega po stalu." in text or "Draugas miega po stalu." in text)
+    for word in ("dėdė", "kolega", "medis", "medžiu"):
+        assert word not in text
+    num = (out / "sk_laukiu.md").read_text(encoding="utf-8")
+    assert "- draugas (1): Laukiu vieno draugo." in num and "- draugas (9): Laukiu devynių draugų." in num
+    assert sum("- draugas (%d): " % n in num for n in range(2, 9)) == 1
+    assert "mergaitė" not in num
+    adj = (out / "adjectives.md").read_text(encoding="utf-8")
+    assert "- pavargusi mama — уставшая мама" in adj
+    assert "katė" not in adj and "kolega" not in adj and "## geras" not in adj
+    for name in ("miega_po.md", "sk_laukiu.md", "adjectives.md"):
+        body = (out / name).read_text(encoding="utf-8")
+        for word in ("naturalness", "Решения", "ok:", " ok ", "doubt", "непровер", "Непровер", "сомн", "одобр", "Одобр"):
+            assert word not in body, (name, word)
+
+
 def build(monkeypatch, tmp_path, naturalness):
     from build_data import main
     monkeypatch.chdir(ROOT)

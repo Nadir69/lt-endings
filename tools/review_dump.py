@@ -5,7 +5,10 @@ number the place allows (a numeral place: with 1, a random 2-9 and the place's m
 random approved word; and adjectives.md: every unreviewed adjective + noun pair in the nominative singular.
 Sentences are rendered by the app's own code (tools/render_specs.mjs, needs node).
 
-Usage (repo root): .venv/bin/python tools/review_dump.py --out DIR [--templates id,...] [--data public/data]
+--approved writes every approved combination instead (each approved word in each approved number, same sentences),
+for an independent check: the files say nothing about decisions, other lists or reasons.
+
+Usage (repo root): .venv/bin/python tools/review_dump.py --out DIR [--approved] [--templates id,...] [--data DIR]
 Use --data of an `--all` build (built into a temporary folder) to review the whole dictionary.
 """
 import argparse
@@ -53,8 +56,9 @@ def _other_fill(template, name, used, nouns, approved_by_slot, rng):
     return {"nounId": noun["id"], "number": rng.choice(numbers)}
 
 
-def template_specs(template, nouns, nat, rng):
-    """[(place, lemma, label, spec)] for every unreviewed candidate of the template's gated places."""
+def template_specs(template, nouns, nat, rng, which="unreviewed"):
+    """[(place, lemma, label, spec)] for every unreviewed (which="approved": approved) candidate of the template's
+    gated places."""
     decisions = template_decisions(nat, template) or {}
     approved_by_slot = {name: approved(slot, nouns, decisions.get(name)) if is_gated(slot) else []
                         for name, slot in template["slots"].items()}
@@ -62,12 +66,16 @@ def template_specs(template, nouns, nat, rng):
     for name, slot in template["slots"].items():
         if not is_gated(slot):
             continue
-        todo = set(unreviewed(slot, nouns, decisions.get(name)))
-        for noun in [n for n in candidates(slot, nouns) if n["lemma"] in todo]:
+        if which == "approved":
+            numbers = {a["lemma"]: a["numbers"] for a in approved_by_slot[name]}
+        else:
+            numbers = {lemma: None for lemma in unreviewed(slot, nouns, decisions.get(name))}
+        for noun in [n for n in candidates(slot, nouns) if n["lemma"] in numbers]:
             if slot.get("numeral") is True:
                 variants = [(str(v), {"nounId": noun["id"], "num": v}) for v in numeral_values(slot, rng)]
             else:
-                variants = [(x, {"nounId": noun["id"], "number": x}) for x in slot_numbers(slot, noun)]
+                variants = [(x, {"nounId": noun["id"], "number": x})
+                            for x in numbers[noun["lemma"]] or slot_numbers(slot, noun)]
             for label, fill in variants:
                 fills, ok = {name: fill}, True
                 for other in template["slots"]:
@@ -98,18 +106,20 @@ def _slot_line(name, slot):
                                                   slot["rule"])
 
 
-def template_file(template, rows, sentences, nat):
-    changed = template["id"] in nat["templates"] and template_decisions(nat, template) is None
-    L = ["# %s: %s" % (template["id"], template["lt"]), "", "Перевод: %s" % template["ru"], "",
-         "Решения: `%s: {text: '%s', <место>: {ok: [...], no: [...], doubt: [...]}}` в data-src/naturalness*.yaml; "
-         "`{лемма: sg}` в ok — только это число." % (template["id"], text_key(template))]
-    if changed:
-        L += ["", "Текст шаблона изменился после проверки: прежние решения не действуют."]
+def template_file(template, rows, sentences, nat, which="unreviewed"):
+    L = ["# %s: %s" % (template["id"], template["lt"]), "", "Перевод: %s" % template["ru"]]
+    if which != "approved":
+        L += ["", "Решения: `%s: {text: '%s', <место>: {ok: [...], no: [...], doubt: [...]}}` в "
+              "data-src/naturalness*.yaml; `{лемма: sg}` в ok — только это число." % (template["id"],
+                                                                                      text_key(template))]
+        if template["id"] in nat["templates"] and template_decisions(nat, template) is None:
+            L += ["", "Текст шаблона изменился после проверки: прежние решения не действуют."]
+    count = "Слов: %d." if which == "approved" else "Непроверенных слов: %d."
     for name, slot in template["slots"].items():
         mine = [(r, s) for r, s in zip(rows, sentences) if r[0] == name]
         if not mine:
             continue
-        L += ["", _slot_line(name, slot), "", "Непроверенных слов: %d." % len({r[1] for r, _ in mine}), ""]
+        L += ["", _slot_line(name, slot), "", count % len({r[1] for r, _ in mine}), ""]
         L += ["- %s (%s): %s — %s" % (r[1], r[2], s["lt"], s["ru"]) for r, s in mine]
     return "\n".join(L) + "\n"
 
@@ -144,6 +154,27 @@ def adjectives_file(adjectives, nouns, nat):
     return "\n".join(L).rstrip("\n") + "\n"
 
 
+def approved_adjectives_file(adjectives, nouns, nat):
+    """Every approved adjective + noun pair, nominative singular; nothing about decisions."""
+    by_lemma = {n["lemma"]: n for n in nouns}
+    gated = [dict(a) for a in adjectives if a.get("tags")]
+    gate_adjectives(gated, nouns, nat)
+    L = ["# Прилагательное + существительное", ""]
+    total = 0
+    for a in gated:
+        exclude = set(a["exclude"])
+        pairs = [n["lemma"] for n in adj_candidates(a, nouns) if n["lemma"] not in exclude]
+        if not pairs:
+            continue
+        total += len(pairs)
+        L += ["## %s (%s) — %s; пар: %d" % (a["lemma_m"], a["ru"], a["id"], len(pairs)), ""]
+        L += ["- %s" % adjective_pair(a, by_lemma[lemma]) for lemma in pairs]
+        L.append("")
+    L.insert(2, "Всего пар: %d." % total)
+    L.insert(3, "")
+    return "\n".join(L).rstrip("\n") + "\n"
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description="Write unreviewed naturalness candidates as sentences")
     p.add_argument("--out", required=True, help="folder for the review files (created)")
@@ -152,6 +183,8 @@ def main(argv=None):
     p.add_argument("--naturalness", default=str(ROOT / "data-src" / "naturalness.yaml"),
                    help="main decisions file; *.yaml / *.yml in the folder of the same name are added")
     p.add_argument("--seed", type=int, default=1)
+    p.add_argument("--approved", action="store_true",
+                   help="write every approved combination instead (for an independent check)")
     a = p.parse_args(argv)
 
     data = _load(a.data)
@@ -167,19 +200,21 @@ def main(argv=None):
     else:
         chosen = templates
     rng = random.Random(a.seed)
-    jobs = [(t, template_specs(t, data["nouns"], nat, rng)) for t in chosen]
+    which = "approved" if a.approved else "unreviewed"
+    jobs = [(t, template_specs(t, data["nouns"], nat, rng, which)) for t in chosen]
     jobs = [(t, rows) for t, rows in jobs if rows]
     sentences = render([spec for _, rows in jobs for *_, spec in rows], data, templates) if jobs else []
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     pos = 0
     for t, rows in jobs:
-        (out / ("%s.md" % t["id"])).write_text(template_file(t, rows, sentences[pos:pos + len(rows)], nat),
+        (out / ("%s.md" % t["id"])).write_text(template_file(t, rows, sentences[pos:pos + len(rows)], nat, which),
                                                encoding="utf-8")
         pos += len(rows)
-    (out / "adjectives.md").write_text(adjectives_file(data["adjectives"], data["nouns"], nat), encoding="utf-8")
-    print("templates with unreviewed candidates: %d, sentences: %d, files in %s"
-          % (len(jobs), len(sentences), out))
+    adjectives = (approved_adjectives_file if a.approved else adjectives_file)(data["adjectives"], data["nouns"], nat)
+    (out / "adjectives.md").write_text(adjectives, encoding="utf-8")
+    print("templates with %s combinations: %d, sentences: %d, files in %s"
+          % (which, len(jobs), len(sentences), out))
 
 
 if __name__ == "__main__":
