@@ -487,21 +487,24 @@ test("adjectivesFor skips nouns in the adjective's exclude", () => {
   }
 });
 
-test("an adjective with numbers: ['sg'] never stands with a plural noun", () => {
+test("an adjective with numbers: ['sg'] never stands with the plural of a noun that has both numbers", () => {
   // a_geras (tags on almost every class) made singular-only: every combo draw that picks it keeps the noun sg;
-  // a plural-only noun (durys) never gets it; with the number setting "pl" it is never chosen.
+  // a plural-only noun (durys: one door) still gets it in its plural; with the number setting "pl" it is chosen
+  // only for plural-only nouns.
   const adjectives = load("adjectives").map((a) => (a.id === "a_geras" ? { ...a, numbers: ["sg"] } : a));
   const D4 = index({ nouns: load("nouns"), adjectives, templates: load("templates") });
   assert.ok(!adjectivesFor(N("knyga"), D4, DEF, "pl").some((a) => a.id === "a_geras"));
   assert.ok(adjectivesFor(N("knyga"), D4, DEF, "sg").some((a) => a.id === "a_geras"));
   assert.ok(adjectivesFor(N("knyga"), D4, DEF).some((a) => a.id === "a_geras"));   // no number: tags and exclude only
+  assert.ok(adjectivesFor(N("durys"), D4, DEF, "pl").some((a) => a.id === "a_geras"));
   let geras = 0, plural = 0;
   for (let seed = 1; seed <= 400; seed++) {
     for (const spec of makeBatch(D4, { ...DEF, kinds: ["combo"] }, 10, mulberry32(seed))) {
       for (const f of Object.values(spec.fills)) {
         if (!f.adjId) continue;
         const adj = D4.byId.get(f.adjId);
-        assert.ok((adj.numbers ?? ["sg", "pl"]).includes(f.number), `${spec.key}`);
+        assert.ok((adj.numbers ?? ["sg", "pl"]).includes(f.number) || D4.byId.get(f.nounId).number !== "both",
+          `${spec.key}`);
         if (f.adjId === "a_geras") geras++;
         if (f.number === "pl") plural++;
       }
@@ -510,23 +513,28 @@ test("an adjective with numbers: ['sg'] never stands with a plural noun", () => 
   assert.ok(geras > 50 && plural > 300, `geras ${geras}, plural ${plural}`);   // still chosen; other adjectives go pl
   for (let seed = 1; seed <= 100; seed++) {
     for (const spec of makeBatch(D4, { ...DEF, kinds: ["combo"], number: "pl" }, 10, mulberry32(seed))) {
-      assert.ok(Object.values(spec.fills).every((f) => f.adjId !== "a_geras" && (!f.adjId || f.number === "pl")));
+      assert.ok(Object.values(spec.fills).every((f) => (!f.adjId || f.number === "pl")
+        && (f.adjId !== "a_geras" || D4.byId.get(f.nounId).number === "pl_only")));
     }
   }
 });
 
-test("published singular-only adjectives (vienintelis, antras, ...) never yield a plural noun", () => {
+test("published singular-only adjectives (vienintelis, antras, ...) keep a two-number noun singular", () => {
   const sgOnly = D.adjectives.filter((a) => a.numbers && !a.numbers.includes("pl")).map((a) => a.id);
   for (const id of ["a_vienintelis", "a_antras", "a_pirmas", "a_paskutinis"]) assert.ok(sgOnly.includes(id), id);
   const seen = new Set();
+  let pluralOnly = 0;   // plural-only nouns (metai, atostogos, vestuvės) keep their plural with these adjectives
   for (let seed = 1; seed <= 1500; seed++) {
     for (const spec of makeBatch(D, { ...DEF, kinds: ["combo"] }, 10, mulberry32(seed))) {
       for (const f of Object.values(spec.fills)) {
         if (!sgOnly.includes(f.adjId)) continue;
-        assert.equal(f.number, "sg", spec.key);
+        const noun = D.byId.get(f.nounId);
+        assert.equal(f.number, noun.number === "pl_only" ? "pl" : "sg", spec.key);
+        if (noun.number === "pl_only") pluralOnly++;
         seen.add(f.adjId);
       }
     }
   }
   assert.ok(seen.has("a_vienintelis") && seen.has("a_antras"), [...seen].join(","));
+  assert.ok(pluralOnly > 0);
 });

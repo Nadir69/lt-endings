@@ -341,8 +341,9 @@ def test_review_dump_approved(tmp_path):
 
 
 def test_review_dump_adjective_pairs_respect_adjective_numbers():
-    """An adjective with `numbers` (overrides.adjective_numbers) is shown only in a number it allows: an sg-only
-    adjective is never shown with a plural-only noun (the app never pairs them), a pl-only one in the plural."""
+    """An adjective with `numbers` (overrides.adjective_numbers) binds only nouns with both numbers: an sg-only
+    adjective is shown in the singular, a plural-only noun keeps its plural (medinės durys: one door), a pl-only
+    adjective is shown in the plural."""
     import review_dump
     medinis = dict(next(a for a in ADJS if a["lemma_m"] == "medinis"), tags=["opening", "object"])
     knyga = next(n for n in NOUNS if n["lemma"] == "knyga")
@@ -351,9 +352,8 @@ def test_review_dump_adjective_pairs_respect_adjective_numbers():
     sg_only = dict(medinis, numbers=["sg"])
     for text in (review_dump.approved_adjectives_file([sg_only], NOUNS, nat),
                  review_dump.adjectives_file([sg_only], NOUNS, nobody)):
-        assert "- medinė knyga — " in text and "durys" not in text
-    possible = len([n for n in adj_candidates(sg_only, NOUNS) if n["number"] != "pl_only"])
-    assert possible < len(adj_candidates(sg_only, NOUNS))
+        assert "- medinė knyga — " in text and "- medinės durys — " in text
+    possible = len(adj_candidates(sg_only, NOUNS))
     assert "непроверенных %d / %d" % (possible, possible) in review_dump.adjectives_file([sg_only], NOUNS, nobody)
     pl_only = dict(medinis, numbers=["pl"])
     text = review_dump.approved_adjectives_file([pl_only], NOUNS, nat)

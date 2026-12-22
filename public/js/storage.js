@@ -57,7 +57,7 @@ const isPronoun = (r) => !!r && !!r.forms && typeof r.lemma === "string" && "per
 
 // A batch saved before a data update may hold a pair that is no longer approved: a noun outside its place's
 // `approved` list (or in a number not approved), an adjective whose `exclude` now has the noun or whose `numbers`
-// no longer has the noun's number.
+// no longer has the number of a two-number noun.
 function pairsApproved(spec, data) {
   const template = data.byId.get(spec.templateId);
   return Object.entries(spec.fills).every(([name, fill]) => {
@@ -69,7 +69,7 @@ function pairsApproved(spec, data) {
       : slotNumbers(slot, noun).includes(fill.number))) return false;
     if (fill.adjId == null) return true;
     const adj = data.byId.get(fill.adjId);
-    return !(adj.exclude || []).includes(noun.lemma) && adjectiveAllows(adj, fill.number);
+    return !(adj.exclude || []).includes(noun.lemma) && adjectiveAllows(adj, fill.number, noun);
   });
 }
 

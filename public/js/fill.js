@@ -69,14 +69,16 @@ const excludes = (adj, noun) => {
 };
 
 // An adjective's `numbers`: the noun numbers it stands with (overrides.adjective_numbers: vienintelis — sg only).
-export const adjectiveAllows = (adj, number) => (adj.numbers ?? ["sg", "pl"]).includes(number);
+// It binds only a noun with both numbers: a plural-only noun names one thing (pirmieji metai, paskutinės atostogos).
+export const adjectiveAllows = (adj, number, noun) => noun.number !== "both"
+  || (adj.numbers ?? ["sg", "pl"]).includes(number);
 
 // Adjectives that may stand with the noun; with `number`, only those that allow it.
 export function adjectivesFor(noun, data, settings, number) {
   return data.adjectives.filter((a) => (a.tags.includes("any") || a.tags.some((t) => noun.sem.includes(t)))
     && !excludes(a, noun)
     && (settings.irregular || !a.irregular)
-    && (number === undefined || adjectiveAllows(a, number)));
+    && (number === undefined || adjectiveAllows(a, number, noun)));
 }
 
 function specKey(templateId, kind, blanks, fills) {
@@ -159,7 +161,7 @@ export function makeTask(template, kind, data, settings, rng) {
   // Numbers of a blank with an adjective: those some fitting adjective allows (vienintelis keeps the noun sg).
   const adjNumbers = (slot, noun) => {
     const adjs = adjectivesFor(noun, data, settings);
-    return blankNumbers(slot, noun).filter((num) => adjs.some((a) => adjectiveAllows(a, num)));
+    return blankNumbers(slot, noun).filter((num) => adjs.some((a) => adjectiveAllows(a, num, noun)));
   };
   const pools = {};
   for (const name of names) pools[name] = eligible(template.slots[name], data, settings);

@@ -248,4 +248,9 @@ test("a saved spec whose adjective now allows only the other number is dropped",
   assert.notEqual(loadSession(D, fakeStore({ [SESSION_KEY]: rec(spec("pl")) })), null);   // old data: kept
   assert.equal(loadSession(DS, fakeStore({ [SESSION_KEY]: rec(spec("pl")) })), null);
   assert.notEqual(loadSession(DS, fakeStore({ [SESSION_KEY]: rec(spec("sg")) })), null);
+  // a plural-only noun keeps its singular-only adjective: «Po (pirmųjų pusryčių) einu namo»
+  const pusryciai = { key: "p", templateId: "po_k", kind: "combo", blanks: ["a"],
+                      fills: { a: { nounId: "n_pusryčiai", number: "pl", adjId: "a_pirmas" } } };
+  assert.deepEqual(D.byId.get("a_pirmas").numbers, ["sg"]);
+  assert.notEqual(loadSession(D, fakeStore({ [SESSION_KEY]: rec(pusryciai) })), null);
 });

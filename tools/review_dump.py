@@ -3,8 +3,8 @@
 One file per template with unreviewed candidates (<template id>.md): every candidate of a gated place in each
 number the place allows (a numeral place: with 1, a random 2-9 and the place's max), the other place filled with a
 random approved word; and adjectives.md: every unreviewed adjective + noun pair in the nominative singular (plural
-for a plural-only noun or a plural-only adjective; a pair with no number in common is left out: the app never
-makes it).
+for a plural-only noun or a plural-only adjective; a pair the adjective's `numbers` rules out is left out: the app
+never makes it).
 Sentences are rendered by the app's own code (tools/render_specs.mjs, needs node).
 
 --approved writes every approved combination instead (each approved word in each approved number, same sentences),
@@ -135,11 +135,12 @@ def template_file(template, rows, sentences, nat, which="unreviewed"):
 
 
 def pair_numbers(adj, noun):
-    """The numbers the pair can stand in: the noun's own (plural-only; an uncountable noun only in the singular)
-    that the adjective's `numbers` (overrides.adjective_numbers: vienintelis — sg) allows; [] if none."""
-    own = {"both": ["sg", "pl"], "sg_only": ["sg"], "pl_only": ["pl"]}[noun["number"]]
-    if noun.get("countable") is False and "sg" in own:
-        own = ["sg"]
+    """The numbers the pair can stand in: the noun's own (plural-only; an uncountable noun only in the singular);
+    for a noun with both numbers, those the adjective's `numbers` (overrides.adjective_numbers: vienintelis — sg)
+    allows ([] if none). A one-number noun keeps its number (pirmieji metai: one year), as in the app."""
+    if noun["number"] != "both":
+        return ["pl"] if noun["number"] == "pl_only" else ["sg"]
+    own = ["sg"] if noun.get("countable") is False else ["sg", "pl"]
     return [n for n in own if n in adj.get("numbers", ("sg", "pl"))]
 
 
