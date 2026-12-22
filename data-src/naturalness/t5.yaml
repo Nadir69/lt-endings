@@ -17,15 +17,17 @@ uz_k:
   a:
     ok: [namas, parduotuvė, mokykla, poliklinika, klinika, garažas, pilis, bažnyčia, muziejus, teatras,
          biblioteka, ligoninė, vaistinė, bankas, paštas, ambasada, viešbutis, bendrabutis, sodyba, restoranas,
-         kavinė, baras, picerija, valgykla, kepyklėlė, knygynas, bokštas, katedra, universitetas, akademija,
+         kavinė, baras, picerija, valgykla, knygynas, bokštas, katedra, universitetas, akademija,
          kolegija]
-    no: [butas, kinas, biuras, baseinas, turgus, kioskas, kirpykla, valykla, skalbykla, siuvykla, taisykla,
+    no: [butas, kinas, biuras, baseinas, turgus, kioskas, valykla, skalbykla, siuvykla, taisykla,
          degalinė, aerouostas, autoservisas, darbovietė, agentūra, administracija, fakultetas, stotis]
     doubt:
       - ministerija   # сад за министерством — возможно (старое здание с двором), но не типично
       - stadionas     # сад за стадионом — странновато: обычно парк/поле, не сад
       - galerija      # галерея — чаще помещение; с садом — только особняк
       - įmonė         # «предприятие» — территория, а не здание; «сад за предприятием» странно
+      - kepyklėlė  # ревью: пекарня чаще помещение, как kirpykla; сад за ней — только в посёлке
+      - kirpykla  # ревью: как kepyklėlė — в посёлке отдельный домик возможен
 tarp:
   text: 4d855568
   a:
@@ -34,7 +36,7 @@ tarp:
 is:
   text: 8a3871b8
   a:
-    ok: [parduotuvė, mokykla, kabinetas, poliklinika, klinika, tualetas, rūsys, garažas, dušas, pilis,
+    ok: [parduotuvė, mokykla, kabinetas, poliklinika, klinika, rūsys, garažas, pilis,
          bažnyčia, muziejus, teatras, kinas, biblioteka, ligoninė, vaistinė, bankas, paštas, ambasada,
          ministerija, stadionas, baseinas, viešbutis, bendrabutis, sodyba, restoranas, kavinė, baras, picerija,
          valgykla, kepyklėlė, turgus, kioskas, knygynas, kirpykla, valykla, skalbykla, siuvykla, taisykla,
@@ -47,17 +49,24 @@ is:
       - biuras        # ru: «из бюро» — по-литовски biuras = офис; нужно «из офиса»
       - salė          # «вернулся из зала» — неясно какого (sporto salė?); без уточнения странно
       - įmonė         # «вернулся с предприятия» — канцелярски; обычно «grįžau iš darbo»
+      - tualetas  # ревью: «grįžau iš tualeto» разговорно; на грани
+      - dušas  # ревью: «вернулся из душа» на грани
 ruosiuosi:
   text: 97c652c2
   a:
     ok: [pamoka, koncertas, vakarienė, kelionė, paskaita, seminaras, egzaminas, testas, darbas, komandiruotė,
-         susirinkimas, susitikimas, pokalbis, atidarymas, išpardavimas, vakarėlis, futbolas, krepšinis, tenisas,
-         opera, baletas, spektaklis, paroda, konkursas, žaidimas, ekskursija, žygis, šventė, gimtadienis,
+         susirinkimas, susitikimas, pokalbis, atidarymas, išpardavimas, vakarėlis,
+         spektaklis, paroda, konkursas, žaidimas, ekskursija, žygis, šventė, gimtadienis,
          vardadienis, jubiliejus]
     no: [filmas]
     doubt:
       - ragavimas     # «ragavimas» без дополнения неясно; обычнее «degustacija»
       - sportas       # «готовлюсь к спорту» — по-русски странно; по-литовски тоже скорее «treniruotei»
+      - futbolas  # ревью: готовятся к матчу (rungtynėms), а не к виду спорта
+      - krepšinis  # ревью: как futbolas
+      - tenisas  # ревью: как futbolas
+      - opera  # ревью: «готовлюсь к опере» — собираться в театр или певцу к партии; неоднозначно
+      - baletas  # ревью: как opera
 i:
   text: 48e52ed7
   a:
@@ -168,7 +177,7 @@ zaidzia:
 sk_nera:
   text: 9367322c
   a:
-    ok: [langas, stalas, lova, gėlė, staliukas, kėdė, fotelis, spinta, lentyna, veidrodis, kilimas, lempa,
+    ok: [langas, stalas, lova, gėlė, staliukas, kėdė, fotelis, lentyna, veidrodis, kilimas, lempa,
          šviestuvas, spintelė, radiatorius]
     no: [grybas, krūmas, lapas, eglė]
     doubt:
@@ -179,6 +188,7 @@ sk_nera:
       - pianinas      # обычно один: «нет 4 пианино» странно
       - fortepijonas  # обычно один: «нет 7 роялей» странно
       - eglutė        # ёлка в комнате — одна (Рождество); «нет 8 ёлочек» странно
+      - spinta  # ревью: как sofa — обычно 1–2 в комнате; «нет 6 шкафов» странно
 sk_ieskau:
   text: 3c7850f0
   a:
@@ -222,27 +232,30 @@ sk_radau:
 sk_maciau:
   text: 321a7f60
   a:
-    ok: [medis, gėlė, katė, žuvis, grybas, gyvūnas, šuo, paukštis, arklys, karvė, kiaulė, avis, ožka, višta,
+    ok: [medis, gėlė, katė, žuvis, grybas, gyvūnas, šuo, paukštis, arklys, karvė, kiaulė, avis, ožka,
          gaidys, pelė, vilkas, lokys, voras, drugelis, bitė, eglė, eglutė]
     no: [lapas]
     doubt:
       - krūmas        # «видел 2 куста» — куст не то, что отмечают как увиденное
+      - višta  # ru: «9 куриц» — нормативно «9 кур»
 sk_buvau:
   text: c170ba8e
   a:
     ok: [namas, parkas, parduotuvė, mokykla, miškas, poliklinika, klinika, butas, miestas, kaimas, sostinė,
-         senamiestis, pilis, bažnyčia, muziejus, teatras, biblioteka, ligoninė, vaistinė, bankas, ambasada,
+         pilis, bažnyčia, muziejus, teatras, biblioteka, ligoninė, vaistinė, bankas, ambasada,
          ministerija, stadionas, baseinas, viešbutis, bendrabutis, sodyba, restoranas, kavinė, baras, picerija,
          valgykla, kepyklėlė, turgus, knygynas, kirpykla, valykla, skalbykla, siuvykla, taisykla, degalinė,
          bokštas, katedra, galerija, paplūdimys, stotis, aerouostas, autoservisas, kolegija, akademija,
          universitetas, fakultetas, įmonė, agentūra, sala, šalis]
-    no: [kiemas, garažas, sodas, centras, gatvė, prospektas, alėja, aikštė, tiltas, kioskas, paminklas, stotelė,
+    no: [kiemas, garažas, centras, gatvė, prospektas, alėja, aikštė, tiltas, kioskas, paminklas, stotelė,
          aikštelė, darbovietė, jūra, upė, ežeras, kalnas, skulptūra]
     doubt:
       - kinas         # ru: «был в 6 кино» — нужно «кинотеатрах»; kinas как здание разговорно
       - biuras        # ru: «в 3 бюро» — biuras = офис; нужно «офисах»
       - paštas        # «был на 7 почтах» — обойти несколько почт странно
       - administracija  # «был в 4 администрациях» — странно; с 1 — ok
+      - senamiestis  # ru: «в 4 старых городах» читается как «старинные города»; лучше «исторических центрах»
+      - sodas  # ревью: «был в 7 садах» (ботанических, садовых участках) возможно; на грани
 sk_dirbau:
   text: f8b752a5
   a:
@@ -263,6 +276,8 @@ sk_dirbau:
 sk_pasivaiksciojau:
   text: 2d0fe6da
   a:
-    ok: [parkas, miškas, sodas, miestas, kaimas, sostinė, senamiestis, paplūdimys, sala]
+    ok: [parkas, miškas, sodas, miestas, kaimas, sostinė, paplūdimys, sala]
     no: [kiemas, centras, gatvė, prospektas, alėja, aikštė, tiltas, paminklas, stotelė, aikštelė, jūra, upė,
          ežeras, kalnas, skulptūra, šalis]
+    doubt:
+      - senamiestis  # ru: «в 3 старых городах» читается как «старинные города»; лучше «исторических центрах»
