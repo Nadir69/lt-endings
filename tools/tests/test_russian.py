@@ -3,7 +3,8 @@ import subprocess
 import sys
 from pathlib import Path
 
-from russian import RU_CASES, adj_ru, loc2_notes, noun_ru, parse_ru_token, render_ru, ru_lemma
+from russian import (RU_CASES, adj_ru, euphony, loc2_notes, noun_ru, parse_ru_token, render_ru, ru_lemma, ru_noun_cell,
+                     ru_paucal)
 from demonstratives import load_demonstratives
 from pronouns import load_pronouns
 from templates import load_templates, validate_templates
@@ -123,6 +124,81 @@ def test_render_ru_place_case_and_preposition():
     assert render_ru(T("miega"), {"a": fill("dėdė", "sg", adj="geras")}) == "(Хороший дядя) спит."
 
 
+def num(lemma, value):
+    return {"noun": next(n for n in NOUNS if n["lemma"] == lemma), "num": value}
+
+
+def test_ru_noun_cell():   # the same examples as tests/numerals.test.js (ruNounCell)
+    assert ru_noun_cell(1, "им") == ("sg", "им")
+    assert ru_noun_cell(22, "им") == ("sg", "род")
+    assert ru_noun_cell(12, "вин") == ("pl", "род")
+    assert ru_noun_cell(5, "вин") == ("pl", "род")
+    assert ru_noun_cell(1000, "тв") == ("pl", "род")
+    assert ru_noun_cell(22, "тв") == ("pl", "тв")
+    assert ru_noun_cell(21, "дат") == ("sg", "дат")
+    assert ru_noun_cell(1, "вин", True) == ("sg", "вин")
+    assert ru_noun_cell(11, "вин", True) == ("pl", "род")
+    assert ru_noun_cell(2, "вин", True) == ("pl", "род")
+    assert ru_noun_cell(22, "вин", True) == ("sg", "род")
+    assert ru_noun_cell(5, "вин", True) == ("pl", "род")
+
+
+# After 2-4 in the nominative / inanimate accusative (and 22-24... in the animate accusative) the noun stands in the
+# genitive singular, an adjective in the genitive plural: (genitive sg phrase, genitive pl phrase) → the phrase.
+# The same table as tests/tasks.test.js.
+RU_PAUCAL = [
+    ("чайной ложки", "чайных ложек", "чайных ложки"),
+    ("крашеного пасхального яйца", "крашеных пасхальных яиц", "крашеных пасхальных яйца"),
+    ("шариковой ручки", "шариковых ручек", "шариковых ручки"),
+    ("пирожного", "пирожных", "пирожных"),
+    ("столовой", "столовых", "столовых"),
+    ("книжного магазина", "книжных магазинов", "книжных магазина"),
+    ("маленького котёнка", "маленьких котят", "маленьких котёнка"),
+    ("синей ручки", "синих ручек", "синих ручки"),
+    ("стола", "столов", "стола"),
+    ("кофе", "кофе", "кофе"),
+    ("бутылки воды", "бутылок воды", "бутылки воды"),
+    ("чашки горячего чая", "чашек горячего чая", "чашки горячего чая"),
+    ("Иванова дня", "ивановых дней", "Иванова дня"),
+    ("дня рождения", "дней рождения", "дня рождения"),
+    ("часов", "часов", "часов"),
+    ("сладкого перца", "сладких", "сладкого перца"),          # words do not align: the singular as is
+]
+
+
+def test_ru_paucal_table():
+    assert [ru_paucal(sg, pl) for sg, pl, _ in RU_PAUCAL] == [want for *_, want in RU_PAUCAL]
+
+
+def test_every_noun_phrase_aligns_for_the_numeral_rule():
+    """ru_paucal / ruPaucal match the genitive sg and pl phrases word by word; a noun whose phrases differ in word
+    count would silently keep a genitive sg adjective after 2-4 («4 сладкого перца»)."""
+    bad = ["%s %s: «%s» / «%s»" % (n["lemma"], case, n["ru_forms"]["sg"][case], n["ru_forms"]["pl"][case])
+           for n in NOUNS for case in RU_CASES
+           if len(n["ru_forms"]["sg"][case].split(" ")) != len(n["ru_forms"]["pl"][case].split(" "))]
+    assert bad == []
+
+
+def test_render_ru_numeral():
+    assert render_ru(T("sk_mieste"), {"a": num("valgykla", 1)}) == "В городе есть (1 столовая)."
+    assert render_ru(T("sk_mieste"), {"a": num("valgykla", 2)}) == "В городе есть (2 столовых)."
+    assert render_ru(T("sk_mieste"), {"a": num("knygynas", 3)}) == "В городе есть (3 книжных магазина)."
+    assert render_ru(T("sk_mieste"), {"a": num("knygynas", 5)}) == "В городе есть (5 книжных магазинов)."
+    assert render_ru(T("sk_mieste_nera"), {"a": num("knygynas", 2)}) == "В городе нет (2 книжных магазинов)."
+    assert render_ru(T("sk_nupirkau"), {"a": num("paprika", 2)}) == "Я купил (2 болгарских перца)."
+    assert render_ru(T("sk_nupirkau"), {"a": num("paprika", 1)}) == "Я купил (1 болгарский перец)."
+    assert render_ru(T("sk_laukiu"), {"a": num("pusbrolis", 2)}) == "Я жду (2 двоюродных братьев)."
+    assert render_ru(T("sk_atejau"), {"a": num("pusbrolis", 3)}) == "Я пришёл с (3 двоюродными братьями)."
+    assert render_ru(T("sk_buvau"), {"a": num("valgykla", 2)}).endswith(" (2 столовых).")
+    kitten = {"ru_forms": {"sg": {"вин": "маленького котёнка", "род": "маленького котёнка"},
+                           "pl": {"род": "маленьких котят"}}, "ru_animate": True}
+    see = {"ru": "Вижу {a:вин}."}
+    assert render_ru(see, {"a": {"noun": kitten, "num": 21}}) == "Вижу (21 маленького котёнка)."
+    assert render_ru(see, {"a": {"noun": kitten, "num": 22}}) == "Вижу (22 маленьких котёнка)."
+    assert render_ru(see, {"a": {"noun": kitten, "num": 2}}) == "Вижу (2 маленьких котят)."
+    assert render_ru({"ru": "{a:им} {спит|спят:a}."}, {"a": {"noun": kitten, "num": 2}}).endswith(" спят.")
+
+
 def test_validate_ru_syntax():
     bad = {**T("miega"), "ru": "{a:вн} {спит|спят:b}."}
     problems = " ".join(validate_templates([bad], NOUNS))
@@ -165,3 +241,91 @@ def test_render_ru_literal_token():
     f["adj"] = DEM["kuris"]
     assert render_ru(T("q_kuriam"), {"a": f}) == "(Которому другу) ты позвонил?"
     assert parse_ru_token('a="кем"') == ("literal", "a", "кем")
+
+
+# Preposition euphony (project 6.3, moved into 2a): с/к/в → со/ко/во, о → об/обо before the filled word only.
+EUPHONY = [
+    ("Иду с (студентом).", "Иду со (студентом)."),
+    ("Гуляю с (старым другом).", "Гуляю со (старым другом)."),
+    ("Иду к (второму).", "Иду ко (второму)."),
+    ("Готовлюсь к (дню рождения).", "Готовлюсь ко (дню рождения)."),
+    ("Пришёл в (вторник).", "Пришёл во (вторник)."),
+    ("Я в (Франции).", "Я во (Франции)."),
+    ("Он с (мной).", "Он со (мной)."),
+    ("Иди к (мне).", "Иди ко (мне)."),
+    ("Это в (мне).", "Это во (мне)."),
+    ("Я с (всем).", "Я со (всем)."),
+    ("Иду к (всем).", "Иду ко (всем)."),
+    ("Дело в (всём).", "Дело во (всём)."),
+    ("Думаю о (огурце).", "Думаю об (огурце)."),
+    ("Говорю о (мне).", "Говорю обо (мне)."),
+    ("Говорю о (всём).", "Говорю обо (всём)."),
+    ("Думаю о (всех).", "Думаю обо (всех)."),
+    ("Думаю о (истории).", "Думаю об (истории)."),
+    ("Иду в (двор).", "Иду во (двор)."),
+    ("Дети играют в (дворе).", "Дети играют во (дворе)."),
+    ("Я вернулся с (станции).", "Я вернулся со (станции)."),
+    ("Я вернулся с (стадиона).", "Я вернулся со (стадиона)."),
+    ("Иду с (зверем).", "Иду со (зверем)."),
+    ("С (старым другом) гуляю.", "Со (старым другом) гуляю."),
+    ("В (Франции) тепло.", "Во (Франции) тепло."),
+    ("О (аптеке) знаю.", "Об (аптеке) знаю."),
+    ("Иду с (другом).", "Иду с (другом)."),
+    ("Иду к (другу).", "Иду к (другу)."),
+    ("Иду в (парк).", "Иду в (парк)."),
+    ("Думаю о (доме).", "Думаю о (доме)."),
+    ("Думаю о (5 огурцах).", "Думаю о (5 огурцах)."),
+    ("Иду с (2 студентами).", "Иду с (2 студентами)."),
+    ("Иду к (кровати).", "Иду к (кровати)."),
+    ("Поздравил с (днём рождения).", "Поздравил с (днём рождения)."),
+    ("Я в (Вильнюсе).", "Я в (Вильнюсе)."),
+    ("Иду с (сыном).", "Иду с (сыном)."),
+    ("Я в (вагоне).", "Я в (вагоне)."),
+    ("Живу в (стране).", "Живу в (стране)."),
+    ("Иду с (стариком) и с (мамой).", "Иду со (стариком) и с (мамой)."),
+    ("Иду с (братом) с (сестрой) и с (студентом).", "Иду с (братом) с (сестрой) и со (студентом)."),
+    ("Вас (студентом) звали.", "Вас (студентом) звали."),
+    ("Иду к (дням) рождения.", "Иду к (дням) рождения."),
+    ("Это в (дне).", "Это в (дне)."),
+    ("Это в (днях).", "Это в (днях)."),
+    ("Иду к (дворцу).", "Иду к (дворцу)."),
+    ("Иду с (дворцом).", "Иду с (дворцом)."),
+    ("Иду в (сон).", "Иду в (сон)."),
+    ("Иду к (двору).", "Иду ко (двору)."),
+    ("Иду к (снам).", "Иду ко (снам)."),
+    ("Иду к (всему).", "Иду ко (всему)."),
+    ("Иду к (всей) группе.", "Иду ко (всей) группе."),
+    ("Иду к (второй).", "Иду ко (второй)."),
+    ("Это в (снах).", "Это во (снах)."),
+    ("Это в (сны).", "Это во (сны)."),
+    ("Я в (дворах).", "Я во (дворах)."),
+    ("Я в (всей) группе.", "Я во (всей) группе."),
+    ("Я в (всех).", "Я во (всех)."),
+    ("Я в (втором).", "Я во (втором)."),
+    ("Иду с (сном).", "Иду со (сном)."),
+    ("Иду с (двором).", "Иду со (двором)."),
+    ("Иду с (всеми).", "Иду со (всеми)."),
+    ("Иду с (всего).", "Иду со (всего)."),
+    ("Иду с (всей) группой.", "Иду со (всей) группой."),
+    ("Иду с (всех).", "Иду со (всех)."),
+    ("Лежу в (сне).", "Лежу во (сне)."),
+    ("Иду к (сну).", "Иду ко (сну)."),
+    ("Иду к (дню).", "Иду ко (дню)."),
+    ("Я в (дворе).", "Я во (дворе)."),
+    ("Я в (дворце).", "Я во (дворце)."),
+    ("Иду к (снегу).", "Иду к (снегу)."),
+    ("Лежу в (снегу).", "Лежу в (снегу)."),
+    ("Это было в (дни) праздника.", "Это было в (дни) праздника."),
+    ("Иду к (дворникам).", "Иду к (дворникам)."),
+    ("Иду в (с).", "Иду в (с)."),
+]
+
+
+def test_euphony_table():
+    assert [euphony(src) for src, _ in EUPHONY] == [want for _, want in EUPHONY]
+
+
+def test_render_ru_applies_euphony():
+    assert render_ru(T("is"), {"a": fill("stotis", "sg")}) == "Я вернулся со (станции)."
+    assert render_ru(T("einu_su"), {"a": fill("parkas", "sg"), "b": fill("studentas", "sg")}) \
+        == "Иду в (парк) со (студентом)."

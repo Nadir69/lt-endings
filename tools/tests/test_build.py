@@ -1,10 +1,13 @@
+import json
+import shutil
 from pathlib import Path
 
 import pytest
 import yaml
-from build_data import WORDLIST_FILES, build_adj, build_noun, check_duplicates, check_ru_overrides, sync_wordlists
+from build_data import (WORDLIST_FILES, build_adj, build_noun, check_class_overrides, check_duplicates,
+                        check_ru_overrides, main, sync_wordlists)
 from kaikki import pick_entry, read_subset
-from wordlists import AdjRow, NounRow
+from wordlists import AdjRow, NounRow, parse_adjectives, parse_nouns
 
 ROOT = Path(__file__).parents[2]
 FIXTURE = read_subset(Path(__file__).parent / "fixtures" / "kaikki-sample.jsonl")
@@ -71,6 +74,46 @@ def test_ru_overrides_checked():
         assert word in text
 
 
+def test_ru_gender_and_animate_overrides():
+    nouns = [NounRow("naktis", "ночь", "time")]
+    assert check_ru_overrides({"ru_gender": {"naktis": "m"}, "ru_animate": {"naktis": True}}, nouns, []) == []
+    text = " ".join(check_ru_overrides({"ru_gender": {"naktis": "x", "lova": "f"},
+                                        "ru_animate": {"naktis": "yes", "stalas": True}}, nouns, []))
+    for word in ("род x", "lova", "true или false", "stalas"):
+        assert word in text
+    n = build_noun(NounRow("naktis", "ночь", "time"), ENTRY_NAKTIS, {"ru_gender": {"naktis": "m"},
+                                                                     "ru_animate": {"naktis": True}})
+    assert n["ru_gender"] == "m" and n["ru_animate"] is True
+    assert any("ru_gender" in p for p in n["ru_problems"]) and any("ru_animate" in p for p in n["ru_problems"])
+
+
+def test_class_overrides_checked():
+    nouns, adjs = [NounRow("naktis", "ночь", "time")], [AdjRow("geras", "-a", "хороший")]
+    good = {"sem": {"naktis": ["time", "man"]}, "adjective_tags": {"geras": ["any", "woman"]},
+            "countable": {"naktis": False}}
+    assert check_class_overrides(good, nouns, adjs) == []
+    bad = {"sem": {"naktis": ["night"], "lova": []}, "adjective_tags": {"geras": "person", "blogas": ["any"]},
+           "countable": {"naktis": True, "stalas": False}}
+    text = " ".join(check_class_overrides(bad, nouns, adjs))
+    for word in ("night", "lova", "нужен список", "blogas", "только false", "stalas"):
+        assert word in text
+    assert "any" in " ".join(check_class_overrides({"sem": {"naktis": ["any"]}}, nouns, adjs))
+
+
+def test_overrides_file_is_valid():
+    """The real overrides: known classes and lemmas (the build stops on these problems)."""
+    wl = ROOT / "data-src" / "wordlists"
+    nouns, adjs = parse_nouns(wl / "01_nouns.md"), parse_adjectives(wl / "02_adjectives.md")
+    assert check_class_overrides(OV, nouns, adjs) == [] and check_ru_overrides(OV, nouns, adjs) == []
+
+
+def test_plural_only_override_checked():
+    nouns = [NounRow("durys", "дверь", "home"), NounRow("naktis", "ночь", "time")]
+    assert check_ru_overrides({"plural_only": ["durys"]}, nouns, []) == []
+    text = " ".join(check_ru_overrides({"plural_only": ["sultys", "naktis"]}, nouns, []))
+    assert "sultys" in text and "naktis" in text
+
+
 def test_build_adj_russian_forms():
     a = build_adj(AdjRow("pavargęs", "-usi", "уставший"), ENTRY_PAVARGES, OV)
     assert a["ru_forms"]["pl"]["вин_од"] == "уставших" and a["ru_forms"]["m"]["им"] == "уставший"
@@ -79,7 +122,7 @@ def test_build_adj_russian_forms():
 
 def test_build_noun_flags():
     assert build_noun(NounRow("duktė", "дочь", "family"), ENTRY_DUKTE, OV)["irregular"] is True
-    assert build_noun(NounRow("duktė", "дочь", "family"), ENTRY_DUKTE, OV)["sem"] == ["person"]
+    assert build_noun(NounRow("duktė", "дочь", "family"), ENTRY_DUKTE, OV)["sem"] == ["person", "kin", "woman"]
     assert build_noun(NounRow("dėdė", "дядя", "family"), ENTRY_DEDE, OV)["gender"] == "m"
 
 
@@ -109,7 +152,8 @@ def test_countable_from_kaikki_and_override():
 def test_build_adj_geras():
     a = build_adj(AdjRow("geras", "-a", "хороший"), ENTRY_GERAS, OV)
     assert a["id"] == "a_geras" and a["lemma_m"] == "geras"
-    assert a["lemma_f"] == "gera" and a["tags"] == ["any"] and a["pattern"] == "a_as"
+    assert a["lemma_f"] == "gera" and a["pattern"] == "a_as"
+    assert a["tags"] == OV["adjective_tags"]["geras"] and "person" in a["tags"] and "any" not in a["tags"]
     assert a["forms"]["f"]["sg"]["G"] == "gerą"
     assert a["irregular"] is False and a["stem_prefix"] == "ger"
     assert set(a["distractors"]) == {"m", "f"}
@@ -147,3 +191,114 @@ def test_adj_without_tags_fails_closed():
     a = build_adj(AdjRow("geras", "-a", "хороший"), ENTRY_GERAS, {"adjective_tags": {"didelis": ["any"]}})
     assert a["tags"] == []
     assert build_adj(AdjRow("geras", "-a", "хороший"), ENTRY_GERAS, {})["tags"] == []
+
+
+def run_main(monkeypatch, *args):
+    monkeypatch.chdir(ROOT)
+    main(list(args))
+
+
+def test_all_and_only_are_exclusive(monkeypatch, tmp_path):
+    with pytest.raises(SystemExit):
+        run_main(monkeypatch, "--out", str(tmp_path / "o"), "--report", str(tmp_path / "r.md"))
+    with pytest.raises(SystemExit):
+        run_main(monkeypatch, "--all", "--only", "data-src/stage1-words.txt", "--out", str(tmp_path / "o"),
+                 "--report", str(tmp_path / "r.md"))
+
+
+def test_trial_build_keeps_wordlists_copy(monkeypatch, tmp_path):
+    wl = ROOT / "data-src" / "wordlists"
+    before = {p.name: p.read_bytes() for p in wl.iterdir()}
+    run_main(monkeypatch, "--only", "data-src/stage1-words.txt", "--out", str(tmp_path / "o"),
+             "--report", str(tmp_path / "r.md"))
+    assert {p.name: p.read_bytes() for p in wl.iterdir()} == before
+    assert "Копия не обновлялась" in (tmp_path / "r.md").read_text(encoding="utf-8")
+
+
+def test_json_is_compact(monkeypatch, tmp_path):
+    run_main(monkeypatch, "--only", "data-src/stage1-words.txt", "--out", str(tmp_path / "o"),
+             "--report", str(tmp_path / "r.md"))
+    text = (tmp_path / "o" / "nouns.json").read_text(encoding="utf-8")
+    assert "\n " not in text and '": ' not in text and text.endswith("}\n")
+
+
+def test_unparsable_word_goes_to_report(monkeypatch, tmp_path, capsys):
+    subset = tmp_path / "subset.jsonl"
+    lines = []
+    for line in (ROOT / "data-src" / "kaikki-subset.jsonl").read_text(encoding="utf-8").splitlines():
+        d = json.loads(line)
+        if (d["word"], d["pos"]) == ("didelis", "adj"):
+            d["inflection_templates"][0]["name"] = "lt-decl-dalyvis"      # wrong table layout: cells come out empty
+        lines.append(json.dumps(d, ensure_ascii=False))
+    subset.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (tmp_path / "subset.meta.json").write_text((ROOT / "data-src" / "kaikki-subset.meta.json").read_text())
+    run_main(monkeypatch, "--only", "data-src/stage1-words.txt", "--subset", str(subset),
+             "--out", str(tmp_path / "o"), "--report", str(tmp_path / "r.md"))
+    report = (tmp_path / "r.md").read_text(encoding="utf-8")
+    section = report.split("## Не удалось разобрать")[1].split("##")[0]
+    assert "didelis" in section and "Error" in section
+    ids = [n["id"] for n in json.loads((tmp_path / "o" / "adjectives.json").read_text(encoding="utf-8"))["items"]]
+    assert "a_didelis" not in ids and "a_geras" in ids
+    assert "failed: 1" in capsys.readouterr().out
+
+
+DICT = ".cache/hunspell/myspell-lt-1.3.2/lt_LT"
+HAVE_HUNSPELL = shutil.which("hunspell") is not None and (ROOT / (DICT + ".dic")).exists()
+# kaimynė, nepatogus: no Wiktionary table, by rule / from the base patogus; giminės: -ės with the Russian
+# «родственники» (gender unclear) and meniu (indeclinable): deferred. (tėtė and šuo, deferred in Task 2, now have
+# manual tables.)
+EXTRA = ["kaimynė", "nepatogus", "giminės", "meniu"]
+
+
+def build_with_rules(monkeypatch, tmp_path, *extra_args):
+    words = tmp_path / "words.txt"
+    words.write_text((ROOT / "data-src" / "stage1-words.txt").read_text(encoding="utf-8") + "\n".join(EXTRA) + "\n",
+                     encoding="utf-8")
+    run_main(monkeypatch, "--only", str(words), "--out", str(tmp_path / "o"), "--report", str(tmp_path / "r.md"),
+             *extra_args)
+    items = {name: {i.get("lemma") or i.get("lemma_m"): i for i in json.loads(
+        (tmp_path / "o" / name).read_text(encoding="utf-8"))["items"]} for name in ("nouns.json", "adjectives.json")}
+    return items, (tmp_path / "r.md").read_text(encoding="utf-8")
+
+
+def section(report, title):
+    return report.split("## " + title + "\n")[1].split("\n## ")[0]
+
+
+@pytest.mark.skipif(not HAVE_HUNSPELL, reason="hunspell or dictionary not installed")
+def test_rule_words_and_deferred(monkeypatch, tmp_path):
+    items, report = build_with_rules(monkeypatch, tmp_path, "--hunspell-dict", DICT)
+    nouns, adjs = items["nouns.json"], items["adjectives.json"]
+    k = nouns["kaimynė"]
+    assert k["source"] == "rule" and k["pattern"] == "n_e" and k["gender"] == "f" and k["number"] == "both"
+    assert k["forms"]["pl"]["K"] == "kaimynių" and "Š" not in k["forms"]["sg"]
+    assert k["sem"] == ["person", "woman"] and k["stem_prefix"] == "kaimyn" and k["distractors"]["sg"]["K"]
+    assert nouns["naktis"]["source"] == "wiktionary" and adjs["geras"]["source"] == "wiktionary"
+    n = adjs["nepatogus"]
+    assert n["source"] == "derived" and n["pattern"] == "a_us" and n["forms"]["m"]["sg"]["N"] == "nepatogiam"
+    assert n["lemma_f"] == "nepatogi" and "Š" not in n["forms"]["f"]["sg"]
+
+    # deferred words: only in «Отложены», nowhere else
+    for word in ("giminės", "meniu"):
+        assert word not in nouns
+    deferred = section(report, "Отложены")
+    assert "giminės" in deferred and "родственники" in deferred and "giminių" in deferred   # reason, proposed table
+    assert "meniu" in deferred
+    templates_json = (tmp_path / "o" / "templates.json").read_text(encoding="utf-8")
+    examples = section(report, "Шаблоны")
+    words_table = section(report, "Слова")
+    for form in ("giminės", "giminių", "giminėms", "gimines", "giminėmis", "giminėse", "meniu"):
+        assert form not in templates_json and form not in examples and form not in words_table
+
+    by_rule = section(report, "Слова по образцу")
+    assert "n_e" in by_rule and "kaimynė" in by_rule and "nepatogus" in by_rule
+    assert "| kaimynė | noun | n_e | both | по образцу |" in words_table
+    assert "| naktis | noun | n_is3 | both | Викисловарь |" in words_table
+
+
+def test_rule_words_need_ispell(monkeypatch, tmp_path):
+    """Without --hunspell-dict no form by rule is confirmed: every such word is deferred."""
+    items, report = build_with_rules(monkeypatch, tmp_path)
+    assert "kaimynė" not in items["nouns.json"] and "nepatogus" not in items["adjectives.json"]
+    deferred = section(report, "Отложены")
+    assert "kaimynė" in deferred and "ispell-lt" in deferred

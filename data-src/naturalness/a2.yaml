@@ -1,0 +1,553 @@
+# Порция a2 проверки естественности (этап 2a, задача 6). Формат — см. data-src/naturalness.yaml.
+adjectives:
+  a_protingas:
+    ok: [žmogus, vyras, moteris, vaikas, berniukas, mergaitė, vaikinas, mergina, draugas, draugė, kaimynas, kaimynė,
+      ponas, žmonės, jaunimas, lietuvis, lietuvė, pensininkas, pensininkė, tėvai, tėvas, tėtis, motina, mama,
+      žmona, sūnus, dukra, duktė, brolis, sesuo, senelis, senelė, močiutė, anūkas, anūkė, dėdė, teta, pusbrolis,
+      pusseserė, sūnėnas, dukterėčia, seneliai, mamytė, tėtė, sesė, patėvis, pamotė, įbrolis, įseserė,
+      administratorius, administratorė, aktorius, aktorė, architektas, architektė, bendradarbis, bendradarbė,
+      buhalteris, buhalterė, dainininkas, dainininkė, darbuotojas, darbuotoja, dėstytojas, dėstytoja, direktorius,
+      direktorė, gydytojas, gydytoja, inžinierius, inžinierė, kirpėjas, kirpėja, kolega, kolegė, meistras, meistrė,
+      mokinys, mokinė, mokytojas, mokytoja, muzikantas, muzikantė, odontologas, odontologė, padavėjas, padavėja,
+      pardavėjas, pardavėja, prezidentas, prezidentė, profesorius, profesorė, santechnikas, santechnikė, sekretorius,
+      sekretorė, siuvėjas, siuvėja, slaugytojas, slaugytoja, statybininkas, statybininkė, studentas, studentė,
+      teisininkas, teisininkė, vadybininkas, vadybininkė, vairuotojas, vairuotoja, verslininkas, verslininkė,
+      veterinaras, veterinarė, žurnalistas, žurnalistė, dailininkas, dailininkė, dizaineris, dizainerė, ekonomistas,
+      ekonomistė, filologas, filologė, istorikas, istorikė, kioskininkas, kioskininkė, kontrolierius, kontrolierė,
+      mikrochirurgas, mikrochirurgė, politologas, politologė, režisierius, režisierė, ūkininkas, ūkininkė,
+      vaistininkas, vaistininkė, vedėjas, vedėja, vertėjas, vertėja, gyvūnas, šuo, katė, paukštis, arklys, vilkas]
+    no: [svečias, narys, narė, viešnia, vegetaras, vegetarė, šeima, našlys, našlė, klientas, klientė, ligonis, ligonė,
+      žuvis, keleivis, keleivė, karvė, avis, ožka, višta, gaidys, pelė, lokys, voras, drugelis, bitė]
+    doubt:
+      - tinginys  # оксюморон: «умный/глупый лентяй» — скорее «умный, но ленивый»; как пара нечасто
+      - tinginė  # оксюморон: «умный/глупый лентяй» — скорее «умный, но ленивый»; как пара нечасто
+      - kiaulė  # свиньи и правда умны, но «protinga kiaulė» звучит как шутка
+      - ponia  # независимая проверка: ru «умная госпожа» натянуто / не тот регистр, естественно «… дама»; общий перевод «дама» не годится (gerbiama ponia — «уважаемая госпожа»); решение порции: ok — lt пара естественна
+  a_kvailas:
+    ok: [žmogus, vyras, moteris, vaikas, berniukas, mergaitė, vaikinas, mergina, draugas, draugė, kaimynas, kaimynė,
+      ponas, žmonės, jaunimas, lietuvis, lietuvė, pensininkas, pensininkė, tėvai, tėvas, tėtis, motina, mama,
+      žmona, sūnus, dukra, duktė, brolis, sesuo, senelis, senelė, močiutė, anūkas, anūkė, dėdė, teta, pusbrolis,
+      pusseserė, sūnėnas, dukterėčia, seneliai, mamytė, tėtė, sesė, patėvis, pamotė, įbrolis, įseserė,
+      administratorius, administratorė, aktorius, aktorė, architektas, architektė, bendradarbis, bendradarbė,
+      buhalteris, buhalterė, dainininkas, dainininkė, darbuotojas, darbuotoja, dėstytojas, dėstytoja, direktorius,
+      direktorė, gydytojas, gydytoja, inžinierius, inžinierė, kirpėjas, kirpėja, kolega, kolegė, meistras, meistrė,
+      mokinys, mokinė, mokytojas, mokytoja, muzikantas, muzikantė, odontologas, odontologė, padavėjas, padavėja,
+      pardavėjas, pardavėja, prezidentas, prezidentė, profesorius, profesorė, santechnikas, santechnikė, sekretorius,
+      sekretorė, siuvėjas, siuvėja, slaugytojas, slaugytoja, statybininkas, statybininkė, studentas, studentė,
+      teisininkas, teisininkė, vadybininkas, vadybininkė, vairuotojas, vairuotoja, verslininkas, verslininkė,
+      veterinaras, veterinarė, žurnalistas, žurnalistė, dailininkas, dailininkė, dizaineris, dizainerė, ekonomistas,
+      ekonomistė, filologas, filologė, istorikas, istorikė, kioskininkas, kioskininkė, kontrolierius, kontrolierė,
+      mikrochirurgas, mikrochirurgė, politologas, politologė, režisierius, režisierė, ūkininkas, ūkininkė,
+      vaistininkas, vaistininkė, vedėjas, vedėja, vertėjas, vertėja, gyvūnas, šuo, katė, paukštis, arklys, karvė, avis,
+      ožka, višta, vilkas]
+    no: [svečias, narys, narė, viešnia, vegetaras, vegetarė, šeima, našlys, našlė, klientas, klientė, ligonis, ligonė,
+      žuvis, keleivis, keleivė, gaidys, pelė, lokys, voras, drugelis, bitė]
+    doubt:
+      - tinginys  # оксюморон: «умный/глупый лентяй» — скорее «умный, но ленивый»; как пара нечасто
+      - tinginė  # оксюморон: «умный/глупый лентяй» — скорее «умный, но ленивый»; как пара нечасто
+      - kiaulė  # «kvaila kiaulė» — больше ругательство, чем описание животного
+      - ponia  # независимая проверка: ru «глупая госпожа» натянуто / не тот регистр, естественно «… дама»; общий перевод «дама» не годится (gerbiama ponia — «уважаемая госпожа»); решение порции: ok — lt пара естественна
+  a_greitas:
+    ok: [žmogus, vaikas, berniukas, mergaitė, vaikinas, mergina, darbuotojas, darbuotoja, kirpėjas, kirpėja, meistras,
+      mokinys, mokinė, padavėjas, padavėja, pardavėjas, pardavėja, vairuotojas, vairuotoja, autobusas, troleibusas,
+      traukinys, automobilis, mašina, dviratis, paspirtukas, tramvajus, mikroautobusas, keltas, gyvūnas, šuo, katė,
+      paukštis, arklys, pelė, vilkas, meistrė]
+    no: [vyras, moteris, draugas, draugė, kaimynas, kaimynė, svečias, ponas, ponia, žmonės, jaunimas, lietuvis,
+      lietuvė, narys, narė, viešnia, vegetaras, vegetarė, tinginys, tinginė, pensininkas, pensininkė, šeima, tėvai,
+      tėvas, tėtis, motina, mama, žmona, sūnus, dukra, duktė, brolis, sesuo, senelis, senelė, močiutė, anūkas, anūkė,
+      dėdė, teta, pusbrolis, pusseserė, sūnėnas, dukterėčia, seneliai, mamytė, tėtė, sesė, patėvis, pamotė, įbrolis,
+      įseserė, našlys, našlė, administratorius, administratorė, aktorius, aktorė, architektas, architektė,
+      bendradarbis, bendradarbė, buhalteris, buhalterė, dainininkas, dainininkė, dėstytojas, dėstytoja, direktorius,
+      direktorė, gydytojas, gydytoja, inžinierius, inžinierė, klientas, klientė, kolega, kolegė, mokytojas, mokytoja,
+      muzikantas, muzikantė, odontologas, odontologė, prezidentas, prezidentė, profesorius, profesorė, santechnikas,
+      santechnikė, sekretorius, sekretorė, siuvėjas, siuvėja, slaugytojas, slaugytoja, statybininkas, statybininkė,
+      studentas, studentė, teisininkas, teisininkė, vadybininkas, vadybininkė, verslininkas, verslininkė, veterinaras,
+      veterinarė, žurnalistas, žurnalistė, dailininkas, dailininkė, dizaineris, dizainerė, ekonomistas, ekonomistė,
+      filologas, filologė, istorikas, istorikė, kioskininkas, kioskininkė, kontrolierius, kontrolierė, mikrochirurgas,
+      mikrochirurgė, politologas, politologė, režisierius, režisierė, ūkininkas, ūkininkė, vaistininkas, vaistininkė,
+      vedėjas, vedėja, vertėjas, vertėja, ligonis, ligonė, žuvis, keleivis, keleivė, karvė, kiaulė, avis, ožka, višta,
+      gaidys, lokys, voras, drugelis, bitė]
+  a_lėtas:
+    ok: [darbuotojas, darbuotoja, kirpėjas, kirpėja, meistras,
+      padavėjas, padavėja, pardavėjas, pardavėja, vairuotojas, vairuotoja, autobusas, troleibusas, traukinys,
+      automobilis, mašina, paspirtukas, tramvajus, mikroautobusas, keltas, gyvūnas, arklys, karvė, meistrė]
+    no: [vyras, moteris, draugas, draugė, kaimynas, kaimynė, svečias, ponas, ponia, žmonės, jaunimas, lietuvis,
+      lietuvė, narys, narė, viešnia, vegetaras, vegetarė, tinginys, tinginė, pensininkas, pensininkė, šeima, tėvai,
+      tėvas, tėtis, motina, mama, žmona, sūnus, dukra, duktė, brolis, sesuo, senelis, senelė, močiutė, anūkas, anūkė,
+      dėdė, teta, pusbrolis, pusseserė, sūnėnas, dukterėčia, seneliai, mamytė, tėtė, sesė, patėvis, pamotė, įbrolis,
+      įseserė, našlys, našlė, administratorius, administratorė, aktorius, aktorė, architektas, architektė,
+      bendradarbis, bendradarbė, buhalteris, buhalterė, dainininkas, dainininkė, dėstytojas, dėstytoja, direktorius,
+      direktorė, gydytojas, gydytoja, inžinierius, inžinierė, klientas, klientė, kolega, kolegė, mokytojas, mokytoja,
+      muzikantas, muzikantė, odontologas, odontologė, prezidentas, prezidentė, profesorius, profesorė, santechnikas,
+      santechnikė, sekretorius, sekretorė, siuvėjas, siuvėja, slaugytojas, slaugytoja, statybininkas, statybininkė,
+      studentas, studentė, teisininkas, teisininkė, vadybininkas, vadybininkė, verslininkas, verslininkė, veterinaras,
+      veterinarė, žurnalistas, žurnalistė, dailininkas, dailininkė, dizaineris, dizainerė, ekonomistas, ekonomistė,
+      filologas, filologė, istorikas, istorikė, kioskininkas, kioskininkė, kontrolierius, kontrolierė, mikrochirurgas,
+      mikrochirurgė, politologas, politologė, režisierius, režisierė, ūkininkas, ūkininkė, vaistininkas, vaistininkė,
+      vedėjas, vedėja, vertėjas, vertėja, ligonis, ligonė, žuvis, keleivis, keleivė, katė, paukštis, kiaulė, avis,
+      ožka, višta, gaidys, pelė, vilkas, lokys, voras, drugelis, bitė]
+    doubt:
+      - vaikinas  # «lėtas vaikinas» может читаться как «тугодум»
+      - mergina  # «lėta mergina» может читаться как «тугодум»
+      - šuo  # медленная (старая) собака — возможно, но нечасто
+      - žmogus  # независимая проверка: ru «медленный человек» — о характере человека говорят «медлительный» (перевод зависит от класса — код); решение порции: ok — lt пара естественна
+      - vaikas  # независимая проверка: ru «медленный ребёнок» — о характере человека говорят «медлительный» (перевод зависит от класса — код); решение порции: ok — lt пара естественна
+      - berniukas  # независимая проверка: ru «медленный мальчик» — о характере человека говорят «медлительный» (перевод зависит от класса — код); решение порции: ok — lt пара естественна
+      - mergaitė  # независимая проверка: ru «медленная девочка» — о характере человека говорят «медлительный» (перевод зависит от класса — код); решение порции: ok — lt пара естественна
+      - mokinys  # независимая проверка: ru «медленный ученик» — о характере человека говорят «медлительный» (перевод зависит от класса — код); решение порции: ok — lt пара естественна
+      - mokinė  # независимая проверка: ru «медленная ученица» — о характере человека говорят «медлительный» (перевод зависит от класса — код); решение порции: ok — lt пара естественна
+      - dviratis  # независимая проверка: «lėtas dviratis» — медленный не велосипед, а велосипедист; решение порции: ok — о тяжёлом городском велосипеде говорят
+  a_ilgas:
+    ok: [receptas, sąskaita, valgiaraštis, drabužiai, rūbai, marškiniai, marškinėliai, palaidinė, megztinis, džemperis,
+      kelnės, džinsai, šortai, sijonas, suknelė, švarkas, striukė, paltas, kojinės, šalikas, pirštinės, diržas,
+      auskarai, grandinėlė, švarkelis, kambarys, koridorius, balkonas, stalas, sofa, lova, lentyna, veidrodis, kilimas,
+      gatvė, prospektas, alėja, tiltas, salė, paplūdimys, autobusas, traukinys, automobilis, mašina, kelias, kelionė,
+      tramvajus, paskaita, seminaras, pamoka, egzaminas, testas, taisyklė, tekstas, knyga, referatas, programa, kursai,
+      susirinkimas, dokumentas, sutartis, laiškas, pokalbis, pertrauka, anketa, skelbimas, kvitas, diena, naktis,
+      savaitė, upė, atostogos, koncertas, opera, baletas, spektaklis, filmas, žaidimas, ekskursija, žygis, mišios]
+    no: [kabinetas, palata, staliukas, kostiumas, liemenė, glaudės, kepurė, skarelė, batai, avalynė, bateliai, basutės,
+      sportbačiai, akiniai, žiedas, kostiumėlis, pėdkelnės, miegamasis, svetainė, virtuvė, tualetas, rūsys, laiptinė,
+      liftas, kiemas, baldai, kėdė, fotelis, spinta, lempa, šviestuvas, televizorius, šaldytuvas, viryklė, sodas,
+      spintelė, radiatorius, miestas, kaimas, sostinė, senamiestis, centras, aikštė, parkas, paminklas, kapinės,
+      dviratis, paspirtukas, stotelė, aikštelė, bilietas, mikroautobusas, keltas, auditorija, klasė, diplomas,
+      vadovėlis, žodynas, pažymėjimas, kopija, atidarymas, išpardavimas, rytas, mėnuo, jūra, kalnas, miškas, sala,
+      sportas, futbolas, krepšinis, tenisas, pianinas, fortepijonas, paroda, skulptūra, konkursas, Kalėdos, Kūčios,
+      Velykos, gimtadienis, vardadienis, jubiliejus, Užgavėnės, Joninės, Vėlinės, krikštynos, šalis]
+    doubt:
+      - ragavimas  # долгая дегустация — ok по-литовски, ru «длинная дегустация» неестественно
+      - vonia  # lt ok (длинная ванна), ru: vonia переведена «ванная» (комната) — «длинная ванная» странно
+      - dušas  # ilgas dušas = долгий душ (время), ru «длинный душ» звучит как размер
+      - troleibusas  # ilgas troleibusas — сочленённый; возможно, но редко
+      - tvarkaraštis  # длинное расписание — возможно (много пунктов), но странно как пара
+      - darbas  # ru-adj: для времени/событий по-русски «долгий», «длинный работа» звучит странно; «ilgas darbas» — ok по-литовски
+      - metai  # ru-adj: для времени/событий по-русски «долгий», «длинный год» звучит странно; «ilgi metai» читается как «долгие годы» (мн.)
+      - valanda  # ru-adj: для времени/событий по-русски «долгий», «длинный час» звучит странно
+      - ežeras  # «ilgas ežeras» возможно (вытянутое озеро), но чаще «ilgas ir siauras»; в одиночку нечасто
+      - vakarėlis  # ru-adj: для времени/событий по-русски «долгий», «длинный вечеринка» звучит странно
+      - šventė  # естественнее во мн. ч. (ilgos šventės — долгие праздники)
+      - vestuvės  # ru-adj: для времени/событий по-русски «долгий», «длинный свадьба» звучит странно
+      - minutė  # ru-adj: по-русски «долгий минута», «длинный» тут не идиоматично
+      - pusryčiai  # ru-adj: по-русски «долгий завтрак», «длинный» тут не идиоматично
+      - pietūs  # ru-adj: по-русски «долгий обед», «длинный» тут не идиоматично
+      - vakarienė  # ru-adj: по-русски «долгий ужин», «длинный» тут не идиоматично
+      - susitikimas  # ru-adj: по-русски «долгий встреча», «длинный» тут не идиоматично
+      - komandiruotė  # ru-adj: по-русски «долгий командировка», «длинный» тут не идиоматично
+      - vakaras  # ru-adj: по-русски «долгий вечер», «длинный» тут не идиоматично
+  a_trumpas:
+    ok: [receptas, pietūs, valgiaraštis, drabužiai, rūbai, palaidinė, megztinis, džemperis,
+      kelnės, džinsai, šortai, sijonas, suknelė, švarkas, striukė, paltas, kojinės, šalikas, diržas, grandinėlė,
+      švarkelis, gatvė, prospektas, alėja, tiltas, kelias, kelionė, paskaita, seminaras, pamoka, egzaminas,
+      testas, taisyklė, tekstas, knyga, referatas, programa, kursai, komandiruotė, susirinkimas, susitikimas,
+      dokumentas, sutartis, laiškas, pokalbis, pertrauka, anketa, skelbimas, kvitas, diena, naktis, savaitė, mėnuo,
+      upė, atostogos, vakarėlis, koncertas, opera, baletas, spektaklis, filmas, žaidimas, ekskursija, žygis, mišios]
+    no: [sąskaita, ragavimas, kostiumas, liemenė, glaudės, kepurė, skarelė, batai, avalynė, bateliai, basutės,
+      sportbačiai, akiniai, auskarai, žiedas, kostiumėlis, pėdkelnės, kiemas, sodas, miestas, kaimas, sostinė,
+      senamiestis, centras, aikštė, parkas, paminklas, kapinės, stotelė, aikštelė, tvarkaraštis, bilietas, diplomas,
+      vadovėlis, darbas, pažymėjimas, kopija, atidarymas, išpardavimas, rytas, vakaras, metai, valanda, minutė, jūra,
+      ežeras, kalnas, miškas, sala, sportas, futbolas, krepšinis, tenisas, paroda, skulptūra, konkursas, Kalėdos,
+      Kūčios, Velykos, gimtadienis, vardadienis, jubiliejus, Užgavėnės, Joninės, Vėlinės, vestuvės, krikštynos, šalis,
+      paplūdimys]  # независимая проверка: пляж бывает mažas / siauras, не «trumpas»; ru «короткий пляж» тоже странно
+    doubt:
+      - marškiniai  # trumpi marškiniai — обычно «trumpomis rankovėmis»; ru мн. ч. «короткие рубашки»
+      - žodynas  # lt ok («Trumpasis žodynas» = краткий словарь), ru: «короткий словарь» — по-русски «краткий»
+      - šventė  # короткий праздник — понятно, но как пара нечасто
+      - pirštinės  # короткие перчатки — возможно, но нечасто
+      - marškinėliai  # trumpi marškinėliai — укороченная футболка; возможно, но нечасто
+      - pusryčiai  # независимая проверка: lt говорят «greiti pusryčiai»; «trumpi» на грани; решение порции: ok — «trumpi pusryčiai» (короткий перерыв на завтрак) встречается
+      - vakarienė  # независимая проверка: lt говорят «greita vakarienė»; «trumpa» на грани; решение порции: ok — «trumpa vakarienė» встречается
+  a_aukštas:
+    ok: [žmogus, vyras, moteris, vaikas, berniukas, mergaitė, vaikinas, mergina, draugas, draugė, kaimynas, kaimynė,
+      svečias, ponas, žmonės, lietuvis, lietuvė, viešnia, pensininkas, pensininkė, tėvai, tėvas, tėtis, motina,
+      mama, žmona, sūnus, dukra, duktė, brolis, sesuo, senelis, senelė, močiutė, anūkas, anūkė, dėdė, teta, pusbrolis,
+      pusseserė, sūnėnas, dukterėčia, seneliai, mamytė, tėtė, sesė, patėvis, pamotė, įbrolis, įseserė, našlys, našlė,
+      administratorius, administratorė, aktorius, aktorė, architektas, architektė, bendradarbis, bendradarbė,
+      buhalteris, buhalterė, dainininkas, dainininkė, darbuotojas, darbuotoja, dėstytojas, dėstytoja, direktorius,
+      direktorė, gydytojas, gydytoja, inžinierius, inžinierė, kirpėjas, kirpėja, klientas, klientė, kolega, kolegė,
+      meistras, meistrė, mokinys, mokinė, mokytojas, mokytoja, muzikantas, muzikantė, odontologas, odontologė,
+      padavėjas, padavėja, pardavėjas, pardavėja, prezidentas, prezidentė, profesorius, profesorė, santechnikas,
+      santechnikė, sekretorius, sekretorė, siuvėjas, siuvėja, slaugytojas, slaugytoja, statybininkas, statybininkė,
+      studentas, studentė, teisininkas, teisininkė, vadybininkas, vadybininkė, vairuotojas, vairuotoja, verslininkas,
+      verslininkė, veterinaras, veterinarė, žurnalistas, žurnalistė, dailininkas, dailininkė, dizaineris, dizainerė,
+      ekonomistas, ekonomistė, filologas, filologė, istorikas, istorikė, kioskininkas, kioskininkė, kontrolierius,
+      kontrolierė, mikrochirurgas, mikrochirurgė, politologas, politologė, režisierius, režisierė, ūkininkas, ūkininkė,
+      vaistininkas, vaistininkė, vedėjas, vedėja, vertėjas, vertėja, ligonis, ligonė, staliukas, namas, stalas, kėdė,
+      lova, spinta, lentyna, veidrodis, šaldytuvas, tiltas, pilis, bažnyčia, viešbutis, bokštas, paminklas, katedra,
+      keleivis, keleivė, kalnas, miškas, medis, krūmas, žolė, gėlė, arklys, skulptūra, eglė, eglutė]
+    no: [jaunimas, narys, narė, vegetaras, vegetarė, tinginys, tinginė, šeima, poliklinika, klinika, vaistažolės,
+      žuvis, grybas, namai, butas, kiemas, garažas, baldai, fotelis, sofa, kilimas, šviestuvas, televizorius, viryklė,
+      sodas, spintelė, radiatorius, miestas, kaimas, sostinė, senamiestis, centras, gatvė, prospektas, alėja, aikštė,
+      parkas, muziejus, teatras, kinas, biblioteka, ligoninė, vaistinė, bankas, paštas, ambasada, ministerija, biuras,
+      stadionas, baseinas, sodyba, restoranas, kavinė, baras, picerija, valgykla, kepyklėlė, parduotuvė, turgus,
+      kioskas, knygynas, kirpykla, valykla, skalbykla, siuvykla, taisykla, degalinė, galerija, kapinės, paplūdimys,
+      stotis, stotelė, aikštelė, aerouostas, kelias, autoservisas, mokykla, kolegija, akademija, universitetas,
+      fakultetas, darbovietė, įmonė, agentūra, administracija, jūra, upė, ežeras, lapas, sala, gyvūnas, katė, paukštis,
+      karvė, kiaulė, avis, ožka, višta, gaidys, pelė, vilkas, lokys, voras, drugelis, bitė, pianinas, fortepijonas,
+      šalis]
+    doubt:
+      - lempa  # aukšta lempa = торшер? возможно, но чаще «pastatoma lempa»
+      - bendrabutis  # высокое общежитие — о здании возможно, но слово скорее об учреждении
+      - šuo  # по-литовски чаще «didelis šuo»; ru «высокая собака» необычно
+      - ponia  # независимая проверка: ru «высокая госпожа» натянуто / не тот регистр, естественно «… дама»; общий перевод «дама» не годится (gerbiama ponia — «уважаемая госпожа»); решение порции: ok — lt пара естественна
+  a_žemas:
+    ok: [staliukas, namas, garažas, baldai, stalas, kėdė,
+      fotelis, sofa, lova, spinta, lentyna, šaldytuvas, spintelė, bokštas, medis, krūmas, žolė, gėlė, eglė, eglutė]
+    no: [draugas, draugė, kaimynas, kaimynė, svečias, ponas, ponia, žmonės, jaunimas, lietuvis, lietuvė, narys, narė,
+      viešnia, vegetaras, vegetarė, tinginys, tinginė, pensininkas, pensininkė, šeima, tėvai, tėvas, tėtis, motina,
+      mama, žmona, sūnus, dukra, duktė, brolis, sesuo, senelis, senelė, močiutė, anūkas, anūkė, dėdė, teta, pusbrolis,
+      pusseserė, sūnėnas, dukterėčia, seneliai, mamytė, tėtė, sesė, patėvis, pamotė, įbrolis, įseserė, našlys, našlė,
+      administratorius, administratorė, aktorius, aktorė, architektas, architektė, bendradarbis, bendradarbė,
+      buhalteris, buhalterė, dainininkas, dainininkė, darbuotojas, darbuotoja, dėstytojas, dėstytoja, direktorius,
+      direktorė, gydytojas, gydytoja, inžinierius, inžinierė, kirpėjas, kirpėja, klientas, klientė, kolega, kolegė,
+      meistras, meistrė, mokinys, mokinė, mokytojas, mokytoja, muzikantas, muzikantė, odontologas, odontologė,
+      padavėjas, padavėja, pardavėjas, pardavėja, prezidentas, prezidentė, profesorius, profesorė, santechnikas,
+      santechnikė, sekretorius, sekretorė, siuvėjas, siuvėja, slaugytojas, slaugytoja, statybininkas, statybininkė,
+      studentas, studentė, teisininkas, teisininkė, vadybininkas, vadybininkė, vairuotojas, vairuotoja, verslininkas,
+      verslininkė, veterinaras, veterinarė, žurnalistas, žurnalistė, dailininkas, dailininkė, dizaineris, dizainerė,
+      ekonomistas, ekonomistė, filologas, filologė, istorikas, istorikė, kioskininkas, kioskininkė, kontrolierius,
+      kontrolierė, mikrochirurgas, mikrochirurgė, politologas, politologė, režisierius, režisierė, ūkininkas, ūkininkė,
+      vaistininkas, vaistininkė, vedėjas, vedėja, vertėjas, vertėja, ligonis, ligonė, poliklinika, klinika,
+      vaistažolės, grybas, namai, butas, veidrodis, kilimas, lempa, šviestuvas, televizorius, viryklė, radiatorius,
+      pilis, bažnyčia, muziejus, teatras, kinas, biblioteka, ligoninė, vaistinė, bankas, paštas, ambasada, ministerija,
+      biuras, stadionas, baseinas, viešbutis, bendrabutis, sodyba, restoranas, kavinė, baras, picerija, valgykla,
+      kepyklėlė, parduotuvė, turgus, kioskas, knygynas, kirpykla, valykla, skalbykla, siuvykla, taisykla, degalinė,
+      katedra, galerija, stotis, aerouostas, keleivis, keleivė, autoservisas, mokykla, kolegija, akademija,
+      universitetas, fakultetas, darbovietė, įmonė, agentūra, administracija, lapas, pianinas, fortepijonas]
+    doubt:
+      - žmogus  # lt «žemas žmogus» = невысокий, но ru «низкий человек» читается как «подлый»
+      - vaikas  # дети и так невысокие; «žemas vaikas» возможно (для своего возраста), но нечасто
+      - berniukas  # независимая проверка: ru «низкий/низкая …» о человеке неестественно, говорят «невысокий» (перевод зависит от класса — код); решение порции: ok — lt пара естественна
+      - mergaitė  # независимая проверка: ru «низкий/низкая …» о человеке неестественно, говорят «невысокий» (перевод зависит от класса — код); решение порции: ok — lt пара естественна
+      - vyras  # независимая проверка: обычно «žemo ūgio …», голое «žemas/žema» — разговорно; ru «низкий» о человеке — «невысокий»; решение порции: ok — разг. «žemas vyras» говорят
+      - moteris  # независимая проверка: обычно «žemo ūgio …», голое «žemas/žema» — разговорно; ru «низкий» о человеке — «невысокий»; решение порции: ok — разг. «žemas vyras» говорят
+      - vaikinas  # независимая проверка: обычно «žemo ūgio …», голое «žemas/žema» — разговорно; ru «низкий» о человеке — «невысокий»; решение порции: ok — разг. «žemas vyras» говорят
+      - mergina  # независимая проверка: обычно «žemo ūgio …», голое «žemas/žema» — разговорно; ru «низкий» о человеке — «невысокий»; решение порции: ok — разг. «žemas vyras» говорят
+  a_platus:
+    ok: [drabužiai, rūbai, marškiniai, marškinėliai, palaidinė, megztinis, džemperis, kelnės, džinsai, šortai, sijonas,
+      suknelė, švarkas, striukė, paltas, šalikas, diržas, batai, žiedas, kambarys, koridorius, balkonas,
+      kiemas, vartai, langas, durys, stalas, fotelis, sofa, lova, spinta, lentyna, veidrodis, gatvė, prospektas, alėja,
+      aikštė, tiltas, salė, paplūdimys, kelias, jūra, upė, ežeras]
+    no: [kabinetas, palata, staliukas, kostiumas, liemenė, glaudės, kojinės, kepurė, skarelė, pirštinės, basutės,
+      sportbačiai, akiniai, auskarai, grandinėlė, kostiumėlis, švarkelis, pėdkelnės, miegamasis, svetainė, tualetas,
+      rūsys, liftas, baldai, kėdė, kilimas, lempa, šviestuvas, televizorius, šaldytuvas, viryklė, dušas, sodas,
+      spintelė, radiatorius, miestas, kaimas, sostinė, senamiestis, centras, parkas, paminklas, kapinės, stotelė,
+      aikštelė, auditorija, klasė, kalnas, miškas, sala, pianinas, fortepijonas, skulptūra]
+    doubt:
+      - avalynė  # plati avalynė — о полноте обуви, специальный контекст
+      - vonia  # lt ok (широкая ванна), ru: vonia переведена «ванная» (комната)
+      - šalis  # «plati šalis» — поэтично (широка страна), в быту редко
+      - virtuvė  # plati virtuvė — по-литовски скорее «erdvi»; siaura virtuvė — обычно
+      - bateliai  # широкие туфли — о полноте, специальный контекст
+      - laiptinė  # независимая проверка: ru «широкий подъезд» странно — тут laiptinė = лестничная клетка; общий перевод «подъезд» верен в других парах (только для пары); решение порции: ok — lt пара естественна
+  a_siauras:
+    ok: [drabužiai, rūbai, marškiniai, kelnės, džinsai, sijonas, suknelė, švarkas, šalikas, diržas, batai, bateliai,
+      žiedas, kambarys, virtuvė, tualetas, koridorius, balkonas, kiemas, vartai, langas, durys, stalas, sofa,
+      lova, spinta, lentyna, veidrodis, spintelė, gatvė, alėja, tiltas, paplūdimys, kelias, upė, ežeras]
+    no: [kabinetas, palata, staliukas, marškinėliai, palaidinė, megztinis, džemperis, šortai, kostiumas, liemenė,
+      striukė, paltas, glaudės, kojinės, kepurė, skarelė, pirštinės, avalynė, basutės, sportbačiai, akiniai, auskarai,
+      grandinėlė, kostiumėlis, švarkelis, pėdkelnės, miegamasis, svetainė, rūsys, baldai, kėdė, fotelis, kilimas,
+      lempa, šviestuvas, televizorius, šaldytuvas, viryklė, dušas, sodas, radiatorius, miestas, kaimas, sostinė,
+      senamiestis, centras, prospektas, aikštė, parkas, salė, paminklas, kapinės, stotelė, aikštelė, auditorija, klasė,
+      jūra, kalnas, miškas, sala, pianinas, fortepijonas, skulptūra, šalis]
+    doubt:
+      - vonia  # lt ok (узкая ванна), ru: vonia переведена «ванная» (комната)
+      - liftas  # siauras liftas — возможно, но чаще «mažas, ankštas»
+      - laiptinė  # независимая проверка: ru «узкий подъезд» странно — тут laiptinė = лестничная клетка; общий перевод «подъезд» верен в других парах (только для пары); решение порции: ok — lt пара естественна
+  a_sunkus:
+    ok: [pusryčiai, pietūs, vakarienė, drabužiai, rūbai, megztinis, striukė, paltas, batai, avalynė, auskarai, žiedas,
+      rankinė, kuprinė, piniginė, rankinukas, baldai, stalas, kėdė, fotelis, sofa, lova, spinta, lentyna, veidrodis,
+      kilimas, paveikslas, lempa, šviestuvas, laikrodis, televizorius, šaldytuvas, viryklė, lygintuvas, indai, puodas,
+      daiktai, spintelė, kelionė, paskaita, seminaras, pamoka, egzaminas, knyga, vadovėlis, žodynas, kursai,
+      darbas, komandiruotė, susirinkimas, susitikimas, kompiuteris, spausdintuvas, telefonas, pokalbis, maišelis,
+      diena, naktis, rytas, vakaras, savaitė, mėnuo, metai, valanda, minutė, akmuo, gitara, pianinas, fortepijonas,
+      spektaklis, filmas, skulptūra, žaidimas, žygis, dovana]
+    no: [tabletė, staliukas, ragavimas, marškiniai, marškinėliai, palaidinė, džemperis, kelnės, džinsai, šortai,
+      sijonas, suknelė, kostiumas, švarkas, liemenė, glaudės, kojinės, kepurė, šalikas, skarelė, pirštinės, diržas,
+      bateliai, basutės, sportbačiai, saga, akiniai, grandinėlė, skėtis, šukos, kostiumėlis, švarkelis, pėdkelnės,
+      raktas, žvakė, žvakutė, virdulys, patalynė, lėkštė, puodelis, stiklinė, šaukštas, šakutė, peilis, rankšluostis,
+      radiatorius, radijas, šaukštelis, bilietas, sąsiuvinis, popierius, pieštukas, rašiklis, trintukas, tušinukas,
+      dokumentas, laiškas, pertrauka, atidarymas, pinigai, euras, centas, išpardavimas, kvitas, gintaras, atostogos,
+      vakarėlis, futbolas, krepšinis, tenisas, šachmatai, šaškės, koncertas, opera, baletas, paroda, fotografija,
+      ekskursija, suvenyras, šventė, Kalėdos, Kūčios, Velykos, margutis, gimtadienis, vardadienis, jubiliejus,
+      atvirukas, vėliava, Užgavėnės, Joninės, Vėlinės, vestuvės, krikštynos, lauktuvės, verba, vainikas, papuošalas,
+      žaisliukas, kaukė, mišios]
+    doubt:
+      - vaistai  # sunkūs vaistai = сильнодействующие; разговорно, ru «тяжёлые лекарства» так же разговорно
+      - sportas  # sunkus sportas — возможно (трудный вид спорта), но нечасто
+      - konkursas  # sunkus konkursas — возможно (трудный конкурс), но нечасто
+      - testas  # независимая проверка: ru «тяжёлый тест» — говорят «трудный / сложный» (перевод прилагательного общий — код); решение порции: ok — lt пара естественна
+  a_lengvas:
+    ok: [pusryčiai, pietūs, vakarienė, staliukas, drabužiai, rūbai, marškiniai, marškinėliai, palaidinė, megztinis,
+      džemperis, kelnės, sijonas, suknelė, kostiumas, švarkas, liemenė, striukė, paltas, kepurė, šalikas, skarelė,
+      pirštinės, batai, avalynė, bateliai, basutės, sportbačiai, akiniai, auskarai, rankinė, kuprinė, skėtis,
+      kostiumėlis, švarkelis, rankinukas, baldai, stalas, kėdė, fotelis, lempa, televizorius, lygintuvas, patalynė,
+      daiktai, kelionė, pamoka, egzaminas, testas, knyga, darbas, kompiuteris, telefonas, pokalbis, pinigai, maišelis,
+      diena, savaitė, gitara, spektaklis, filmas, žaidimas, žygis]
+    no: [tabletė, ragavimas, džinsai, šortai, glaudės, kojinės, diržas, saga, žiedas, grandinėlė, piniginė, šukos,
+      pėdkelnės, raktas, sofa, lova, spinta, lentyna, veidrodis, kilimas, paveikslas, šviestuvas, žvakė, žvakutė,
+      laikrodis, šaldytuvas, viryklė, virdulys, indai, puodas, lėkštė, puodelis, stiklinė, šaukštas, šakutė, peilis,
+      spintelė, rankšluostis, radiatorius, radijas, šaukštelis, bilietas, seminaras, vadovėlis, žodynas, sąsiuvinis,
+      popierius, pieštukas, rašiklis, trintukas, tušinukas, komandiruotė, susirinkimas, susitikimas, dokumentas,
+      spausdintuvas, laiškas, pertrauka, atidarymas, euras, centas, išpardavimas, kvitas, naktis, rytas, vakaras,
+      mėnuo, metai, valanda, minutė, akmuo, gintaras, atostogos, vakarėlis, sportas, futbolas, krepšinis, tenisas,
+      šachmatai, šaškės, koncertas, pianinas, fortepijonas, opera, baletas, paroda, skulptūra, fotografija, konkursas,
+      ekskursija, suvenyras, šventė, Kalėdos, Kūčios, Velykos, margutis, gimtadienis, vardadienis, jubiliejus, dovana,
+      atvirukas, vėliava, Užgavėnės, Joninės, Vėlinės, vestuvės, krikštynos, lauktuvės, verba, vainikas, papuošalas,
+      žaisliukas, kaukė, mišios]
+    doubt:
+      - vaistai  # lengvi vaistai = слабые/мягкие; ru «лёгкие лекарства» понятно, но не очень обычно
+      - paskaita  # лёгкая лекция — возможно (простая), но нечасто
+      - kursai  # лёгкие курсы — возможно, но нечасто
+  a_stiprus:
+    ok: [žmogus, vyras, moteris, vaikas, berniukas, mergaitė, vaikinas, mergina, draugas, draugė, kaimynas, kaimynė,
+      žmonės, lietuvis, lietuvė, pensininkas, pensininkė, tėvai, tėvas, tėtis, motina, mama, žmona, sūnus, dukra,
+      duktė, brolis, sesuo, senelis, senelė, močiutė, anūkas, anūkė, dėdė, teta, pusbrolis, pusseserė, sūnėnas,
+      dukterėčia, seneliai, mamytė, tėtė, sesė, patėvis, pamotė, įbrolis, įseserė, aktorius, aktorė, architektas,
+      architektė, bendradarbis, bendradarbė, buhalteris, buhalterė, dainininkas, dainininkė, darbuotojas, darbuotoja,
+      dėstytojas, dėstytoja, direktorius, direktorė, gydytojas, gydytoja, inžinierius, inžinierė, kolega, kolegė,
+      meistras, meistrė, mokinys, mokinė, mokytojas, mokytoja, muzikantas, muzikantė, odontologas, odontologė,
+      prezidentas, prezidentė, profesorius, profesorė, santechnikas, santechnikė, slaugytojas, slaugytoja,
+      statybininkas, statybininkė, studentas, studentė, teisininkas, teisininkė, vadybininkas, vadybininkė,
+      verslininkas, verslininkė, veterinaras, veterinarė, žurnalistas, žurnalistė, dailininkas, dailininkė, dizaineris,
+      dizainerė, ekonomistas, ekonomistė, filologas, filologė, istorikas, istorikė, mikrochirurgas, mikrochirurgė,
+      politologas, politologė, režisierius, režisierė, ūkininkas, ūkininkė, vaistininkas, vaistininkė, vertėjas,
+      vertėja, kūnas, ranka, koja, nugara, širdis, gyvūnas, šuo, arklys, vilkas, lokys]
+    no: [svečias, ponas, ponia, jaunimas, narys, narė, viešnia, vegetaras, vegetarė, tinginys, tinginė, našlys, našlė,
+      administratorius, administratorė, kirpėjas, kirpėja, klientas, klientė, padavėjas, padavėja, pardavėjas,
+      pardavėja, sekretorius, sekretorė, siuvėjas, siuvėja, vairuotojas, vairuotoja, kioskininkas, kioskininkė,
+      kontrolierius, kontrolierė, vedėjas, vedėja, galva, veidas, akis, nosis, ausis, burna, gerklė, pirštas, pilvas,
+      oda, ligonis, ligonė, žuvis, keleivis, keleivė, katė, paukštis, karvė, kiaulė, avis, ožka, višta, gaidys, pelė,
+      voras, drugelis, bitė]
+    doubt:
+      - šeima  # lt ok, ru: «сильная семья» — по-русски «крепкая семья»
+      - dantis  # естественно во мн. ч. (stiprūs dantys); ru: «сильный зуб» — по-русски «крепкие зубы»
+      - skrandis  # lt ok (stiprus skrandis), ru: «сильный желудок» — по-русски «крепкий желудок»
+      - kaulas  # естественно во мн. ч. (stiprūs kaulai); ru: по-русски «крепкие кости»
+  a_silpnas:
+    ok: [žmogus, vyras, moteris, vaikas, berniukas, mergaitė, vaikinas, mergina, žmonės, pensininkas, pensininkė,
+      tėvai, tėvas, tėtis, motina, mama, žmona, sūnus, dukra, duktė, brolis, sesuo, senelis, senelė, močiutė, anūkas,
+      anūkė, dėdė, teta, pusbrolis, pusseserė, sūnėnas, dukterėčia, seneliai, mamytė, tėtė, sesė, patėvis, pamotė,
+      įbrolis, įseserė, aktorius, aktorė, architektas, architektė, bendradarbis, bendradarbė, buhalteris, buhalterė,
+      dainininkas, dainininkė, darbuotojas, darbuotoja, dėstytojas, dėstytoja, direktorius, direktorė, gydytojas,
+      gydytoja, inžinierius, inžinierė, kolega, kolegė, meistras, meistrė, mokinys, mokinė, mokytojas, mokytoja,
+      muzikantas, muzikantė, odontologas, odontologė, prezidentas, prezidentė, profesorius, profesorė, santechnikas,
+      santechnikė, slaugytojas, slaugytoja, statybininkas, statybininkė, studentas, studentė, teisininkas, teisininkė,
+      vadybininkas, vadybininkė, verslininkas, verslininkė, veterinaras, veterinarė, žurnalistas, žurnalistė,
+      dailininkas, dailininkė, dizaineris, dizainerė, ekonomistas, ekonomistė, filologas, filologė, istorikas,
+      istorikė, mikrochirurgas, mikrochirurgė, politologas, politologė, režisierius, režisierė, ūkininkas, ūkininkė,
+      vaistininkas, vaistininkė, vertėjas, vertėja, kūnas, gerklė, ranka, koja, nugara, skrandis, širdis, ligonis,
+      ligonė, gėrimas, arbata, kava, kokteilis, alus, vynas, gyvūnas, arklys]
+    no: [draugas, draugė, kaimynas, kaimynė, svečias, ponas, ponia, jaunimas, lietuvis, lietuvė, narys, narė, viešnia,
+      vegetaras, vegetarė, tinginys, tinginė, šeima, našlys, našlė, administratorius, administratorė, kirpėjas,
+      kirpėja, klientas, klientė, padavėjas, padavėja, pardavėjas, pardavėja, sekretorius, sekretorė, siuvėjas,
+      siuvėja, vairuotojas, vairuotoja, kioskininkas, kioskininkė, kontrolierius, kontrolierė, vedėjas, vedėja, galva,
+      veidas, nosis, ausis, burna, pirštas, pilvas, oda, kaulas, žuvis, pienas, kefyras, vanduo, sultys, gira,
+      rūgpienis, kisielius, aguonpienis, degtinė, keleivis, keleivė, šuo, katė, paukštis, karvė, kiaulė, avis, ožka,
+      višta, gaidys, pelė, vilkas, lokys, voras, drugelis, bitė]
+    doubt:
+      - dantis  # естественно во мн. ч. (silpni dantys), ru «слабый зуб» странно
+      - midus  # медовуха бывает разной крепости, но «silpnas midus» редко
+      - akis  # естественно во мн. ч. (silpnos akys); ru «слабый глаз» странно
+  a_šiltas:
+    ok: [kabinetas, palata, maistas, duona, batonas, bandelė, pyragas, spurga, blynai, blynelis, sumuštinis, košė,
+      sriuba, cepelinai, pica, patiekalas, salotos, pienas, desertas, vanduo, gėrimas, arbata, kava, alus, valgis,
+      koldūnai, balandėliai, riestainis, kisielius, drabužiai, rūbai, marškiniai, megztinis, džemperis, kelnės,
+      sijonas, suknelė, kostiumas, švarkas, liemenė, striukė, paltas, kojinės, kepurė, šalikas, skarelė, pirštinės,
+      batai, avalynė, pėdkelnės, namas, namai, butas, kambarys, miegamasis, svetainė, virtuvė, tualetas,
+      koridorius, balkonas, rūsys, laiptinė, garažas, dušas, miestas, baseinas, bendrabutis, kavinė, salė, diena,
+      naktis, rytas, vakaras, savaitė, mėnuo, jūra, upė, ežeras, sala, šalis]
+    no: [poliklinika, klinika, pyragaitis, tortas, šaltibarščiai, jautiena, kiauliena, kalakutiena, kumpis, dešra,
+      dešrelės, žuvis, kiaušinis, kiaušinienė, omletas, kefyras, jogurtas, grietinė, varškė, sūris, sviestas, aliejus,
+      daržovė, bulvė, morka, agurkas, pomidoras, kopūstas, burokėlis, svogūnas, česnakas, baklažanas, cukinija,
+      moliūgas, pupelės, žirniai, vaisius, obuolys, kriaušė, bananas, apelsinas, citrina, vynuogės, vyšnios, uogos,
+      braškės, avietės, serbentai, riešutai, druska, cukrus, pipirai, actas, garstyčios, krienai, majonezas, padažas,
+      prieskoniai, bazilikai, raudonėliai, krapai, petražolės, kmynai, mėtos, medus, uogienė, šokoladas, saldainis,
+      saldumynai, ledai, šakotis, sultys, kokteilis, gira, produktas, grybas, paprika, imbieras, žolelės, ananasas,
+      slyva, spanguolės, silkė, lašiša, tunas, sausainis, dribsniai, rūgpienis, aguonpienis, degtinė, midus,
+      marškinėliai, palaidinė, džinsai, šortai, glaudės, diržas, bateliai, basutės, sportbačiai, akiniai, auskarai,
+      žiedas, grandinėlė, kostiumėlis, švarkelis, liftas, kiemas, sodas, kaimas, sostinė, senamiestis, centras, gatvė,
+      prospektas, alėja, aikštė, tiltas, parkas, pilis, bažnyčia, muziejus, teatras, kinas, biblioteka, ligoninė,
+      vaistinė, bankas, paštas, ambasada, ministerija, biuras, stadionas, viešbutis, sodyba, restoranas, baras,
+      picerija, valgykla, kepyklėlė, parduotuvė, turgus, kioskas, knygynas, kirpykla, valykla, skalbykla, siuvykla,
+      taisykla, degalinė, bokštas, paminklas, katedra, galerija, kapinės, paplūdimys, stotis, stotelė, aikštelė,
+      aerouostas, kelias, autoservisas, kolegija, akademija, universitetas, fakultetas, darbovietė, įmonė, agentūra,
+      administracija, pertrauka, metai, valanda, minutė, kalnas, miškas, skulptūra, kūčiukai, kalėdaitis]
+    doubt:
+      - vynas  # подогретое вино — karštas vynas; šiltas vynas — жалоба, нечасто
+      - mokykla  # только в контексте отопления («в школе холодно/тепло»); как постоянный признак нечасто
+      - klasė  # только в контексте отопления («в школе холодно/тепло»); как постоянный признак нечасто
+      - auditorija  # только в контексте отопления («в школе холодно/тепло»); как постоянный признак нечасто
+      - kepsnys  # šiltas о горячем блюде = «остывшее»; возможно, но нечасто
+      - makaronai  # šiltas о горячем блюде = «остывшее»; возможно, но нечасто
+      - ryžiai  # šiltas о горячем блюде = «остывшее»; возможно, но нечасто
+      - vištiena  # šiltas о горячем блюде = «остывшее»; возможно, но нечасто
+      - mėsa  # šiltas о горячем блюде = «остывшее»; возможно, но нечасто
+      - vonia  # ru: «тёплая ванная» (комната), а lt šilta vonia — скорее тёплая ванна (вода) (задача 6b)
+  a_šaltas:
+    ok: [kabinetas, palata, maistas, sriuba, pica, patiekalas, pienas, kefyras, jogurtas, desertas, vanduo, gėrimas,
+      arbata, kava, sultys, kokteilis, gira, alus, vynas, rūgpienis, kisielius, degtinė, namas, namai, butas, kambarys,
+      miegamasis, svetainė, virtuvė, koridorius, balkonas, rūsys, laiptinė, garažas, dušas, miestas, pilis,
+      bažnyčia, baseinas, bendrabutis, salė, katedra, diena, naktis, rytas, vakaras, savaitė, mėnuo, jūra, upė, ežeras,
+      sala, šalis]
+    no: [poliklinika, klinika, duona, batonas, bandelė, pyragas, pyragaitis, tortas, spurga, blynelis, sumuštinis,
+      šaltibarščiai, salotos, jautiena, kiauliena, vištiena, kalakutiena, kepsnys, kumpis, dešra, dešrelės, žuvis,
+      kiaušinis, kiaušinienė, omletas, grietinė, varškė, sūris, sviestas, aliejus, ryžiai, makaronai, daržovė, bulvė,
+      morka, agurkas, pomidoras, kopūstas, burokėlis, svogūnas, česnakas, baklažanas, cukinija, moliūgas, pupelės,
+      žirniai, vaisius, obuolys, kriaušė, bananas, apelsinas, citrina, vynuogės, vyšnios, uogos, braškės, avietės,
+      serbentai, riešutai, druska, cukrus, pipirai, actas, garstyčios, krienai, majonezas, padažas, prieskoniai,
+      bazilikai, raudonėliai, krapai, petražolės, kmynai, mėtos, medus, uogienė, šokoladas, saldainis, saldumynai,
+      ledai, šakotis, valgis, produktas, grybas, paprika, imbieras, žolelės, ananasas, slyva, spanguolės, silkė,
+      lašiša, tunas, koldūnai, balandėliai, riestainis, sausainis, dribsniai, aguonpienis, midus, tualetas, liftas,
+      kiemas, sodas, kaimas, sostinė, senamiestis, centras, gatvė, prospektas, alėja, aikštė, tiltas, parkas, muziejus,
+      teatras, kinas, biblioteka, ligoninė, vaistinė, bankas, paštas, ambasada, ministerija, biuras, stadionas,
+      viešbutis, sodyba, restoranas, kavinė, baras, picerija, valgykla, kepyklėlė, parduotuvė, turgus, kioskas,
+      knygynas, kirpykla, valykla, skalbykla, siuvykla, taisykla, degalinė, bokštas, paminklas, galerija, kapinės,
+      paplūdimys, stotis, stotelė, aikštelė, aerouostas, kelias, autoservisas, kolegija, akademija, universitetas,
+      fakultetas, darbovietė, įmonė, agentūra, administracija, pertrauka, metai, valanda, minutė, kalnas, miškas,
+      skulptūra, kūčiukai, kalėdaitis]
+    doubt:
+      - mokykla  # только в контексте отопления («в школе холодно/тепло»); как постоянный признак нечасто
+      - klasė  # только в контексте отопления («в школе холодно/тепло»); как постоянный признак нечасто
+      - auditorija  # только в контексте отопления («в школе холодно/тепло»); как постоянный признак нечасто
+      - košė  # остывшая еда — жалоба; возможно, но как пара нечасто
+      - blynai  # остывшая еда — жалоба; возможно, но как пара нечасто
+      - cepelinai  # остывшая еда — жалоба; возможно, но как пара нечасто
+      - mėsa  # šalta mėsa — остывшее мясо или мясная нарезка; двусмысленно
+      - vonia  # ru: «холодная ванная» (комната), а lt šalta vonia — скорее холодная ванна (вода) (задача 6b)
+  a_karštas:
+    ok: [maistas, duona, batonas, bandelė, pyragas, spurga, blynai, blynelis, sumuštinis, košė, sriuba, cepelinai,
+      pica, patiekalas, dešrelės, kiaušinienė, omletas, pienas, aliejus, bulvė, šokoladas, desertas, vanduo, gėrimas,
+      arbata, kava, valgis, koldūnai, balandėliai, kisielius, dušas, kepsnys, makaronai, ryžiai]
+    no: [kabinetas, palata, pyragaitis, tortas, šaltibarščiai, salotos, jautiena, kiauliena, kalakutiena, kumpis,
+      dešra, žuvis, kiaušinis, kefyras, jogurtas, grietinė, varškė, sūris, sviestas, daržovė, morka, agurkas,
+      pomidoras, kopūstas, burokėlis, svogūnas, česnakas, baklažanas, cukinija, moliūgas, pupelės, žirniai, vaisius,
+      obuolys, kriaušė, bananas, apelsinas, citrina, vynuogės, vyšnios, uogos, braškės, avietės, serbentai, riešutai,
+      druska, cukrus, pipirai, actas, garstyčios, krienai, majonezas, padažas, prieskoniai, bazilikai, raudonėliai,
+      krapai, petražolės, kmynai, mėtos, medus, uogienė, saldainis, saldumynai, ledai, šakotis, sultys, kokteilis,
+      gira, alus, produktas, grybas, paprika, imbieras, žolelės, ananasas, slyva, spanguolės, silkė, lašiša, tunas,
+      riestainis, sausainis, dribsniai, rūgpienis, aguonpienis, degtinė, midus, miegamasis, svetainė, tualetas,
+      koridorius, balkonas, rūsys, laiptinė, liftas, auditorija, klasė, pertrauka, rytas, mėnuo, metai, valanda,
+      minutė, kūčiukai, kalėdaitis]
+    doubt:
+      - kambarys  # lt ok, ru: «горячая комната» — по-русски «жаркая/душная комната»
+      - virtuvė  # lt ok, ru: «горячая кухня» — по-русски «жаркая кухня»
+      - vonia  # lt ok (karšta vonia = горячая ванна), ru: переведено «горячая ванная» (комната)
+      - salė  # lt ok, ru: «горячий зал» — по-русски «жаркий/душный зал»
+      - diena  # lt ok, ru: «горячий день» — по-русски «жаркий день» (горячий день = напряжённый)
+      - naktis  # lt ok, ru: «горячий ночь» — по-русски «жаркий ночь» (горячий день = напряжённый)
+      - vakaras  # lt ok, ru: «горячий вечер» — по-русски «жаркий вечер» (горячий день = напряжённый)
+      - savaitė  # lt ok, ru: «горячий неделя» — по-русски «жаркий неделя» (горячий день = напряжённый)
+      - vištiena  # горячая курятина — понятно, но нечасто
+      - mėsa  # горячее мясо — понятно, но нечасто
+      - vynas  # независимая проверка: lt «karštas vynas» = глинтвейн; ru «горячее вино» — буквально (только для пары); решение порции: ok — lt пара естественна, ru понятно
+  a_švarus:
+    ok: [kūnas, galva, veidas, ranka, koja, širdis, oda, kabinetas, palata, staliukas, drabužiai, rūbai, marškiniai,
+      marškinėliai, palaidinė, megztinis, džemperis, kelnės, džinsai, šortai, sijonas, suknelė, kostiumas, švarkas,
+      liemenė, striukė, paltas, glaudės, kojinės, kepurė, šalikas, skarelė, pirštinės, batai, avalynė, bateliai,
+      basutės, sportbačiai, akiniai, kostiumėlis, švarkelis, pėdkelnės, kambarys, miegamasis, svetainė, virtuvė, vonia,
+      tualetas, koridorius, balkonas, laiptinė, liftas, kiemas, langas, durys, baldai, stalas, kėdė, fotelis, sofa,
+      lova, spinta, lentyna, veidrodis, kilimas, šaldytuvas, viryklė, virdulys, dušas, patalynė, indai, puodas, lėkštė,
+      puodelis, stiklinė, šaukštas, šakutė, peilis, daiktai, spintelė, rankšluostis, šaukštelis, miestas, kaimas,
+      gatvė, parkas, salė, paplūdimys, autobusas, troleibusas, traukinys, automobilis, mašina, tramvajus,
+      mikroautobusas, auditorija, klasė, sąsiuvinis, popierius, pinigai, jūra, upė, ežeras, miškas, šalis, dviratis]
+    no: [akis, nosis, burna, gerklė, nugara, pilvas, skrandis, kaulas, vaistai, tabletė, diržas, saga, auskarai,
+      žiedas, grandinėlė, rankinė, kuprinė, piniginė, skėtis, rankinukas, vartai, raktas, paveikslas, lempa,
+      šviestuvas, žvakė, žvakutė, laikrodis, televizorius, lygintuvas, sodas, radiatorius, radijas, sostinė,
+      senamiestis, centras, prospektas, alėja, aikštė, tiltas, paminklas, kapinės, paspirtukas, stotelė, aikštelė,
+      bilietas, kelias, keltas, knyga, vadovėlis, žodynas, pieštukas, rašiklis, trintukas, tušinukas, dokumentas,
+      kompiuteris, spausdintuvas, telefonas, laiškas, euras, centas, kvitas, maišelis, akmuo, kalnas, sala, gintaras,
+      šachmatai, šaškės, gitara, pianinas, fortepijonas, skulptūra, fotografija, suvenyras, margutis, dovana,
+      atvirukas, vėliava, lauktuvės, verba, vainikas, papuošalas, žaisliukas, kaukė]
+    doubt:
+      - dantis  # естественно во мн. ч. (švarūs dantys)
+      - šukos  # lt ok, ru: šukos — одна расчёска, переведено мн. ч. «расчёски»
+      - rūsys  # чистый подвал — возможно, но нечасто
+      - ausis  # естественно во мн. ч. (švarios ausys)
+      - pirštas  # естественнее во мн. ч. (švarūs pirštai)
+  a_purvinas:
+    ok: [kūnas, galva, veidas, ausis, ranka, pirštas, koja, staliukas, drabužiai, rūbai, marškiniai, marškinėliai,
+      palaidinė, megztinis, džemperis, kelnės, džinsai, šortai, sijonas, suknelė, kostiumas, švarkas, liemenė, striukė,
+      paltas, glaudės, kojinės, kepurė, šalikas, skarelė, pirštinės, batai, avalynė, bateliai, basutės, sportbačiai,
+      akiniai, kostiumėlis, švarkelis, pėdkelnės, kambarys, miegamasis, svetainė, virtuvė, vonia, tualetas, koridorius,
+      balkonas, rūsys, laiptinė, liftas, kiemas, langas, durys, baldai, stalas, kėdė, fotelis, sofa, lova, veidrodis,
+      kilimas, šaldytuvas, viryklė, dušas, patalynė, indai, puodas, lėkštė, puodelis, stiklinė, šaukštas, šakutė,
+      peilis, daiktai, rankšluostis, šaukštelis, miestas, gatvė, paplūdimys, autobusas, troleibusas, traukinys,
+      automobilis, mašina, dviratis, kelias, tramvajus, mikroautobusas, klasė, pinigai, jūra, upė, ežeras, šuo, katė,
+      arklys, karvė, kiaulė, avis]
+    no: [akis, nosis, burna, gerklė, nugara, pilvas, skrandis, širdis, oda, kaulas, vaistai, tabletė, kabinetas,
+      palata, žuvis, diržas, saga, auskarai, žiedas, grandinėlė, rankinė, kuprinė, piniginė, skėtis, rankinukas,
+      vartai, raktas, spinta, lentyna, paveikslas, lempa, šviestuvas, žvakė, žvakutė, laikrodis, televizorius,
+      virdulys, lygintuvas, sodas, spintelė, radiatorius, radijas, kaimas, sostinė, senamiestis, centras, prospektas,
+      alėja, aikštė, tiltas, parkas, salė, paminklas, kapinės, paspirtukas, aikštelė, bilietas, keltas, auditorija,
+      knyga, vadovėlis, žodynas, sąsiuvinis, popierius, pieštukas, rašiklis, trintukas, tušinukas, dokumentas,
+      kompiuteris, spausdintuvas, telefonas, laiškas, euras, centas, kvitas, maišelis, akmuo, kalnas, miškas, sala,
+      gintaras, gyvūnas, paukštis, ožka, višta, gaidys, pelė, vilkas, lokys, voras, drugelis, bitė, šachmatai, šaškės,
+      gitara, pianinas, fortepijonas, skulptūra, fotografija, suvenyras, margutis, dovana, atvirukas, vėliava,
+      lauktuvės, verba, vainikas, papuošalas, žaisliukas, kaukė, šalis]
+    doubt:
+      - dantis  # естественно во мн. ч. (purvini dantys)
+      - šukos  # lt ok, ru: šukos — одна расчёска, переведено мн. ч. «расчёски»
+      - stotelė  # грязная остановка — возможно, но нечасто
+  a_tylus:
+    ok: [žmogus, vyras, moteris, vaikas, berniukas, mergaitė, vaikinas, mergina, draugas, draugė, kaimynas, kaimynė,
+      svečias, ponas, ponia, žmonės, lietuvis, lietuvė, viešnia, pensininkas, pensininkė, šeima, tėvai, tėvas, tėtis,
+      motina, mama, žmona, sūnus, dukra, duktė, brolis, sesuo, senelis, senelė, močiutė, anūkas, anūkė, dėdė, teta,
+      pusbrolis, pusseserė, sūnėnas, dukterėčia, seneliai, mamytė, tėtė, sesė, patėvis, pamotė, įbrolis, įseserė,
+      našlys, našlė, administratorius, administratorė, aktorius, aktorė, architektas, architektė, bendradarbis,
+      bendradarbė, buhalteris, buhalterė, dainininkas, dainininkė, darbuotojas, darbuotoja, dėstytojas, dėstytoja,
+      direktorius, direktorė, gydytojas, gydytoja, inžinierius, inžinierė, kirpėjas, kirpėja, klientas, klientė,
+      kolega, kolegė, meistras, meistrė, mokinys, mokinė, mokytojas, mokytoja, muzikantas, muzikantė, odontologas,
+      odontologė, padavėjas, padavėja, pardavėjas, pardavėja, prezidentas, prezidentė, profesorius, profesorė,
+      santechnikas, santechnikė, sekretorius, sekretorė, siuvėjas, siuvėja, slaugytojas, slaugytoja, statybininkas,
+      statybininkė, studentas, studentė, teisininkas, teisininkė, vadybininkas, vadybininkė, vairuotojas, vairuotoja,
+      verslininkas, verslininkė, veterinaras, veterinarė, žurnalistas, žurnalistė, dailininkas, dailininkė, dizaineris,
+      dizainerė, ekonomistas, ekonomistė, filologas, filologė, istorikas, istorikė, kioskininkas, kioskininkė,
+      kontrolierius, kontrolierė, mikrochirurgas, mikrochirurgė, politologas, politologė, režisierius, režisierė,
+      ūkininkas, ūkininkė, vaistininkas, vaistininkė, vedėjas, vedėja, vertėjas, vertėja, ligonis, ligonė, kabinetas,
+      palata, kambarys, miegamasis, svetainė, koridorius, laiptinė, kiemas, sodas, miestas, kaimas, senamiestis, gatvė,
+      alėja, aikštė, parkas, salė, kapinės, paplūdimys, keleivis, keleivė, auditorija, klasė, diena, naktis, rytas,
+      vakaras, savaitė, jūra, upė, ežeras, miškas, sala]
+    no: [jaunimas, narys, narė, vegetaras, vegetarė, tinginys, tinginė, virtuvė, vonia, tualetas, balkonas, rūsys,
+      liftas, dušas, sostinė, centras, prospektas, tiltas, paminklas, stotelė, aikštelė, kelias, pertrauka, mėnuo,
+      metai, minutė, kalnas, skulptūra, šalis]
+    doubt:
+      - valanda  # ru: «тихий час» = дневной сон; lt «tylioji valanda» — тоже устойчиво, пара двусмысленна
+  a_garsus:
+    ok: [pokalbis]
+    no: [pusryčiai, pietūs, vakarienė, ragavimas, kelionė, paskaita, seminaras, pamoka, egzaminas, testas, kursai,
+      darbas, komandiruotė, susirinkimas, susitikimas, atidarymas, išpardavimas, atostogos, sportas, futbolas,
+      krepšinis, tenisas, opera, baletas, spektaklis, filmas, paroda, konkursas, žaidimas, ekskursija, žygis, Kalėdos,
+      Kūčios, Velykos, gimtadienis, vardadienis, jubiliejus, Užgavėnės, Joninės, Vėlinės, krikštynos, mišios]
+    doubt:
+      - koncertas  # lt garsus тут скорее «знаменитый», ru «громкий» передаёт «шумный» — смысл расходится
+      - šventė  # lt garsus тут скорее «знаменитый», ru «громкий» передаёт «шумный» — смысл расходится
+      - vestuvės  # garsios vestuvės — «знаменитая» или «шумная»; ru «громкая свадьба» тоже двусмысленна
+      - vakarėlis  # независимая проверка: громкая вечеринка — «triukšmingas vakarėlis»; «garsus vakarėlis» читается как «известная вечеринка»; решение порции: ok — garsus = громкий (как garsi muzika)
+  a_linksmas:
+    ok: [žmogus, vyras, moteris, vaikas, berniukas, mergaitė, vaikinas, mergina, draugas, draugė, kaimynas, kaimynė,
+      svečias, ponas, ponia, žmonės, jaunimas, lietuvis, lietuvė, viešnia, pensininkas, pensininkė, šeima, tėvai,
+      tėvas, tėtis, motina, mama, žmona, sūnus, dukra, duktė, brolis, sesuo, senelis, senelė, močiutė, anūkas, anūkė,
+      dėdė, teta, pusbrolis, pusseserė, sūnėnas, dukterėčia, seneliai, mamytė, tėtė, sesė, patėvis, pamotė, įbrolis,
+      įseserė, našlys, našlė, administratorius, administratorė, aktorius, aktorė, architektas, architektė,
+      bendradarbis, bendradarbė, buhalteris, buhalterė, dainininkas, dainininkė, darbuotojas, darbuotoja, dėstytojas,
+      dėstytoja, direktorius, direktorė, gydytojas, gydytoja, inžinierius, inžinierė, kirpėjas, kirpėja, klientas,
+      klientė, kolega, kolegė, meistras, meistrė, mokinys, mokinė, mokytojas, mokytoja, muzikantas, muzikantė,
+      odontologas, odontologė, padavėjas, padavėja, pardavėjas, pardavėja, prezidentas, prezidentė, profesorius,
+      profesorė, santechnikas, santechnikė, sekretorius, sekretorė, siuvėjas, siuvėja, slaugytojas, slaugytoja,
+      statybininkas, statybininkė, studentas, studentė, teisininkas, teisininkė, vadybininkas, vadybininkė,
+      vairuotojas, vairuotoja, verslininkas, verslininkė, veterinaras, veterinarė, žurnalistas, žurnalistė,
+      dailininkas, dailininkė, dizaineris, dizainerė, ekonomistas, ekonomistė, filologas, filologė, istorikas,
+      istorikė, kioskininkas, kioskininkė, kontrolierius, kontrolierė, mikrochirurgas, mikrochirurgė, politologas,
+      politologė, režisierius, režisierė, ūkininkas, ūkininkė, vaistininkas, vaistininkė, vedėjas, vedėja, vertėjas,
+      vertėja, pusryčiai, pietūs, vakarienė, keleivis, keleivė, kelionė, pamoka, susitikimas, pokalbis, diena, vakaras,
+      savaitė, gyvūnas, šuo, katė, atostogos, vakarėlis, koncertas, spektaklis, filmas, žaidimas, ekskursija, žygis,
+      šventė, gimtadienis, vardadienis, jubiliejus, Užgavėnės, Joninės, vestuvės, krikštynos]
+    no: [narys, narė, vegetaras, vegetarė, tinginys, tinginė, ligonis, ligonė, žuvis, ragavimas, paskaita, seminaras,
+      egzaminas, testas, kursai, darbas, komandiruotė, susirinkimas, pertrauka, atidarymas, išpardavimas, rytas, mėnuo,
+      metai, valanda, minutė, arklys, karvė, kiaulė, avis, ožka, višta, gaidys, pelė, vilkas, lokys, voras, drugelis,
+      bitė, sportas, futbolas, krepšinis, tenisas, baletas, paroda, konkursas, Kūčios, Vėlinės, mišios]
+    doubt:
+      - naktis  # linksma naktis — возможно (веселая ночь), но звучит двусмысленно
+      - paukštis  # весёлая птица — детская речь, возможно
+      - opera  # linksma opera — о комической опере; возможно, но нечасто
+      - Kalėdos  # независимая проверка: ru «весёлое Рождество / весёлая Пасха» — калька, естественно «радостное / светлое» (только для пары); решение порции: ok — lt «linksmos Kalėdos» — обычное поздравление
+      - Velykos  # независимая проверка: ru «весёлое Рождество / весёлая Пасха» — калька, естественно «радостное / светлое» (только для пары); решение порции: ok — lt «linksmos Kalėdos» — обычное поздравление

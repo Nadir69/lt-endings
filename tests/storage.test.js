@@ -151,8 +151,8 @@ test("kinds with numeral is saved; numeral sessions validate num", () => {
   assert.deepEqual(s.kinds, ["numeral"]);
   const DN = index({ nouns: load("nouns"), adjectives: load("adjectives"), numerals: load("numerals"),
                      templates: load("templates") });
-  const numSpec = (num) => ({ key: "k", templateId: "sk_nupirkau", kind: "numeral", blanks: ["a"],
-    fills: { a: { nounId: "n_knyga", num } } });
+  const numSpec = (num) => ({ key: "k", templateId: "sk_daviau", kind: "numeral", blanks: ["a"],
+    fills: { a: { nounId: "n_mergaitė", num } } });
   const rec = (spec) => ({ version: 1, specs: [spec], index: 0, answers: [null] });
   // a stage 1b batch (no num) still loads, also with the numeral data present
   assert.notEqual(loadSession(DN, memStore({ [SESSION_KEY]: JSON.stringify(rec(KNYGA_SPEC)) })), null);
@@ -216,4 +216,25 @@ test("a question batch of both shapes is restored, a broken one is dropped", () 
   const broken = specs.map((s) => ({ ...s, fills: { a: { pronounId: "pron_nėra" } } }));
   store.setItem(SESSION_KEY, JSON.stringify({ version: 1, specs: broken, index: 0, answers: specs.map(() => null) }));
   assert.equal(loadSession(DQ, store), null);
+});
+
+test("a saved batch with a template or pair the data no longer has is dropped, never throws", () => {
+  const DN = index({ nouns: load("nouns"), adjectives: load("adjectives"), numerals: load("numerals"),
+                     templates: load("templates") });
+  const rec = (spec) => JSON.stringify({ version: 1, specs: [spec], index: 0, answers: [null] });
+  const gone = { ...KNYGA_SPEC, templateId: "uz_g_removed" };
+  // the template exists but knyga is no longer approved in its place / only in the plural / the adjective excludes it
+  const templates = load("templates").map((t) => (t.id === "uz_g"
+    ? { ...t, slots: { a: { ...t.slots.a, approved: [{ lemma: "dovana", numbers: ["sg", "pl"] },
+                                                         { lemma: "knyga", numbers: ["pl"] }] } } } : t));
+  const adjectives = load("adjectives").map((a) => (a.id === "a_geras" ? { ...a, exclude: ["knyga"] } : a));
+  const DG = index({ nouns: load("nouns"), adjectives, numerals: load("numerals"), templates });
+  const withAdj = { ...KNYGA_SPEC2, kind: "combo",
+                    fills: { a: { nounId: "n_knyga", number: "pl", adjId: "a_geras" } } };
+  for (const [data, spec] of [[DN, gone], [DG, KNYGA_SPEC], [DG, withAdj]]) {
+    const store = fakeStore({ [SESSION_KEY]: rec(spec) });
+    assert.doesNotThrow(() => loadSession(data, store));
+    assert.equal(loadSession(data, fakeStore({ [SESSION_KEY]: rec(spec) })), null, JSON.stringify(spec));
+  }
+  assert.notEqual(loadSession(DG, fakeStore({ [SESSION_KEY]: rec(KNYGA_SPEC2) })), null);   // knyga pl still approved
 });

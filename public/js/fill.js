@@ -22,11 +22,19 @@ export function index(raw) {
            pronouns, pronounByLemma, demonstratives, byId };
 }
 
-// Same rule as slot_numbers in tools/templates.py.
+// The entry {lemma, numbers} of a noun in a place's `approved` list (the generator writes it from
+// data-src/naturalness*.yaml: only reviewed natural pairs), or undefined.
+const approvedEntry = (slot, noun) => slot.approved.find((a) => a.lemma === noun.lemma);
+
+// Same rule as slot_numbers in tools/templates.py; a place with `approved` keeps only the word's approved numbers.
 export function slotNumbers(slot, noun) {
   let available = [...AVAILABLE[noun.number]];
   const countable = noun.countable !== false;
   if (!countable) available = available.filter((n) => n === "sg");
+  if (slot.approved) {
+    const entry = approvedEntry(slot, noun);
+    available = entry ? available.filter((n) => entry.numbers.includes(n)) : [];
+  }
   const rule = slot.number;
   if (rule === "sg") return available.filter((n) => n === "sg");
   if (rule === "pl") return available.filter((n) => n === "pl");
@@ -34,12 +42,14 @@ export function slotNumbers(slot, noun) {
   return available;
 }
 
-// Same as eligible_nouns in tools/templates.py (an explicit `nouns` list replaces `sem`), except irregular words pass when settings.irregular is on.
+// Same as eligible_nouns in tools/templates.py (an explicit `nouns` list replaces `sem`, an `approved` list replaces
+// both), except irregular words pass when settings.irregular is on.
 // One rule for "this noun fits this place" (settings.irregular decides about irregular words).
 export function fitsPlace(slot, noun, settings) {
   // A numeral place has no number rule: only countable nouns that have both numbers fit.
   const fits = slot.numeral ? noun.countable !== false && noun.number === "both" : slotNumbers(slot, noun).length > 0;
-  const inClass = slot.nouns ? slot.nouns.includes(noun.lemma) : noun.sem.some((s) => slot.sem.includes(s));
+  const inClass = slot.approved ? approvedEntry(slot, noun) !== undefined
+    : slot.nouns ? slot.nouns.includes(noun.lemma) : noun.sem.some((s) => slot.sem.includes(s));
   return fits && inClass
     && !(slot.exclude || []).includes(noun.lemma)
     && (settings.irregular || !noun.irregular);
@@ -50,8 +60,17 @@ export function eligible(slot, data, settings) {
   return data.nouns.filter((n) => fitsPlace(slot, n, settings));
 }
 
+// An adjective's `exclude`: nouns it may not stand with (every tag candidate not approved as natural).
+const EXCLUDE = new WeakMap();
+const excludes = (adj, noun) => {
+  let set = EXCLUDE.get(adj);
+  if (!set) EXCLUDE.set(adj, set = new Set(adj.exclude || []));
+  return set.has(noun.lemma);
+};
+
 export function adjectivesFor(noun, data, settings) {
   return data.adjectives.filter((a) => (a.tags.includes("any") || a.tags.some((t) => noun.sem.includes(t)))
+    && !excludes(a, noun)
     && (settings.irregular || !a.irregular));
 }
 

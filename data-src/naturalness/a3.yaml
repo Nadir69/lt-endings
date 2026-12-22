@@ -1,0 +1,524 @@
+# Порция a3 проверки естественности (этап 2a, задача 6). Формат — см. data-src/naturalness.yaml.
+adjectives:
+  a_liūdnas:
+    ok: [žmogus, vyras, moteris, vaikas, berniukas, mergaitė, vaikinas, mergina, draugas, draugė, kaimynas, kaimynė,
+        svečias, ponas, ponia, žmonės, lietuvis, lietuvė, viešnia, pensininkas, pensininkė, tėvai, tėvas, tėtis,
+        motina, mama, žmona, sūnus, dukra, duktė, brolis, sesuo, senelis, senelė, močiutė, anūkas, anūkė, dėdė,
+        teta, pusbrolis, pusseserė, sūnėnas, dukterėčia, seneliai, mamytė, tėtė, sesė, patėvis, pamotė, įbrolis,
+        įseserė, našlys, našlė, aktorius, aktorė, bendradarbis, bendradarbė, dainininkas, dainininkė, darbuotojas,
+        darbuotoja, dėstytojas, dėstytoja, direktorius, direktorė, gydytojas, gydytoja, kirpėjas, kirpėja, klientas,
+        klientė, kolega, kolegė, mokinys, mokinė, mokytojas, mokytoja, muzikantas, muzikantė, padavėjas, padavėja,
+        pardavėjas, pardavėja, profesorius, profesorė, slaugytojas, slaugytoja, studentas, studentė, vairuotojas,
+        vairuotoja, žurnalistas, žurnalistė, dailininkas, dailininkė, ūkininkas, ūkininkė, ligonis, ligonė,
+        keleivis, keleivė, diena, naktis, rytas, vakaras, savaitė, mėnuo, metai, gyvūnas, šuo, katė, arklys]
+    no: [jaunimas, narys, narė, vegetaras, vegetarė, tinginys, tinginė, šeima, administratorius, administratorė,
+        architektas, architektė, buhalteris, buhalterė, inžinierius, inžinierė, meistras, meistrė, odontologas,
+        odontologė, prezidentas, prezidentė, santechnikas, santechnikė, sekretorius, sekretorė, siuvėjas, siuvėja,
+        statybininkas, statybininkė, teisininkas, teisininkė, vadybininkas, vadybininkė, verslininkas, verslininkė,
+        veterinaras, veterinarė, dizaineris, dizainerė, ekonomistas, ekonomistė, filologas, filologė, istorikas,
+        istorikė, kioskininkas, kioskininkė, kontrolierius, kontrolierė, mikrochirurgas, mikrochirurgė, politologas,
+        politologė, režisierius, režisierė, vaistininkas, vaistininkė, vedėjas, vedėja, vertėjas, vertėja, žuvis,
+        pertrauka, valanda, minutė, paukštis, karvė, kiaulė, avis, ožka, višta, gaidys, pelė, vilkas, lokys, voras,
+        drugelis, bitė]
+  a_laimingas:
+    ok: [žmogus, vyras, moteris, vaikas, berniukas, mergaitė, vaikinas, mergina, draugas, draugė, kaimynas, kaimynė,
+        svečias, ponas, ponia, žmonės, lietuvis, lietuvė, viešnia, pensininkas, pensininkė, šeima, tėvai, tėvas,
+        tėtis, motina, mama, žmona, sūnus, dukra, duktė, brolis, sesuo, senelis, senelė, močiutė, anūkas, anūkė,
+        dėdė, teta, pusbrolis, pusseserė, sūnėnas, dukterėčia, seneliai, mamytė, tėtė, sesė, patėvis, pamotė,
+        įbrolis, įseserė, aktorius, aktorė, bendradarbis, bendradarbė, dainininkas, dainininkė, darbuotojas,
+        darbuotoja, dėstytojas, dėstytoja, direktorius, direktorė, gydytojas, gydytoja, kirpėjas, kirpėja, klientas,
+        klientė, kolega, kolegė, mokinys, mokinė, mokytojas, mokytoja, muzikantas, muzikantė, padavėjas, padavėja,
+        pardavėjas, pardavėja, profesorius, profesorė, slaugytojas, slaugytoja, studentas, studentė, vairuotojas,
+        vairuotoja, žurnalistas, žurnalistė, dailininkas, dailininkė, ūkininkas, ūkininkė, diena, metai, gyvūnas,
+        šuo, katė]
+    no: [jaunimas, narys, narė, vegetaras, vegetarė, tinginys, tinginė, našlys, našlė, administratorius,
+        administratorė, architektas, architektė, buhalteris, buhalterė, inžinierius, inžinierė, meistras, meistrė,
+        odontologas, odontologė, prezidentas, prezidentė, santechnikas, santechnikė, sekretorius, sekretorė,
+        siuvėjas, siuvėja, statybininkas, statybininkė, teisininkas, teisininkė, vadybininkas, vadybininkė,
+        verslininkas, verslininkė, veterinaras, veterinarė, dizaineris, dizainerė, ekonomistas, ekonomistė,
+        filologas, filologė, istorikas, istorikė, kioskininkas, kioskininkė, kontrolierius, kontrolierė,
+        mikrochirurgas, mikrochirurgė, politologas, politologė, režisierius, režisierė, vaistininkas, vaistininkė,
+        vedėjas, vedėja, vertėjas, vertėja, ligonis, ligonė, žuvis, keleivis, keleivė, pertrauka, naktis, rytas,
+        savaitė, mėnuo, valanda, minutė, paukštis, arklys, karvė, kiaulė, avis, ožka, višta, gaidys, pelė, vilkas,
+        lokys, voras, drugelis, bitė]
+    doubt:
+      - vakaras  # laimingas vakaras — встречается, но реже «linksmas/gražus vakaras»; «счастливый вечер» — книжно
+  a_piktas:
+    ok: [žmogus, vyras, moteris, vaikas, berniukas, mergaitė, vaikinas, mergina, draugas, draugė, kaimynas, kaimynė,
+        ponas, ponia, žmonės, pensininkas, pensininkė, tėvai, tėvas, tėtis, motina, mama, žmona, sūnus, dukra,
+        duktė, brolis, sesuo, senelis, senelė, močiutė, anūkas, anūkė, dėdė, teta, pusbrolis, pusseserė, sūnėnas,
+        dukterėčia, seneliai, mamytė, tėtė, sesė, patėvis, pamotė, įbrolis, įseserė, administratorius,
+        administratorė, bendradarbis, bendradarbė, buhalteris, buhalterė, dėstytojas, dėstytoja, direktorius,
+        direktorė, gydytojas, gydytoja, kirpėjas, kirpėja, klientas, klientė, kolega, kolegė, mokinys, mokinė,
+        mokytojas, mokytoja, padavėjas, padavėja, pardavėjas, pardavėja, sekretorius, sekretorė, slaugytojas,
+        slaugytoja, vairuotojas, vairuotoja, kioskininkas, kioskininkė, kontrolierius, kontrolierė, ūkininkas,
+        ūkininkė, vedėjas, vedėja, keleivis, keleivė, gyvūnas, šuo, katė, arklys, ožka, gaidys, vilkas, lokys, bitė]
+    no: [svečias, jaunimas, lietuvis, lietuvė, narys, narė, viešnia, vegetaras, vegetarė, tinginys, tinginė, šeima,
+        našlys, našlė, aktorius, aktorė, architektas, architektė, dainininkas, dainininkė, darbuotojas, darbuotoja,
+        inžinierius, inžinierė, meistras, meistrė, muzikantas, muzikantė, odontologas, odontologė, prezidentas,
+        prezidentė, profesorius, profesorė, santechnikas, santechnikė, siuvėjas, siuvėja, statybininkas,
+        statybininkė, studentas, studentė, teisininkas, teisininkė, vadybininkas, vadybininkė, verslininkas,
+        verslininkė, veterinaras, veterinarė, žurnalistas, žurnalistė, dailininkas, dailininkė, dizaineris,
+        dizainerė, ekonomistas, ekonomistė, filologas, filologė, istorikas, istorikė, mikrochirurgas, mikrochirurgė,
+        politologas, politologė, režisierius, režisierė, vaistininkas, vaistininkė, vertėjas, vertėja, ligonis,
+        ligonė, žuvis, paukštis, karvė, kiaulė, avis, višta, pelė, voras, drugelis]
+  a_ramus:
+    ok: [žmogus, vyras, moteris, vaikas, berniukas, mergaitė, vaikinas, mergina, draugas, draugė, kaimynas, kaimynė,
+        ponas, ponia, žmonės, pensininkas, pensininkė, tėvai, tėvas, tėtis, motina, mama, žmona, sūnus, dukra,
+        duktė, brolis, sesuo, senelis, senelė, močiutė, anūkas, anūkė, dėdė, teta, pusbrolis, pusseserė, sūnėnas,
+        dukterėčia, seneliai, mamytė, tėtė, sesė, patėvis, pamotė, įbrolis, įseserė, bendradarbis, bendradarbė,
+        darbuotojas, darbuotoja, dėstytojas, dėstytoja, direktorius, direktorė, gydytojas, gydytoja, kolega, kolegė,
+        mokinys, mokinė, mokytojas, mokytoja, slaugytojas, slaugytoja, studentas, studentė, vairuotojas, vairuotoja,
+        ligonis, ligonė, miestas, keleivis, keleivė, kelias, diena, naktis, rytas, vakaras, savaitė, mėnuo, metai,
+        jūra, upė, ežeras, gyvūnas, šuo, katė, arklys, karvė, avis, šalis]
+    no: [svečias, jaunimas, lietuvis, lietuvė, narys, narė, viešnia, vegetaras, vegetarė, tinginys, tinginė, šeima,
+        našlys, našlė, administratorius, administratorė, aktorius, aktorė, architektas, architektė, buhalteris,
+        buhalterė, dainininkas, dainininkė, inžinierius, inžinierė, kirpėjas, kirpėja, klientas, klientė, meistras,
+        meistrė, muzikantas, muzikantė, odontologas, odontologė, padavėjas, padavėja, pardavėjas, pardavėja,
+        prezidentas, prezidentė, profesorius, profesorė, santechnikas, santechnikė, sekretorius, sekretorė,
+        siuvėjas, siuvėja, statybininkas, statybininkė, teisininkas, teisininkė, vadybininkas, vadybininkė,
+        verslininkas, verslininkė, veterinaras, veterinarė, žurnalistas, žurnalistė, dailininkas, dailininkė,
+        dizaineris, dizainerė, ekonomistas, ekonomistė, filologas, filologė, istorikas, istorikė, kioskininkas,
+        kioskininkė, kontrolierius, kontrolierė, mikrochirurgas, mikrochirurgė, politologas, politologė,
+        režisierius, režisierė, ūkininkas, ūkininkė, vaistininkas, vaistininkė, vedėjas, vedėja, vertėjas, vertėja,
+        žuvis, sostinė, centras, prospektas, aikštė, tiltas, paminklas, kapinės, stotelė, aikštelė, pertrauka,
+        valanda, minutė, kalnas, sala, paukštis, kiaulė, ožka, višta, gaidys, pelė, vilkas, lokys, voras, drugelis,
+        bitė, skulptūra]
+    doubt:
+      - kiemas       # ru-adj: тихий («тихая улица, тихий двор»); «спокойный» о месте хуже
+      - sodas        # то же, что kiemas
+      - kaimas       # то же, что kiemas
+      - senamiestis  # то же, что kiemas
+      - gatvė        # то же, что kiemas
+      - alėja        # то же, что kiemas
+      - parkas       # то же, что kiemas
+      - paplūdimys   # то же, что kiemas
+      - miškas       # то же, что kiemas
+  a_drąsus:
+    ok: [žmogus, vyras, moteris, vaikas, berniukas, mergaitė, vaikinas, mergina, draugas, draugė, žmonės, lietuvis,
+        lietuvė, tėvas, tėtis, motina, mama, žmona, sūnus, dukra, duktė, brolis, sesuo, senelis, senelė, močiutė,
+        anūkas, anūkė, dėdė, teta, pusbrolis, pusseserė, tėtė, sesė, mokinys, mokinė, prezidentas, prezidentė,
+        studentas, studentė, verslininkas, verslininkė, žurnalistas, žurnalistė, dailininkas, dailininkė,
+        režisierius, režisierė, gyvūnas, šuo, katė, arklys, vilkas]
+    no: [kaimynas, kaimynė, svečias, ponas, ponia, jaunimas, narys, narė, viešnia, vegetaras, vegetarė, tinginys,
+        tinginė, pensininkas, pensininkė, šeima, tėvai, sūnėnas, dukterėčia, seneliai, mamytė, patėvis, pamotė,
+        įbrolis, įseserė, našlys, našlė, administratorius, administratorė, aktorius, aktorė, architektas,
+        architektė, bendradarbis, bendradarbė, buhalteris, buhalterė, dainininkas, dainininkė, darbuotojas,
+        darbuotoja, dėstytojas, dėstytoja, direktorius, direktorė, gydytojas, gydytoja, inžinierius, inžinierė,
+        kirpėjas, kirpėja, klientas, klientė, kolega, kolegė, meistras, meistrė, mokytojas, mokytoja, muzikantas,
+        muzikantė, odontologas, odontologė, padavėjas, padavėja, pardavėjas, pardavėja, profesorius, profesorė,
+        santechnikas, santechnikė, sekretorius, sekretorė, siuvėjas, siuvėja, slaugytojas, slaugytoja,
+        statybininkas, statybininkė, teisininkas, teisininkė, vadybininkas, vadybininkė, vairuotojas, vairuotoja,
+        veterinaras, veterinarė, dizaineris, dizainerė, ekonomistas, ekonomistė, filologas, filologė, istorikas,
+        istorikė, kioskininkas, kioskininkė, kontrolierius, kontrolierė, mikrochirurgas, mikrochirurgė, politologas,
+        politologė, ūkininkas, ūkininkė, vaistininkas, vaistininkė, vedėjas, vedėja, vertėjas, vertėja, ligonis,
+        ligonė, žuvis, keleivis, keleivė, paukštis, karvė, kiaulė, avis, ožka, višta, gaidys, pelė, lokys, voras,
+        drugelis, bitė]
+  a_baisus:
+    ok: [žmogus, kapinės, egzaminas, diena, naktis, metai, miškas, gyvūnas, šuo, vilkas, lokys, voras, filmas]
+    no: [vyras, moteris, vaikas, berniukas, mergaitė, vaikinas, mergina, draugas, draugė, kaimynas, kaimynė, svečias,
+        ponas, ponia, žmonės, jaunimas, lietuvis, lietuvė, narys, narė, viešnia, vegetaras, vegetarė, tinginys,
+        tinginė, pensininkas, pensininkė, šeima, tėvai, tėvas, tėtis, motina, mama, žmona, sūnus, dukra, duktė,
+        brolis, sesuo, senelis, senelė, močiutė, anūkas, anūkė, dėdė, teta, pusbrolis, pusseserė, sūnėnas,
+        dukterėčia, seneliai, mamytė, tėtė, sesė, patėvis, pamotė, įbrolis, įseserė, našlys, našlė,
+        administratorius, administratorė, aktorius, aktorė, architektas, architektė, bendradarbis, bendradarbė,
+        buhalteris, buhalterė, dainininkas, dainininkė, darbuotojas, darbuotoja, dėstytojas, dėstytoja, direktorius,
+        direktorė, gydytojas, gydytoja, inžinierius, inžinierė, kirpėjas, kirpėja, klientas, klientė, kolega,
+        kolegė, meistras, meistrė, mokinys, mokinė, mokytojas, mokytoja, muzikantas, muzikantė, odontologas,
+        odontologė, padavėjas, padavėja, pardavėjas, pardavėja, prezidentas, prezidentė, profesorius, profesorė,
+        santechnikas, santechnikė, sekretorius, sekretorė, siuvėjas, siuvėja, slaugytojas, slaugytoja,
+        statybininkas, statybininkė, studentas, studentė, teisininkas, teisininkė, vadybininkas, vadybininkė,
+        vairuotojas, vairuotoja, verslininkas, verslininkė, veterinaras, veterinarė, žurnalistas, žurnalistė,
+        dailininkas, dailininkė, dizaineris, dizainerė, ekonomistas, ekonomistė, filologas, filologė, istorikas,
+        istorikė, kioskininkas, kioskininkė, kontrolierius, kontrolierė, mikrochirurgas, mikrochirurgė, politologas,
+        politologė, režisierius, režisierė, ūkininkas, ūkininkė, vaistininkas, vaistininkė, vedėjas, vedėja,
+        vertėjas, vertėja, ligonis, ligonė, žuvis, pusryčiai, pietūs, vakarienė, ragavimas, kiemas, sodas, miestas,
+        kaimas, sostinė, senamiestis, centras, prospektas, alėja, aikštė, tiltas, parkas, paminklas, paplūdimys,
+        stotelė, aikštelė, keleivis, keleivė, kelias, paskaita, seminaras, pamoka, testas, kursai, darbas,
+        komandiruotė, susirinkimas, susitikimas, pokalbis, pertrauka, atidarymas, išpardavimas, rytas, vakaras,
+        savaitė, mėnuo, valanda, minutė, jūra, upė, ežeras, kalnas, sala, katė, paukštis, arklys, karvė, kiaulė,
+        avis, ožka, višta, gaidys, pelė, drugelis, bitė, atostogos, vakarėlis, sportas, futbolas, krepšinis,
+        tenisas, koncertas, opera, baletas, spektaklis, paroda, skulptūra, konkursas, žaidimas, ekskursija, žygis,
+        šventė, Kalėdos, Kūčios, Velykos, gimtadienis, vardadienis, jubiliejus, Užgavėnės, Joninės, Vėlinės,
+        vestuvės, krikštynos, mišios, šalis]
+    doubt:
+      - gatvė    # baisi gatvė — «страшная (опасная) улица» ок, но чаще значит «ужасная (грязная) улица»
+      - kelionė  # baisi kelionė = «ужасная поездка», а «страшная поездка» — сдвиг смысла; ru-adj: ужасный
+  a_įdomus:
+    ok: [žmogus, vyras, moteris, vaikinas, mergina, svečias, žmonės, viešnia, aktorius, aktorė, dainininkas,
+        dainininkė, dėstytojas, dėstytoja, mokytojas, mokytoja, muzikantas, muzikantė, profesorius, profesorė,
+        žurnalistas, žurnalistė, dailininkas, dailininkė, režisierius, režisierė, valgiaraštis, ragavimas, namas,
+        miestas, kaimas, sostinė, senamiestis, gatvė, aikštė, tiltas, parkas, pilis, bažnyčia, muziejus, teatras,
+        biblioteka, restoranas, kavinė, bokštas, paminklas, katedra, galerija, kelionė, paskaita, seminaras, pamoka,
+        taisyklė, tekstas, knyga, vadovėlis, referatas, programa, kursai, darbas, komandiruotė, susitikimas,
+        laiškas, pokalbis, skelbimas, sala, atostogos, koncertas, opera, baletas, spektaklis, filmas, paroda,
+        skulptūra, konkursas, žaidimas, ekskursija, žygis, šventė, šalis]
+    no: [vaikas, berniukas, mergaitė, kaimynas, kaimynė, ponas, ponia, jaunimas, lietuvis, lietuvė, narys, narė,
+        vegetaras, vegetarė, tinginys, tinginė, pensininkas, pensininkė, šeima, tėvai, tėvas, tėtis, motina, mama,
+        žmona, sūnus, dukra, duktė, brolis, sesuo, senelis, senelė, močiutė, anūkas, anūkė, dėdė, teta, pusbrolis,
+        pusseserė, sūnėnas, dukterėčia, seneliai, mamytė, tėtė, sesė, patėvis, pamotė, įbrolis, įseserė, našlys,
+        našlė, administratorius, administratorė, architektas, architektė, bendradarbis, bendradarbė, buhalteris,
+        buhalterė, darbuotojas, darbuotoja, direktorius, direktorė, gydytojas, gydytoja, inžinierius, inžinierė,
+        kirpėjas, kirpėja, klientas, klientė, kolega, kolegė, meistras, meistrė, mokinys, mokinė, odontologas,
+        odontologė, padavėjas, padavėja, pardavėjas, pardavėja, prezidentas, prezidentė, santechnikas, santechnikė,
+        sekretorius, sekretorė, siuvėjas, siuvėja, slaugytojas, slaugytoja, statybininkas, statybininkė, studentas,
+        studentė, teisininkas, teisininkė, vadybininkas, vadybininkė, vairuotojas, vairuotoja, verslininkas,
+        verslininkė, veterinaras, veterinarė, dizaineris, dizainerė, ekonomistas, ekonomistė, filologas, filologė,
+        istorikas, istorikė, kioskininkas, kioskininkė, kontrolierius, kontrolierė, mikrochirurgas, mikrochirurgė,
+        politologas, politologė, ūkininkas, ūkininkė, vaistininkas, vaistininkė, vedėjas, vedėja, vertėjas, vertėja,
+        ligonis, ligonė, poliklinika, klinika, pusryčiai, pietūs, sąskaita, namai, butas, kiemas, garažas, sodas,
+        centras, prospektas, alėja, kinas, ligoninė, vaistinė, bankas, paštas, ambasada, ministerija, biuras,
+        stadionas, baseinas, viešbutis, bendrabutis, sodyba, baras, picerija, valgykla, kepyklėlė, parduotuvė,
+        turgus, kioskas, knygynas, kirpykla, valykla, skalbykla, siuvykla, taisykla, degalinė, kapinės, paplūdimys,
+        stotis, stotelė, aikštelė, aerouostas, tvarkaraštis, bilietas, keleivis, keleivė, kelias, autoservisas,
+        mokykla, kolegija, akademija, universitetas, diplomas, egzaminas, testas, žodynas, fakultetas, darbovietė,
+        įmonė, dokumentas, sutartis, pažymėjimas, kopija, agentūra, administracija, anketa, atidarymas,
+        išpardavimas, kvitas, jūra, upė, ežeras, kalnas, miškas, sportas, futbolas, krepšinis, tenisas, Kalėdos,
+        Kūčios, Velykos, vardadienis, jubiliejus, Užgavėnės, Joninės, Vėlinės, vestuvės, krikštynos, mišios]
+    doubt:
+      - draugas       # įdomus draugas — встречается, но «интересный друг» звучит натянуто
+      - draugė        # то же, что draugas
+      - receptas      # receptas здесь — врачебный рецепт; «įdomus receptas» — только кулинарный
+      - vakarienė     # о застолье/вечеринке обычно «smagus/linksmas»; «интересный ужин/день рождения» — натянуто
+      - susirinkimas  # įdomus susirinkimas — возможно, но собрание обычно описывают как nuobodus
+      - vakarėlis     # то же, что vakarienė
+      - gimtadienis   # то же, что vakarienė
+  a_nuobodus:
+    ok: [žmogus, vyras, moteris, vaikinas, mergina, svečias, žmonės, viešnia, dėstytojas, dėstytoja, mokytojas,
+        mokytoja, profesorius, profesorė, vakarienė, valgiaraštis, miestas, kaimas, kelionė, paskaita, seminaras,
+        pamoka, tekstas, knyga, vadovėlis, referatas, programa, kursai, darbas, komandiruotė, susirinkimas,
+        susitikimas, laiškas, pokalbis, diena, vakaras, savaitė, atostogos, vakarėlis, koncertas, opera, baletas,
+        spektaklis, filmas, paroda, konkursas, žaidimas, ekskursija, šventė, gimtadienis]
+    no: [vaikas, berniukas, mergaitė, draugas, draugė, kaimynas, kaimynė, ponas, ponia, jaunimas, lietuvis, lietuvė,
+        narys, narė, vegetaras, vegetarė, tinginys, tinginė, pensininkas, pensininkė, šeima, tėvai, tėvas, tėtis,
+        motina, mama, žmona, sūnus, dukra, duktė, brolis, sesuo, senelis, senelė, močiutė, anūkas, anūkė, dėdė,
+        teta, pusbrolis, pusseserė, sūnėnas, dukterėčia, seneliai, mamytė, tėtė, sesė, patėvis, pamotė, įbrolis,
+        įseserė, našlys, našlė, administratorius, administratorė, aktorius, aktorė, architektas, architektė,
+        bendradarbis, bendradarbė, buhalteris, buhalterė, dainininkas, dainininkė, darbuotojas, darbuotoja,
+        direktorius, direktorė, gydytojas, gydytoja, inžinierius, inžinierė, kirpėjas, kirpėja, klientas, klientė,
+        kolega, kolegė, meistras, meistrė, mokinys, mokinė, muzikantas, muzikantė, odontologas, odontologė,
+        padavėjas, padavėja, pardavėjas, pardavėja, prezidentas, prezidentė, santechnikas, santechnikė, sekretorius,
+        sekretorė, siuvėjas, siuvėja, slaugytojas, slaugytoja, statybininkas, statybininkė, studentas, studentė,
+        teisininkas, teisininkė, vadybininkas, vadybininkė, vairuotojas, vairuotoja, verslininkas, verslininkė,
+        veterinaras, veterinarė, žurnalistas, žurnalistė, dailininkas, dailininkė, dizaineris, dizainerė,
+        ekonomistas, ekonomistė, filologas, filologė, istorikas, istorikė, kioskininkas, kioskininkė, kontrolierius,
+        kontrolierė, mikrochirurgas, mikrochirurgė, politologas, politologė, režisierius, režisierė, ūkininkas,
+        ūkininkė, vaistininkas, vaistininkė, vedėjas, vedėja, vertėjas, vertėja, ligonis, ligonė, receptas,
+        pusryčiai, pietūs, sąskaita, ragavimas, kiemas, sodas, sostinė, senamiestis, centras, gatvė, prospektas,
+        alėja, aikštė, tiltas, parkas, paminklas, kapinės, paplūdimys, stotelė, aikštelė, tvarkaraštis, bilietas,
+        keleivis, keleivė, kelias, diplomas, egzaminas, testas, taisyklė, žodynas, dokumentas, sutartis,
+        pažymėjimas, kopija, pertrauka, anketa, skelbimas, atidarymas, išpardavimas, kvitas, naktis, rytas, mėnuo,
+        metai, valanda, minutė, jūra, upė, ežeras, kalnas, miškas, sala, sportas, futbolas, krepšinis, tenisas,
+        skulptūra, žygis, Kalėdos, Kūčios, Velykos, vardadienis, jubiliejus, Užgavėnės, Joninės, Vėlinės, vestuvės,
+        krikštynos, mišios]
+    doubt:
+      - šalis  # nuobodi šalis — можно («скучная страна»), но звучит как оценка туриста; не уверен в обычности
+  a_sveikas:
+    ok: [žmogus, moteris, vaikas, berniukas, mergaitė, mergina, žmonės, pensininkas, pensininkė,
+        šeima, tėvai, tėvas, tėtis, motina, mama, žmona, sūnus, dukra, duktė, brolis, sesuo, senelis, senelė,
+        močiutė, anūkas, anūkė, dėdė, teta, pusbrolis, pusseserė, sūnėnas, dukterėčia, seneliai, mamytė, tėtė, sesė,
+        kūnas, akis, dantis, ranka, koja, nugara, skrandis, širdis, oda, kaulas, gyvūnas, šuo, katė, paukštis,
+        arklys, karvė, kiaulė, avis, ožka, višta]
+    no: [draugas, draugė, kaimynas, kaimynė, svečias, ponas, ponia, jaunimas, lietuvis, lietuvė, narys, narė, viešnia,
+        vegetaras, vegetarė, tinginys, tinginė, patėvis, pamotė, įbrolis, įseserė, našlys, našlė, administratorius,
+        administratorė, aktorius, aktorė, architektas, architektė, bendradarbis, bendradarbė, buhalteris, buhalterė,
+        dainininkas, dainininkė, darbuotojas, darbuotoja, dėstytojas, dėstytoja, direktorius, direktorė, gydytojas,
+        gydytoja, inžinierius, inžinierė, kirpėjas, kirpėja, klientas, klientė, kolega, kolegė, meistras, meistrė,
+        mokinys, mokinė, mokytojas, mokytoja, muzikantas, muzikantė, odontologas, odontologė, padavėjas, padavėja,
+        pardavėjas, pardavėja, prezidentas, prezidentė, profesorius, profesorė, santechnikas, santechnikė,
+        sekretorius, sekretorė, siuvėjas, siuvėja, slaugytojas, slaugytoja, statybininkas, statybininkė, studentas,
+        studentė, teisininkas, teisininkė, vadybininkas, vadybininkė, vairuotojas, vairuotoja, verslininkas,
+        verslininkė, veterinaras, veterinarė, žurnalistas, žurnalistė, dailininkas, dailininkė, dizaineris,
+        dizainerė, ekonomistas, ekonomistė, filologas, filologė, istorikas, istorikė, kioskininkas, kioskininkė,
+        kontrolierius, kontrolierė, mikrochirurgas, mikrochirurgė, politologas, politologė, režisierius, režisierė,
+        ūkininkas, ūkininkė, vaistininkas, vaistininkė, vedėjas, vedėja, vertėjas, vertėja, galva, veidas, nosis,
+        ausis, burna, pirštas, pilvas, ligonis, ligonė, keleivis, keleivė, pelė, vilkas, lokys, voras, drugelis,
+        bitė]
+    doubt:
+      - gerklė  # sveika gerklė — в разговоре о здоровье встречается, но реже, чем sveiki dantys/akys
+      - žuvis   # sveika žuvis — и «здоровая (не больная) рыба», и «полезная рыба» (žuvis ещё и food)
+      - gaidys  # sveikas gaidys — для хозяйства возможно, но редко
+      - vaikinas  # независимая проверка: ru разг. «здоровый парень / мужчина» = крупный, двусмысленно; решение порции: ok — lt «sveikas vyras» = не больной
+      - vyras  # независимая проверка: ru разг. «здоровый парень / мужчина» = крупный, двусмысленно; решение порции: ok — lt «sveikas vyras» = не больной
+  a_ligotas:
+    ok: [žmogus, vyras, moteris, vaikas, berniukas, mergaitė, draugas, draugė, kaimynas, kaimynė, žmonės, pensininkas,
+        pensininkė, tėvai, tėvas, tėtis, motina, mama, žmona, sūnus, dukra, duktė, brolis, sesuo, senelis, senelė,
+        močiutė, anūkas, anūkė, dėdė, teta, pusbrolis, pusseserė, sūnėnas, dukterėčia, seneliai, mamytė, tėtė, sesė,
+        našlys, našlė, žuvis, gyvūnas, šuo, katė, paukštis, arklys, karvė, kiaulė, avis, ožka, višta, gaidys]
+    no: [vaikinas, mergina, svečias, ponas, ponia, jaunimas, lietuvis, lietuvė, narys, narė, viešnia, vegetaras,
+        vegetarė, tinginys, tinginė, šeima, patėvis, pamotė, įbrolis, įseserė, administratorius, administratorė,
+        aktorius, aktorė, architektas, architektė, bendradarbis, bendradarbė, buhalteris, buhalterė, dainininkas,
+        dainininkė, darbuotojas, darbuotoja, dėstytojas, dėstytoja, direktorius, direktorė, gydytojas, gydytoja,
+        inžinierius, inžinierė, kirpėjas, kirpėja, klientas, klientė, kolega, kolegė, meistras, meistrė, mokinys,
+        mokinė, mokytojas, mokytoja, muzikantas, muzikantė, odontologas, odontologė, padavėjas, padavėja,
+        pardavėjas, pardavėja, prezidentas, prezidentė, profesorius, profesorė, santechnikas, santechnikė,
+        sekretorius, sekretorė, siuvėjas, siuvėja, slaugytojas, slaugytoja, statybininkas, statybininkė, studentas,
+        studentė, teisininkas, teisininkė, vadybininkas, vadybininkė, vairuotojas, vairuotoja, verslininkas,
+        verslininkė, veterinaras, veterinarė, žurnalistas, žurnalistė, dailininkas, dailininkė, dizaineris,
+        dizainerė, ekonomistas, ekonomistė, filologas, filologė, istorikas, istorikė, kioskininkas, kioskininkė,
+        kontrolierius, kontrolierė, mikrochirurgas, mikrochirurgė, politologas, politologė, režisierius, režisierė,
+        ūkininkas, ūkininkė, vaistininkas, vaistininkė, vedėjas, vedėja, vertėjas, vertėja, ligonis, ligonė,
+        vaistažolės, grybas, keleivis, keleivė, žolė, lapas, pelė, vilkas, lokys, voras, drugelis, bitė]
+    doubt:
+      - medis   # ligoti medžiai — в лесоводстве встречается, но о растении обычно говорят «serganti/pažeista»
+      - krūmas  # то же, что medis
+      - gėlė    # то же, что medis
+      - eglė    # то же, что medis
+      - eglutė  # то же, что medis
+  a_gyvas:
+    ok: [žmogus, žmonės, žuvis, gėlė, paukštis, višta, pelė, vilkas, lokys, voras, drugelis, eglė, eglutė]
+    no: [vyras, moteris, vaikas, berniukas, mergaitė, vaikinas, mergina, draugas, draugė, kaimynas, kaimynė, svečias,
+        ponas, ponia, jaunimas, lietuvis, lietuvė, narys, narė, viešnia, vegetaras, vegetarė, tinginys, tinginė,
+        pensininkas, pensininkė, šeima, tėvai, tėvas, tėtis, motina, mama, žmona, sūnus, dukra, duktė, brolis,
+        sesuo, senelis, senelė, močiutė, anūkas, anūkė, dėdė, teta, pusbrolis, pusseserė, sūnėnas, dukterėčia,
+        seneliai, mamytė, tėtė, sesė, patėvis, pamotė, įbrolis, įseserė, našlys, našlė, administratorius,
+        administratorė, aktorius, aktorė, architektas, architektė, bendradarbis, bendradarbė, buhalteris, buhalterė,
+        dainininkas, dainininkė, darbuotojas, darbuotoja, dėstytojas, dėstytoja, direktorius, direktorė, gydytojas,
+        gydytoja, inžinierius, inžinierė, kirpėjas, kirpėja, klientas, klientė, kolega, kolegė, meistras, meistrė,
+        mokinys, mokinė, mokytojas, mokytoja, muzikantas, muzikantė, odontologas, odontologė, padavėjas, padavėja,
+        pardavėjas, pardavėja, prezidentas, prezidentė, profesorius, profesorė, santechnikas, santechnikė,
+        sekretorius, sekretorė, siuvėjas, siuvėja, slaugytojas, slaugytoja, statybininkas, statybininkė, studentas,
+        studentė, teisininkas, teisininkė, vadybininkas, vadybininkė, vairuotojas, vairuotoja, verslininkas,
+        verslininkė, veterinaras, veterinarė, žurnalistas, žurnalistė, dailininkas, dailininkė, dizaineris,
+        dizainerė, ekonomistas, ekonomistė, filologas, filologė, istorikas, istorikė, kioskininkas, kioskininkė,
+        kontrolierius, kontrolierė, mikrochirurgas, mikrochirurgė, politologas, politologė, režisierius, režisierė,
+        ūkininkas, ūkininkė, vaistininkas, vaistininkė, vedėjas, vedėja, vertėjas, vertėja, ligonis, ligonė,
+        vaistažolės, grybas, keleivis, keleivė, krūmas, žolė, lapas, gyvūnas, šuo, katė, arklys, karvė, avis, ožka,
+        gaidys]
+    doubt:
+      - medis   # gyvas medis — обычно предикативно («medis dar gyvas»); в атрибутиве редко
+      - kiaulė  # gyva kiaulė — на рынке/в хозяйстве возможно, но нечасто
+      - bitė    # gyva bitė — можно (пчела в комнате), но не типично
+  a_tikras:
+    ok: [žmogus, vyras, moteris, vaikas, draugas, draugė, ponas, ponia, lietuvis, lietuvė, vegetaras, vegetarė,
+        tinginys, tinginė, šeima, tėvai, tėvas, tėtis, motina, mama, sūnus, dukra, duktė, brolis, sesuo, senelis,
+        senelė, močiutė, tėtė, aktorius, aktorė, dainininkas, dainininkė, gydytojas, gydytoja, meistras, meistrė,
+        mokytojas, mokytoja, muzikantas, muzikantė, dailininkas, dailininkė, ūkininkas, ūkininkė, pusryčiai, pietūs,
+        vakarienė, kelionė, egzaminas, darbas, atostogos, vakarėlis, futbolas, krepšinis, koncertas, žygis, šventė,
+        Kalėdos, vestuvės]
+    no: [berniukas, mergaitė, vaikinas, mergina, kaimynas, kaimynė, svečias, jaunimas, narys, narė, viešnia,
+        pensininkas, pensininkė, žmona, anūkas, anūkė, dėdė, teta, pusbrolis, pusseserė, sūnėnas, dukterėčia,
+        seneliai, mamytė, sesė, patėvis, pamotė, įbrolis, įseserė, našlys, našlė, administratorius, administratorė,
+        architektas, architektė, bendradarbis, bendradarbė, buhalteris, buhalterė, darbuotojas, darbuotoja,
+        dėstytojas, dėstytoja, direktorius, direktorė, inžinierius, inžinierė, kirpėjas, kirpėja, klientas, klientė,
+        kolega, kolegė, mokinys, mokinė, odontologas, odontologė, padavėjas, padavėja, pardavėjas, pardavėja,
+        prezidentas, prezidentė, profesorius, profesorė, santechnikas, santechnikė, sekretorius, sekretorė,
+        siuvėjas, siuvėja, slaugytojas, slaugytoja, statybininkas, statybininkė, studentas, studentė, teisininkas,
+        teisininkė, vadybininkas, vadybininkė, vairuotojas, vairuotoja, verslininkas, verslininkė, veterinaras,
+        veterinarė, žurnalistas, žurnalistė, dizaineris, dizainerė, ekonomistas, ekonomistė, filologas, filologė,
+        istorikas, istorikė, kioskininkas, kioskininkė, kontrolierius, kontrolierė, mikrochirurgas, mikrochirurgė,
+        politologas, politologė, režisierius, režisierė, vaistininkas, vaistininkė, vedėjas, vedėja, vertėjas,
+        vertėja, ligonis, ligonė, ragavimas, keleivis, keleivė, paskaita, seminaras, pamoka, testas, kursai,
+        komandiruotė, susirinkimas, susitikimas, atidarymas, išpardavimas, sportas, tenisas, opera, baletas,
+        spektaklis, filmas, paroda, konkursas, žaidimas, ekskursija, Kūčios, Velykos, gimtadienis, vardadienis,
+        jubiliejus, Joninės, Vėlinės, krikštynos, mišios]
+    doubt:
+      - žmonės     # tikri žmonės — «настоящие (живые, не актёры) люди», смысл сдвигается
+      - pokalbis   # tikras pokalbis — «настоящий разговор» по душам; возможно, но не частотно
+      - Užgavėnės  # tikros Užgavėnės — «настоящая Масленица» с традициями; возможно, но редко
+  a_netikras:
+    ok: [draugas, draugė, vegetaras, vegetarė, gydytojas, gydytoja]
+    no: [žmogus, vyras, moteris, vaikas, berniukas, mergaitė, vaikinas, mergina, kaimynas, kaimynė, svečias, ponas,
+        ponia, žmonės, jaunimas, narys, narė, viešnia, tinginys, tinginė, pensininkas, pensininkė, šeima, tėvai,
+        tėtis, žmona, sūnus, dukra, duktė, brolis, sesuo, senelis, senelė, močiutė, anūkas, anūkė, dėdė, teta,
+        pusbrolis, pusseserė, sūnėnas, dukterėčia, seneliai, mamytė, tėtė, sesė, patėvis, pamotė, įbrolis, įseserė,
+        našlys, našlė, administratorius, administratorė, aktorius, aktorė, architektas, architektė, bendradarbis,
+        bendradarbė, buhalteris, buhalterė, dainininkas, dainininkė, darbuotojas, darbuotoja, dėstytojas, dėstytoja,
+        direktorius, direktorė, inžinierius, inžinierė, kirpėjas, kirpėja, klientas, klientė, kolega, kolegė,
+        meistras, meistrė, mokinys, mokinė, mokytojas, mokytoja, muzikantas, muzikantė, odontologas, odontologė,
+        padavėjas, padavėja, pardavėjas, pardavėja, prezidentas, prezidentė, profesorius, profesorė, santechnikas,
+        santechnikė, sekretorius, sekretorė, siuvėjas, siuvėja, slaugytojas, slaugytoja, statybininkas,
+        statybininkė, studentas, studentė, teisininkas, teisininkė, vadybininkas, vadybininkė, vairuotojas,
+        vairuotoja, verslininkas, verslininkė, veterinaras, veterinarė, žurnalistas, žurnalistė, dailininkas,
+        dailininkė, dizaineris, dizainerė, ekonomistas, ekonomistė, filologas, filologė, istorikas, istorikė,
+        kioskininkas, kioskininkė, kontrolierius, kontrolierė, mikrochirurgas, mikrochirurgė, politologas,
+        politologė, režisierius, režisierė, ūkininkas, ūkininkė, vaistininkas, vaistininkė, vedėjas, vedėja,
+        vertėjas, vertėja, ligonis, ligonė, vaistažolės, sąskaita, valgiaraštis, grybas, tvarkaraštis, keleivis,
+        keleivė, taisyklė, tekstas, knyga, vadovėlis, žodynas, referatas, programa, kopija, laiškas, anketa,
+        skelbimas, medis, krūmas, lapas, eglė]
+    doubt:
+      - lietuvis     # netikras lietuvis — «ненастоящий литовец» в споре о корнях; возможно, но оценочно
+      - lietuvė      # то же, что lietuvis
+      - receptas     # ru-adj: фальшивый (поддельный документ); «ненастоящий диплом» — не по-русски
+      - bilietas     # то же, что receptas
+      - diplomas     # то же, что receptas
+      - dokumentas   # то же, что receptas
+      - sutartis     # netikra sutartis — «фиктивный/поддельный договор»; ru-adj: фиктивный
+      - pažymėjimas  # то же, что receptas
+      - kvitas       # то же, что receptas
+      - žolė         # netikra žolė (искусственный газон) — разговорно; обычно dirbtinė žolė
+      - gėlė         # netikros gėlės/netikra eglutė — разговорно; норма — dirbtinė (как и netikra žolė)
+      - eglutė       # то же, что gėlė
+      - tėvas  # независимая проверка: ru «ненастоящий отец / мать» — естественно «неродной / неродная» (только для пары); решение порции: ok — lt пара естественна
+      - motina  # независимая проверка: ru «ненастоящий отец / мать» — естественно «неродной / неродная» (только для пары); решение порции: ok — lt пара естественна
+      - mama  # независимая проверка: ru «ненастоящий отец / мать» — естественно «неродной / неродная» (только для пары); решение порции: ok — lt пара естественна
+  a_laisvas:
+    ok: [žmogus, žmonės, kabinetas, palata, staliukas, kambarys, stalas, kėdė, fotelis, lova, lentyna, spintelė, salė,
+        auditorija, klasė, diena, rytas, vakaras, savaitė, valanda, minutė]
+    no: [vaikas, berniukas, mergaitė, vaikinas, mergina, draugas, draugė, kaimynas, kaimynė, svečias, ponas, ponia,
+        jaunimas, lietuvis, lietuvė, narys, narė, viešnia, vegetaras, vegetarė, tinginys, tinginė, pensininkas,
+        pensininkė, šeima, tėvai, tėvas, tėtis, motina, mama, žmona, sūnus, dukra, duktė, brolis, sesuo, senelis,
+        senelė, močiutė, anūkas, anūkė, dėdė, teta, pusbrolis, pusseserė, sūnėnas, dukterėčia, seneliai, mamytė,
+        tėtė, sesė, patėvis, pamotė, įbrolis, įseserė, našlys, našlė, administratorius, administratorė, aktorius,
+        aktorė, architektas, architektė, bendradarbis, bendradarbė, buhalteris, buhalterė, dainininkas, dainininkė,
+        darbuotojas, darbuotoja, dėstytojas, dėstytoja, direktorius, direktorė, gydytojas, gydytoja, inžinierius,
+        inžinierė, kirpėjas, kirpėja, klientas, klientė, kolega, kolegė, meistras, meistrė, mokinys, mokinė,
+        mokytojas, mokytoja, muzikantas, muzikantė, odontologas, odontologė, padavėjas, padavėja, pardavėjas,
+        pardavėja, prezidentas, prezidentė, profesorius, profesorė, santechnikas, santechnikė, sekretorius,
+        sekretorė, siuvėjas, siuvėja, slaugytojas, slaugytoja, statybininkas, statybininkė, studentas, studentė,
+        teisininkas, teisininkė, vadybininkas, vadybininkė, vairuotojas, vairuotoja, verslininkas, verslininkė,
+        veterinaras, veterinarė, žurnalistas, žurnalistė, dailininkas, dailininkė, dizaineris, dizainerė,
+        ekonomistas, ekonomistė, filologas, filologė, istorikas, istorikė, kioskininkas, kioskininkė, kontrolierius,
+        kontrolierė, mikrochirurgas, mikrochirurgė, politologas, politologė, režisierius, režisierė, ūkininkas,
+        ūkininkė, vaistininkas, vaistininkė, vedėjas, vedėja, vertėjas, vertėja, ligonis, ligonė, miegamasis,
+        svetainė, virtuvė, koridorius, balkonas, rūsys, laiptinė, liftas, baldai, sofa, spinta, veidrodis, kilimas,
+        lempa, šviestuvas, televizorius, šaldytuvas, viryklė, radiatorius, keleivis, keleivė, pertrauka, naktis,
+        mėnuo, metai, pianinas, fortepijonas]
+    doubt:
+      - vyras     # laisvas vyras — «свободный (не женатый) мужчина»; разговорно, чаще предикативно (jis laisvas)
+      - moteris   # то же, что vyras
+      - vonia     # то же, что tualetas: обычно предикативно («Ar vonia laisva?»)
+      - tualetas  # laisvas tualetas — обычно предикативно («Tualetas laisvas?»); в атрибутиве непривычно
+      - dušas     # то же, что tualetas
+  a_užimtas:
+    ok: [kabinetas, palata, staliukas, kambarys, stalas, kėdė, fotelis, lova, spintelė, salė, auditorija, klasė]
+    no: [miegamasis, svetainė, virtuvė, koridorius, balkonas, rūsys, laiptinė, liftas, baldai, sofa, spinta, lentyna,
+        veidrodis, kilimas, lempa, šviestuvas, televizorius, šaldytuvas, viryklė, radiatorius, pertrauka, naktis,
+        rytas, mėnuo, metai, valanda, minutė, pianinas, fortepijonas]
+    doubt:
+      - vonia     # užimtas tualetas/dušas — обычно предикативно («Tualetas užimtas»); в атрибутиве непривычно
+      - tualetas  # то же, что vonia
+      - dušas     # то же, что vonia
+      - diena     # ru-adj: занятой («занятой день/вечер, занятая неделя»); «занятый день» — ошибка
+      - vakaras   # то же, что diena
+      - savaitė   # то же, что diena
+  a_turtingas:
+    ok: [žmogus, vyras, moteris, vaikinas, mergina, draugas, draugė, kaimynas, kaimynė, svečias, ponas, ponia, žmonės,
+        lietuvis, lietuvė, viešnia, pensininkas, pensininkė, šeima, tėvai, tėvas, tėtis, motina, mama, žmona,
+        brolis, sesuo, senelis, senelė, močiutė, dėdė, teta, pusbrolis, pusseserė, seneliai, patėvis, pamotė,
+        našlys, našlė, aktorius, aktorė, dainininkas, dainininkė, direktorius, direktorė, gydytojas, gydytoja,
+        klientas, klientė, teisininkas, teisininkė, verslininkas, verslininkė, ūkininkas, ūkininkė]
+    no: [vaikas, berniukas, mergaitė, jaunimas, narys, narė, vegetaras, vegetarė, tinginys, tinginė, sūnus, dukra,
+        duktė, anūkas, anūkė, sūnėnas, dukterėčia, mamytė, tėtė, sesė, įbrolis, įseserė, administratorius,
+        administratorė, architektas, architektė, bendradarbis, bendradarbė, buhalteris, buhalterė, darbuotojas,
+        darbuotoja, dėstytojas, dėstytoja, inžinierius, inžinierė, kirpėjas, kirpėja, kolega, kolegė, meistras,
+        meistrė, mokinys, mokinė, mokytojas, mokytoja, muzikantas, muzikantė, odontologas, odontologė, padavėjas,
+        padavėja, pardavėjas, pardavėja, prezidentas, prezidentė, profesorius, profesorė, santechnikas, santechnikė,
+        sekretorius, sekretorė, siuvėjas, siuvėja, slaugytojas, slaugytoja, statybininkas, statybininkė, studentas,
+        studentė, vadybininkas, vadybininkė, vairuotojas, vairuotoja, veterinaras, veterinarė, žurnalistas,
+        žurnalistė, dailininkas, dailininkė, dizaineris, dizainerė, ekonomistas, ekonomistė, filologas, filologė,
+        istorikas, istorikė, kioskininkas, kioskininkė, kontrolierius, kontrolierė, mikrochirurgas, mikrochirurgė,
+        politologas, politologė, režisierius, režisierė, vaistininkas, vaistininkė, vedėjas, vedėja, vertėjas,
+        vertėja, ligonis, ligonė, keleivis, keleivė]
+  a_neturtingas:
+    ok: [žmogus, vyras, moteris, vaikinas, mergina, kaimynas, kaimynė, žmonės, pensininkas, pensininkė, šeima, tėvai,
+        tėvas, motina, mama, senelis, senelė, močiutė, seneliai, našlys, našlė, muzikantas, muzikantė, studentas,
+        studentė, dailininkas, dailininkė, ūkininkas, ūkininkė]
+    no: [berniukas, mergaitė, draugas, draugė, svečias, ponas, ponia, jaunimas, lietuvis, lietuvė, narys, narė,
+        viešnia, vegetaras, vegetarė, tinginys, tinginė, tėtis, žmona, sūnus, dukra, duktė, brolis, sesuo, anūkas,
+        anūkė, dėdė, teta, pusbrolis, pusseserė, sūnėnas, dukterėčia, mamytė, tėtė, sesė, patėvis, pamotė, įbrolis,
+        įseserė, administratorius, administratorė, aktorius, aktorė, architektas, architektė, bendradarbis,
+        bendradarbė, buhalteris, buhalterė, dainininkas, dainininkė, darbuotojas, darbuotoja, dėstytojas, dėstytoja,
+        direktorius, direktorė, gydytojas, gydytoja, inžinierius, inžinierė, kirpėjas, kirpėja, klientas, klientė,
+        kolega, kolegė, meistras, meistrė, mokinys, mokinė, mokytojas, mokytoja, odontologas, odontologė, padavėjas,
+        padavėja, pardavėjas, pardavėja, prezidentas, prezidentė, profesorius, profesorė, santechnikas, santechnikė,
+        sekretorius, sekretorė, siuvėjas, siuvėja, slaugytojas, slaugytoja, statybininkas, statybininkė,
+        teisininkas, teisininkė, vadybininkas, vadybininkė, vairuotojas, vairuotoja, verslininkas, verslininkė,
+        veterinaras, veterinarė, žurnalistas, žurnalistė, dizaineris, dizainerė, ekonomistas, ekonomistė, filologas,
+        filologė, istorikas, istorikė, kioskininkas, kioskininkė, kontrolierius, kontrolierė, mikrochirurgas,
+        mikrochirurgė, politologas, politologė, režisierius, režisierė, vaistininkas, vaistininkė, vedėjas, vedėja,
+        vertėjas, vertėja, ligonis, ligonė, keleivis, keleivė]
+    doubt:
+      - vaikas  # neturtingas vaikas — понятно, но обычно «vaikas iš neturtingos šeimos»
+  a_brangus:
+    ok: [vaistai, klinika, maistas, tortas, pica, patiekalas, mėsa, jautiena, kepsnys, kumpis, žuvis, sūris, sviestas,
+        riešutai, medus, šokoladas, desertas, šakotis, gėrimas, arbata, kava, kokteilis, alus, vynas, pietūs,
+        vakarienė, ananasas, lašiša, tunas, degtinė, drabužiai, rūbai, marškiniai, marškinėliai, palaidinė,
+        megztinis, džemperis, kelnės, džinsai, sijonas, suknelė, kostiumas, švarkas, striukė, paltas, kepurė,
+        šalikas, skarelė, pirštinės, diržas, batai, avalynė, bateliai, sportbačiai, akiniai, auskarai, žiedas,
+        grandinėlė, rankinė, kuprinė, piniginė, kostiumėlis, švarkelis, rankinukas, namas, butas, baldai, stalas,
+        kėdė, fotelis, sofa, lova, spinta, veidrodis, kilimas, paveikslas, lempa, šviestuvas, laikrodis,
+        televizorius, šaldytuvas, viryklė, virdulys, lygintuvas, patalynė, indai, puodas, daiktai, vaistinė,
+        viešbutis, sodyba, restoranas, kavinė, baras, parduotuvė, kirpykla, degalinė, automobilis, mašina, dviratis,
+        paspirtukas, bilietas, kelionė, autoservisas, mokykla, universitetas, pamoka, knyga, vadovėlis, žodynas,
+        rašiklis, kursai, kompiuteris, spausdintuvas, telefonas, gintaras, atostogos, koncertas, gitara, pianinas,
+        fortepijonas, skulptūra, ekskursija, suvenyras, dovana, vestuvės, papuošalas]
+    no: [tabletė, poliklinika, duona, batonas, bandelė, pyragas, pyragaitis, spurga, blynai, blynelis, sumuštinis,
+        košė, sriuba, šaltibarščiai, cepelinai, salotos, kiauliena, vištiena, kalakutiena, dešra, dešrelės,
+        kiaušinis, kiaušinienė, omletas, pienas, kefyras, jogurtas, grietinė, varškė, aliejus, ryžiai, makaronai,
+        daržovė, bulvė, morka, agurkas, pomidoras, kopūstas, burokėlis, svogūnas, česnakas, baklažanas, cukinija,
+        moliūgas, pupelės, žirniai, vaisius, obuolys, kriaušė, bananas, apelsinas, citrina, vynuogės, vyšnios,
+        uogos, avietės, serbentai, druska, cukrus, pipirai, actas, garstyčios, krienai, majonezas, padažas,
+        prieskoniai, bazilikai, raudonėliai, krapai, petražolės, kmynai, mėtos, uogienė, saldumynai, ledai, vanduo,
+        sultys, gira, pusryčiai, staliukas, valgis, ragavimas, grybas, paprika, imbieras, žolelės, slyva,
+        spanguolės, silkė, koldūnai, balandėliai, riestainis, sausainis, dribsniai, rūgpienis, kisielius,
+        aguonpienis, midus, šortai, liemenė, glaudės, kojinės, basutės, saga, skėtis, šukos, pėdkelnės, garažas,
+        raktas, lentyna, žvakė, žvakutė, lėkštė, puodelis, stiklinė, šaukštas, šakutė, peilis, spintelė,
+        rankšluostis, radiatorius, radijas, šaukštelis, pilis, bažnyčia, muziejus, teatras, kinas, biblioteka,
+        ligoninė, bankas, paštas, ambasada, ministerija, biuras, stadionas, baseinas, bendrabutis, picerija,
+        valgykla, kepyklėlė, turgus, kioskas, knygynas, valykla, skalbykla, siuvykla, taisykla, bokštas, katedra,
+        galerija, autobusas, troleibusas, traukinys, stotis, aerouostas, tramvajus, mikroautobusas, keltas,
+        kolegija, akademija, paskaita, seminaras, egzaminas, testas, sąsiuvinis, popierius, pieštukas, trintukas,
+        fakultetas, tušinukas, darbas, darbovietė, įmonė, komandiruotė, susirinkimas, susitikimas, dokumentas,
+        laiškas, agentūra, administracija, pokalbis, atidarymas, pinigai, euras, centas, išpardavimas, kvitas,
+        maišelis, vakarėlis, futbolas, krepšinis, tenisas, šachmatai, šaškės, baletas, spektaklis, filmas, paroda,
+        fotografija, konkursas, žaidimas, žygis, Kalėdos, Kūčios, kūčiukai, Velykos, margutis, gimtadienis,
+        vardadienis, jubiliejus, atvirukas, vėliava, Užgavėnės, Joninės, Vėlinės, krikštynos, lauktuvės, kalėdaitis,
+        verba, vainikas, žaisliukas, kaukė, mišios]
+    doubt:
+      - braškės    # brangios braškės — сезонно, «дорогая клубника» ок; но не типично как постоянная пара
+      - saldainis  # естественно во мн. ч.: brangūs saldainiai; «дорогая конфета» в ед. ч. странно
+      - produktas  # естественно во мн. ч.: brangūs produktai; в ед. ч. «дорогой продукт» — канцелярски
+      - namai      # brangūs namai — чаще «милый, родной дом» (brangus = дорогой сердцу), а не «дорогой по цене»
+      - akmuo      # brangus akmuo = драгоценный камень; ru-adj: драгоценный («дорогой камень» неточно)
+      - sportas    # brangus sportas (гольф, лыжи) — встречается, но обычно «brangi sporto šaka»
+      - opera      # brangi opera — о билетах; «дорогая опера» по-русски тоже понятно, но смысл сдвинут
+      - šventė     # brangi šventė читается и как «дорогой сердцу праздник»; о цене — неоднозначно
+  a_pigus:
+    ok: [vaistai, maistas, duona, pica, patiekalas, mėsa, kiauliena, vištiena, kumpis, dešra, žuvis, pienas, sūris,
+        sviestas, aliejus, ryžiai, makaronai, cukrus, šokoladas, arbata, kava, sultys, alus, vynas, pusryčiai,
+        pietūs, vakarienė, degtinė, drabužiai, rūbai, marškiniai, marškinėliai, palaidinė, megztinis, džemperis,
+        kelnės, džinsai, sijonas, suknelė, kostiumas, švarkas, striukė, paltas, kojinės, kepurė, šalikas, skarelė,
+        pirštinės, diržas, batai, avalynė, bateliai, sportbačiai, akiniai, auskarai, žiedas, grandinėlė, rankinė,
+        kuprinė, piniginė, skėtis, kostiumėlis, švarkelis, rankinukas, namas, butas, baldai, stalas, kėdė, fotelis,
+        sofa, lova, spinta, lentyna, veidrodis, kilimas, lempa, šviestuvas, laikrodis, televizorius, šaldytuvas,
+        viryklė, virdulys, lygintuvas, patalynė, indai, puodas, daiktai, vaistinė, viešbutis, bendrabutis, sodyba,
+        restoranas, kavinė, baras, picerija, valgykla, parduotuvė, kirpykla, taisykla, degalinė, automobilis,
+        mašina, dviratis, paspirtukas, bilietas, kelionė, autoservisas, pamoka, knyga, vadovėlis, rašiklis, kursai,
+        kompiuteris, spausdintuvas, telefonas, atostogos, gitara, pianinas, ekskursija, suvenyras, dovana, vestuvės,
+        papuošalas]
+    no: [tabletė, poliklinika, klinika, batonas, bandelė, pyragas, pyragaitis, tortas, spurga, blynai, blynelis,
+        sumuštinis, košė, sriuba, šaltibarščiai, cepelinai, salotos, jautiena, kalakutiena, dešrelės, kiaušinienė,
+        omletas, kefyras, jogurtas, grietinė, varškė, morka, kopūstas, burokėlis, svogūnas, česnakas, baklažanas,
+        cukinija, moliūgas, pupelės, žirniai, kriaušė, bananas, apelsinas, citrina, vynuogės, vyšnios, uogos,
+        braškės, avietės, serbentai, riešutai, druska, pipirai, actas, garstyčios, krienai, majonezas, padažas,
+        prieskoniai, bazilikai, raudonėliai, krapai, petražolės, kmynai, mėtos, medus, uogienė, saldumynai, ledai,
+        desertas, šakotis, vanduo, gėrimas, kokteilis, gira, staliukas, valgis, ragavimas, grybas, paprika,
+        imbieras, žolelės, ananasas, slyva, spanguolės, silkė, lašiša, tunas, koldūnai, balandėliai, riestainis,
+        dribsniai, rūgpienis, kisielius, aguonpienis, midus, šortai, liemenė, glaudės, basutės, saga, šukos,
+        pėdkelnės, namai, garažas, raktas, paveikslas, žvakė, žvakutė, lėkštė, puodelis, stiklinė, šaukštas, šakutė,
+        peilis, spintelė, rankšluostis, radiatorius, radijas, šaukštelis, pilis, bažnyčia, muziejus, teatras, kinas,
+        biblioteka, ligoninė, bankas, paštas, ambasada, ministerija, biuras, stadionas, baseinas, kepyklėlė, turgus,
+        kioskas, knygynas, valykla, skalbykla, siuvykla, bokštas, katedra, galerija, autobusas, troleibusas,
+        traukinys, stotis, aerouostas, tramvajus, mikroautobusas, keltas, mokykla, kolegija, akademija,
+        universitetas, paskaita, seminaras, egzaminas, testas, žodynas, sąsiuvinis, popierius, pieštukas, trintukas,
+        fakultetas, tušinukas, darbas, darbovietė, įmonė, komandiruotė, susirinkimas, susitikimas, dokumentas,
+        laiškas, agentūra, administracija, pokalbis, atidarymas, pinigai, euras, centas, išpardavimas, kvitas,
+        maišelis, akmuo, gintaras, vakarėlis, sportas, futbolas, krepšinis, tenisas, šachmatai, šaškės,
+        fortepijonas, opera, baletas, spektaklis, filmas, paroda, skulptūra, fotografija, konkursas, žaidimas,
+        žygis, šventė, Kalėdos, Kūčios, kūčiukai, Velykos, margutis, gimtadienis, vardadienis, jubiliejus,
+        atvirukas, vėliava, Užgavėnės, Joninės, Vėlinės, krikštynos, lauktuvės, kalėdaitis, verba, vainikas,
+        žaisliukas, kaukė, mišios]
+    doubt:
+      - kepsnys    # pigus kepsnys — возможно в меню, но «дешёвое жаркое» звучит странно
+      - kiaušinis  # естественно во мн. ч. (pigūs obuoliai/pigios bulvės); в ед. ч. «дешёвое яблоко» странно
+      - daržovė    # то же, что kiaušinis
+      - bulvė      # то же, что kiaušinis
+      - agurkas    # то же, что kiaušinis
+      - pomidoras  # то же, что kiaušinis
+      - vaisius    # то же, что kiaušinis
+      - obuolys    # то же, что kiaušinis
+      - saldainis  # то же, что kiaušinis
+      - produktas  # естественно во мн. ч.: pigūs produktai; в ед. ч. — канцелярски
+      - sausainis  # то же, что kiaušinis
+      - koncertas  # pigus koncertas — о билетах; понятно, но чаще «pigūs bilietai į koncertą»

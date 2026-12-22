@@ -1,0 +1,326 @@
+# Порция t5 проверки естественности (этап 2a, задача 6). Формат — см. data-src/naturalness.yaml.
+po_k:
+  text: af69ef62
+  a:
+    ok: [pamoka, {koncertas: sg}, pusryčiai, pietūs, {vakarienė: sg}, {kelionė: sg}, paskaita, seminaras, egzaminas,
+         testas, kursai, {darbas: sg}, {komandiruotė: sg}, susirinkimas, susitikimas, {pokalbis: sg},
+         {atidarymas: sg}, {išpardavimas: sg}, {vakarėlis: sg}, {sportas: sg}, futbolas, krepšinis, tenisas,
+         {opera: sg}, {baletas: sg}, {spektaklis: sg}, {filmas: sg}, {paroda: sg}, {konkursas: sg},
+         {žaidimas: sg}, {ekskursija: sg}, {žygis: sg}, {šventė: sg}, Kūčios, {gimtadienis: sg},
+         {vardadienis: sg}, {jubiliejus: sg}, vestuvės, krikštynos, mišios]
+    no: [atostogos, Kalėdos, Velykos, Vėlinės]
+    doubt:
+      - ragavimas     # «ragavimas» без дополнения (vyno ragavimas) неясно; обычнее «degustacija»
+      - Joninės       # «после Ивана дня иду домой» — с ночного праздника можно, но праздник длится всю ночь; на грани
+uz_k:
+  text: 59cf12af
+  a:
+    ok: [namas, mokykla, poliklinika, klinika, garažas, pilis, bažnyčia, muziejus, teatras,
+         biblioteka, ligoninė, ambasada, viešbutis, bendrabutis, sodyba, restoranas,
+         kavinė, valgykla, bokštas, katedra, universitetas, akademija,
+         kolegija]
+    no: [butas, kinas, biuras, baseinas, turgus, kioskas, valykla, skalbykla, siuvykla, taisykla,
+         degalinė, aerouostas, autoservisas, darbovietė, agentūra, administracija, fakultetas, stotis]
+    doubt:
+      - ministerija   # сад за министерством — возможно (старое здание с двором), но не типично
+      - stadionas     # сад за стадионом — странновато: обычно парк/поле, не сад
+      - galerija      # галерея — чаще помещение; с садом — только особняк
+      - įmonė         # «предприятие» — территория, а не здание; «сад за предприятием» странно
+      - kepyklėlė  # ревью: пекарня чаще помещение, как kirpykla; сад за ней — только в посёлке
+      - kirpykla  # ревью: как kepyklėlė — в посёлке отдельный домик возможен
+      - vaistinė  # независимая проверка: «Sodas yra už …» — сад (у дома, фруктовый) за зданием (vaistinė) странен; решение порции: ok — в посёлке сад за зданием бывает
+      - bankas  # независимая проверка: «Sodas yra už …» — сад (у дома, фруктовый) за зданием (bankas) странен; решение порции: ok — в посёлке сад за зданием бывает
+      - paštas  # независимая проверка: «Sodas yra už …» — сад (у дома, фруктовый) за зданием (paštas) странен; решение порции: ok — в посёлке сад за зданием бывает
+      - picerija  # независимая проверка: «Sodas yra už …» — сад (у дома, фруктовый) за зданием (picerija) странен; решение порции: ok — в посёлке сад за зданием бывает
+      - baras  # независимая проверка: «Sodas yra už …» — сад (у дома, фруктовый) за зданием (baras) странен; решение порции: ok — в посёлке сад за зданием бывает
+      - knygynas  # независимая проверка: «Sodas yra už …» — сад (у дома, фруктовый) за зданием (knygynas) странен; решение порции: ok — в посёлке сад за зданием бывает
+      - parduotuvė  # засев; независимая проверка: «Sodas yra už …» — сад (у дома, фруктовый) за зданием (parduotuvė) странен; решение порции: ok — в посёлке сад за зданием бывает
+tarp:
+  text: 4d855568
+  a:
+    ok: [medis, krūmas, eglė]
+    no: [vaistažolės, grybas, lapas, eglutė]
+    doubt:
+      - gėlė  # засев; независимая проверка: «Namas yra tarp gėlių» — дом «между цветами» странно, ru нужно «среди» (текст шаблона); решение порции: ok — lt «tarp gėlių» (среди цветов) естественно
+is:
+  text: 8a3871b8
+  a:
+    ok: [parduotuvė, mokykla, kabinetas, poliklinika, klinika, rūsys, garažas, pilis,
+         bažnyčia, muziejus, teatras, kinas, biblioteka, ligoninė, vaistinė, bankas, paštas, ambasada,
+         ministerija, stadionas, baseinas, viešbutis, bendrabutis, sodyba, restoranas, kavinė, baras, picerija,
+         valgykla, kepyklėlė, turgus, knygynas, kirpykla, valykla, skalbykla, siuvykla, taisykla,
+         degalinė, bokštas, katedra, galerija, stotis, aerouostas, autoservisas, kolegija, akademija,
+         universitetas, fakultetas, agentūra, administracija]
+    no: [butas, kambarys, miegamasis, svetainė, vonia, koridorius, balkonas, laiptinė, liftas, auditorija,
+         klasė, darbovietė, virtuvė]   # засев: virtuvė — «вернулся из кухни» как другие комнаты квартиры (говорят atėjau iš)
+    doubt:
+      - palata        # «вернулся из палаты» — только посетитель/медсестра; пациент туда возвращается
+      - biuras        # ru: «из бюро» — по-литовски biuras = офис; нужно «из офиса»
+      - salė          # «вернулся из зала» — неясно какого (sporto salė?); без уточнения странно
+      - įmonė         # «вернулся с предприятия» — канцелярски; обычно «grįžau iš darbo»
+      - tualetas  # ревью: «grįžau iš tualeto» разговорно; на грани
+      - dušas  # ревью: «вернулся из душа» на грани
+      - kioskas  # независимая проверка: в киоск не заходят — «Grįžau iš kiosko / вернулся из киоска» странно; решение порции: ok — «iš kiosko» о походе к киоску
+ruosiuosi:
+  text: 97c652c2
+  a:
+    ok: [pamoka, koncertas, vakarienė, kelionė, paskaita, seminaras, egzaminas, testas, darbas, komandiruotė,
+         susirinkimas, susitikimas, pokalbis, atidarymas, išpardavimas, vakarėlis,
+         spektaklis, paroda, konkursas, žaidimas, ekskursija, žygis, šventė, gimtadienis,
+         vardadienis, jubiliejus]
+    no: [filmas]
+    doubt:
+      - ragavimas     # «ragavimas» без дополнения неясно; обычнее «degustacija»
+      - sportas       # «готовлюсь к спорту» — по-русски странно; по-литовски тоже скорее «treniruotei»
+      - futbolas  # ревью: готовятся к матчу (rungtynėms), а не к виду спорта
+      - krepšinis  # ревью: как futbolas
+      - tenisas  # ревью: как futbolas
+      - opera  # ревью: «готовлюсь к опере» — собираться в театр или певцу к партии; неоднозначно
+      - baletas  # ревью: как opera
+i:
+  text: 48e52ed7
+  a:
+    ok: [namas, virtuvė, parduotuvė, mokykla, pamoka, koncertas, kabinetas, palata, poliklinika, klinika,
+         vakarienė, kambarys, miegamasis, svetainė, vonia, tualetas, balkonas, rūsys, garažas, dušas, pilis,
+         bažnyčia, muziejus, teatras, kinas, biblioteka, ligoninė, vaistinė, bankas, paštas, ambasada,
+         ministerija, stadionas, baseinas, viešbutis, bendrabutis, sodyba, restoranas, kavinė, baras, picerija,
+         valgykla, kepyklėlė, turgus, kioskas, knygynas, kirpykla, valykla, skalbykla, siuvykla, taisykla,
+         degalinė, salė, bokštas, katedra, galerija, stotis, aerouostas, autoservisas, kolegija, akademija,
+         universitetas, auditorija, klasė, paskaita, seminaras, egzaminas, fakultetas, darbas, susirinkimas,
+         susitikimas, agentūra, administracija, atidarymas, išpardavimas, vakarėlis, futbolas, krepšinis,
+         tenisas, opera, baletas, spektaklis, filmas, paroda, konkursas, ekskursija, žygis, šventė, gimtadienis,
+         vardadienis, jubiliejus]
+    no: [butas, koridorius, laiptinė, darbovietė, žaidimas]
+    doubt:
+      - ragavimas     # «ragavimas» без дополнения неясно; обычнее «degustacija»
+      - liftas        # «einu į liftą» — возможно, но обычнее «įlipu į liftą»
+      - biuras        # ru: «иду в бюро» — biuras = офис; нужно «в офис»
+      - kelionė       # «einu į kelionę» — обычнее «vykstu/išvykstu»; ru «иду в поездку» странно
+      - testas        # «einu į testą» — обычнее «einu laikyti testo»
+      - įmonė         # «иду на предприятие» — канцелярски
+      - komandiruotė  # «einu į komandiruotę» — обычнее «vykstu/važiuoju»; ru «иду в командировку» на грани
+      - pokalbis      # lt: «darbo pokalbis» (собеседование); ru «иду на разговор» — смысл не тот
+      - sportas       # «einu į sportą» — разговорно; ru «иду на спорт» странно
+po_g:
+  text: 708a9b8f
+  a:
+    ok: [parkas, miškas, kiemas, sodas, miestas, kaimas, sostinė, senamiestis, centras, aikštė, paplūdimys, sala]
+    no: [tiltas, paminklas, stotelė, aikštelė, jūra, upė, ežeras, skulptūra, šalis]
+    doubt:
+      - gatvė         # «po gatvę» (ед. ч.) странно; естественно «gatve» или «po gatves»
+      - prospektas    # «po prospektą» странно; естественно «prospektu»
+      - alėja         # «po alėją» странно; естественно «alėja» (Įn.)
+      - kalnas        # естественно «po kalnus» (мн. ч.); «po kalną» на грани
+uz_g:
+  text: f5c618ef
+  a:
+    ok: [knyga, dovana, vaistai, tabletė, drabužiai, rūbai, palaidinė, megztinis, džemperis, kelnės, džinsai,
+         šortai, sijonas, suknelė, kostiumas, švarkas, liemenė, striukė, paltas, glaudės, kojinės, kepurė,
+         šalikas, skarelė, pirštinės, diržas, batai, bateliai, basutės, sportbačiai, akiniai, auskarai, žiedas,
+         grandinėlė, rankinė, kuprinė, piniginė, skėtis, kostiumėlis, švarkelis, pėdkelnės, rankinukas, raktas,
+         veidrodis, paveikslas, lempa, žvakė, žvakutė, {laikrodis: sg}, {virdulys: sg}, {lygintuvas: sg},
+         patalynė, indai, puodas, lėkštė, puodelis, stiklinė, šaukštas, šakutė, peilis, daiktai, rankšluostis,
+         {radijas: sg}, šaukštelis, bilietas, vadovėlis, žodynas, sąsiuvinis, popierius, pieštukas, rašiklis,
+         trintukas, tušinukas, dokumentas, {kompiuteris: sg}, {spausdintuvas: sg}, {telefonas: sg}, laiškas,
+         pinigai, {euras: sg}, {kvitas: sg}, maišelis, {gintaras: sg}, šachmatai, šaškės, {gitara: sg},
+         {skulptūra: sg}, fotografija, suvenyras, margutis, atvirukas, lauktuvės, verba, vainikas, papuošalas,
+         kaukė]
+    no: [avalynė, saga, centas]
+    doubt:
+      - marškiniai    # ru: pluralia tantum = одна рубашка; «спасибо за рубашки» → «за рубашку» (ru_number: sg)
+      - marškinėliai  # ru: pluralia tantum = одна футболка; «за футболки» → «за футболку» (ru_number: sg)
+      - šukos         # ru: pluralia tantum = одна расчёска; «за расчёски» → «за расчёску» (ru_number: sg)
+      - vėliava       # «спасибо за флаг» — флаг дарят редко; на грани
+      - žaisliukas    # ru: žaisliukas = игрушечка вообще; «ёлочная игрушка» уже литовского значения
+pro:
+  text: 1bbd9917
+  a:
+    ok: [langas, vartai]
+    doubt:
+      - durys  # засев; независимая проверка: ru «смотрю через дверь» — как сквозь закрытую дверь, естественно «в дверь» (текст шаблона); решение порции: ok — lt «pro duris» естественно
+per:
+  text: 8b4bd6c8
+  a:
+    ok: [diena, naktis, pertrauka, rytas, vakaras]
+    no: [minutė]
+    doubt:
+      - savaitė       # «per savaitę» обычно «за неделю» (Per savaitę perskaičiau); «lijo visą savaitę» естественнее
+      - mėnuo         # как savaitė: «per mėnesį» = за месяц; «visą mėnesį lijo» естественнее
+      - valanda       # «per valandą» = за час; о дожде — «lijo valandą»
+skauda:
+  text: ff6080cf
+  a:
+    ok: [{galva: sg}, dantis, {kūnas: sg}, {veidas: sg}, akis, {nosis: sg}, ausis, {burna: sg}, {gerklė: sg}, ranka,
+         pirštas, koja, {nugara: sg}, {pilvas: sg}, {skrandis: sg}, {širdis: sg}, {kaulas: pl}]
+    doubt:
+      - oda           # «man skauda odą» — возможно (ожог), но не обычная жалоба; ru «болит кожа» на грани
+vaziuoju:
+  text: 8fd83560
+  a:
+    ok: [autobusas, traukinys, troleibusas, automobilis, mašina, dviratis, paspirtukas, tramvajus,
+         mikroautobusas]
+    doubt:
+      - keltas        # паромом обычнее «plaukiu keltu»; ru «еду на пароме» на грани
+esu:
+  text: a73a741d
+  a:
+    ok: [virtuvė, parduotuvė, mokykla, kabinetas, palata, poliklinika, klinika, butas, kambarys, miegamasis,
+         svetainė, vonia, tualetas, koridorius, balkonas, rūsys, laiptinė, liftas, garažas, dušas, pilis,
+         bažnyčia, muziejus, teatras, kinas, biblioteka, ligoninė, vaistinė, bankas, paštas, ambasada,
+         ministerija, stadionas, baseinas, viešbutis, bendrabutis, sodyba, restoranas, kavinė, baras, picerija,
+         valgykla, kepyklėlė, turgus, knygynas, kirpykla, valykla, skalbykla, siuvykla, taisykla, degalinė,
+         salė, bokštas, katedra, galerija, stotis, aerouostas, autoservisas, kolegija, akademija,
+         universitetas, auditorija, klasė, fakultetas, agentūra, administracija]
+    no: [kioskas, darbovietė]
+    doubt:
+      - biuras        # ru: «я в бюро» — biuras = офис; нужно «в офисе»
+      - įmonė         # «esu įmonėje» — канцелярски; обычно «esu darbe»
+zaidzia:
+  text: 72cd766c
+  a:
+    ok: [parkas, miškas, kiemas, sodas, miestas, kaimas, gatvė, paplūdimys, aikštelė, sala]
+    no: [sostinė, senamiestis, centras, prospektas, tiltas, paminklas, stotelė, kalnas, skulptūra, šalis]
+    doubt:
+      - alėja         # дети играют на аллее — возможно, но не типично
+      - aikštė        # дети играют на площади — возможно, но не типично
+      - jūra          # ru: jūroje = в море (в воде); «на море» — другой смысл; нужно «в море» (ru_na)
+      - upė           # ru: upėje = в реке (в воде); «на реке» — другой смысл; нужно «в реке» (ru_na)
+      - ežeras        # ru: ežere = в озере (в воде); «на озере» — другой смысл; нужно «в озере» (ru_na)
+sk_nera:
+  text: 9367322c
+  a:
+    ok: []
+    no: [grybas, krūmas, lapas, eglė]
+    doubt:
+      - sofa          # обычно одна в комнате: «нет 4 диванов» странно (с 1 — ok)
+      - televizorius  # обычно один: «нет 6 телевизоров» странно (с 1 — ok)
+      - šaldytuvas    # в комнате (не кухне) и с 2–9 — странно; с 1 — ok (номер гостиницы)
+      - viryklė       # как šaldytuvas: «нет 9 плит» абсурдно; с 1 — ok
+      - pianinas      # обычно один: «нет 4 пианино» странно
+      - fortepijonas  # обычно один: «нет 7 роялей» странно
+      - eglutė        # ёлка в комнате — одна (Рождество); «нет 8 ёлочек» странно
+      - spinta  # ревью: как sofa — обычно 1–2 в комнате; «нет 6 шкафов» странно
+      - langas  # засев; независимая проверка: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - stalas  # засев; независимая проверка: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - lova  # засев; независимая проверка: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - gėlė  # засев; независимая проверка: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - staliukas  # независимая проверка: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - kėdė  # независимая проверка: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - fotelis  # независимая проверка: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - lentyna  # независимая проверка: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - veidrodis  # независимая проверка: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - kilimas  # независимая проверка: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - lempa  # независимая проверка: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - šviestuvas  # независимая проверка: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - spintelė  # независимая проверка: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - radiatorius  # независимая проверка: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+sk_ieskau:
+  text: 3c7850f0
+  a:
+    ok: [knyga, dovana, tabletė, palaidinė, megztinis, džemperis, sijonas, suknelė, kostiumas, švarkas,
+         liemenė, striukė, paltas, kepurė, šalikas, skarelė, diržas, saga, žiedas, grandinėlė, rankinė,
+         kuprinė, piniginė, skėtis, kostiumėlis, švarkelis, rankinukas, raktas, veidrodis, paveikslas, lempa,
+         žvakė, žvakutė, puodas, lėkštė, puodelis, stiklinė, šaukštas, šakutė, peilis,
+         rankšluostis, bilietas, vadovėlis, žodynas, sąsiuvinis, pieštukas, rašiklis, trintukas, dokumentas,
+         kompiuteris, spausdintuvas, telefonas, laiškas, euras, centas, kvitas, maišelis, suvenyras,
+         atvirukas, vėliava, verba, vainikas, papuošalas, kaukė]
+    no: [skulptūra]
+    doubt:
+      - laikrodis     # ru: «ищу 1 часы» — с числительным «часы» неверно (одни часы / 6 часов = hours)
+      - radijas       # ru: «ищу 9 радио» — несклоняемое с числом неуклюже; лучше «радиоприёмник»
+      - šaukštelis    # ru: с 2–4 генератор даёт «2 чайной ложки» (нужно «чайные ложки»)
+      - tušinukas     # ru: с 2–4 генератор даёт «2 шариковой ручки» (нужно «шариковые ручки»)
+      - margutis      # ru: «4 крашеного пасхального яйца» — неверно; нужно «4 крашеных пасхальных яйца»
+      - žaisliukas    # ru: «4 ёлочной игрушки» — неверно; и смысл шире (игрушечка вообще)
+      - gintaras      # ru: «9 янтарей» — не говорят; «кусочков янтаря»
+      - lygintuvas  # независимая проверка: искать сразу 7–10 штук (lygintuvas) странно; решение порции: ok — с 1–2 естественно (max места 10)
+      - virdulys  # независимая проверка: искать сразу 7–10 штук (virdulys) странно; решение порции: ok — с 1–2 естественно (max места 10)
+      - gitara  # независимая проверка: искать сразу 7–10 штук (gitara) странно; решение порции: ok — с 1–2 естественно (max места 10)
+sk_radau:
+  text: 3047b8bd
+  a:
+    ok: [knyga, akmuo, gėlė, dovana, tabletė, grybas, palaidinė, megztinis, džemperis, sijonas, suknelė,
+         kostiumas, švarkas, liemenė, striukė, paltas, kepurė, šalikas, skarelė, diržas, saga, žiedas,
+         grandinėlė, rankinė, kuprinė, piniginė, skėtis, kostiumėlis, švarkelis, rankinukas, raktas, veidrodis,
+         paveikslas, lempa, žvakė, žvakutė, puodas, lėkštė, puodelis, stiklinė, šaukštas,
+         šakutė, peilis, rankšluostis, bilietas, vadovėlis, žodynas, sąsiuvinis, pieštukas, rašiklis,
+         trintukas, dokumentas, telefonas, laiškas, euras, centas, kvitas,
+         maišelis, lapas, suvenyras, atvirukas, vėliava, vainikas, papuošalas, kaukė]
+    no: [krūmas, skulptūra, eglė]
+    doubt:
+      - laikrodis     # ru: «нашёл 1 часы» — с числительным «часы» неверно
+      - radijas       # ru: «нашёл 7 радио» — неуклюже; лучше «радиоприёмник»
+      - šaukštelis    # ru: с 2–4 генератор даёт «2 чайной ложки» (нужно «чайные ложки»)
+      - tušinukas     # ru: с 2–4 генератор даёт «2 шариковой ручки» (нужно «шариковые ручки»)
+      - margutis      # ru: с 2–4 генератор даёт «крашеного пасхального яйца»; само по себе ok (поиск яиц на Пасху)
+      - žaisliukas    # ru: с 2–4 «ёлочной игрушки» — неверно; и смысл шире (игрушечка вообще)
+      - gintaras      # ru: «6 янтарей» — не говорят; «кусочков янтаря» (lt «radau gintarą» — ok)
+      - eglutė        # «нашёл ёлочку» (в лесу, на Рождество) — с 1 ok, «6 ёлочек» странно
+      - verba         # вербу покупают, а не находят; «нашёл 9 верб» странно
+      - kompiuteris  # независимая проверка: «Radau dešimt …» — «нашёл» о потерянных вещах, с 5–10 штук комично; решение порции: ok — с 1–2 естественно (max места 10)
+      - spausdintuvas  # независимая проверка: «Radau dešimt …» — «нашёл» о потерянных вещах, с 5–10 штук комично; решение порции: ok — с 1–2 естественно (max места 10)
+      - lygintuvas  # независимая проверка: «Radau dešimt …» — «нашёл» о потерянных вещах, с 5–10 штук комично; решение порции: ok — с 1–2 естественно (max места 10)
+      - virdulys  # независимая проверка: «Radau dešimt …» — «нашёл» о потерянных вещах, с 5–10 штук комично; решение порции: ok — с 1–2 естественно (max места 10)
+      - gitara  # независимая проверка: «Radau dešimt …» — «нашёл» о потерянных вещах, с 5–10 штук комично; решение порции: ok — с 1–2 естественно (max места 10)
+sk_maciau:
+  text: 321a7f60
+  a:
+    ok: [medis, gėlė, katė, žuvis, grybas, gyvūnas, šuo, paukštis, arklys, karvė, kiaulė, avis, ožka,
+         gaidys, pelė, voras, drugelis, bitė, eglė, eglutė]
+    no: [lapas]
+    doubt:
+      - krūmas        # «видел 2 куста» — куст не то, что отмечают как увиденное
+      - višta  # ru: «9 куриц» — нормативно «9 кур»
+      - lokys  # независимая проверка: «Mačiau dvidešimt …» — 20 штук (lokys) неправдоподобно; решение порции: ok — с 1–3 естественно (лес, зоопарк; max места 20)
+      - vilkas  # независимая проверка: «Mačiau dvidešimt …» — 20 штук (vilkas) неправдоподобно; решение порции: ok — с 1–3 естественно (лес, зоопарк; max места 20)
+sk_buvau:
+  text: c170ba8e
+  a:
+    ok: [namas, parkas, parduotuvė, mokykla, miškas, poliklinika, klinika, butas, miestas, kaimas, sostinė,
+         pilis, bažnyčia, muziejus, teatras, biblioteka, ligoninė, vaistinė, bankas, ambasada,
+         ministerija, stadionas, baseinas, viešbutis, bendrabutis, sodyba, restoranas, kavinė, baras, picerija,
+         valgykla, kepyklėlė, turgus, knygynas, kirpykla, valykla, skalbykla, siuvykla, taisykla, degalinė,
+         bokštas, katedra, galerija, paplūdimys, stotis, aerouostas, autoservisas, kolegija, akademija,
+         universitetas, fakultetas, įmonė, agentūra, sala, šalis]
+    no: [kiemas, garažas, centras, gatvė, prospektas, alėja, aikštė, tiltas, kioskas, paminklas, stotelė,
+         aikštelė, darbovietė, jūra, upė, ežeras, kalnas, skulptūra]
+    doubt:
+      - kinas         # ru: «был в 6 кино» — нужно «кинотеатрах»; kinas как здание разговорно
+      - biuras        # ru: «в 3 бюро» — biuras = офис; нужно «офисах»
+      - paštas        # «был на 7 почтах» — обойти несколько почт странно
+      - administracija  # «был в 4 администрациях» — странно; с 1 — ok
+      - senamiestis  # ru: «в 4 старых городах» читается как «старинные города»; лучше «исторических центрах»
+      - sodas  # ревью: «был в 7 садах» (ботанических, садовых участках) возможно; на грани
+sk_dirbau:
+  text: f8b752a5
+  a:
+    ok: [parduotuvė, mokykla, klinika, muziejus, teatras, biblioteka, ligoninė, vaistinė, bankas,
+         paštas, ambasada, baseinas, viešbutis, restoranas, kavinė, baras, picerija, valgykla,
+         kepyklėlė, turgus, kioskas, knygynas, kirpykla, valykla, skalbykla, siuvykla, taisykla, degalinė,
+         galerija, stotis, autoservisas, kolegija, universitetas, įmonė,
+         agentūra]
+    no: [butas, garažas, pilis, bokštas, katedra, darbovietė]
+    doubt:
+      - kinas         # ru: «работал в 8 кино» — нужно «кинотеатрах»
+      - biuras        # ru: «в 8 бюро» — biuras = офис; нужно «офисах»
+      - bažnyčia      # работа в церкви (органист, священник) — узкий круг; с 3 — на грани
+      - stadionas     # работа на стадионах — узко
+      - bendrabutis   # работа в общежитиях (вахтёр) — узко
+      - sodyba        # сезонная работа в усадьбах — узко; ru «усадьба» не совсем sodyba
+      - administracija  # «работал в 5 администрациях» — странно; с 1 — ok
+      - ministerija  # независимая проверка: работать в 8–9 местах (ministerija) неправдоподобно; решение порции: ok — с 1–3 естественно (max места 9)
+      - akademija  # независимая проверка: работать в 8–9 местах (akademija) неправдоподобно; решение порции: ok — с 1–3 естественно (max места 9)
+      - aerouostas  # независимая проверка: работать в 8–9 местах (aerouostas) неправдоподобно; решение порции: ok — с 1–3 естественно (max места 9)
+      - fakultetas  # независимая проверка: работать в 8–9 местах (fakultetas) неправдоподобно; решение порции: ok — с 1–3 естественно (max места 9)
+      - poliklinika  # независимая проверка: работать в 8–9 местах (poliklinika) неправдоподобно; решение порции: ok — с 1–3 естественно (max места 9)
+sk_pasivaiksciojau:
+  text: 2d0fe6da
+  a:
+    ok: [parkas, miškas, sodas, kaimas, paplūdimys]
+    no: [kiemas, centras, gatvė, prospektas, alėja, aikštė, tiltas, paminklas, stotelė, aikštelė, jūra, upė,
+         ežeras, kalnas, skulptūra, šalis]
+    doubt:
+      - senamiestis  # ru: «в 3 старых городах» читается как «старинные города»; лучше «исторических центрах»
+      - sostinė  # независимая проверка: одна прогулка (pasivaikščiojau) в нескольких (sostinė) — абсурд, они далеко друг от друга; решение порции: ok — с 1 естественно, с числом — о поездке
+      - miestas  # независимая проверка: одна прогулка (pasivaikščiojau) в нескольких (miestas) — абсурд, они далеко друг от друга; решение порции: ok — с 1 естественно, с числом — о поездке
+      - sala  # независимая проверка: одна прогулка (pasivaikščiojau) в нескольких (sala) — абсурд, они далеко друг от друга; решение порции: ok — с 1 естественно, с числом — о поездке

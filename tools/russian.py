@@ -207,7 +207,45 @@ def parse_ru_token(body):
 
 
 def ru_number(fill):
-    return fill["noun"].get("ru_number") or fill["number"]
+    """sg / pl of the Russian words; None for a numeral place (the `{спит|спят:a}` choice then takes the plural)."""
+    return fill["noun"].get("ru_number") or fill.get("number")
+
+
+def ru_noun_cell(value, case, animate=False):
+    """(number, case) of the Russian noun after the numeral `value` in the place's case (numerals.js ruNounCell)."""
+    if value == 1000:
+        return "pl", "род"
+    last, teen = value % 10, 11 <= value % 100 <= 14
+    one = last == 1 and value % 100 != 11
+    two_to_four = 2 <= last <= 4 and not teen
+    if case == "им" or (case == "вин" and not animate):
+        return ("sg", case) if one else ("sg", "род") if two_to_four else ("pl", "род")
+    if case == "вин":
+        return ("sg", case) if one else ("sg", "род") if two_to_four and value > 4 else ("pl", "род")
+    return ("sg" if one else "pl"), case
+
+
+_ADJ_GEN_SG = re.compile(r"(ого|его|ой|ей)$")
+_ADJ_GEN_PL = re.compile(r"(ых|их)$")
+
+
+def ru_paucal(sg, pl):
+    """The phrase after 2-4 where the noun takes the genitive singular: an adjective (also a noun declined like one,
+    «пирожное») takes the genitive plural — «2 чайных ложки», «2 пирожных». sg / pl: the genitive singular / plural
+    of the whole phrase; a word whose two forms end like an adjective's takes the plural one."""
+    sg_words, pl_words = sg.split(" "), pl.split(" ")
+    if len(sg_words) != len(pl_words):         # never in the data: tests check every built noun
+        return sg
+    return " ".join(p if _ADJ_GEN_SG.search(s) and _ADJ_GEN_PL.search(p) else s for s, p in zip(sg_words, pl_words))
+
+
+def _numeral_phrase(noun, value, case):
+    """«(2 чайных ложки)»: digits and the noun in the form the Russian numeral requires."""
+    number, cell = ru_noun_cell(value, case, noun["ru_animate"])
+    forms = noun["ru_forms"]
+    if (number, cell) == ("sg", "род") and case != "род":
+        return "(%d %s)" % (value, ru_paucal(forms["sg"]["род"], forms["pl"]["род"]))
+    return "(%d %s)" % (value, forms[number][cell])
 
 
 def _pronoun_phrase(rec, arg):
@@ -222,6 +260,8 @@ def _pronoun_phrase(rec, arg):
 def _phrase(fill, case):
     if "pronoun" in fill:
         return _pronoun_phrase(fill["pronoun"], case)
+    if "num" in fill:
+        return _numeral_phrase(fill["noun"], fill["num"], case)
     noun, adj, number = fill["noun"], fill.get("adj"), ru_number(fill)
     words = [noun["ru_forms"][number][case]]
     if adj:
@@ -233,8 +273,9 @@ def _phrase(fill, case):
 
 
 def render_ru(template, fills):
-    """Template `ru` with every slot filled: fills = {slot: {"noun": rec, "number": "sg"|"pl", "adj": rec|None}}
-    or {slot: {"pronoun": rec}} (token `{a:дат}` / `{a:дат+н}`)."""
+    """Template `ru` with every slot filled: fills = {slot: {"noun": rec, "number": "sg"|"pl", "adj": rec|None}},
+    {slot: {"noun": rec, "num": value}} (a numeral place) or {slot: {"pronoun": rec}} (token `{a:дат}` /
+    `{a:дат+н}`)."""
     def token(m):
         parsed = parse_ru_token(m.group(1))
         if parsed is None:                  # validate_templates rejects it; left as written, as in the app
@@ -249,5 +290,44 @@ def render_ru(template, fills):
             return arg[0] if ru_number(fill) == "sg" else arg[1]
         return arg[1] if fill["noun"].get("ru_na") else arg[0]
 
-    text = RU_TOKEN.sub(token, template["ru"])
+    text = euphony(RU_TOKEN.sub(token, template["ru"]))
     return re.sub(r"[^\W\d_]", lambda m: m.group().upper(), text, count=1)
+
+
+# Preposition euphony (Розенталь; project 6.3, moved into 2a): only a one-letter preposition right before a filled
+# word «(…)», its capital kept. с/в → со/во before the same group of letters + consonant (с, з, ш, ж / в, ф); с, к, в →
+# со, ко, во before the whole words of _EUPHONY_WORDS only (the case matters: «ко дню», but «к дням», «в дне»,
+# «к дворцу», «с дворцом», «в сон»); о → об before а, о, у, э, и, обо before мне, всём, всех, всё. к before к/г +
+# consonant stays («к кровати»).
+_CONSONANTS = "бвгджзйклмнпрстфхцчшщ"
+_EUPHONY_GROUP = {"с": "сзшж", "в": "вф", "к": ""}
+_EUPHONY_WORDS = {
+    "к": set("дню сну снам двору мне всему всем всей второму второй".split()),
+    "в": set("сне снах сны дворе дворах двор двора дворы дворце дворцах "
+             "мне всём всей всех всё вторник второй втором второе вторую".split()),
+    "с": set("сном снами двором дворами мной всем всеми всей всего всех".split()),
+}
+_EUPHONY = re.compile(r"(?<![\w-])([сСкКвВоО]) \(([^\W\d_][\w-]*)")
+
+
+def _euphonic(prep, word):
+    p, w = prep.lower(), word.lower()
+    if p == "о":
+        if w in ("мне", "всём", "всех", "всё"):
+            return "обо"
+        return "об" if w[0] in "аоуэи" else "о"
+    if len(w) > 1 and w[0] in _EUPHONY_GROUP[p] and w[1] in _CONSONANTS:
+        return p + "о"
+    if w in _EUPHONY_WORDS[p]:
+        return p + "о"
+    return p
+
+
+def euphony(text):
+    """«с (студентом)» → «со (студентом)», «о (огурце)» → «об (огурце)»; the rest of the text as is."""
+    def fix(m):
+        prep = _euphonic(m.group(1), m.group(2))
+        if m.group(1).isupper():
+            prep = prep[0].upper() + prep[1:]
+        return "%s (%s" % (prep, m.group(2))
+    return _EUPHONY.sub(fix, text)

@@ -3,9 +3,9 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { mulberry32 } from "../public/js/rng.js";
 import { CASES, index, eligible, hasNumeral } from "../public/js/fill.js";
-import { ruleText, ruleOf } from "../public/js/numerals.js";
+import { ruleText, ruleOf, ruPaucal } from "../public/js/numerals.js";
 import { asList } from "../public/js/answer.js";
-import { resolve, formOptions, checkAnswer, placeholderWords } from "../public/js/tasks.js";
+import { resolve, formOptions, checkAnswer, placeholderWords, euphony } from "../public/js/tasks.js";
 import { normalize, isAccepted } from "../public/js/answer.js";
 
 const load = (name) => JSON.parse(fs.readFileSync(new URL(`../public/data/${name}.json`, import.meta.url), "utf8")).items;
@@ -135,15 +135,23 @@ test("every noun × number × case and every seed: 3–5 options, exactly one ac
       });
     }
   };
-  for (const noun of D.nouns) for (const number of Object.keys(noun.forms)) for (const caseId of CASES) {
+  const probe = (noun, caseId) => {
     const template = { id: "probe", lt: "{a}.", ru: "{a}.",
                        slots: { a: { case: caseId, sem: noun.sem, number: "any", rule: "-" } } };
-    const data = { ...D, byId: new Map(D.byId).set("probe", template) };
+    return { ...D, byId: new Map(D.byId).set("probe", template) };
+  };
+  for (const noun of D.nouns) for (const number of Object.keys(noun.forms)) for (const caseId of CASES) {
     check({ key: "k", templateId: "probe", kind: "noun", blanks: ["a"], fills: { a: { nounId: noun.id, number } } },
-          data, `${noun.id} ${number} ${caseId}`);
-    for (const adj of D.adjectives) {
+          probe(noun, caseId), `${noun.id} ${number} ${caseId}`);
+  }
+  // An adjective's options depend on its case, number and the noun's gender only: every adjective with one noun of
+  // each gender (all 850 x 191 pairs of the whole dictionary take minutes).
+  for (const gender of ["m", "f"]) {
+    const noun = D.nouns.find((n) => n.gender === gender && n.number === "both");
+    for (const number of ["sg", "pl"]) for (const caseId of CASES) for (const adj of D.adjectives) {
       check({ key: "k", templateId: "probe", kind: "combo", blanks: ["a"],
-              fills: { a: { nounId: noun.id, number, adjId: adj.id } } }, data, `${adj.id} ${noun.id} ${number} ${caseId}`);
+              fills: { a: { nounId: noun.id, number, adjId: adj.id } } }, probe(noun, caseId),
+            `${adj.id} ${noun.id} ${number} ${caseId}`);
     }
   }
   assert.deepEqual(failures, []);
@@ -181,11 +189,21 @@ test("three words: parts, hints and ru agree per slot", () => {
 
 // ---- numeral + noun tasks ----
 const primaryOf = (c) => asList(c)[0];
+// Composite numerals in Įnagininkas: no published place allows them since the naturalness max (sk_atejau 9), so
+// these tests lift that place's max to 1000.
+const liftMax = (t) => (t.id === "sk_atejau" ? { ...t, slots: { a: { ...t.slots.a, max: 1000 } } } : t);
 const DN = index({ nouns: load("nouns"), adjectives: load("adjectives"), numerals: load("numerals"),
-                   templates: load("templates") });
+                   templates: load("templates").map(liftMax) });
 const numSpec = (templateId, lemma, num) => ({ key: "k", templateId, kind: "numeral", blanks: ["a"],
   fills: { a: { nounId: DN.nouns.find((n) => n.lemma === lemma).id, num } } });
 const numTask = (templateId, lemma, num) => resolve(numSpec(templateId, lemma, num), DN);
+// sk_mieste_nera is not published since task 6c (negation with an exact numeral): its Kilmininkas place is rebuilt
+// from sk_mieste (same words, max 20) with the template's own text.
+const MIESTE = DN.byId.get("sk_mieste");
+const DNERA = index({ nouns: load("nouns"), adjectives: load("adjectives"), numerals: load("numerals"),
+  templates: [{ ...MIESTE, id: "sk_mieste_nera", lt: "Mieste nėra {a}.", ru: "В городе нет {a:род}.",
+                slots: { a: { ...MIESTE.slots.a, case: "K" } } }] });
+const neraTask = (lemma, num) => resolve(numSpec("sk_mieste_nera", lemma, num), DNERA);
 
 test("numeral: 22 + mergaitė in Įnagininkas", () => {
   const t = numTask("sk_atejau", "mergaitė", 22);
@@ -214,8 +232,7 @@ test("numeral: standalone 20 declines in oblique cases", () => {
   }
 });
 test("numeral: a standalone ten shows its undeclined variant as placeholder, not a dash", () => {
-  for (const [tpl, noun] of [["sk_atejau", "mergaitė"], ["sk_nera", "lova"]]) {   // Įnagininkas and Kilmininkas
-    const t = numTask(tpl, noun, 20);
+  for (const t of [numTask("sk_atejau", "mergaitė", 20), neraTask("parduotuvė", 20)]) {   // Įnagininkas and Kilmininkas
     assert.ok(isAccepted("dvidešimt", t.parts[0].accepted));
     assert.equal(placeholderWords(t)[0], "dvidešimt");
   }
@@ -267,10 +284,58 @@ test("numeral: every template x eligible noun x number gives 3-5 options with on
   }
   assert.ok(checked.length > 500);
 });
+// After 2-4 in the nominative / inanimate accusative (and 22-24... in the animate accusative) the noun stands in the
+// genitive singular, an adjective in the genitive plural: [genitive sg phrase, genitive pl phrase, the phrase].
+// The same table as tools/tests/test_russian.py.
+const RU_PAUCAL = [
+  ["чайной ложки", "чайных ложек", "чайных ложки"],
+  ["крашеного пасхального яйца", "крашеных пасхальных яиц", "крашеных пасхальных яйца"],
+  ["шариковой ручки", "шариковых ручек", "шариковых ручки"],
+  ["пирожного", "пирожных", "пирожных"],
+  ["столовой", "столовых", "столовых"],
+  ["книжного магазина", "книжных магазинов", "книжных магазина"],
+  ["маленького котёнка", "маленьких котят", "маленьких котёнка"],
+  ["синей ручки", "синих ручек", "синих ручки"],
+  ["стола", "столов", "стола"],
+  ["кофе", "кофе", "кофе"],
+  ["бутылки воды", "бутылок воды", "бутылки воды"],
+  ["чашки горячего чая", "чашек горячего чая", "чашки горячего чая"],
+  ["Иванова дня", "ивановых дней", "Иванова дня"],
+  ["дня рождения", "дней рождения", "дня рождения"],
+  ["часов", "часов", "часов"],
+  ["сладкого перца", "сладких", "сладкого перца"],   // words do not align: the singular as is
+];
+test("ru after 2-4: adjective in the genitive plural, noun in the genitive singular", () => {
+  assert.deepEqual(RU_PAUCAL.map(([sg, pl]) => ruPaucal(sg, pl)), RU_PAUCAL.map(([, , want]) => want));
+});
+test("numeral ru: multiword glosses and nouns declined like adjectives (same as test_russian.py)", () => {
+  assert.equal(numTask("sk_mieste", "valgykla", 1).ru, "В городе есть (1 столовая).");
+  assert.equal(numTask("sk_mieste", "valgykla", 2).ru, "В городе есть (2 столовых).");
+  assert.equal(numTask("sk_mieste", "knygynas", 3).ru, "В городе есть (3 книжных магазина).");
+  assert.equal(numTask("sk_mieste", "knygynas", 5).ru, "В городе есть (5 книжных магазинов).");
+  assert.equal(neraTask("knygynas", 2).ru, "В городе нет (2 книжных магазинов).");
+  assert.equal(numTask("sk_nupirkau", "paprika", 2).ru, "Я купил (2 болгарских перца).");
+  assert.equal(numTask("sk_nupirkau", "paprika", 1).ru, "Я купил (1 болгарский перец).");
+  assert.equal(numTask("sk_laukiu", "pusbrolis", 2).ru, "Я жду (2 двоюродных братьев).");
+  assert.equal(numTask("sk_atejau", "pusbrolis", 3).ru, "Я пришёл с (3 двоюродными братьями).");
+  assert.match(numTask("sk_buvau", "valgykla", 2).ru, / \(2 столовых\)\.$/);
+  // animate accusative: 21 → accusative sg, 22 → genitive sg with the adjective in the plural, 2 → genitive pl
+  const tpl = DN.byId.get("sk_padekojau");
+  const kitten = { ...DN.nouns.find((n) => n.lemma === "pusbrolis"), id: "n_kitten",
+    ru_forms: { sg: { вин: "маленького котёнка", род: "маленького котёнка" }, pl: { род: "маленьких котят" } } };
+  const slot = { ...tpl.slots.a, max: 1000, approved: [{ lemma: "pusbrolis", numbers: ["sg", "pl"] }] };
+  const DK = index({ nouns: [...load("nouns"), kitten], adjectives: load("adjectives"), numerals: load("numerals"),
+                     templates: [{ ...tpl, ru: "Вижу {a:вин}.", slots: { a: slot } }] });
+  const see = (num) => resolve({ key: "k", templateId: "sk_padekojau", kind: "numeral", blanks: ["a"],
+                                 fills: { a: { nounId: "n_kitten", num } } }, DK).ru;
+  assert.equal(see(21), "Вижу (21 маленького котёнка).");
+  assert.equal(see(22), "Вижу (22 маленьких котёнка).");
+  assert.equal(see(2), "Вижу (2 маленьких котят).");
+});
 test("numeral: Vardininkas task shows the V forms of both words, even the answer", () => {
   const t = numTask("sk_mieste", "parduotuvė", 19);
   assert.deepEqual(placeholderWords(t), ["devyniolika", "parduotuvė"]);
-  assert.deepEqual(placeholderWords(numTask("sk_kambaryje", "knyga", 21)), ["viena", "knyga"]);   // knyga is the answer, shown anyway (2026-12-18)
+  assert.deepEqual(placeholderWords(numTask("sk_parke", "eglė", 21)), ["viena", "eglė"]);   // eglė is the answer, shown anyway (2026-12-18)
 });
 test("nounGenders: lemma and gender of each blank's noun", () => {
   assert.deepEqual(resolve(KNYGA_STALAS, D).nounGenders, [{ lemma: "knyga", gender: "f" }, { lemma: "stalas", gender: "m" }]);
@@ -470,4 +535,91 @@ test("every question template x allowed word x number: 3-5 options, exactly one 
     }
   }
   assert.deepEqual(failures, []);
+});
+
+// Preposition euphony (project 6.3, moved into 2a): the same table as tools/tests/test_russian.py.
+const EUPHONY = [
+  ["Иду с (студентом).", "Иду со (студентом)."],
+  ["Гуляю с (старым другом).", "Гуляю со (старым другом)."],
+  ["Иду к (второму).", "Иду ко (второму)."],
+  ["Готовлюсь к (дню рождения).", "Готовлюсь ко (дню рождения)."],
+  ["Пришёл в (вторник).", "Пришёл во (вторник)."],
+  ["Я в (Франции).", "Я во (Франции)."],
+  ["Он с (мной).", "Он со (мной)."],
+  ["Иди к (мне).", "Иди ко (мне)."],
+  ["Это в (мне).", "Это во (мне)."],
+  ["Я с (всем).", "Я со (всем)."],
+  ["Иду к (всем).", "Иду ко (всем)."],
+  ["Дело в (всём).", "Дело во (всём)."],
+  ["Думаю о (огурце).", "Думаю об (огурце)."],
+  ["Говорю о (мне).", "Говорю обо (мне)."],
+  ["Говорю о (всём).", "Говорю обо (всём)."],
+  ["Думаю о (всех).", "Думаю обо (всех)."],
+  ["Думаю о (истории).", "Думаю об (истории)."],
+  ["Иду в (двор).", "Иду во (двор)."],
+  ["Дети играют в (дворе).", "Дети играют во (дворе)."],
+  ["Я вернулся с (станции).", "Я вернулся со (станции)."],
+  ["Я вернулся с (стадиона).", "Я вернулся со (стадиона)."],
+  ["Иду с (зверем).", "Иду со (зверем)."],
+  ["С (старым другом) гуляю.", "Со (старым другом) гуляю."],
+  ["В (Франции) тепло.", "Во (Франции) тепло."],
+  ["О (аптеке) знаю.", "Об (аптеке) знаю."],
+  ["Иду с (другом).", "Иду с (другом)."],
+  ["Иду к (другу).", "Иду к (другу)."],
+  ["Иду в (парк).", "Иду в (парк)."],
+  ["Думаю о (доме).", "Думаю о (доме)."],
+  ["Думаю о (5 огурцах).", "Думаю о (5 огурцах)."],
+  ["Иду с (2 студентами).", "Иду с (2 студентами)."],
+  ["Иду к (кровати).", "Иду к (кровати)."],
+  ["Поздравил с (днём рождения).", "Поздравил с (днём рождения)."],
+  ["Я в (Вильнюсе).", "Я в (Вильнюсе)."],
+  ["Иду с (сыном).", "Иду с (сыном)."],
+  ["Я в (вагоне).", "Я в (вагоне)."],
+  ["Живу в (стране).", "Живу в (стране)."],
+  ["Иду с (стариком) и с (мамой).", "Иду со (стариком) и с (мамой)."],
+  ["Иду с (братом) с (сестрой) и с (студентом).", "Иду с (братом) с (сестрой) и со (студентом)."],
+  ["Вас (студентом) звали.", "Вас (студентом) звали."],
+  ["Иду к (дням) рождения.", "Иду к (дням) рождения."],
+  ["Это в (дне).", "Это в (дне)."],
+  ["Это в (днях).", "Это в (днях)."],
+  ["Иду к (дворцу).", "Иду к (дворцу)."],
+  ["Иду с (дворцом).", "Иду с (дворцом)."],
+  ["Иду в (сон).", "Иду в (сон)."],
+  ["Иду к (двору).", "Иду ко (двору)."],
+  ["Иду к (снам).", "Иду ко (снам)."],
+  ["Иду к (всему).", "Иду ко (всему)."],
+  ["Иду к (всей) группе.", "Иду ко (всей) группе."],
+  ["Иду к (второй).", "Иду ко (второй)."],
+  ["Это в (снах).", "Это во (снах)."],
+  ["Это в (сны).", "Это во (сны)."],
+  ["Я в (дворах).", "Я во (дворах)."],
+  ["Я в (всей) группе.", "Я во (всей) группе."],
+  ["Я в (всех).", "Я во (всех)."],
+  ["Я в (втором).", "Я во (втором)."],
+  ["Иду с (сном).", "Иду со (сном)."],
+  ["Иду с (двором).", "Иду со (двором)."],
+  ["Иду с (всеми).", "Иду со (всеми)."],
+  ["Иду с (всего).", "Иду со (всего)."],
+  ["Иду с (всей) группой.", "Иду со (всей) группой."],
+  ["Иду с (всех).", "Иду со (всех)."],
+  ["Лежу в (сне).", "Лежу во (сне)."],
+  ["Иду к (сну).", "Иду ко (сну)."],
+  ["Иду к (дню).", "Иду ко (дню)."],
+  ["Я в (дворе).", "Я во (дворе)."],
+  ["Я в (дворце).", "Я во (дворце)."],
+  ["Иду к (снегу).", "Иду к (снегу)."],
+  ["Лежу в (снегу).", "Лежу в (снегу)."],
+  ["Это было в (дни) праздника.", "Это было в (дни) праздника."],
+  ["Иду к (дворникам).", "Иду к (дворникам)."],
+  ["Иду в (с).", "Иду в (с)."],
+];
+
+test("ru: preposition euphony before the filled word", () => {
+  assert.deepEqual(EUPHONY.map(([src]) => euphony(src)), EUPHONY.map(([, want]) => want));
+});
+
+test("ru: euphony in a resolved task", () => {
+  const fills = { a: { nounId: "n_parkas", number: "sg" }, b: { nounId: "n_studentas", number: "sg" } };
+  const t = resolve({ key: "k", templateId: "einu_su", kind: "noun", blanks: ["b"], fills }, D);
+  assert.equal(t.ru, "Иду в (парк) со (студентом).");
 });

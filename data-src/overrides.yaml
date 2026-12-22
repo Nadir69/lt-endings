@@ -1,50 +1,1351 @@
 irregular: [žmogus, šuo, mėnuo, sesuo, duktė, moteris, miegamasis, kitoks]
-countable: {}            # лемма: false — для неисчисляемых, если Викисловарь даёт им мн. ч.
-sem:                     # заменяет классы по разделу; для среза задано явно у всех 34 сущ.
-  draugas: [person]
-  brolis: [person]
-  sūnus: [person]
-  mama: [person]
-  kolega: [person]
+plural_only: [sultys]    # лемма на -ys без таблицы — ж. р., только мн. ч. (иначе -ys = м. р. ед. ч.: kepsnys)
+countable:                # лемма: false — неисчисляемое, хотя у него есть мн. ч.: в предложениях только ед. ч.
+  # еда и напитки (daug vandens, а не daug vandenų), вещества, собирательные
+  jaunimas: false
+  duona: false
+  košė: false
+  sriuba: false
+  mėsa: false
+  jautiena: false
+  kumpis: false
+  kiaušinienė: false
+  omletas: false
+  pienas: false
+  kefyras: false
+  grietinė: false
+  varškė: false
+  sūris: false
+  sviestas: false
+  aliejus: false
+  česnakas: false
+  cukrus: false
+  majonezas: false
+  padažas: false
+  medus: false
+  uogienė: false
+  šokoladas: false
+  vanduo: false
+  arbata: false
+  kava: false
+  gira: false
+  alus: false
+  vynas: false
+  kisielius: false
+  degtinė: false
+  midus: false
+  popierius: false
+  žolė: false
+  avalynė: false
+  valgis: false          # «еда»: «3 еды» в числительных — нет
+  patalynė: false        # «постельное бельё» — собирательное
+# Классы sem (этап 2a, проект п. 5.4): у каждого существительного данных — явный список, может быть пустым.
+# Класс — только если слово естественно хотя бы в одном предложении этого класса (иначе пусто; слово ждёт 2b).
+# transport — только средства передвижения, на которых «važiuoju»; body — части тела, которые «skauda»;
+# place — места под открытым небом, без учреждений (учреждения — building); object — предмет, который берут в руки;
+# man / woman — взрослый мужчина / женщина (только для тегов vedęs, ištekėjusi, išsiskyręs; в предложениях нет).
+# kin — родственники и друзья (draugas, draugė): только для тегов artimas, jaunesnis, vyresnis, jauniausias,
+# vyriausias, bendras («старший брат», «близкий друг»); в предложениях нет.
+# Классы без предложений в 2a (clothing, drink, container, document) — по смыслу, для прилагательных и 2b.
+sem:
+  # Люди
+  žmogus: [person, man]
+  vyras: [person, man]
+  moteris: [person, woman]
+  vaikas: [person]
+  berniukas: [person]
   mergaitė: [person]
-  dėdė: [person]
-  duktė: [person]
-  katė: [animal]
-  kelias: [place]
-  parkas: [place]
-  miškas: [place]
-  namas: [building]
-  mokykla: [building]
-  parduotuvė: [building]
-  virtuvė: [room]
-  stalas: [furniture]
-  lova: [furniture]
-  durys: [opening]
-  langas: [opening]
-  medis: [plant]
-  gėlė: [plant]
-  vaisius: [food]
-  akmuo: [object]
-  knyga: [object]
-  dovana: [object]
-  pamoka: [event]
-  koncertas: [event]
-  naktis: [time]
-  diena: [time]
-  dantis: [body]
+  vaikinas: [person, man]
+  mergina: [person, woman]
+  draugas: [person, kin, man]
+  draugė: [person, kin, woman]
+  kaimynas: [person, man]
+  kaimynė: [person, woman]
+  svečias: [person, man]
+  ponas: [person, man]
+  ponia: [person, woman]
+  vardas: []
+  pavardė: []
+  žmonės: [person]
+  jaunimas: [person]
+  lietuvis: [person, man]
+  lietuvė: [person, woman]
+  narys: [person, man]
+  narė: [person, woman]
+  viešnia: [person, woman]
+  vegetaras: [person, man]
+  vegetarė: [person, woman]
+  tinginys: [person, man]
+  tinginė: [person, woman]
+  pensininkas: [person, man]
+  pensininkė: [person, woman]
+  # Семья
+  šeima: [person]
+  tėvai: [person]
+  tėvas: [person, kin, man]
+  tėtis: [person, kin, man]
+  motina: [person, kin, woman]
+  mama: [person, kin, woman]
+  žmona: [person, kin, woman]
+  sūnus: [person, kin, man]
+  dukra: [person, kin, woman]
+  duktė: [person, kin, woman]
+  brolis: [person, kin, man]
+  sesuo: [person, kin, woman]
+  senelis: [person, kin, man]
+  senelė: [person, kin, woman]
+  močiutė: [person, kin, woman]
+  anūkas: [person, kin, man]
+  anūkė: [person, kin, woman]
+  dėdė: [person, kin, man]
+  teta: [person, kin, woman]
+  pusbrolis: [person, kin, man]
+  pusseserė: [person, kin, woman]
+  sūnėnas: [person, kin, man]
+  dukterėčia: [person, kin, woman]
+  seneliai: [person]
+  mamytė: [person, kin, woman]
+  tėtė: [person, kin, man]
+  sesė: [person, kin, woman]
+  patėvis: [person, kin, man]
+  pamotė: [person, kin, woman]
+  įbrolis: [person, kin, man]
+  įseserė: [person, kin, woman]
+  našlys: [person, man]
+  našlė: [person, woman]
+  # Профессии
+  administratorius: [person, man]
+  administratorė: [person, woman]
+  aktorius: [person, man]
+  aktorė: [person, woman]
+  architektas: [person, man]
+  architektė: [person, woman]
+  bendradarbis: [person, man]
+  bendradarbė: [person, woman]
+  buhalteris: [person, man]
+  buhalterė: [person, woman]
+  dainininkas: [person, man]
+  dainininkė: [person, woman]
+  darbuotojas: [person, man]
+  darbuotoja: [person, woman]
+  dėstytojas: [person, man]
+  dėstytoja: [person, woman]
+  direktorius: [person, man]
+  direktorė: [person, woman]
+  gydytojas: [person, man]
+  gydytoja: [person, woman]
+  inžinierius: [person, man]
+  inžinierė: [person, woman]
+  kirpėjas: [person, man]
+  kirpėja: [person, woman]
+  klientas: [person, man]
+  klientė: [person, woman]
+  kolega: [person, man]
+  kolegė: [person, woman]
+  meistras: [person, man]
+  meistrė: [person, woman]
+  mokinys: [person, man]
+  mokinė: [person, woman]
+  mokytojas: [person, man]
+  mokytoja: [person, woman]
+  muzikantas: [person, man]
+  muzikantė: [person, woman]
+  odontologas: [person, man]
+  odontologė: [person, woman]
+  padavėjas: [person, man]
+  padavėja: [person, woman]
+  pardavėjas: [person, man]
+  pardavėja: [person, woman]
+  prezidentas: [person, man]
+  prezidentė: [person, woman]
+  profesorius: [person, man]
+  profesorė: [person, woman]
+  santechnikas: [person, man]
+  santechnikė: [person, woman]
+  sekretorius: [person, man]
+  sekretorė: [person, woman]
+  siuvėjas: [person, man]
+  siuvėja: [person, woman]
+  slaugytojas: [person, man]
+  slaugytoja: [person, woman]
+  statybininkas: [person, man]
+  statybininkė: [person, woman]
+  studentas: [person, man]
+  studentė: [person, woman]
+  teisininkas: [person, man]
+  teisininkė: [person, woman]
+  vadybininkas: [person, man]
+  vadybininkė: [person, woman]
+  vairuotojas: [person, man]
+  vairuotoja: [person, woman]
+  verslininkas: [person, man]
+  verslininkė: [person, woman]
+  veterinaras: [person, man]
+  veterinarė: [person, woman]
+  žurnalistas: [person, man]
+  žurnalistė: [person, woman]
+  profesija: []
+  dailininkas: [person, man]
+  dailininkė: [person, woman]
+  dizaineris: [person, man]
+  dizainerė: [person, woman]
+  ekonomistas: [person, man]
+  ekonomistė: [person, woman]
+  filologas: [person, man]
+  filologė: [person, woman]
+  istorikas: [person, man]
+  istorikė: [person, woman]
+  kioskininkas: [person, man]
+  kioskininkė: [person, woman]
+  kontrolierius: [person, man]
+  kontrolierė: [person, woman]
+  mikrochirurgas: [person, man]
+  mikrochirurgė: [person, woman]
+  politologas: [person, man]
+  politologė: [person, woman]
+  režisierius: [person, man]
+  režisierė: [person, woman]
+  ūkininkas: [person, man]
+  ūkininkė: [person, woman]
+  vaistininkas: [person, man]
+  vaistininkė: [person, woman]
+  vedėjas: [person, man]
+  vedėja: [person, woman]
+  vertėjas: [person, man]
+  vertėja: [person, woman]
+  # Тело и здоровье
+  kūnas: [body]
   galva: [body]
+  veidas: [body]
+  akis: [body]
+  nosis: [body]
+  ausis: [body]
+  burna: [body]
+  dantis: [body]
+  gerklė: [body]
+  plaukai: []
+  ranka: [body]
+  pirštas: [body]
+  koja: [body]
+  nugara: [body]
+  pilvas: [body]
+  skrandis: [body]
+  širdis: [body]
+  oda: [body]
+  kraujas: []
+  kaulas: [body]
+  sveikata: []
+  liga: []
+  ligonis: [person, man]
+  ligonė: [person, woman]
+  alergija: []
+  angina: []
+  bronchitas: []
+  gripas: []
+  virusas: []
+  kosulys: []
+  sloga: []
+  temperatūra: []
+  kraujospūdis: []
+  vaistai: [object]
+  antibiotikai: []
+  tabletė: [object]
+  lašai: []
+  purškalas: []
+  receptas: [document]
+  kabinetas: [room]
+  palata: [room]
+  poliklinika: [building]
+  klinika: [building]
+  miegas: []
+  uždegimas: []
+  skiepai: []
+  tyrimai: []
+  sirupas: []
+  vaistažolės: [plant]
+  # Еда и напитки
+  maistas: [food]
+  duona: [food]
+  batonas: [food]
+  bandelė: [food]
+  pyragas: [food]
+  pyragaitis: [food]
+  tortas: [food]
+  spurga: [food]
+  blynai: [food]
+  blynelis: [food]
+  sumuštinis: [food]
+  košė: [food]
+  sriuba: [food]
+  šaltibarščiai: [food]
+  cepelinai: [food]
+  pica: [food]
+  patiekalas: [food]
+  salotos: [food]
+  mėsa: [food]
+  jautiena: [food]
+  kiauliena: [food]
+  vištiena: [food]
+  kalakutiena: [food]
+  kepsnys: [food]
+  kumpis: [food]
+  dešra: [food]
+  dešrelės: [food]
+  žuvis: [food, animal]
+  kiaušinis: [food]
+  kiaušinienė: [food]
+  omletas: [food]
+  pienas: [food, drink]
+  kefyras: [food, drink]
+  jogurtas: [food]
+  grietinė: [food]
+  varškė: [food]
+  sūris: [food]
+  sviestas: [food]
+  aliejus: [food]
+  ryžiai: [food]
+  makaronai: [food]
+  daržovė: [food]
+  bulvė: [food]
+  morka: [food]
+  agurkas: [food]
+  pomidoras: [food]
+  kopūstas: [food]
+  burokėlis: [food]
+  svogūnas: [food]
+  česnakas: [food]
+  baklažanas: [food]
+  cukinija: [food]
+  moliūgas: [food]
+  pupelės: [food]
+  žirniai: [food]
+  vaisius: [food]
+  obuolys: [food]
+  kriaušė: [food]
+  bananas: [food]
+  apelsinas: [food]
+  citrina: [food]
+  vynuogės: [food]
+  vyšnios: [food]
+  uogos: [food]
+  braškės: [food]
+  avietės: [food]
+  serbentai: [food]
+  riešutai: [food]
+  druska: [food]
+  cukrus: [food]
+  pipirai: [food]
+  actas: [food]
+  garstyčios: [food]
+  krienai: [food]
+  majonezas: [food]
+  padažas: [food]
+  prieskoniai: [food]
+  bazilikai: [food]
+  raudonėliai: [food]
+  krapai: [food]
+  petražolės: [food]
+  kmynai: [food]
+  mėtos: [food]
+  medus: [food]
+  uogienė: [food]
+  šokoladas: [food]
+  saldainis: [food]
+  saldumynai: [food]
+  ledai: [food]
+  desertas: [food]
+  šakotis: [food]
+  vanduo: [food, drink]
+  gėrimas: [food, drink]
+  arbata: [food, drink]
+  kava: [food, drink]
+  sultys: [food, drink]
+  kokteilis: [food, drink]
+  gira: [food, drink]
+  alus: [food, drink]
+  vynas: [food, drink]
+  pusryčiai: [event]
+  pietūs: [event]
+  vakarienė: [event]
+  sąskaita: [document]
+  staliukas: [furniture]
+  gabaliukas: []
+  gabalėlis: []
+  valgis: [food]
+  valgiaraštis: [document]
+  apetitas: []
+  produktas: [food]
+  ragavimas: [event]
+  grybas: [food, plant]
+  paprika: [food]
+  imbieras: [food]
+  žolelės: [food]
+  ananasas: [food]
+  slyva: [food]
+  spanguolės: [food]
+  silkė: [food]
+  lašiša: [food]
+  tunas: [food]
+  koldūnai: [food]
+  balandėliai: [food]
+  riestainis: [food]
+  sausainis: [food]
+  dribsniai: [food]
+  rūgpienis: [food, drink]
+  kisielius: [food, drink]
+  aguonpienis: [food, drink]
+  degtinė: [food, drink]
+  midus: [food, drink]
+  # Одежда
+  drabužiai: [clothing, object]
+  rūbai: [clothing, object]
+  marškiniai: [clothing, object]
+  marškinėliai: [clothing, object]
+  palaidinė: [clothing, object]
+  megztinis: [clothing, object]
+  džemperis: [clothing, object]
+  kelnės: [clothing, object]
+  džinsai: [clothing, object]
+  šortai: [clothing, object]
+  sijonas: [clothing, object]
+  suknelė: [clothing, object]
+  kostiumas: [clothing, object]
+  švarkas: [clothing, object]
+  liemenė: [clothing, object]
+  striukė: [clothing, object]
+  paltas: [clothing, object]
+  glaudės: [clothing, object]
+  kojinės: [clothing, object]
+  kepurė: [clothing, object]
+  šalikas: [clothing, object]
+  skarelė: [clothing, object]
+  pirštinės: [clothing, object]
+  diržas: [clothing, object]
+  batai: [clothing, object]
+  avalynė: [clothing, object]
+  bateliai: [clothing, object]
+  basutės: [clothing, object]
+  sportbačiai: [clothing, object]
+  kišenė: [container]
+  rankovė: []
+  saga: [object]
+  užtrauktukas: []
+  akiniai: [clothing, object]
+  auskarai: [clothing, object]
+  žiedas: [clothing, object]
+  grandinėlė: [clothing, object]
+  rankinė: [object, container]
+  kuprinė: [object, container]
+  piniginė: [object, container]
+  skėtis: [object]
+  šukos: [object]
+  kostiumėlis: [clothing, object]
+  švarkelis: [clothing, object]
+  pėdkelnės: [clothing, object]
+  rankinukas: [object, container]
+  medvilnė: []
+  linas: []
+  šilkas: []
+  vilna: []
+  # Дом и быт
+  namas: [building]
+  namai: [building]
+  butas: [building]
+  kambarys: [room]
+  miegamasis: [room]
+  svetainė: [room]
+  virtuvė: [room]
+  vonia: [room]
+  tualetas: [room]
+  koridorius: [room]
+  balkonas: [room]
+  rūsys: [room]
+  laiptai: []
+  laiptinė: [room]
+  liftas: [room]
+  kiemas: [place]
+  vartai: [opening]
+  garažas: [building]
+  siena: []
+  grindys: []
+  lubos: []
+  langas: [opening]
+  durys: [opening]
+  raktas: [object]
+  baldai: [furniture]
+  stalas: [furniture]
+  kėdė: [furniture]
+  fotelis: [furniture]
+  sofa: [furniture]
+  lova: [furniture]
+  spinta: [furniture, container]
+  lentyna: [furniture]
+  veidrodis: [furniture, object]
+  kilimas: [furniture]
+  paveikslas: [object]
+  lempa: [furniture, object]
+  šviestuvas: [furniture]
+  šviesa: []
+  žvakė: [object]
+  žvakutė: [object]
+  laikrodis: [object]
+  televizorius: [furniture]
+  šaldytuvas: [furniture, container]
+  viryklė: [furniture]
+  orkaitė: [container]
+  virdulys: [object]
+  indaplovė: []
+  skalbyklė: []
+  džiovyklė: []
+  lygintuvas: [object]
+  dušas: [room]
+  čiaupas: []
+  vamzdis: []
+  dujos: []
+  patalynė: [object]
+  indai: [object]
+  puodas: [object, container]
+  lėkštė: [object, container]
+  puodelis: [object, container]
+  stiklinė: [object, container]
+  šaukštas: [object]
+  šakutė: [object]
+  peilis: [object]
+  daiktai: [object]
+  dulkės: []
+  purvas: []
+  dėmė: []
+  šiukšlės: []
+  sodas: [place]
+  spintelė: [furniture, container]
+  rankšluostis: [object]
+  radiatorius: [furniture]
+  radijas: [object]
+  elektra: []
+  šaukštelis: [object]
+  # Город и места
+  miestas: [place]
+  kaimas: [place]
+  sostinė: [place]
+  senamiestis: [place]
+  centras: [place]
+  gatvė: [place]
+  prospektas: [place]
+  alėja: [place]
+  aikštė: [place]
+  tiltas: [place]
+  parkas: [place]
+  adresas: []
+  pilis: [building]
+  bažnyčia: [building]
+  muziejus: [building]
+  teatras: [building]
+  kinas: [building]
+  biblioteka: [building]
+  ligoninė: [building]
+  vaistinė: [building]
+  bankas: [building]
+  paštas: [building]
+  ambasada: [building]
+  ministerija: [building]
+  biuras: [building]
+  stadionas: [building]
+  baseinas: [building]
+  viešbutis: [building]
+  bendrabutis: [building]
+  sodyba: [building]
+  restoranas: [building]
+  kavinė: [building]
+  baras: [building]
+  picerija: [building]
+  valgykla: [building]
+  kepyklėlė: [building]
+  parduotuvė: [building]
+  turgus: [building]
+  kioskas: [building]
+  knygynas: [building]
+  kirpykla: [building]
+  valykla: [building]
+  skalbykla: [building]
+  siuvykla: [building]
+  taisykla: [building]
+  degalinė: [building]
+  salė: [room]
+  bokštas: [building]
+  paminklas: [place]
+  katedra: [building]
+  galerija: [building]
+  kapinės: [place]
+  paplūdimys: [place]
+  bankomatas: []
+  kasa: []
+  # Транспорт
   autobusas: [transport]
+  troleibusas: [transport]
   traukinys: [transport]
+  lėktuvas: []
+  automobilis: [transport]
+  mašina: [transport]
+  dviratis: [transport]
+  paspirtukas: [transport]
+  stotis: [building]
+  stotelė: [place]
+  peronas: []
+  aikštelė: [place]
+  aerouostas: [building]
+  tvarkaraštis: [document]
+  bilietas: [object, document]
+  keleivis: [person, man]
+  keleivė: [person, woman]
+  bagažas: []
+  vieta: []
+  kelias: [place]
+  kelionė: [event]
+  greitis: []
+  benzinas: []
+  dyzelinas: []
+  degalai: []
+  kuras: []
+  kolonėlė: []
+  autoservisas: [building]
+  vairas: []
+  padangos: []
+  stabdžiai: []
+  valytuvai: []
+  salonas: []
+  tepalai: []
+  nuoma: []
+  paėmimas: []
+  grąžinimas: []
+  tramvajus: [transport]
+  mikroautobusas: [transport]
+  laivas: []
+  keltas: [transport]
+  bauda: []
+  nakvynė: []
+  # Учёба
+  mokykla: [building]
+  kolegija: [building]
+  akademija: [building]
+  universitetas: [building]
+  auditorija: [room]
+  klasė: [room]
+  kursas: []
+  paskaita: [event]
+  seminaras: [event]
+  pamoka: [event]
+  išsilavinimas: []
+  diplomas: [document]
+  egzaminas: [event]
+  testas: [event]
+  pažymys: []
+  užduotis: []
+  pratimas: []
+  klaida: []
+  klausimas: []
+  atsakymas: []
+  taisyklė: [document]
+  kalba: []
+  žodis: []
+  sakinys: []
+  tekstas: [document]
+  knyga: [object, document]
+  vadovėlis: [object, document]
+  žodynas: [object, document]
+  sąsiuvinis: [object]
+  puslapis: []
+  popierius: [object]
+  pieštukas: [object]
+  rašiklis: [object]
+  trintukas: [object]
+  biologija: []
+  chemija: []
+  fizika: []
+  matematika: []
+  informatika: []
+  geografija: []
+  istorija: []
+  literatūra: []
+  ekonomika: []
+  filologija: []
+  psichologija: []
+  politologija: []
+  medicina: []
+  teisė: []
+  vadyba: []
+  žurnalistika: []
+  abėcėlė: []
+  raidė: []
+  gramatika: []
+  tarimas: []
+  giminė: []
+  pavyzdys: []
+  pavadinimas: []
+  mįslė: []
+  referatas: [document]
+  priedai: []
+  programa: [document]
+  grupė: []
+  kursai: [event]
+  semestras: []
+  fakultetas: [building]
+  bakalauras: []
+  magistrantūra: []
+  laipsnis: []
+  stipendija: []
+  studijos: []
+  mokslas: []
+  žinios: []
+  tušinukas: [object]
+  # Работа и документы
+  darbas: [event]
+  darbovietė: [building]
+  įmonė: [building]
+  komandiruotė: [event]
+  susirinkimas: [event]
+  susitikimas: [event]
+  dokumentas: [object, document]
+  sutartis: [document]
+  pažymėjimas: [document]
+  parašas: []
+  kopija: [document]
+  informacija: []
+  kompiuteris: [object]
+  spausdintuvas: [object]
+  telefonas: [object]
+  laiškas: [object, document]
+  verslas: []
+  agentūra: [building]
+  administracija: [building]
+  pareigos: []
+  alga: []
+  atlyginimas: []
+  patirtis: []
+  pokalbis: [event]
+  pertrauka: [time]
+  anketa: [document]
+  numeris: []
+  skelbimas: [document]
+  faksas: []
+  internetas: []
+  atidarymas: [event]
+  uždarymas: []
+  dizainas: []
+  # Покупки
+  pinigai: [object]
+  euras: [object]
+  centas: [object]
+  kaina: []
+  mokestis: []
+  nuolaida: []
+  išpardavimas: [event]
+  kvitas: [object, document]
+  dydis: []
+  maišelis: [object, container]
+  rezervacija: []
+  remontas: []
+  valymas: []
+  grąža: []
+  kreditas: []
+  garantija: []
+  etiketė: []
+  # Время
+  laikas: []
+  diena: [time]
+  naktis: [time]
+  rytas: [time]
+  vakaras: [time]
+  savaitė: [time]
+  mėnuo: [time]
+  metai: [time]
+  valanda: [time]
+  minutė: [time]
+  # Природа и погода
+  saulė: []
+  mėnulis: []
+  žvaigždė: []
+  dangus: []
+  oras: []
+  lietus: []
+  sniegas: []
+  vėjas: []
+  ledas: []
+  žemė: []
+  akmuo: [object]
+  smėlis: []
+  ugnis: []
+  dūmas: []
+  jūra: [place]
+  upė: [place]
+  ežeras: [place]
+  kalnas: [place]
+  miškas: [place]
+  medis: [plant]
+  krūmas: [plant]
+  žolė: [plant]
+  gėlė: [plant]
+  lapas: [plant]
+  šaknis: []
+  šaltis: []
+  šiluma: []
+  perkūnija: []
+  šlapdriba: []
+  sala: [place]
+  gintaras: [object]
+  # Животные
+  gyvūnas: [animal]
+  šuo: [animal]
+  katė: [animal]
+  paukštis: [animal]
+  arklys: [animal]
+  karvė: [animal]
+  kiaulė: [animal]
+  avis: [animal]
+  ožka: [animal]
+  višta: [animal]
+  gaidys: [animal]
+  pelė: [animal]
+  vilkas: [animal]
+  lokys: [animal]
+  voras: [animal]
+  drugelis: [animal]
+  bitė: [animal]
+  # Досуг
+  laisvalaikis: []
+  atostogos: [event]
+  vakarėlis: [event]
+  sportas: [event]
+  futbolas: [event]
+  krepšinis: [event]
+  tenisas: [event]
+  šachmatai: [object]
+  šaškės: [object]
+  muzika: []
+  koncertas: [event]
+  gitara: [object]
+  pianinas: [furniture]
+  fortepijonas: [furniture]
+  opera: [event]
+  baletas: [event]
+  spektaklis: [event]
+  filmas: [event]
+  paroda: [event]
+  dailė: []
+  skulptūra: [place, object]
+  fotografija: [object]
+  daina: []
+  džiazas: []
+  rokas: []
+  gotika: []
+  konkursas: [event]
+  žaidimas: [event]
+  parteris: []
+  sektorius: []
+  ekskursija: [event]
+  žygis: [event]
+  baidarė: []
+  suvenyras: [object]
+  # Праздники
+  šventė: [event]
+  Kalėdos: [event]
+  Kūčios: [event]
+  kūčiukai: [food]
+  eglė: [plant]
+  eglutė: [plant]
+  Velykos: [event]
+  margutis: [object]
+  gimtadienis: [event]
+  vardadienis: [event]
+  jubiliejus: [event]
+  dovana: [object]
+  atvirukas: [object]
+  fejerverkai: []
+  himnas: []
+  vėliava: [object]
+  proga: []
+  tradicija: []
+  Užgavėnės: [event]
+  Joninės: [event]
+  Vėlinės: [event]
+  vestuvės: [event]
+  krikštynos: [event]
+  tostas: []
+  lauktuvės: [object]
+  kalėdaitis: [food]
+  verba: [object]
+  vainikas: [object]
+  papuošalas: [object]
+  žaisliukas: [object]
+  kaukė: [object]
+  laužas: []
+  kryžius: []
+  altorius: []
+  mišios: [event]
+  # Государство
+  Seimas: []
+  respublika: []
+  konstitucija: []
+  pilietybė: []
+  herbas: []
+  trispalvė: []
+  simbolis: []
+  # Разное
+  pasaulis: []
+  šalis: [place]
+  spalva: []
+  amžius: []
+  pusė: []
+  eilė: []
+  centimetras: []
+  kilogramas: []
+  aukštas: []
+  džiaugsmas: []
+  laimė: []
+  meilė: []
+  sėkmė: []
+  charakteris: []
+  nuotaika: []
+  lytis: []
+  dalis: []
+  kartas: []
+  aukštis: []
+  litras: []
+  procentas: []
+  šiaurė: []
+  rytai: []
+  vakarai: []
+  undinėlė: []
+  dešinė: []
+  kairė: []
+# Теги прилагательных (проект п. 4.2): классы sem, с типичными членами которых сочетание естественно;
+# any не используется (кандидатов слишком много). Неподходящие пары — исключения в naturalness (adjectives).
 adjective_tags:
-  geras: [any]
-  didelis: [any]
-  gražus: [any]
-  medinis: [furniture, building, opening, object]
+  geras: [person, animal, place, building, room, container, furniture, opening, plant, food, drink, clothing, body, transport, object, document, time, event]
+  blogas: [person, animal, food, time, event, object]
+  didelis: [person, animal, place, building, room, container, furniture, opening, plant, food, body, transport, object, time, event]
+  mažas: [person, animal, place, building, room, container, furniture, opening, plant, food, body, transport, object]
+  naujas: [person, place, building, room, container, furniture, opening, transport, object, document, time, event]
+  senas: [person, animal, place, building, room, container, furniture, opening, plant, food, transport, object, document]
+  gražus: [person, animal, place, building, room, container, furniture, opening, plant, food, body, transport, object, time, event]
+  bjaurus: [person, animal]
+  jaunas: [person, animal, plant]
+  protingas: [person, animal]
+  kvailas: [person, animal]
+  greitas: [person, animal, transport]
+  lėtas: [person, animal, transport]
+  ilgas: [place, clothing, time, event, document, furniture, transport, room]
+  trumpas: [place, clothing, time, event, document]
+  aukštas: [person, animal, plant, place, building, furniture]
+  žemas: [person, plant, building, furniture]
+  platus: [place, furniture, opening, clothing, room]
+  siauras: [place, furniture, opening, clothing, room]
+  sunkus: [object, furniture, event, time]
+  lengvas: [object, furniture, event, time]
+  stiprus: [person, animal, body]
+  silpnas: [person, animal, drink, body]
+  šiltas: [clothing, room, building, food, time, place]
+  šaltas: [food, room, building, time, place]
+  karštas: [food, time, room]
+  švarus: [room, clothing, object, place, body, furniture, opening, transport]
+  purvinas: [animal, room, object, place, body, furniture, opening, transport]
+  tylus: [person, place, room, time]
+  garsus: [event]
+  linksmas: [person, animal, event, time]
+  liūdnas: [person, animal, time]
+  laimingas: [person, animal, time]
+  piktas: [person, animal]
+  ramus: [person, animal, place, time]
+  drąsus: [person, animal]
+  baisus: [person, animal, event, time, place]
+  įdomus: [person, event, document, place, building]
+  nuobodus: [person, event, document, time, place]
+  sveikas: [person, animal, body]
+  ligotas: [person, animal, plant]
+  gyvas: [person, animal, plant]
+  tikras: [person, event]
+  netikras: [person, plant, document]
+  teisingas: []
+  neteisingas: []
+  laisvas: [person, room, furniture, time]
+  užimtas: [room, furniture, time]
+  turtingas: [person]
+  neturtingas: [person]
+  brangus: [object, food, building, transport, furniture, event]
+  pigus: [object, food, building, transport, furniture, event]
+  saldus: [food]
+  sūrus: [food]
+  kartus: [food]
+  rūgštus: [food]
+  skanus: [food]
+  šviežias: [food, plant]
+  sausas: [clothing, food, plant]
+  šlapias: [clothing, animal, person, plant, body, place]
+  švelnus: [person, animal]
+  kietas: [food, furniture]
+  minkštas: [furniture, food, clothing]
+  tiesus: []
+  kreivas: [furniture, plant]
+  apvalus: [furniture, opening]
+  patogus: [furniture, clothing, transport, room, building]
+  nepatogus: [furniture, clothing, transport, room, building]
+  naudingas: [food, event, document]
+  kenksmingas: [food]
+  paprastas: [person, event, document]
+  sudėtingas: [document]
+  svarbus: [person, event, document]
+  nesvarbus: [person, event, document]
+  tikslus: [person, document]
+  malonus: [person, event, time]
+  nemalonus: [person, event, time]
+  draugiškas: [person, animal]
+  mandagus: [person]
+  nemandagus: [person]
+  tingus: [person, animal]
+  darbštus: [person, animal]
+  gabus: [person]
+  sąžiningas: [person]
+  nesąžiningas: [person]
+  gilus: [place, container]
+  seklus: [container]
+  tolimas: [place]
+  artimas: [kin]
+  pilnas: [container, transport, room, building]
+  tuščias: [container, transport, room, building, place]
+  šviesus: [room, building, clothing, furniture, time]
+  tamsus: [room, building, clothing, furniture, time, place]
+  populiarus: [person, event, building, place]
+  paskutinis: [time, event, transport, document, person, food]
+  pirmas: [time, event, transport, document, person]
+  antras: [time, event, transport, document, person]
+  vienintelis: [person, event]
+  kitoks: [person, place, event]
+  bendras: [kin, room, event, document]
+  baltas: [object, transport, furniture, opening, animal, plant]
+  juodas: [object, transport, furniture, opening, animal]
+  raudonas: [object, transport, furniture, opening, plant]
+  geltonas: [object, transport, furniture, opening, plant]
+  žalias: [object, transport, furniture, opening, plant]
+  mėlynas: [object, transport, furniture, opening, plant]
+  žydras: [object, transport, furniture, opening, plant]
+  rudas: [object, transport, furniture, opening, animal]
+  rausvas: [object, transport, furniture, opening, plant]
+  oranžinis: [object, transport, furniture, opening, plant]
+  violetinis: [object, transport, furniture, opening, plant]
+  auksinis: [object]
+  sidabrinis: [object]
+  margas: [clothing, animal]
+  vienspalvis: [clothing]
+  spalvingas: [clothing, event, plant]
+  alkanas: [person, animal]
+  sotus: [person, animal]
+  aštrus: [food]
+  riebus: [food]
+  keptas: [food]
+  virtas: [food]
+  rūkytas: [food]
+  puikus: [person, event, time, food, place, building]
+  mielas: [person, animal]
+  mylimas: [person, animal]
+  gerbiamas: [person]
+  jaukus: [room, building, place]
+  normalus: [person]
+  tvarkingas: [person, room, place]
+  nešvarus: [animal, room, object, place, body, furniture, opening, transport]
+  triukšmingas: [place, building, room, event]
+  madingas: [clothing]
+  senamadiškas: [clothing, furniture]
+  mokamas: [room, building, event]
+  nemokamas: [room, building, event]
+  kitas: [person, time, transport, event, place, building]
+  vidurinis: [building, room]
+  jaunesnis: [kin]
+  jauniausias: [kin]
+  vyresnis: [kin]
+  vyriausias: [kin]
   pavargęs: [person, animal]
-ru_number: {durys: sg}          # литовские pluralia tantum со значением ед. ч.
-ru_na: [virtuvė, koncertas, pamoka]   # «на кухню / на концерт / на урок», «с кухни»
+  užsiėmęs: [person]
+  alergiškas: [person]
+  išsiskyręs: [man, woman]
+  miręs: [person, animal]
+  vedęs: [man]
+  ištekėjusi: [woman]
+  moteriškas: [clothing]
+  vyriškas: [clothing]
+  vaikiškas: [clothing, furniture]
+  vasarinis: [clothing, event, time]
+  žieminis: [clothing, time]
+  medinis: [furniture, building, opening, object]
+  medvilninis: [clothing]
+  vilnonis: [clothing]
+  odinis: [clothing, container, furniture]
+  sintetinis: [clothing]
+  pilkas: [object, transport, furniture, opening, animal]
+  lietuviškas: [food, event, document]
+  nacionalinis: [building, event]
+  valstybinis: [building, event, document]
+  tarptautinis: [building, event, transport, document]
+  kalendorinis: [time]
+  mėnesinis: []
+  vienkartinis: []
+  baigiamasis: [event]
+  vidutinis: [room, building, furniture]
+  įvairus: [food, event]
+  panašus: []
+  natūralus: [food]
+  nuoširdus: [person]
+  netvarkingas: [person, room, place]
+  lieknas: [person]
+  storas: [person, animal, body]
+  plonas: [body, clothing]
+  stambus: [person, animal]
+  saulėtas: [time, room, place]
+  debesuotas: [time]
+  džiovintas: [food]
+  pieninis: [food]
+  šokoladinis: [food]
+  vaisinis: [food]
+  mineralinis: [drink]
+  lininis: [clothing]
+  šilkinis: [clothing]
+  rezervuotas: [furniture, room]
+  užsakytas: [food, furniture, room, document]
+  stebuklingas: [time, place, event]
+  šventas: [time, event]
+ru_number:                      # литовские pluralia tantum со значением ед. ч. (вещества, собирательные, праздники)
+  durys: sg
+  laikrodis: pl                 # «часы», «именины» — в русском только мн. ч.
+  vardadienis: pl
+  ryžiai: sg
+  salotos: sg
+  vynuogės: sg
+  vyšnios: sg
+  braškės: sg
+  avietės: sg
+  serbentai: sg
+  spanguolės: sg
+  pipirai: sg
+  garstyčios: sg
+  krienai: sg
+  bazilikai: sg
+  raudonėliai: sg
+  krapai: sg
+  petražolės: sg
+  kmynai: sg
+  mėtos: sg
+  pupelės: sg
+  žirniai: sg
+  ledai: sg
+  sultys: sg
+  šaltibarščiai: sg
+  drabužiai: sg
+  rūbai: sg
+  batai: sg
+  indai: sg
+  baldai: sg
+  namai: sg
+  metai: sg
+  pusryčiai: sg
+  pietūs: sg
+  atostogos: sg
+  Kalėdos: sg
+  Kūčios: sg
+  Velykos: sg
+  Užgavėnės: sg
+  Joninės: sg
+  Vėlinės: sg
+  vestuvės: sg
+  mišios: sg
+  kapinės: sg
+  šukos: sg                     # одна расчёска / рубашка / футболка (задача 6b)
+  marškiniai: sg
+  marškinėliai: sg
+ru_na:                          # русский предлог «на» (на почту, на концерт, с кухни), иначе «в»
+  # здания и комнаты
+  [virtuvė, balkonas, paštas, stotis, stadionas, turgus, degalinė, fakultetas, įmonė, darbovietė,
+  # места
+   gatvė, prospektas, alėja, aikštė, tiltas, paplūdimys, kapinės, aikštelė, stotelė, jūra, upė, ežeras,
+   kalnas, sala,
+  # события
+   koncertas, pamoka, paskaita, seminaras, egzaminas, testas, susirinkimas, susitikimas, pokalbis, vakarėlis,
+   šventė, gimtadienis, vardadienis, jubiliejus, vestuvės, krikštynos, paroda, ekskursija, opera, baletas,
+   spektaklis, filmas, konkursas, sportas, futbolas, krepšinis, tenisas, išpardavimas, darbas, kursai,
+   atidarymas, ragavimas, pusryčiai, pietūs, vakarienė, Kalėdos, Kūčios, Velykos, Užgavėnės, Joninės, Vėlinės,
+   mišios]
 ru_forms:                       # ручная замена форм: лемма → частичный ru_forms, поверх pymorphy3
   gėlė: {pl: {им: цветы, род: цветов, вин: цветы}}   # pymorphy3: «цветки», «цветков»
   namas: {sg: {мест: доме}}       # pymorphy3: «дому» (на дому); нужно «в доме»
   stalas: {sg: {мест: столе}}     # pymorphy3: «столу»; нужно «на столе»
   diena: {sg: {мест: дне}}        # pymorphy3: «дню» (во дню)
+  žmonės:   # «люди»: лемма pymorphy3 — «человек»
+    pl: {им: люди, род: людей, дат: людям, вин: людей, тв: людьми, пр: людях, мест: людях}
+  tėvai:   # pymorphy3 не разбирает «родители»
+    pl: {им: родители, род: родителей, дат: родителям, вин: родителей, тв: родителями, пр: родителях, мест: родителях}
+  vaistai:   # pymorphy3 не разбирает мн. ч.
+    pl: {им: лекарства, род: лекарств, дат: лекарствам, вин: лекарства, тв: лекарствами, пр: лекарствах, мест: лекарствах}
+  blynai:   # pymorphy3 не разбирает мн. ч.
+    pl: {им: блины, род: блинов, дат: блинам, вин: блины, тв: блинами, пр: блинах, мест: блинах}
+  cepelinai:   # pymorphy3 не разбирает мн. ч.
+    pl: {им: цеппелины, род: цеппелинов, дат: цеппелинам, вин: цеппелины, тв: цеппелинами, пр: цеппелинах, мест: цеппелинах}
+  dešrelės:   # pymorphy3 не разбирает мн. ч.
+    pl: {им: сосиски, род: сосисок, дат: сосискам, вин: сосиски, тв: сосисками, пр: сосисках, мест: сосисках}
+  uogos:   # pymorphy3 не разбирает мн. ч.
+    pl: {им: ягоды, род: ягод, дат: ягодам, вин: ягоды, тв: ягодами, пр: ягодах, мест: ягодах}
+  riešutai:   # pymorphy3 не разбирает мн. ч.
+    pl: {им: орехи, род: орехов, дат: орехам, вин: орехи, тв: орехами, пр: орехах, мест: орехах}
+  prieskoniai:   # pymorphy3 не разбирает мн. ч.
+    pl: {им: специи, род: специй, дат: специям, вин: специи, тв: специями, пр: специях, мест: специях}
+  saldumynai:   # pymorphy3 не разбирает мн. ч.
+    pl: {им: сладости, род: сладостей, дат: сладостям, вин: сладости, тв: сладостями, пр: сладостях, мест: сладостях}
+  žolelės:   # pymorphy3 не разбирает мн. ч.
+    pl: {им: травы, род: трав, дат: травам, вин: травы, тв: травами, пр: травах, мест: травах}
+  koldūnai:   # pymorphy3 не разбирает мн. ч.
+    pl: {им: пельмени, род: пельменей, дат: пельменям, вин: пельмени, тв: пельменями, пр: пельменях, мест: пельменях}
+  balandėliai:   # pymorphy3 не разбирает мн. ч.
+    pl: {им: голубцы, род: голубцов, дат: голубцам, вин: голубцы, тв: голубцами, пр: голубцах, мест: голубцах}
+  kojinės:   # pymorphy3 не разбирает мн. ч.
+    pl: {им: носки, род: носков, дат: носкам, вин: носки, тв: носками, пр: носках, мест: носках}
+  pirštinės:   # pymorphy3 не разбирает мн. ч.
+    pl: {им: перчатки, род: перчаток, дат: перчаткам, вин: перчатки, тв: перчатками, пр: перчатках, мест: перчатках}
+  bateliai:   # pymorphy3 не разбирает мн. ч.
+    pl: {им: туфли, род: туфель, дат: туфлям, вин: туфли, тв: туфлями, пр: туфлях, мест: туфлях}
+  basutės:   # pymorphy3 не разбирает мн. ч.
+    pl: {им: сандалии, род: сандалий, дат: сандалиям, вин: сандалии, тв: сандалиями, пр: сандалиях, мест: сандалиях}
+  sportbačiai:   # pymorphy3 не разбирает мн. ч.
+    pl: {им: кроссовки, род: кроссовок, дат: кроссовкам, вин: кроссовки, тв: кроссовками, пр: кроссовках, мест: кроссовках}
+  auskarai:   # pymorphy3 не разбирает мн. ч.
+    pl: {им: серьги, род: серёг, дат: серьгам, вин: серьги, тв: серьгами, пр: серьгах, мест: серьгах}
+  daiktai:   # pymorphy3 не разбирает мн. ч.
+    pl: {им: вещи, род: вещей, дат: вещам, вин: вещи, тв: вещами, пр: вещах, мест: вещах}
+  kursai:   # pymorphy3 не разбирает мн. ч.
+    pl: {им: курсы, род: курсов, дат: курсам, вин: курсы, тв: курсами, пр: курсах, мест: курсах}
+  pinigai:   # pymorphy3 не разбирает мн. ч.
+    pl: {им: деньги, род: денег, дат: деньгам, вин: деньги, тв: деньгами, пр: деньгах, мест: деньгах}
+  šaškės:   # pymorphy3 не разбирает мн. ч.
+    pl: {им: шашки, род: шашек, дат: шашкам, вин: шашки, тв: шашками, пр: шашках, мест: шашках}
+  lauktuvės:   # pymorphy3 не разбирает мн. ч.
+    pl: {им: гостинцы, род: гостинцев, дат: гостинцам, вин: гостинцы, тв: гостинцами, пр: гостинцах, мест: гостинцах}
+  kūčiukai:   # несклоняемое заимствование; pymorphy3 склонял «кучюкая»
+    pl: {им: кучюкай, род: кучюкай, дат: кучюкай, вин: кучюкай, тв: кучюкай, пр: кучюкай, мест: кучюкай}
+  vaistažolės:   # многословный перевод не разобран
+    pl: {им: лекарственные травы, род: лекарственных трав, дат: лекарственным травам, вин: лекарственные травы, тв: лекарственными травами, пр: лекарственных травах, мест: лекарственных травах}
+  seneliai:   # одна пара: «дедушка и бабушка спят», не «дедушки и бабушки»
+    pl: {им: дедушка и бабушка, род: дедушки и бабушки, дат: дедушке и бабушке, вин: дедушку и бабушку, тв: дедушкой и бабушкой, пр: дедушке и бабушке, мест: дедушке и бабушке}
+  lietuvė:   # pymorphy3 выбрал неодушевлённое: «литовки»
+    pl: {вин: литовок}
+  vedėjas:   # субстантивированное прилагательное, pymorphy3 не разбирает как сущ.
+    sg: {им: заведующий, род: заведующего, дат: заведующему, вин: заведующего, тв: заведующим, пр: заведующем, мест: заведующем}
+    pl: {им: заведующие, род: заведующих, дат: заведующим, вин: заведующих, тв: заведующими, пр: заведующих, мест: заведующих}
+  vedėja:   # субстантивированное прилагательное
+    sg: {им: заведующая, род: заведующей, дат: заведующей, вин: заведующую, тв: заведующей, пр: заведующей, мест: заведующей}
+    pl: {им: заведующие, род: заведующих, дат: заведующим, вин: заведующих, тв: заведующими, пр: заведующих, мест: заведующих}
+  ligonis:   # субстантивированное прилагательное
+    sg: {им: больной, род: больного, дат: больному, вин: больного, тв: больным, пр: больном, мест: больном}
+    pl: {им: больные, род: больных, дат: больным, вин: больных, тв: больными, пр: больных, мест: больных}
+  ligonė:   # субстантивированное прилагательное
+    sg: {им: больная, род: больной, дат: больной, вин: больную, тв: больной, пр: больной, мест: больной}
+    pl: {им: больные, род: больных, дат: больным, вин: больных, тв: больными, пр: больных, мест: больных}
+  laikrodis:   # «часы» — только мн. ч.; ru_number: pl
+    sg: {им: часы, род: часов, дат: часам, вин: часы, тв: часами, пр: часах, мест: часах}
+    pl: {им: часы, род: часов, дат: часам, вин: часы, тв: часами, пр: часах, мест: часах}
+  vardadienis:   # «именины» — только мн. ч.; ru_number: pl
+    sg: {им: именины, род: именин, дат: именинам, вин: именины, тв: именинами, пр: именинах, мест: именинах}
+    pl: {им: именины, род: именин, дат: именинам, вин: именины, тв: именинами, пр: именинах, мест: именинах}
+  darbovietė:   # «место работы» (не «работа»: «уютная работа», «8 работ» — другой смысл); ru_na: «на место работы»
+    sg: {им: место работы, род: места работы, дат: месту работы, вин: место работы, тв: местом работы, пр: месте работы, мест: месте работы}
+    pl: {им: места работы, род: мест работы, дат: местам работы, вин: места работы, тв: местами работы, пр: местах работы, мест: местах работы}
+  biuras:   # «бюро» — учреждение (бюро переводов) или мебель; esu biure = «я в офисе»
+    sg: {им: офис, род: офиса, дат: офису, вин: офис, тв: офисом, пр: офисе, мест: офисе}
+    pl: {им: офисы, род: офисов, дат: офисам, вин: офисы, тв: офисами, пр: офисах, мест: офисах}
+  kinas:   # здание: «кино» с прилагательным и во мн. ч. — другое значение («большое кино», «в 6 кино»)
+    sg: {им: кинотеатр, род: кинотеатра, дат: кинотеатру, вин: кинотеатр, тв: кинотеатром, пр: кинотеатре, мест: кинотеатре}
+    pl: {им: кинотеатры, род: кинотеатров, дат: кинотеатрам, вин: кинотеатры, тв: кинотеатрами, пр: кинотеатрах, мест: кинотеатрах}
+  paprika:   # «болгарский перец» (задача 6c): «паприка» по-русски — специя; «сладкий перец» — «острый сладкий перец»
+    sg: {им: болгарский перец, род: болгарского перца, дат: болгарскому перцу, вин: болгарский перец, тв: болгарским перцем, пр: болгарском перце, мест: болгарском перце}
+    pl: {им: болгарские перцы, род: болгарских перцев, дат: болгарским перцам, вин: болгарские перцы, тв: болгарскими перцами, пр: болгарских перцах, мест: болгарских перцах}
+  žaisliukas:   # «игрушка» (задача 6c): в списке «ёлочная игрушка» — уже, чем lt (eglutės žaisliukas)
+    sg: {им: игрушка, род: игрушки, дат: игрушке, вин: игрушку, тв: игрушкой, пр: игрушке, мест: игрушке}
+    pl: {им: игрушки, род: игрушек, дат: игрушкам, вин: игрушки, тв: игрушками, пр: игрушках, мест: игрушках}
+  morka:   # «морковка» (задача 6c): «морковь» — масса («6 морковей», «последняя морковь»)
+    sg: {им: морковка, род: морковки, дат: морковке, вин: морковку, тв: морковкой, пр: морковке, мест: морковке}
+    pl: {им: морковки, род: морковок, дат: морковкам, вин: морковки, тв: морковками, пр: морковках, мест: морковках}
+  silkė:   # «селёдка» (задача 6c): «сельдь» — книжно / торговое («9 сельдей»)
+    sg: {им: селёдка, род: селёдки, дат: селёдке, вин: селёдку, тв: селёдкой, пр: селёдке, мест: селёдке}
+    pl: {им: селёдки, род: селёдок, дат: селёдкам, вин: селёдки, тв: селёдками, пр: селёдках, мест: селёдках}
+  višta:   # мн. ч. «куры» (задача 6c): pymorphy3 «курицы, куриц» — не норма для птиц
+    pl: {им: куры, род: кур, дат: курам, вин: кур, тв: курами, пр: курах, мест: курах}
+  teta:   # мн. ч. род./вин. «тётей» (задача 6c): pymorphy3 «тёть» — разговорное
+    pl: {род: тётей, вин: тётей}
+  lapas:   # sem plant: листья дерева, а не листы бумаги
+    pl: {им: листья, род: листьев, дат: листьям, вин: листья, тв: листьями, пр: листьях, мест: листьях}
+  mokytojas:   # pymorphy3: «учители» (книжное)
+    pl: {им: учителя}
+  paplūdimys:   # pymorphy3: «на пляжу»
+    sg: {мест: пляже}
+  namai:   # pymorphy3: «дому» (на дому); нужно «в доме»
+    sg: {мест: доме}
+  gimtadienis:   # pymorphy3: «дню рождения»
+    sg: {мест: дне рождения}
+  Kalėdos:   # с прописной
+    sg: {им: Рождество, род: Рождества, дат: Рождеству, вин: Рождество, тв: Рождеством, пр: Рождестве, мест: Рождестве}
+  Velykos:   # с прописной
+    sg: {им: Пасха, род: Пасхи, дат: Пасхе, вин: Пасху, тв: Пасхой, пр: Пасхе, мест: Пасхе}
+  Užgavėnės:   # с прописной
+    sg: {им: Масленица, род: Масленицы, дат: Масленице, вин: Масленицу, тв: Масленицей, пр: Масленице, мест: Масленице}
+  Joninės:   # с прописной; pymorphy3: «ивановом дню»
+    sg: {им: Иванов день, род: Иванова дня, дат: Иванову дню, вин: Иванов день, тв: Ивановым днём, пр: Ивановом дне, мест: Ивановом дне}
+  Vėlinės:   # с прописной; pymorphy3: «дню поминовения»
+    sg: {им: День поминовения усопших, род: Дня поминовения усопших, дат: Дню поминовения усопших, вин: День поминовения усопших, тв: Днём поминовения усопших, пр: Дне поминовения усопших, мест: Дне поминовения усопших}
+  jaunesnis:   # «младше» — наречие: «младший»
+    m: {им: младший, род: младшего, дат: младшему, вин_од: младшего, вин_неод: младший, тв: младшим, пр: младшем}
+    f: {им: младшая, род: младшей, дат: младшей, вин_од: младшую, вин_неод: младшую, тв: младшей, пр: младшей}
+    n: {им: младшее, род: младшего, дат: младшему, вин_од: младшее, вин_неод: младшее, тв: младшим, пр: младшем}
+    pl: {им: младшие, род: младших, дат: младшим, вин_од: младших, вин_неод: младшие, тв: младшими, пр: младших}
+  vyresnis:   # «старше» — наречие: «старший»
+    m: {им: старший, род: старшего, дат: старшему, вин_од: старшего, вин_неод: старший, тв: старшим, пр: старшем}
+    f: {им: старшая, род: старшей, дат: старшей, вин_од: старшую, вин_неод: старшую, тв: старшей, пр: старшей}
+    n: {им: старшее, род: старшего, дат: старшему, вин_од: старшее, вин_неод: старшее, тв: старшим, пр: старшем}
+    pl: {им: старшие, род: старших, дат: старшим, вин_од: старших, вин_неод: старшие, тв: старшими, пр: старших}
+  jauniausias:   # pymorphy3: «самый младшего»
+    m: {им: самый младший, род: самого младшего, дат: самому младшему, вин_од: самого младшего, вин_неод: самый младший, тв: самым младшим, пр: самом младшем}
+    f: {им: самая младшая, род: самой младшей, дат: самой младшей, вин_од: самую младшую, вин_неод: самую младшую, тв: самой младшей, пр: самой младшей}
+    n: {им: самое младшее, род: самого младшего, дат: самому младшему, вин_од: самое младшее, вин_неод: самое младшее, тв: самым младшим, пр: самом младшем}
+    pl: {им: самые младшие, род: самых младших, дат: самым младшим, вин_од: самых младших, вин_неод: самые младшие, тв: самыми младшими, пр: самых младших}
+  bjaurus:   # в списке слов «некрасивый»; bjaurus — «противный, мерзкий» (задача 6b)
+    m: {им: противный, род: противного, дат: противному, вин_од: противного, вин_неод: противный, тв: противным, пр: противном}
+    f: {им: противная, род: противной, дат: противной, вин_од: противную, вин_неод: противную, тв: противной, пр: противной}
+    n: {им: противное, род: противного, дат: противному, вин_од: противное, вин_неод: противное, тв: противным, пр: противном}
+    pl: {им: противные, род: противных, дат: противным, вин_од: противных, вин_неод: противные, тв: противными, пр: противных}
+  rausvas:   # в списке слов «розовый»; rausvas — «розоватый» (розовый — rožinis) (задача 6b)
+    m: {им: розоватый, род: розоватого, дат: розоватому, вин_од: розоватого, вин_неод: розоватый, тв: розоватым, пр: розоватом}
+    f: {им: розоватая, род: розоватой, дат: розоватой, вин_од: розоватую, вин_неод: розоватую, тв: розоватой, пр: розоватой}
+    n: {им: розоватое, род: розоватого, дат: розоватому, вин_од: розоватое, вин_неод: розоватое, тв: розоватым, пр: розоватом}
+    pl: {им: розоватые, род: розоватых, дат: розоватым, вин_од: розоватых, вин_неод: розоватые, тв: розоватыми, пр: розоватых}
+  vyriausias:   # pymorphy3: «самый старшего»
+    m: {им: самый старший, род: самого старшего, дат: самому старшему, вин_од: самого старшего, вин_неод: самый старший, тв: самым старшим, пр: самом старшем}
+    f: {им: самая старшая, род: самой старшей, дат: самой старшей, вин_од: самую старшую, вин_неод: самую старшую, тв: самой старшей, пр: самой старшей}
+    n: {им: самое старшее, род: самого старшего, дат: самому старшему, вин_од: самое старшее, вин_неод: самое старшее, тв: самым старшим, пр: самом старшем}
+    pl: {им: самые старшие, род: самых старших, дат: самым старшим, вин_од: самых старших, вин_неод: самые старшие, тв: самыми старшими, пр: самых старших}
+  ištekėjusi:   # не разобрано; м. р. (врач, директор) — те же ж. формы, сочетание проверяет задача 6
+    m: {им: замужняя, род: замужней, дат: замужней, вин_од: замужнюю, вин_неод: замужнюю, тв: замужней, пр: замужней}
+    f: {им: замужняя, род: замужней, дат: замужней, вин_од: замужнюю, вин_неод: замужнюю, тв: замужней, пр: замужней}
+    n: {им: замужняя, род: замужней, дат: замужней, вин_од: замужнюю, вин_неод: замужнюю, тв: замужней, пр: замужней}
+    pl: {им: замужние, род: замужних, дат: замужним, вин_од: замужних, вин_неод: замужние, тв: замужними, пр: замужних}
+ru_gender:                      # русский род вручную: общий род («коллега» — ж. для kolegė) и неразобранные слова
+  kolegė: f
+  petražolės: f                 # pymorphy3 выбрал «Петрушка» (м. р., одуш.)
+  vedėja: f
+  ligonė: f
+  darbovietė: n                 # ru_forms «место работы»
+  biuras: m                     # ru_forms «офис» (pymorphy3: «бюро», ср. р.)
+  kinas: m                      # ru_forms «кинотеатр» (pymorphy3: «кино», ср. р.)
+ru_animate:                     # одушевлённость вручную, если pymorphy3 не разобрал или ошибся
+  žmonės: true
+  tėvai: true
+  lietuvė: true
+  vedėjas: true
+  vedėja: true
+  ligonis: true
+  ligonė: true
+  petražolės: false
+  raudonėliai: false
+  kūčiukai: false

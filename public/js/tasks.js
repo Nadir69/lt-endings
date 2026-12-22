@@ -2,7 +2,7 @@
 import { asList, isAccepted, normalize } from "./answer.js";
 import { CASES, CASE_NAMES, fitsNumeralPlace } from "./fill.js";
 import { shuffle } from "./rng.js";
-import { VALUES, nounTarget, numeralParts, ruNounCell, ruleOf, ruleText } from "./numerals.js";
+import { VALUES, nounTarget, numeralParts, ruNounCell, ruPaucal, ruleOf, ruleText } from "./numerals.js";
 
 const PLACEHOLDER = /\{(\w+)\}/g;
 const SLOT_SEP = " … ";
@@ -36,7 +36,11 @@ function ruPhrase(fill, caseRu, data) {
   const noun = data.byId.get(fill.nounId);
   if (fill.num !== undefined) {   // numeral: digits + the noun form by Russian rules
     const cell = ruNounCell(fill.num, caseRu, noun.ru_animate);
-    return `(${fill.num} ${noun.ru_forms[cell.number][cell.caseRu]})`;
+    const forms = noun.ru_forms;
+    if (cell.number === "sg" && cell.caseRu === "род" && caseRu !== "род") {   // after 2-4: «2 чайных ложки»
+      return `(${fill.num} ${ruPaucal(forms.sg.род, forms.pl.род)})`;
+    }
+    return `(${fill.num} ${forms[cell.number][cell.caseRu]})`;
   }
   const number = ruNumber(fill, noun);
   const words = [noun.ru_forms[number][caseRu]];
@@ -62,7 +66,41 @@ function renderRu(template, fills, data) {
     if (kind === ":") return ruNumber(fills[name], noun) === "sg" ? first : second;
     return noun.ru_na ? second : first;
   });
-  return text.replace(/\p{L}/u, (c) => c.toUpperCase());
+  return euphony(text).replace(/\p{L}/u, (c) => c.toUpperCase());
+}
+
+// Preposition euphony, the same rule as tools/russian.py euphony: only a one-letter preposition right before a filled
+// word «(…)», its capital kept. с/в → со/во before с, з, ш, ж / в, ф + consonant; с, к, в → со, ко, во before the whole
+// words of EUPHONY_WORDS only (the case matters: «ко дню», but «к дням», «в дне», «к дворцу», «с дворцом», «в сон»);
+// о → об before а, о, у, э, и, обо before мне, всём, всех, всё. к before к/г + consonant stays («к кровати»).
+const CONSONANTS = "бвгджзйклмнпрстфхцчшщ";
+const EUPHONY_GROUP = { с: "сзшж", в: "вф", к: "" };
+const EUPHONY_WORDS = {
+  к: new Set("дню сну снам двору мне всему всем всей второму второй".split(" ")),
+  в: new Set(("сне снах сны дворе дворах двор двора дворы дворце дворцах "
+    + "мне всём всей всех всё вторник второй втором второе вторую").split(" ")),
+  с: new Set("сном снами двором дворами мной всем всеми всей всего всех".split(" ")),
+};
+const EUPHONY = /(?<![\p{L}\p{N}_-])([сСкКвВоО]) \((\p{L}[\p{L}\p{N}_-]*)/gu;
+
+function euphonic(prep, word) {
+  const p = prep.toLowerCase();
+  const w = word.toLowerCase();
+  if (p === "о") {
+    if (["мне", "всём", "всех", "всё"].includes(w)) return "обо";
+    return "аоуэи".includes(w[0]) ? "об" : "о";
+  }
+  if (w.length > 1 && EUPHONY_GROUP[p].includes(w[0]) && CONSONANTS.includes(w[1])) return p + "о";
+  if (EUPHONY_WORDS[p].has(w)) return p + "о";
+  return p;
+}
+
+export function euphony(text) {
+  return text.replace(EUPHONY, (m, prep, word) => {
+    let out = euphonic(prep, word);
+    if (prep !== prep.toLowerCase()) out = out[0].toUpperCase() + out.slice(1);
+    return `${out} (${word}`;
+  });
 }
 
 // Words of one slot in sentence order: [adjective, noun] for a combo, [noun] otherwise.

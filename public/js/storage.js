@@ -1,4 +1,4 @@
-import { CASES } from "./fill.js";
+import { CASES, fitsPlace, slotNumbers } from "./fill.js";
 import { resolve } from "./tasks.js";
 
 export const SETTINGS_KEY = "lt-endings:settings";
@@ -55,6 +55,21 @@ const isAdjective = (r) => !!r && !!r.forms && typeof r.lemma_m === "string";
 const isDemonstrative = (r) => !!r && !!r.forms && r.demonstrative === true;
 const isPronoun = (r) => !!r && !!r.forms && typeof r.lemma === "string" && "person" in r;
 
+// A batch saved before a data update may hold a pair that is no longer approved: a noun outside its place's
+// `approved` list (or in a number not approved), an adjective whose `exclude` now has the noun.
+function pairsApproved(spec, data) {
+  const template = data.byId.get(spec.templateId);
+  return Object.entries(spec.fills).every(([name, fill]) => {
+    if (fill.pronounId !== undefined) return true;
+    const slot = template.slots[name];
+    const noun = data.byId.get(fill.nounId);
+    if (!slot) return false;
+    if (slot.approved && !(fill.num !== undefined ? fitsPlace(slot, noun, { irregular: true })
+      : slotNumbers(slot, noun).includes(fill.number))) return false;
+    return fill.adjId == null || !(data.byId.get(fill.adjId).exclude || []).includes(noun.lemma);
+  });
+}
+
 function specResolves(spec, data) {
   try {
     if (!spec || typeof spec !== "object" || !spec.fills || typeof spec.fills !== "object") return false;
@@ -68,6 +83,7 @@ function specResolves(spec, data) {
       if (fill.demId != null && !isDemonstrative(data.byId.get(fill.demId))) return false;
       if (fill.adjId != null && !isAdjective(data.byId.get(fill.adjId))) return false;
     }
+    if (!pairsApproved(spec, data)) return false;
     resolve(spec, data);
     return true;
   } catch (e) {
