@@ -1,21 +1,121 @@
 # Порция t2 проверки естественности (этап 2a, задача 6). Формат — см. data-src/naturalness.yaml.
+# sk_laukiu, sk_atejau: решения при max 9 (было 30; принято контроллером) — см. task-6-t2-report.md.
 miega:
   text: ac9f0ecd
   a:
-    ok: [mergaitė, draugas, mama, sūnus, duktė, brolis, dėdė, kolega, katė]
+    ok: [mergaitė, draugas, mama, sūnus, duktė, brolis, dėdė, kolega, katė, žmogus, vyras, moteris, vaikas,
+        berniukas, vaikinas, mergina, draugė, kaimynas, kaimynė, svečias, viešnia, žmonės, jaunimas, tinginys,
+        tinginė, {šeima: sg}, tėvai, {tėvas: sg}, {tėtis: sg}, {motina: sg}, {žmona: sg}, {senelis: sg},
+        {mamytė: sg}, {tėtė: sg}, {patėvis: sg}, {pamotė: sg}, dukra, sesuo, senelė, močiutė, anūkas, anūkė, teta,
+        pusbrolis, pusseserė, sūnėnas, dukterėčia, sesė, įbrolis, įseserė, seneliai, bendradarbis, bendradarbė,
+        darbuotojas, darbuotoja, gydytojas, gydytoja, slaugytojas, slaugytoja, kolegė, studentas, studentė, mokinys,
+        mokinė, vairuotojas, vairuotoja, ligonis, ligonė, keleivis, keleivė, gyvūnas, šuo, paukštis, arklys, karvė,
+        kiaulė, avis, ožka, višta, gaidys, pelė, vilkas, lokys, {bitė: pl}]
+    no: [ponas, ponia, lietuvis, lietuvė, narys, narė, vegetaras, vegetarė, pensininkas, pensininkė, našlys, našlė,
+        administratorius, administratorė, aktorius, aktorė, architektas, architektė, buhalteris, buhalterė,
+        dainininkas, dainininkė, dėstytojas, dėstytoja, direktorius, direktorė, inžinierius, inžinierė, kirpėjas,
+        kirpėja, klientas, klientė, meistras, meistrė, mokytojas, mokytoja, muzikantas, muzikantė, odontologas,
+        odontologė, padavėjas, padavėja, pardavėjas, pardavėja, prezidentas, prezidentė, profesorius, profesorė,
+        santechnikas, santechnikė, sekretorius, sekretorė, siuvėjas, siuvėja, statybininkas, statybininkė,
+        teisininkas, teisininkė, vadybininkas, vadybininkė, verslininkas, verslininkė, veterinaras, veterinarė,
+        žurnalistas, žurnalistė, dailininkas, dailininkė, dizaineris, dizainerė, ekonomistas, ekonomistė, filologas,
+        filologė, istorikas, istorikė, kioskininkas, kioskininkė, kontrolierius, kontrolierė, mikrochirurgas,
+        mikrochirurgė, politologas, politologė, režisierius, režisierė, ūkininkas, ūkininkė, vaistininkas,
+        vaistininkė, vedėjas, vedėja, vertėjas, vertėja, žuvis, voras, drugelis]
+    doubt: []
 padekojau:
   text: 8caa3e91
   a:
-    ok: [mergaitė, draugas, mama, sūnus, duktė, brolis, dėdė, kolega]
+    ok: [mergaitė, draugas, mama, sūnus, duktė, brolis, dėdė, kolega, žmogus, vyras, moteris, vaikas, berniukas,
+        vaikinas, mergina, draugė, kaimynas, kaimynė, svečias, viešnia, žmonės, jaunimas, šeima, tėvai, {tėvas: sg},
+        {tėtis: sg}, {motina: sg}, {žmona: sg}, {senelis: sg}, {mamytė: sg}, {tėtė: sg}, {patėvis: sg}, {pamotė: sg},
+        dukra, sesuo, senelė, močiutė, anūkas, anūkė, teta, pusbrolis, pusseserė, sūnėnas, dukterėčia, sesė, įbrolis,
+        įseserė, seneliai, administratorius, administratorė, aktorius, aktorė, architektas, architektė, bendradarbis,
+        bendradarbė, buhalteris, buhalterė, dainininkas, dainininkė, darbuotojas, darbuotoja, dėstytojas, dėstytoja,
+        direktorius, direktorė, gydytojas, gydytoja, inžinierius, inžinierė, kirpėjas, kirpėja, klientas, klientė,
+        kolegė, meistras, meistrė, mokinys, mokinė, mokytojas, mokytoja, muzikantas, muzikantė, odontologas,
+        odontologė, padavėjas, padavėja, pardavėjas, pardavėja, profesorius, profesorė, santechnikas, sekretorius,
+        sekretorė, siuvėjas, siuvėja, slaugytojas, slaugytoja, statybininkas, studentas, studentė, teisininkas,
+        teisininkė, vadybininkas, vadybininkė, vairuotojas, vairuotoja, veterinaras, veterinarė, žurnalistas,
+        žurnalistė, dailininkas, dailininkė, dizaineris, dizainerė, kioskininkas, kioskininkė, režisierius,
+        režisierė, ūkininkas, ūkininkė, vaistininkas, vaistininkė, vedėjas, vedėja, vertėjas, vertėja, keleivis,
+        keleivė]
+    no: [ponas, ponia, lietuvis, lietuvė, narys, narė, vegetaras, vegetarė, tinginys, tinginė, pensininkas,
+        pensininkė, našlys, našlė, prezidentas, prezidentė, verslininkas, verslininkė, ekonomistas, ekonomistė,
+        filologas, filologė, istorikas, istorikė, kontrolierius, kontrolierė, mikrochirurgas, mikrochirurgė,
+        politologas, politologė, ligonis, ligonė]
+    doubt:
+      - santechnikė   # женщина-сантехник редка (santechnikas ok); ru «сантехника» м. р. — норма
+      - statybininkė   # женщина-строитель редка (statybininkas ok); ru «строителя» м. р. — норма
 pas:
   text: df1c5ba0
   a:
-    ok: [mergaitė, draugas, mama, sūnus, duktė, brolis, dėdė, kolega]
+    ok: [mergaitė, draugas, mama, sūnus, duktė, brolis, dėdė, kolega, vaikas, {vaikinas: sg}, {mergina: sg}, draugė,
+        kaimynas, kaimynė, {svečias: pl}, {šeima: sg}, tėvai, {tėvas: sg}, {tėtis: sg}, {motina: sg}, {žmona: sg},
+        {senelis: sg}, {mamytė: sg}, {tėtė: sg}, {patėvis: sg}, {pamotė: sg}, dukra, sesuo, senelė, močiutė, anūkas,
+        anūkė, teta, pusbrolis, pusseserė, sūnėnas, dukterėčia, sesė, įbrolis, įseserė, seneliai, bendradarbis,
+        bendradarbė, kolegė, klientas, klientė, ligonis, ligonė, mokinys, mokinė, {gydytojas: sg}, {gydytoja: sg},
+        {odontologas: sg}, {odontologė: sg}, {kirpėjas: sg}, {kirpėja: sg}, {veterinaras: sg}, {veterinarė: sg},
+        {siuvėjas: sg}, {siuvėja: sg}, {meistras: sg}, {meistrė: sg}, {teisininkas: sg}, {teisininkė: sg},
+        {direktorius: sg}, {direktorė: sg}, {vedėjas: sg}, {vedėja: sg}, {mokytojas: sg}, {mokytoja: sg},
+        {dėstytojas: sg}, {dėstytoja: sg}, {profesorius: sg}, {profesorė: sg}, {buhalteris: sg}, {buhalterė: sg},
+        {administratorius: sg}, {administratorė: sg}, {sekretorius: sg}, {sekretorė: sg}, {slaugytojas: sg},
+        {slaugytoja: sg}, {architektas: sg}, {architektė: sg}, {vadybininkas: sg}, {vadybininkė: sg}, {vertėjas: sg},
+        {vertėja: sg}, {ūkininkas: sg}, {ūkininkė: sg}]
+    no: [žmogus, moteris, berniukas, ponas, ponia, žmonės, jaunimas, lietuvis, lietuvė, narys, narė, viešnia,
+        vegetaras, vegetarė, tinginys, tinginė, pensininkas, pensininkė, našlys, našlė, aktorius, aktorė,
+        dainininkas, dainininkė, darbuotojas, darbuotoja, inžinierius, inžinierė, muzikantas, muzikantė, padavėjas,
+        padavėja, pardavėjas, pardavėja, prezidentas, prezidentė, santechnikas, santechnikė, statybininkas,
+        statybininkė, studentas, studentė, vairuotojas, vairuotoja, verslininkas, verslininkė, žurnalistas,
+        žurnalistė, dailininkas, dailininkė, dizaineris, dizainerė, ekonomistas, ekonomistė, filologas, filologė,
+        istorikas, istorikė, kioskininkas, kioskininkė, kontrolierius, kontrolierė, mikrochirurgas, mikrochirurgė,
+        politologas, politologė, režisierius, režisierė, vaistininkas, vaistininkė, keleivis, keleivė]
+    doubt:
+      - vyras   # ru: «pas vyrą» читается «к мужу», не «к мужчине»; ok бы только sg с ru «к мужу»
 sk_laukiu:
   text: 782c6a13
   a:
-    ok: [mergaitė, draugas, kolega]
+    ok: [mergaitė, draugas, kolega, vyras, moteris, vaikas, berniukas, vaikinas, mergina, draugė, kaimynas, kaimynė,
+        dukra, sesuo, močiutė, anūkas, anūkė, teta, pusbrolis, pusseserė, sūnėnas, dukterėčia, sesė, įbrolis,
+        įseserė, bendradarbis, bendradarbė, kolegė, darbuotojas, darbuotoja, studentas, studentė, mokinys, mokinė,
+        mokytojas, mokytoja, klientas, klientė, statybininkas, meistras, muzikantas, muzikantė, svečias, viešnia,
+        šeima, keleivis, keleivė, ligonis, ligonė]
+    no: [ponas, ponia, lietuvis, lietuvė, narys, narė, vegetaras, vegetarė, tinginys, tinginė, pensininkas,
+        pensininkė, tėvas, tėtis, motina, žmona, senelis, mamytė, tėtė, patėvis, pamotė, našlys, našlė,
+        administratorius, administratorė, aktorius, aktorė, architektas, architektė, buhalteris, buhalterė,
+        dainininkas, dainininkė, dėstytojas, dėstytoja, direktorius, direktorė, gydytojas, gydytoja, inžinierius,
+        inžinierė, kirpėjas, kirpėja, odontologas, odontologė, padavėjas, padavėja, pardavėjas, pardavėja,
+        prezidentas, prezidentė, profesorius, profesorė, santechnikas, santechnikė, sekretorius, sekretorė, siuvėjas,
+        siuvėja, slaugytojas, slaugytoja, teisininkas, teisininkė, vadybininkas, vadybininkė, vairuotojas,
+        vairuotoja, verslininkas, verslininkė, veterinaras, veterinarė, žurnalistas, žurnalistė, dailininkas,
+        dailininkė, dizaineris, dizainerė, ekonomistas, ekonomistė, filologas, filologė, istorikas, istorikė,
+        kioskininkas, kioskininkė, kontrolierius, kontrolierė, mikrochirurgas, mikrochirurgė, politologas,
+        politologė, režisierius, režisierė, ūkininkas, ūkininkė, vaistininkas, vaistininkė, vedėjas, vedėja,
+        vertėjas, vertėja]
+    doubt:
+      - žmogus   # ru: после числа «жду 4 / 30 человек», а не «людей»; lt — ok
+      - meistrė   # meistras ok; 2–9 мастериц-ремонтниц — редкость
+      - statybininkė   # statybininkas ok; бригада строительниц — редкость
+      - senelė   # senelių = и «дедушек/бабушки с дедушкой»; перевод «2 бабушек» не однозначен
 sk_atejau:
   text: 9279cf6b
   a:
-    ok: [mergaitė, draugas, kolega]
+    ok: [mergaitė, draugas, kolega, žmogus, vyras, moteris, vaikas, berniukas, vaikinas, mergina, draugė, kaimynas,
+        kaimynė, dukra, sesuo, močiutė, anūkas, anūkė, teta, pusbrolis, pusseserė, sūnėnas, dukterėčia, sesė,
+        įbrolis, įseserė, bendradarbis, bendradarbė, kolegė, darbuotojas, darbuotoja, studentas, studentė, mokinys,
+        mokinė, mokytojas, mokytoja, klientas, klientė, statybininkas, meistras, muzikantas, muzikantė, senelė]
+    no: [svečias, ponas, ponia, lietuvis, lietuvė, narys, narė, viešnia, vegetaras, vegetarė, tinginys, tinginė,
+        pensininkas, pensininkė, šeima, tėvas, tėtis, motina, žmona, senelis, mamytė, tėtė, patėvis, pamotė, našlys,
+        našlė, administratorius, administratorė, aktorius, aktorė, architektas, architektė, buhalteris, buhalterė,
+        dainininkas, dainininkė, dėstytojas, dėstytoja, direktorius, direktorė, gydytojas, gydytoja, inžinierius,
+        inžinierė, kirpėjas, kirpėja, odontologas, odontologė, padavėjas, padavėja, pardavėjas, pardavėja,
+        prezidentas, prezidentė, profesorius, profesorė, santechnikas, santechnikė, sekretorius, sekretorė, siuvėjas,
+        siuvėja, slaugytojas, slaugytoja, teisininkas, teisininkė, vadybininkas, vadybininkė, vairuotojas,
+        vairuotoja, verslininkas, verslininkė, veterinaras, veterinarė, žurnalistas, žurnalistė, dailininkas,
+        dailininkė, dizaineris, dizainerė, ekonomistas, ekonomistė, filologas, filologė, istorikas, istorikė,
+        kioskininkas, kioskininkė, kontrolierius, kontrolierė, mikrochirurgas, mikrochirurgė, politologas,
+        politologė, režisierius, režisierė, ūkininkas, ūkininkė, vaistininkas, vaistininkė, vedėjas, vedėja,
+        vertėjas, vertėja, ligonis, ligonė, keleivis, keleivė]
+    doubt:
+      - meistrė   # meistras ok; 2–9 мастериц-ремонтниц — редкость
+      - statybininkė   # statybininkas ok; бригада строительниц — редкость

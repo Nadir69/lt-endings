@@ -2,32 +2,229 @@
 padejau_ant:
   text: f1dcf4ee
   a:
-    ok: [knyga, dovana]
+    ok: [knyga, dovana, vaistai, tabletė, drabužiai, rūbai, marškiniai, marškinėliai, palaidinė, megztinis,
+         džemperis, kelnės, džinsai, šortai, sijonas, suknelė, kostiumas, švarkas, liemenė, striukė, paltas,
+         glaudės, kojinės, kepurė, šalikas, skarelė, pirštinės, diržas, saga, akiniai, auskarai, žiedas, grandinėlė,
+         rankinė, kuprinė, piniginė, šukos, kostiumėlis, švarkelis, pėdkelnės, rankinukas, raktas, veidrodis,
+         paveikslas, laikrodis, patalynė, daiktai, rankšluostis, radijas, bilietas, vadovėlis, žodynas, sąsiuvinis,
+         popierius, pieštukas, rašiklis, trintukas, tušinukas, dokumentas, kompiuteris, telefonas, laiškas, pinigai,
+         euras, kvitas, maišelis, {gintaras: sg}, šachmatai, šaškės, gitara, fotografija, suvenyras, atvirukas,
+         lauktuvės, papuošalas, žaisliukas, kaukė]
+    no: [batai, avalynė, bateliai, basutės, sportbačiai, centas]
+    doubt:
+      - skėtis  # зонт обычно ставят в угол/вешают; на стол или кровать (примета) — странно
+      - lempa  # лампу ставят на стол — ok; «ant lovos» — нет
+      - žvakė  # на стол — ok; свечу на кровать — нет (огонь)
+      - žvakutė  # на стол — ok; свечку на кровать — нет
+      - virdulys  # ok со stalas, но «Padėjau … ant lovos» (посуда/техника на кровать) странно; b случайный, lova засеяна
+      - lygintuvas  # утюг на кровать/стол — не место (гладильная доска)
+      - indai  # ok со stalas, но «Padėjau … ant lovos» (посуда/техника на кровать) странно; b случайный, lova засеяна
+      - puodas  # ok со stalas, но «Padėjau … ant lovos» (посуда/техника на кровать) странно; b случайный, lova засеяна
+      - lėkštė  # ok со stalas, но «Padėjau … ant lovos» (посуда/техника на кровать) странно; b случайный, lova засеяна
+      - puodelis  # ok со stalas, но «Padėjau … ant lovos» (посуда/техника на кровать) странно; b случайный, lova засеяна
+      - stiklinė  # ok со stalas, но «Padėjau … ant lovos» (посуда/техника на кровать) странно; b случайный, lova засеяна
+      - šaukštas  # ok со stalas, но «Padėjau … ant lovos» (посуда/техника на кровать) странно; b случайный, lova засеяна
+      - šakutė  # ok со stalas, но «Padėjau … ant lovos» (посуда/техника на кровать) странно; b случайный, lova засеяна
+      - peilis  # ok со stalas, но «Padėjau … ant lovos» (посуда/техника на кровать) странно; b случайный, lova засеяна
+      - šaukštelis  # ok со stalas, но «Padėjau … ant lovos» (посуда/техника на кровать) странно; b случайный, lova засеяна
+      - spausdintuvas  # принтер на стол — ok, на кровать — нет
+      - skulptūra  # статуэтку ставят на полку/стол (statulėlė); на кровать — нет
+      - margutis  # крашенки — на стол (Пасха), на кровать — нет
+      - vėliava  # сложенный флаг на стол — редко, не быт
+      - verba  # вербу ставят в вазу; на стол — можно, на кровать — нет
+      - vainikas  # адвентский венок — на стол ok; на кровать — нет
   b:
-    ok: [stalas, lova]
+    ok: [stalas, lova, staliukas, kėdė, fotelis, sofa, lentyna, spintelė]
+    no: [veidrodis, lempa, šviestuvas, televizorius, šaldytuvas, viryklė, radiatorius, fortepijonas]
+    doubt:
+      - spinta  # на шкаф кладут, чтобы спрятать (dovanas) — ok; одежду/посуду «ant spintos» — странно
+      - pianinas  # книгу/ноты на пианино — ok; одежду, сумку — странно
+      - kilimas  # «на ковёр» = на пол; обычно «ant grindų»; книги ещё можно, одежду — странно
 miega_po:
   text: fb9adfca
   a:
-    ok: [mergaitė, draugas, mama, sūnus, duktė, brolis, dėdė, kolega, katė]
+    ok: [mergaitė, draugas, mama, sūnus, duktė, brolis, dėdė, kolega, katė, žmogus, vyras, moteris, vaikas,
+         berniukas, vaikinas, mergina, draugė, kaimynas, kaimynė, svečias, viešnia, tinginys, tinginė, pensininkas,
+         pensininkė, tėvas, tėtis, motina, žmona, dukra, sesuo, senelis, senelė, močiutė, anūkas, anūkė, teta,
+         pusbrolis, pusseserė, sūnėnas, dukterėčia, mamytė, tėtė, sesė, patėvis, pamotė, įbrolis, įseserė,
+         administratorius, administratorė, aktorius, aktorė, architektas, architektė, bendradarbis, bendradarbė,
+         buhalteris, buhalterė, dainininkas, dainininkė, darbuotojas, darbuotoja, dėstytojas, dėstytoja,
+         direktorius, direktorė, gydytojas, gydytoja, inžinierius, inžinierė, kirpėjas, kirpėja, kolegė, meistras,
+         meistrė, mokinys, mokinė, mokytojas, mokytoja, muzikantas, muzikantė, padavėjas, padavėja, pardavėjas,
+         pardavėja, profesorius, profesorė, santechnikas, santechnikė, sekretorius, sekretorė, siuvėjas, siuvėja,
+         slaugytojas, slaugytoja, statybininkas, statybininkė, studentas, studentė, teisininkas, teisininkė,
+         vadybininkas, vadybininkė, vairuotojas, vairuotoja, verslininkas, verslininkė, veterinaras, veterinarė,
+         žurnalistas, žurnalistė, dailininkas, dailininkė, dizaineris, dizainerė, kioskininkas, kioskininkė,
+         kontrolierius, kontrolierė, ūkininkas, ūkininkė, vaistininkas, vaistininkė, vertėjas, vertėja, šuo, pelė]
+    no: [ponas, ponia, jaunimas, lietuvis, lietuvė, narys, narė, vegetaras, vegetarė, šeima, našlys, našlė,
+         klientas, klientė, prezidentas, prezidentė, ligonis, ligonė, žuvis, keleivis, keleivė, gyvūnas, paukštis,
+         arklys, karvė, kiaulė, avis, ožka, višta, gaidys, vilkas, lokys, voras, drugelis, bitė]
+    doubt:
+      - ekonomistas  # узкая/учёная профессия: называть спящего под деревом/столом так — не быт
+      - ekonomistė  # узкая/учёная профессия: называть спящего под деревом/столом так — не быт
+      - filologas  # узкая/учёная профессия: называть спящего под деревом/столом так — не быт
+      - filologė  # узкая/учёная профессия: называть спящего под деревом/столом так — не быт
+      - istorikas  # узкая/учёная профессия: называть спящего под деревом/столом так — не быт
+      - istorikė  # узкая/учёная профессия: называть спящего под деревом/столом так — не быт
+      - politologas  # узкая/учёная профессия: называть спящего под деревом/столом так — не быт
+      - politologė  # узкая/учёная профессия: называть спящего под деревом/столом так — не быт
+      - mikrochirurgas  # узкая/учёная профессия: называть спящего под деревом/столом так — не быт
+      - mikrochirurgė  # узкая/учёная профессия: называть спящего под деревом/столом так — не быт
+      - odontologas  # узкая/учёная профессия: называть спящего под деревом/столом так — не быт
+      - odontologė  # узкая/учёная профессия: называть спящего под деревом/столом так — не быт
+      - režisierius  # узкая/учёная профессия: называть спящего под деревом/столом так — не быт
+      - režisierė  # узкая/учёная профессия: называть спящего под деревом/столом так — не быт
+      - vedėjas  # без дополнения («skyriaus vedėjas») неполно; «Заведующий спит под столом» — неясно чего
+      - vedėja  # без дополнения («skyriaus vedėjas») неполно; «Заведующий спит под столом» — неясно чего
   b:
-    ok: [stalas, medis]
+    ok: [medis, eglė]
+    no: [staliukas, grybas, kėdė, fotelis, sofa, spinta, lentyna, veidrodis, kilimas, lempa, šviestuvas,
+         televizorius, šaldytuvas, viryklė, spintelė, radiatorius, žolė, lapas, pianinas, fortepijonas]
+    doubt:
+      - stalas  # засев: под столом естественно спит кошка/собака; взрослый (mama, dėdė, kolega) — только шутка о пьяном
+      - krūmas  # «Draugas miega po krūmu» — разговорно (пьяный), для кошки/собаки ok; mama, duktė — странно
+      - eglutė  # под ёлкой спит кошка или ребёнок — ok; dėdė, kolega под ёлочкой — странно
 sk_kambaryje:
   text: aed11af5
   a:
-    ok: [knyga, gėlė, dovana]
+    ok: [knyga, gėlė, dovana, veidrodis, paveikslas, lempa, žvakė, žvakutė, vadovėlis, žodynas, kompiuteris, gitara,
+         suvenyras]
+    no: [tabletė, grybas, palaidinė, megztinis, džemperis, sijonas, suknelė, kostiumas, švarkas, liemenė, striukė,
+         paltas, kepurė, šalikas, skarelė, diržas, saga, žiedas, grandinėlė, rankinė, kuprinė, piniginė, skėtis,
+         kostiumėlis, švarkelis, rankinukas, raktas, virdulys, lygintuvas, puodas, lėkštė, puodelis, stiklinė,
+         šaukštas, šakutė, peilis, radijas, šaukštelis, bilietas, sąsiuvinis, pieštukas, rašiklis, trintukas,
+         tušinukas, dokumentas, spausdintuvas, telefonas, laiškas, euras, centas, kvitas, maišelis, krūmas, lapas,
+         gintaras, eglė, margutis, atvirukas, vėliava, verba, vainikas, papuošalas, žaisliukas, kaukė]
+    doubt:
+      - laikrodis  # ru: «В комнате есть (1 часы)» → «одни часы»; 2–4 «2 часов» → «двое часов»; lt — ok с 1–3
+      - rankšluostis  # гостиничный номер: 2–3 полотенца — ok; 7–9 и «комната» — странно
+      - skulptūra  # скульптуры в жилой комнате редки; в музее говорят salė
+      - eglutė  # одна ёлка в комнате — да; «dvi/penkios eglutės» в комнате — нет
 sk_parke:
   text: 8e15595e
   a:
-    ok: [akmuo, medis, gėlė]
+    ok: [akmuo, medis, gėlė, krūmas, eglė, eglutė, skulptūra]
+    no: [tabletė, palaidinė, megztinis, džemperis, sijonas, suknelė, kostiumas, švarkas, liemenė, striukė, paltas,
+         kepurė, šalikas, skarelė, diržas, saga, žiedas, grandinėlė, rankinė, kuprinė, piniginė, skėtis,
+         kostiumėlis, švarkelis, rankinukas, raktas, veidrodis, paveikslas, lempa, žvakė, žvakutė, laikrodis,
+         virdulys, lygintuvas, puodas, lėkštė, puodelis, stiklinė, šaukštas, šakutė, peilis, rankšluostis, radijas,
+         šaukštelis, bilietas, vadovėlis, žodynas, sąsiuvinis, pieštukas, rašiklis, trintukas, tušinukas,
+         dokumentas, kompiuteris, spausdintuvas, telefonas, laiškas, euras, centas, kvitas, maišelis, lapas,
+         gintaras, gitara, suvenyras, margutis, atvirukas, vėliava, verba, vainikas, papuošalas, žaisliukas, kaukė]
+    doubt:
+      - grybas  # грибы в парке растут, но пересчитывать «В парке есть 8 грибов» — странно
 sk_mieste:
   text: caccd443
   a:
-    ok: [namas, parkas, parduotuvė, mokykla]
+    ok: [parkas, parduotuvė, mokykla, poliklinika, klinika, gatvė, prospektas, alėja, aikštė, tiltas, pilis,
+         bažnyčia, muziejus, teatras, biblioteka, ligoninė, vaistinė, bankas, paštas, ambasada, stadionas, baseinas,
+         viešbutis, bendrabutis, restoranas, kavinė, baras, picerija, valgykla, kepyklėlė, turgus, kioskas,
+         knygynas, kirpykla, valykla, skalbykla, siuvykla, degalinė, bokštas, paminklas, galerija, paplūdimys,
+         stotis, stotelė, autoservisas, kolegija, akademija, universitetas, įmonė, ežeras, skulptūra]
+    no:
+      - namas  # засев: «Mieste yra vienas / penki namai» — домов в городе тысячи, счёт абсурден
+      - butas
+      - kiemas
+      - garažas
+      - miestas
+      - kaimas
+      - sostinė
+      - senamiestis
+      - centras
+      - ministerija
+      - biuras
+      - sodyba
+      - aikštelė
+      - fakultetas
+      - darbovietė
+      - agentūra
+      - administracija
+      - jūra
+      - sala
+      - šalis
+    doubt:
+      - kinas  # ru: «9 кино» — нужно «кинотеатр(ов)» (ru_forms); lt — ok
+      - taisykla  # без уточнения (batų, laikrodžių taisykla) звучит неполно
+      - upė  # 1–2 реки в городе — ok (Neris, Vilnia); 5–9 — нет
+      - aerouostas  # 1–2 аэропорта — ok; 3–9 — нет
+      - katedra  # обычно один собор; «penkios katedros» — редко
+      - sodas  # городские сады бывают (Bernardinų sodas), но sodas чаще фруктовый; с числом странно
+      - kalnas  # lt kalnas здесь = холм (Gedimino kalnas); ru «гора» в городе странно
 sk_mieste_nera:
   text: 17afb13b
   a:
-    ok: [namas, parkas, parduotuvė, mokykla]
+    ok: [parkas, parduotuvė, mokykla, poliklinika, klinika, gatvė, prospektas, alėja, aikštė, tiltas, pilis,
+         bažnyčia, muziejus, teatras, biblioteka, ligoninė, vaistinė, bankas, paštas, ambasada, stadionas, baseinas,
+         viešbutis, bendrabutis, restoranas, kavinė, baras, picerija, valgykla, kepyklėlė, turgus, kioskas,
+         knygynas, kirpykla, valykla, skalbykla, siuvykla, degalinė, bokštas, paminklas, galerija, paplūdimys,
+         stotis, stotelė, autoservisas, kolegija, akademija, universitetas, įmonė, ežeras, skulptūra]
+    no:
+      - namas  # засев: «Mieste yra vienas / penki namai» — домов в городе тысячи, счёт абсурден
+      - butas
+      - kiemas
+      - garažas
+      - miestas
+      - kaimas
+      - sostinė
+      - senamiestis
+      - centras
+      - ministerija
+      - biuras
+      - sodyba
+      - aikštelė
+      - fakultetas
+      - darbovietė
+      - agentūra
+      - administracija
+      - jūra
+      - sala
+      - šalis
+    doubt:
+      - kinas  # ru: «9 кино» — нужно «кинотеатр(ов)» (ru_forms); lt — ok
+      - taisykla  # без уточнения (batų, laikrodžių taisykla) звучит неполно
+      - upė  # 1–2 реки в городе — ok (Neris, Vilnia); 5–9 — нет
+      - aerouostas  # 1–2 аэропорта — ok; 3–9 — нет
+      - katedra  # обычно один собор; «penkios katedros» — редко
+      - sodas  # городские сады бывают (Bernardinų sodas), но sodas чаще фруктовый; с числом странно
+      - kalnas  # lt kalnas здесь = холм (Gedimino kalnas); ru «гора» в городе странно
 sk_nupirkau:
   text: b7a22d75
   a:
-    ok: [vaisius, knyga, dovana]
+    ok: [knyga, dovana, batonas, bandelė, pyragas, tortas, spurga, blynelis, riestainis, sausainis, saldainis,
+         šakotis, sumuštinis, pica, desertas, jogurtas, kokteilis, gėrimas, kiaušinis, dešra, silkė, žuvis, obuolys,
+         kriaušė, citrina, apelsinas, bananas, ananasas, agurkas, pomidoras, paprika, moliūgas, cukinija,
+         baklažanas, burokėlis, morka, palaidinė, megztinis, džemperis, sijonas, suknelė, kostiumas, švarkas,
+         liemenė, striukė, paltas, kepurė, šalikas, skarelė, diržas, kostiumėlis, švarkelis, saga, žiedas,
+         grandinėlė, rankinė, kuprinė, piniginė, rankinukas, skėtis, veidrodis, paveikslas, lempa, žvakė, žvakutė,
+         virdulys, lygintuvas, puodas, lėkštė, puodelis, stiklinė, šaukštas, šakutė, peilis, rankšluostis, radijas,
+         bilietas, vadovėlis, žodynas, sąsiuvinis, pieštukas, rašiklis, trintukas, kompiuteris, spausdintuvas,
+         telefonas, maišelis, gitara, skulptūra, suvenyras, atvirukas, vėliava, verba, vainikas, papuošalas, kaukė]
+    no:
+      - vaisius  # засев: «Nupirkau penkis vaisius» — обобщающее слово не считают (как daržovė, produktas)
+      - tabletė
+      - patiekalas
+      - daržovė
+      - produktas
+      - tunas
+      - raktas
+      - dokumentas
+      - laiškas
+      - euras
+      - centas
+      - kvitas
+    doubt:
+      - bulvė  # ru: «1 картофель / 9 картофелей» → «картофелину / картофелин»; lt: картошку поштучно не считают
+      - svogūnas  # ru: «1 лук / 9 луков» → «луковицу / луковиц»
+      - kopūstas  # ru: «9 капуст» → «кочанов капусты»; lt — ok
+      - kepsnys  # ru: «7 жарких» — «жаркое» несчётно; нужно «стейк»/«кусок жареного мяса»
+      - pyragaitis  # ru: «2 пирожного» → «2 пирожных»
+      - kalėdaitis  # ru: «2 рождественской облатки» → «2 рождественские облатки»
+      - margutis  # ru: «3 крашеного пасхального яйца» → «3 крашеных пасхальных яйца»
+      - šaukštelis  # ru: с 2–4 «2 чайной ложки» (видно в sk_parke) → «2 чайные ложки»
+      - tušinukas  # ru: с 2–4 «2 шариковой ручки» (видно в sk_parke) → «2 шариковые ручки»
+      - žaisliukas  # ru: с 2–4 «3 ёлочной игрушки» (видно в sk_parke) → «3 ёлочные игрушки»
+      - laikrodis  # ru: «1 часы», «4 часов» → «одни часы», «четверо часов»
+      - slyva  # сливы покупают на вес; «Nupirkau dvi slyvas» странно
+      - grybas  # грибы покупают на вес/корзинкой; поштучно — разве что белые на рынке
+      - lašiša  # лосося покупают куском/филе; «devynias lašišas» — целые рыбы, странно
+      - gintaras  # покупают изделие из янтаря; «8 янтарей» и по-русски, и по-литовски странно
