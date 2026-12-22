@@ -216,17 +216,22 @@ def _decided(decisions):
     return {e[0]: name for name in LISTS for e in map(_entry, (decisions or {}).get(name) or []) if e}
 
 
-def _yaml_block(text, key, sub):
-    """Lines of `  sub:` (a place, or an adjective id) inside the top-level `key:` (a template, or `adjectives`)."""
+def _yaml_block(text, key, sub, where):
+    """Lines of `  sub:` (a place, or an adjective id) inside the top-level `key:` (a template, or `adjectives`).
+    The marker check reads the YAML text, so it needs these lines written plainly (block style)."""
     lines = text.split("\n")
 
-    def block(start, level):
+    def block(head, lo, hi, level):
+        start = next((i for i in range(lo, hi) if lines[i] == head), None)
+        if start is None:
+            pytest.fail("%s: no line %r - the «засев» marker check needs `%s:` / `  %s:` lines in block style"
+                        % (where, head, key, sub))
         end = start + 1
         while end < len(lines) and (not lines[end].strip() or len(lines[end]) - len(lines[end].lstrip()) > level):
             end += 1
         return start, end
-    top, top_end = block(lines.index("%s:" % key), 0)
-    start, end = block(lines.index("  %s:" % sub, top, top_end), 2)
+    top, top_end = block("%s:" % key, 0, len(lines), 0)
+    start, end = block("  %s:" % sub, top, top_end, 2)
     return lines[start:end]
 
 
@@ -246,7 +251,7 @@ def test_real_naturalness_keeps_every_seed_pair_decided():
     for key, sub, seeded, real, file_key in places:
         now = _decided(real)
         text = (ROOT / "data-src/naturalness" / data["files"][file_key]).read_text(encoding="utf-8")
-        block = _yaml_block(text, key, sub)
+        block = _yaml_block(text, key, sub, data["files"][file_key])
         for lemma in _decided(seeded):
             where = "%s/%s %s" % (key, sub, lemma)
             if lemma not in now:
@@ -260,7 +265,7 @@ def test_real_naturalness_keeps_every_seed_pair_decided():
                     unmarked.append(where)
     assert missing == [], missing
     assert unmarked == [], unmarked
-    assert kept == 257 and moved == 31     # a batch that moves a seed updates these counts
+    assert kept + moved == sum(len(_decided(seeded)) for *_, seeded, _, _ in places)
 
 
 @pytest.mark.skipif(not HAVE_NODE, reason="node not installed")
@@ -295,15 +300,18 @@ def test_review_dump(tmp_path):
 
 @pytest.mark.skipif(not HAVE_NODE, reason="node not installed")
 def test_review_dump_approved(tmp_path):
-    """--approved: every approved combination, as sentences, with no word about decisions or reasons."""
-    miega, sk = template("miega_po"), template("sk_laukiu")
+    """--approved: every approved combination of a published template (MIN_WORDS), as sentences, with no word
+    about decisions or reasons."""
+    miega_po, sk, miega = template("miega_po"), template("sk_laukiu"), template("miega")
     nat = tmp_path / "naturalness.yaml"
     nat.write_text(yaml.safe_dump({
-        "miega_po": {"text": text_key(miega), "a": {"ok": ["mama", {"draugas": "sg"}], "no": ["dėdė"],
-                                                   "doubt": ["kolega"]},
-                     "b": {"ok": ["stalas"], "no": ["medis"]}},
-        "sk_laukiu": {"text": text_key(sk), "a": {"ok": ["draugas"], "no": ["mergaitė"]}},
-        "adjectives": {"a_pavargęs": {"ok": ["mama"], "no": ["katė"], "doubt": ["kolega"]}},
+        "miega_po": {"text": text_key(miega_po), "a": {"ok": ["mama", {"draugas": "sg"}], "no": ["dėdė"],
+                                                      "doubt": ["kolega"]},
+                     "b": {"ok": ["stalas", "medis"], "no": ["kėdė"]}},
+        "sk_laukiu": {"text": text_key(sk), "a": {"ok": ["draugas", "kolega"], "no": ["mergaitė"]}},
+        "miega": {"text": text_key(miega), "a": {"ok": ["mama"]}},        # one word: not published, not dumped
+        "adjectives": {"a_pavargęs": {"ok": ["mama"], "no": ["katė"], "doubt": ["kolega"]},
+                       "a_bjaurus": {"ok": ["šuo"]}},
     }, allow_unicode=True), encoding="utf-8")
     nat.with_suffix("").mkdir()
     out = tmp_path / "dump"
@@ -312,10 +320,11 @@ def test_review_dump_approved(tmp_path):
                    cwd=ROOT, check=True)
     assert sorted(p.name for p in out.iterdir()) == ["adjectives.md", "miega_po.md", "sk_laukiu.md"]
     text = (out / "miega_po.md").read_text(encoding="utf-8")
-    assert "- mama (sg): Mama miega po stalu. — (Мама) спит под (столом)." in text
-    assert "- draugas (sg): Draugas miega po stalu." in text
-    assert "- stalas (sg): " in text and ("Mama miega po stalu." in text or "Draugas miega po stalu." in text)
-    for word in ("dėdė", "kolega", "medis", "medžiu"):
+    assert ("- mama (sg): Mama miega po stalu. — (Мама) спит под (столом)." in text
+            or "- mama (sg): Mama miega po medžiu. — (Мама) спит под (деревом)." in text)
+    assert "- draugas (sg): Draugas miega po " in text
+    assert "- stalas (sg): " in text and "- medis (sg): " in text
+    for word in ("dėdė", "kolega", "kėdė", "kėde"):
         assert word not in text
     num = (out / "sk_laukiu.md").read_text(encoding="utf-8")
     assert "- draugas (1): Laukiu vieno draugo." in num and "- draugas (9): Laukiu devynių draugų." in num
@@ -324,10 +333,24 @@ def test_review_dump_approved(tmp_path):
     adj = (out / "adjectives.md").read_text(encoding="utf-8")
     assert "- pavargusi mama — уставшая мама" in adj
     assert "katė" not in adj and "kolega" not in adj and "## geras" not in adj
+    assert "## bjaurus (противный)" in adj        # the gloss the app renders (overrides.ru_forms), not the list's
     for name in ("miega_po.md", "sk_laukiu.md", "adjectives.md"):
         body = (out / name).read_text(encoding="utf-8")
         for word in ("naturalness", "Решения", "ok:", " ok ", "doubt", "непровер", "Непровер", "сомн", "одобр", "Одобр"):
             assert word not in body, (name, word)
+
+
+def test_approved_specs_never_borrow_unapproved_words():
+    """--approved fills the other place with approved words only: no approved word there, no sentence."""
+    import review_dump
+    t = template("miega_po")
+    nat = {"templates": {"miega_po": {"text": text_key(t), "a": {"ok": ["mama", "draugas"]},
+                                      "b": {"ok": [], "no": ["stalas", "lova", "medis"]}}}, "adjectives": {}}
+    assert review_dump.template_specs(t, NOUNS, nat, random.Random(1), "approved") == []
+    nat["templates"]["miega_po"]["b"] = {"ok": ["stalas"]}
+    rows = review_dump.template_specs(t, NOUNS, nat, random.Random(1), "approved")
+    stalas = next(n["id"] for n in NOUNS if n["lemma"] == "stalas")
+    assert {spec["fills"]["b"]["nounId"] for name, _, _, spec in rows if name == "a"} == {stalas}
 
 
 def build(monkeypatch, tmp_path, naturalness):

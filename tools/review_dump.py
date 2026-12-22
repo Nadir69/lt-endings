@@ -12,18 +12,24 @@ Usage (repo root): .venv/bin/python tools/review_dump.py --out DIR [--approved] 
 Use --data of an `--all` build (built into a temporary folder) to review the whole dictionary.
 """
 import argparse
+import copy
 import json
 import random
 import subprocess
 import sys
 from pathlib import Path
 
-from naturalness import (adj_candidates, approved, candidates, gate_adjectives, is_gated, load_naturalness,
-                         template_decisions, text_key, unreviewed)
+from naturalness import (adj_candidates, approved, candidates, gate_adjectives, gate_templates, is_gated,
+                         load_naturalness, template_decisions, text_key, unreviewed)
 from templates import load_templates, slot_numbers
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_FILES = ("nouns", "adjectives", "numerals", "pronouns", "demonstratives")
+
+
+def _ru_gloss(adj):
+    """The adjective's Russian as the app renders it: masc. nominative of ru_forms (overrides included)."""
+    return adj["ru_forms"]["m"]["им"]
 
 
 def _primary(cell):
@@ -43,12 +49,13 @@ def numeral_values(slot, rng):
     return values + ([top] if top not in values else [])
 
 
-def _other_fill(template, name, used, nouns, approved_by_slot, rng):
-    """A fill for a place that is not under review: a random approved word, else a random candidate."""
+def _other_fill(template, name, used, nouns, approved_by_slot, rng, strict=False):
+    """A fill for a place that is not under review: a random approved word, else a random candidate (strict: a
+    gated place takes approved words only, None if there is none)."""
     slot = template["slots"][name]
     by_lemma = {n["lemma"]: n for n in nouns}
     pool = [(by_lemma[a["lemma"]], a["numbers"]) for a in approved_by_slot[name] if a["lemma"] not in used]
-    if not pool:
+    if not pool and not (strict and is_gated(slot)):
         pool = [(n, slot_numbers(slot, n)) for n in candidates(slot, nouns) if n["lemma"] not in used]
     if not pool:
         return None
@@ -80,7 +87,8 @@ def template_specs(template, nouns, nat, rng, which="unreviewed"):
                 fills, ok = {name: fill}, True
                 for other in template["slots"]:
                     if other != name:
-                        f = _other_fill(template, other, {noun["lemma"]}, nouns, approved_by_slot, rng)
+                        f = _other_fill(template, other, {noun["lemma"]}, nouns, approved_by_slot, rng,
+                                        strict=which == "approved")
                         ok = ok and f is not None
                         fills[other] = f
                 if ok:
@@ -146,7 +154,7 @@ def adjectives_file(adjectives, nouns, nat):
         left = todo.get(a["id"], [])
         total += len(left)
         L += ["## %s (%s) — %s, теги: %s; непроверенных %d / %d" % (
-            a["lemma_m"], a["ru"], a["id"], ", ".join(a["tags"]), len(left), len(adj_candidates(a, nouns))), ""]
+            a["lemma_m"], _ru_gloss(a), a["id"], ", ".join(a["tags"]), len(left), len(adj_candidates(a, nouns))), ""]
         L += ["- %s" % adjective_pair(a, by_lemma[lemma]) for lemma in left] or ["нет"]
         L.append("")
     L.insert(2, "Всего непроверенных пар: %d." % total)
@@ -167,7 +175,7 @@ def approved_adjectives_file(adjectives, nouns, nat):
         if not pairs:
             continue
         total += len(pairs)
-        L += ["## %s (%s) — %s; пар: %d" % (a["lemma_m"], a["ru"], a["id"], len(pairs)), ""]
+        L += ["## %s (%s) — %s; пар: %d" % (a["lemma_m"], _ru_gloss(a), a["id"], len(pairs)), ""]
         L += ["- %s" % adjective_pair(a, by_lemma[lemma]) for lemma in pairs]
         L.append("")
     L.insert(2, "Всего пар: %d." % total)
@@ -201,6 +209,9 @@ def main(argv=None):
         chosen = templates
     rng = random.Random(a.seed)
     which = "approved" if a.approved else "unreviewed"
+    if a.approved:          # only what the build publishes: a gated place with fewer than MIN_WORDS words drops it
+        published = {t["id"] for t in gate_templates(copy.deepcopy(chosen), data["nouns"], nat)[0]}
+        chosen = [t for t in chosen if t["id"] in published]
     jobs = [(t, template_specs(t, data["nouns"], nat, rng, which)) for t in chosen]
     jobs = [(t, rows) for t, rows in jobs if rows]
     sentences = render([spec for _, rows in jobs for *_, spec in rows], data, templates) if jobs else []

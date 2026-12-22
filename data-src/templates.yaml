@@ -44,7 +44,8 @@
 - {id: zaidzia, lt: "Vaikai žaidžia {a}.", ru: "Дети играют {в|на@a} {a:мест}.",
    slots: {a: {case: Vt, sem: [place], number: sg, exclude: [kelias], rule: "kur? → Vietininkas"}}}
 # Sentences with a numeral place (stage 1c): the number comes from the numeral (1, 2-9, 10+), so there is no `number`.
-# Each sentence must sound natural with any number 1-1000.
+# Each sentence must sound natural with every number from 1 up to the place's `max` (default 1000); the max values
+# were set by the naturalness review (task 6b).
 - {id: sk_kambaryje, lt: "Kambaryje yra {a}.", ru: "В комнате есть {a:им}.",
    slots: {a: {case: V, numeral: true, max: 10, sem: [plant, object], exclude: [akmuo, medis], rule: "yra + Vardininkas — что есть?"}}}
 - {id: sk_parke, lt: "Parke yra {a}.", ru: "В парке есть {a:им}.",

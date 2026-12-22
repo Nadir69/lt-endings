@@ -170,6 +170,15 @@ def test_ru_paucal_table():
     assert [ru_paucal(sg, pl) for sg, pl, _ in RU_PAUCAL] == [want for *_, want in RU_PAUCAL]
 
 
+def test_every_noun_phrase_aligns_for_the_numeral_rule():
+    """ru_paucal / ruPaucal match the genitive sg and pl phrases word by word; a noun whose phrases differ in word
+    count would silently keep a genitive sg adjective after 2-4 («4 сладкого перца»)."""
+    bad = ["%s %s: «%s» / «%s»" % (n["lemma"], case, n["ru_forms"]["sg"][case], n["ru_forms"]["pl"][case])
+           for n in NOUNS for case in RU_CASES
+           if len(n["ru_forms"]["sg"][case].split(" ")) != len(n["ru_forms"]["pl"][case].split(" "))]
+    assert bad == []
+
+
 def test_render_ru_numeral():
     assert render_ru(T("sk_mieste"), {"a": num("valgykla", 1)}) == "В городе есть (1 столовая)."
     assert render_ru(T("sk_mieste"), {"a": num("valgykla", 2)}) == "В городе есть (2 столовых)."

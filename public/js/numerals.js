@@ -59,7 +59,7 @@ const ADJ_GEN_PL = /(ых|их)$/;
 export function ruPaucal(sg, pl) {
   const sgWords = sg.split(" ");
   const plWords = pl.split(" ");
-  if (sgWords.length !== plWords.length) return sg;
+  if (sgWords.length !== plWords.length) return sg;   // never in the data: test_russian.py checks every noun
   return sgWords.map((s, i) => (ADJ_GEN_SG.test(s) && ADJ_GEN_PL.test(plWords[i]) ? plWords[i] : s)).join(" ");
 }
 

@@ -234,7 +234,7 @@ def ru_paucal(sg, pl):
     «пирожное») takes the genitive plural — «2 чайных ложки», «2 пирожных». sg / pl: the genitive singular / plural
     of the whole phrase; a word whose two forms end like an adjective's takes the plural one."""
     sg_words, pl_words = sg.split(" "), pl.split(" ")
-    if len(sg_words) != len(pl_words):
+    if len(sg_words) != len(pl_words):         # never in the data: tests check every built noun
         return sg
     return " ".join(p if _ADJ_GEN_SG.search(s) and _ADJ_GEN_PL.search(p) else s for s, p in zip(sg_words, pl_words))
 
