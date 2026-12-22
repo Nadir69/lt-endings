@@ -308,8 +308,8 @@ test("numeral ru: multiword glosses and nouns declined like adjectives (same as 
   assert.equal(numTask("sk_mieste", "knygynas", 3).ru, "В городе есть (3 книжных магазина).");
   assert.equal(numTask("sk_mieste", "knygynas", 5).ru, "В городе есть (5 книжных магазинов).");
   assert.equal(numTask("sk_mieste_nera", "knygynas", 2).ru, "В городе нет (2 книжных магазинов).");
-  assert.equal(numTask("sk_nupirkau", "paprika", 2).ru, "Я купил (2 сладких перца).");
-  assert.equal(numTask("sk_nupirkau", "paprika", 1).ru, "Я купил (1 сладкий перец).");
+  assert.equal(numTask("sk_nupirkau", "paprika", 2).ru, "Я купил (2 паприки).");
+  assert.equal(numTask("sk_nupirkau", "paprika", 1).ru, "Я купил (1 паприку).");
   assert.equal(numTask("sk_laukiu", "pusbrolis", 2).ru, "Я жду (2 двоюродных братьев).");
   assert.equal(numTask("sk_atejau", "pusbrolis", 3).ru, "Я пришёл с (3 двоюродными братьями).");
   assert.match(numTask("sk_buvau", "valgykla", 2).ru, / \(2 столовых\)\.$/);

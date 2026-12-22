@@ -27,10 +27,10 @@ daug:
         alus, vynas, produktas, grybas, paprika, imbieras, žolelės, ananasas, slyva, spanguolės, silkė, lašiša, tunas,
         koldūnai, balandėliai, riestainis, sausainis, dribsniai, rūgpienis, kisielius, degtinė, midus,
         # одежда и вещи
-        drabužiai, rūbai, marškiniai, marškinėliai, palaidinė, megztinis, džemperis, kelnės, džinsai, šortai, sijonas,
+        drabužiai, rūbai, palaidinė, megztinis, džemperis, kelnės, džinsai, šortai, sijonas,
         suknelė, kostiumas, švarkas, liemenė, striukė, paltas, kojinės, kepurė, šalikas, skarelė, pirštinės,
         diržas, batai, avalynė, bateliai, basutės, sportbačiai, saga, akiniai, auskarai, žiedas, grandinėlė, rankinė,
-        kuprinė, piniginė, skėtis, šukos, kostiumėlis, švarkelis, pėdkelnės, rankinukas, raktas, veidrodis,
+        kuprinė, piniginė, skėtis, kostiumėlis, švarkelis, pėdkelnės, rankinukas, raktas, veidrodis,
         paveikslas, lempa, žvakė, žvakutė, laikrodis, virdulys, lygintuvas, patalynė, indai, puodas, lėkštė,
         puodelis, stiklinė, šaukštas, šakutė, peilis, daiktai, rankšluostis, šaukštelis, bilietas, vadovėlis, žodynas,
         sąsiuvinis, popierius, pieštukas, rašiklis, trintukas, tušinukas, dokumentas, kompiuteris, spausdintuvas,
@@ -79,6 +79,9 @@ daug:
       - ūkininkė        # пол: «много фермерш» — нетипично; ūkininkas — ok
       - kontrolierė     # пол: ж. группа контролёров нетипична; kontrolierius — ok
       - keleivė         # пол: «много пассажирок» — только в ж. контексте; keleivis — ok
+      - marškiniai  # ru: ru_number sg («рубашка») даёт «много рубашки»; нужна мн. ч. только здесь (задача 6b)
+      - marškinėliai  # ru: ru_number sg («футболка») даёт «много футболки» (задача 6b)
+      - šukos  # ru: ru_number sg («расчёска») даёт «много расчёски» (задача 6b)
 einu_su:
   text: 7c8dfb92
   a:

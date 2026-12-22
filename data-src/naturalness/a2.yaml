@@ -330,7 +330,7 @@ adjectives:
       sriuba, cepelinai, pica, patiekalas, salotos, pienas, desertas, vanduo, gėrimas, arbata, kava, alus, valgis,
       koldūnai, balandėliai, riestainis, kisielius, drabužiai, rūbai, marškiniai, megztinis, džemperis, kelnės,
       sijonas, suknelė, kostiumas, švarkas, liemenė, striukė, paltas, kojinės, kepurė, šalikas, skarelė, pirštinės,
-      batai, avalynė, pėdkelnės, namas, namai, butas, kambarys, miegamasis, svetainė, virtuvė, vonia, tualetas,
+      batai, avalynė, pėdkelnės, namas, namai, butas, kambarys, miegamasis, svetainė, virtuvė, tualetas,
       koridorius, balkonas, rūsys, laiptinė, garažas, dušas, miestas, baseinas, bendrabutis, kavinė, salė, diena,
       naktis, rytas, vakaras, savaitė, mėnuo, jūra, upė, ežeras, sala, šalis]
     no: [poliklinika, klinika, pyragaitis, tortas, šaltibarščiai, jautiena, kiauliena, kalakutiena, kumpis, dešra,
@@ -359,10 +359,11 @@ adjectives:
       - ryžiai  # šiltas о горячем блюде = «остывшее»; возможно, но нечасто
       - vištiena  # šiltas о горячем блюде = «остывшее»; возможно, но нечасто
       - mėsa  # šiltas о горячем блюде = «остывшее»; возможно, но нечасто
+      - vonia  # ru: «тёплая ванная» (комната), а lt šilta vonia — скорее тёплая ванна (вода) (задача 6b)
   a_šaltas:
     ok: [kabinetas, palata, maistas, sriuba, pica, patiekalas, pienas, kefyras, jogurtas, desertas, vanduo, gėrimas,
       arbata, kava, sultys, kokteilis, gira, alus, vynas, rūgpienis, kisielius, degtinė, namas, namai, butas, kambarys,
-      miegamasis, svetainė, virtuvė, vonia, koridorius, balkonas, rūsys, laiptinė, garažas, dušas, miestas, pilis,
+      miegamasis, svetainė, virtuvė, koridorius, balkonas, rūsys, laiptinė, garažas, dušas, miestas, pilis,
       bažnyčia, baseinas, bendrabutis, salė, katedra, diena, naktis, rytas, vakaras, savaitė, mėnuo, jūra, upė, ežeras,
       sala, šalis]
     no: [poliklinika, klinika, duona, batonas, bandelė, pyragas, pyragaitis, tortas, spurga, blynelis, sumuštinis,
@@ -389,6 +390,7 @@ adjectives:
       - blynai  # остывшая еда — жалоба; возможно, но как пара нечасто
       - cepelinai  # остывшая еда — жалоба; возможно, но как пара нечасто
       - mėsa  # šalta mėsa — остывшее мясо или мясная нарезка; двусмысленно
+      - vonia  # ru: «холодная ванная» (комната), а lt šalta vonia — скорее холодная ванна (вода) (задача 6b)
   a_karštas:
     ok: [maistas, duona, batonas, bandelė, pyragas, spurga, blynai, blynelis, sumuštinis, košė, sriuba, cepelinai,
       pica, patiekalas, dešrelės, kiaušinienė, omletas, pienas, aliejus, bulvė, šokoladas, desertas, vanduo, gėrimas,

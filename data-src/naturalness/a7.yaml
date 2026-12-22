@@ -179,7 +179,7 @@ adjectives:
       - žygis  # платный поход — бывает
   a_kitas:
     ok: [žmogus, vyras, moteris, vaikas, berniukas, mergaitė, vaikinas, mergina, draugas, draugė, kaimynas, kaimynė,
-        svečias, ponas, ponia, žmonės, jaunimas, lietuvis, lietuvė, narys, narė, viešnia, vegetaras, vegetarė,
+        svečias, ponas, ponia, žmonės, jaunimas, lietuvis, lietuvė, viešnia, vegetaras, vegetarė,
         tinginys, tinginė, pensininkas, pensininkė, šeima, tėvai, tėvas, tėtis, motina, mama, žmona, sūnus, dukra,
         duktė, brolis, sesuo, senelis, senelė, močiutė, anūkas, anūkė, dėdė, teta, pusbrolis, pusseserė, sūnėnas,
         dukterėčia, seneliai, mamytė, tėtė, sesė, patėvis, pamotė, įbrolis, įseserė, našlys, našlė, administratorius,
@@ -242,6 +242,8 @@ adjectives:
       - Joninės  # ru-adj: следующий (kita savaitė / kitos Kalėdos — «следующая/-ее», не «другая»)
       - Vėlinės  # ru-adj: следующий (kita savaitė / kitos Kalėdos — «следующая/-ее», не «другая»)
       - mišios  # ru-adj: следующий (kita stotelė / kitas autobusas / kita pamoka — прежде всего «следующий»)
+      - narys  # ru: «другой член» — «член» без дополнения двусмыслен; чистой глоссы нет (задача 6b)
+      - narė  # ru: «другой член» — «член» без дополнения двусмыслен; чистой глоссы нет (задача 6b)
   a_vidurinis:
     ok: [namas, kambarys, mokykla]
     no: [poliklinika, klinika, namai, miegamasis, svetainė, virtuvė, vonia, tualetas, koridorius, balkonas, rūsys,

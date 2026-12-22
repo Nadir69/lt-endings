@@ -176,8 +176,8 @@ def test_render_ru_numeral():
     assert render_ru(T("sk_mieste"), {"a": num("knygynas", 3)}) == "В городе есть (3 книжных магазина)."
     assert render_ru(T("sk_mieste"), {"a": num("knygynas", 5)}) == "В городе есть (5 книжных магазинов)."
     assert render_ru(T("sk_mieste_nera"), {"a": num("knygynas", 2)}) == "В городе нет (2 книжных магазинов)."
-    assert render_ru(T("sk_nupirkau"), {"a": num("paprika", 2)}) == "Я купил (2 сладких перца)."
-    assert render_ru(T("sk_nupirkau"), {"a": num("paprika", 1)}) == "Я купил (1 сладкий перец)."
+    assert render_ru(T("sk_nupirkau"), {"a": num("paprika", 2)}) == "Я купил (2 паприки)."
+    assert render_ru(T("sk_nupirkau"), {"a": num("paprika", 1)}) == "Я купил (1 паприку)."
     assert render_ru(T("sk_laukiu"), {"a": num("pusbrolis", 2)}) == "Я жду (2 двоюродных братьев)."
     assert render_ru(T("sk_atejau"), {"a": num("pusbrolis", 3)}) == "Я пришёл с (3 двоюродными братьями)."
     assert render_ru(T("sk_buvau"), {"a": num("valgykla", 2)}).endswith(" (2 столовых).")

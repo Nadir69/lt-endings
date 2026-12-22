@@ -239,7 +239,7 @@ sk_nupirkau:
     ok: [knyga, dovana, batonas, bandelė, pyragas, tortas, spurga, blynelis, riestainis, sausainis, saldainis,
          šakotis, sumuštinis, pica, desertas, jogurtas, kokteilis, gėrimas, kiaušinis, dešra, silkė, žuvis, obuolys,
          kriaušė, citrina, apelsinas, bananas, ananasas, agurkas, pomidoras, paprika, moliūgas, cukinija,
-         baklažanas, burokėlis, morka, palaidinė, megztinis, džemperis, sijonas, suknelė, kostiumas, švarkas,
+         baklažanas, morka, palaidinė, megztinis, džemperis, sijonas, suknelė, kostiumas, švarkas,
          liemenė, striukė, paltas, kepurė, šalikas, skarelė, diržas, kostiumėlis, švarkelis, saga, žiedas,
          grandinėlė, rankinė, kuprinė, piniginė, rankinukas, skėtis, veidrodis, paveikslas, lempa, žvakė, žvakutė,
          virdulys, lygintuvas, puodas, lėkštė, puodelis, stiklinė, šaukštas, šakutė, peilis, rankšluostis, radijas,
@@ -274,3 +274,4 @@ sk_nupirkau:
       - grybas  # грибы покупают на вес/корзинкой; поштучно — разве что белые на рынке
       - lašiša  # лосося покупают куском/филе; «devynias lašišas» — целые рыбы, странно
       - gintaras  # покупают изделие из янтаря; «8 янтарей» и по-русски, и по-литовски странно
+      - burokėlis  # ru: «9 свёкл», «10 свёкл» — у «свёкла» нет счётного мн. ч.; нужна счётная форма (задача 6b)

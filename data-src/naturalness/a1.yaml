@@ -339,7 +339,7 @@ adjectives:
       - pinigai  # maži pinigai = «небольшие деньги, мало платят»; ru «маленькие деньги» — разговорно
   a_naujas:
     ok: [žmogus, moteris, berniukas, mergaitė, vaikinas, mergina, draugas, draugė, kaimynas, kaimynė, svečias, žmonės,
-      narys, narė, viešnia, šeima, žmona, patėvis, pamotė, administratorius, administratorė, aktorius, aktorė,
+      viešnia, šeima, žmona, patėvis, pamotė, administratorius, administratorė, aktorius, aktorė,
       architektas, architektė, bendradarbis, bendradarbė, buhalteris, buhalterė, dainininkas, dainininkė, darbuotojas,
       darbuotoja, dėstytojas, dėstytoja, direktorius, direktorė, gydytojas, gydytoja, inžinierius, inžinierė, kirpėjas,
       kirpėja, klientas, klientė, kolega, kolegė, meistras, meistrė, mokinys, mokinė, mokytojas, mokytoja, muzikantas,
@@ -409,6 +409,8 @@ adjectives:
       - kišenė  # «новый карман» — пришитый, редко
       - vyras  # ru: «новый мужчина»; по-литовски naujas vyras обычно = «новый муж»
       - sportas  # «новый спорт» — о новом виде спорта, редко
+      - narys  # ru: «новый член» — «член» без дополнения двусмыслен; чистой глоссы нет (задача 6b)
+      - narė  # ru: «новый член» — «член» без дополнения двусмыслен; чистой глоссы нет (задача 6b)
   a_senas:
     ok: [žmogus, vyras, moteris, draugas, draugė, kaimynas, kaimynė, ponas, ponia, žmonės, lietuvis, lietuvė, tinginys,
       tinginė, pensininkas, pensininkė, tėvai, tėvas, tėtis, motina, mama, žmona, senelis, senelė, močiutė, dėdė, teta,
