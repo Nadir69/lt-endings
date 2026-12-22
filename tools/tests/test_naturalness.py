@@ -2,6 +2,7 @@ import copy
 import json
 import os
 import random
+import re
 import shutil
 import subprocess
 import sys
@@ -11,8 +12,8 @@ from pathlib import Path
 import pytest
 import yaml
 from build_data import main as build_main
-from naturalness import (adj_candidates, approved, candidates, doubt_notes, gate_adjectives, gate_templates,
-                         load_naturalness, text_key, validate_naturalness)
+from naturalness import (LISTS, _entry, adj_candidates, approved, candidates, doubt_notes, gate_adjectives,
+                         gate_templates, load_naturalness, template_decisions, text_key, validate_naturalness)
 from templates import load_templates, sample_fills
 
 ROOT = Path(__file__).parents[2]
@@ -210,19 +211,56 @@ def test_doubt_notes_from_comments():
         ("adjectives", "a_geras", "gripas"): "хороший грипп"}
 
 
-def test_real_naturalness_file_keeps_published_pairs():
-    """The seed: every place of the slice build keeps exactly its sem candidates; every adjective keeps its pairs."""
+def _decided(decisions):
+    """{lemma: list name} of one place's or one adjective's ok / no / doubt."""
+    return {e[0]: name for name in LISTS for e in map(_entry, (decisions or {}).get(name) or []) if e}
+
+
+def _yaml_block(text, key, sub):
+    """Lines of `  sub:` (a place, or an adjective id) inside the top-level `key:` (a template, or `adjectives`)."""
+    lines = text.split("\n")
+
+    def block(start, level):
+        end = start + 1
+        while end < len(lines) and (not lines[end].strip() or len(lines[end]) - len(lines[end].lstrip()) > level):
+            end += 1
+        return start, end
+    top, top_end = block(lines.index("%s:" % key), 0)
+    start, end = block(lines.index("  %s:" % sub, top, top_end), 2)
+    return lines[start:end]
+
+
+def test_real_naturalness_keeps_every_seed_pair_decided():
+    """The stage-1 seed (frozen fixture): every seeded pair is still decided in the real files (ok, no or doubt),
+    never silently dropped, and its template's text still matches. A review batch may move an unnatural seed out of
+    ok (controller's ruling); then a comment with «засев» naming the word stands in the same block."""
+    seed = yaml.safe_load((ROOT / "tools/tests/fixtures/naturalness_seed.yaml").read_text(encoding="utf-8"))
     data = load_naturalness(ROOT / "data-src/naturalness.yaml", ROOT / "data-src/naturalness")
-    assert validate_naturalness(data, TEMPLATES, NOUNS, ADJS) == []
-    kept, info = gate_templates(copy.deepcopy(TEMPLATES), NOUNS, data)
-    assert len(kept) == len(TEMPLATES) and info["no_words"] == [] and info["text_changed"] == []
-    for t in kept:
-        for slot in t["slots"].values():
-            if "approved" in slot:
-                assert lemmas(slot["approved"]) == lemmas(candidates(slot, NOUNS)), t["id"]
-    adjs = copy.deepcopy(ADJS)
-    assert all(not v for _, v in gate_adjectives(adjs, NOUNS, data))
-    assert all(a["exclude"] == [] for a in adjs)
+    places = [("adjectives", aid, dec, data["adjectives"].get(aid), "adjectives:" + aid)
+              for aid, dec in seed.pop("adjectives").items()]
+    for tid, rec in seed.items():
+        assert template_decisions(data, template(tid)) is not None, "%s: text changed or decisions gone" % tid
+        places += [(tid, place, dec, data["templates"][tid].get(place), tid)
+                   for place, dec in rec.items() if place != "text"]
+    missing, unmarked, kept, moved = [], [], 0, 0
+    for key, sub, seeded, real, file_key in places:
+        now = _decided(real)
+        text = (ROOT / "data-src/naturalness" / data["files"][file_key]).read_text(encoding="utf-8")
+        block = _yaml_block(text, key, sub)
+        for lemma in _decided(seeded):
+            where = "%s/%s %s" % (key, sub, lemma)
+            if lemma not in now:
+                missing.append(where)
+            elif now[lemma] == "ok":
+                kept += 1
+            else:
+                moved += 1
+                word = re.compile(r"(?<![\wąčęėįšųūž])%s(?![\wąčęėįšųūž])" % re.escape(lemma))
+                if not any("засев" in line and word.search(line) for line in block):
+                    unmarked.append(where)
+    assert missing == [], missing
+    assert unmarked == [], unmarked
+    assert kept == 257 and moved == 31     # a batch that moves a seed updates these counts
 
 
 @pytest.mark.skipif(not HAVE_NODE, reason="node not installed")
