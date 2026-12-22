@@ -50,6 +50,19 @@ export function ruNounCell(value, caseRu, animate) {
   return { number: one ? "sg" : "pl", caseRu };
 }
 
+// The phrase after 2-4 where the noun takes the genitive singular (ruNounCell → sg, род in the nominative or
+// accusative): an adjective (also a noun declined like one, «пирожное») takes the genitive plural — «2 чайных ложки»,
+// «2 пирожных». sg / pl: the genitive singular / plural of the whole phrase; a word whose two forms end like an
+// adjective's takes the plural one. The same rule as tools/russian.py ru_paucal.
+const ADJ_GEN_SG = /(ого|его|ой|ей)$/;
+const ADJ_GEN_PL = /(ых|их)$/;
+export function ruPaucal(sg, pl) {
+  const sgWords = sg.split(" ");
+  const plWords = pl.split(" ");
+  if (sgWords.length !== plWords.length) return sg;
+  return sgWords.map((s, i) => (ADJ_GEN_SG.test(s) && ADJ_GEN_PL.test(plWords[i]) ? plWords[i] : s)).join(" ");
+}
+
 // Even split across the rules available under max; inside one/few simple vs composite evenly;
 // inside many uniformly.
 export function pickValue(rng, max = 1000) {

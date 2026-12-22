@@ -2,7 +2,7 @@
 import { asList, isAccepted, normalize } from "./answer.js";
 import { CASES, CASE_NAMES, fitsNumeralPlace } from "./fill.js";
 import { shuffle } from "./rng.js";
-import { VALUES, nounTarget, numeralParts, ruNounCell, ruleOf, ruleText } from "./numerals.js";
+import { VALUES, nounTarget, numeralParts, ruNounCell, ruPaucal, ruleOf, ruleText } from "./numerals.js";
 
 const PLACEHOLDER = /\{(\w+)\}/g;
 const SLOT_SEP = " … ";
@@ -36,7 +36,11 @@ function ruPhrase(fill, caseRu, data) {
   const noun = data.byId.get(fill.nounId);
   if (fill.num !== undefined) {   // numeral: digits + the noun form by Russian rules
     const cell = ruNounCell(fill.num, caseRu, noun.ru_animate);
-    return `(${fill.num} ${noun.ru_forms[cell.number][cell.caseRu]})`;
+    const forms = noun.ru_forms;
+    if (cell.number === "sg" && cell.caseRu === "род" && caseRu !== "род") {   // after 2-4: «2 чайных ложки»
+      return `(${fill.num} ${ruPaucal(forms.sg.род, forms.pl.род)})`;
+    }
+    return `(${fill.num} ${forms[cell.number][cell.caseRu]})`;
   }
   const number = ruNumber(fill, noun);
   const words = [noun.ru_forms[number][caseRu]];

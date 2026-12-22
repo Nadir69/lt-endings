@@ -207,7 +207,45 @@ def parse_ru_token(body):
 
 
 def ru_number(fill):
-    return fill["noun"].get("ru_number") or fill["number"]
+    """sg / pl of the Russian words; None for a numeral place (the `{спит|спят:a}` choice then takes the plural)."""
+    return fill["noun"].get("ru_number") or fill.get("number")
+
+
+def ru_noun_cell(value, case, animate=False):
+    """(number, case) of the Russian noun after the numeral `value` in the place's case (numerals.js ruNounCell)."""
+    if value == 1000:
+        return "pl", "род"
+    last, teen = value % 10, 11 <= value % 100 <= 14
+    one = last == 1 and value % 100 != 11
+    two_to_four = 2 <= last <= 4 and not teen
+    if case == "им" or (case == "вин" and not animate):
+        return ("sg", case) if one else ("sg", "род") if two_to_four else ("pl", "род")
+    if case == "вин":
+        return ("sg", case) if one else ("sg", "род") if two_to_four and value > 4 else ("pl", "род")
+    return ("sg" if one else "pl"), case
+
+
+_ADJ_GEN_SG = re.compile(r"(ого|его|ой|ей)$")
+_ADJ_GEN_PL = re.compile(r"(ых|их)$")
+
+
+def ru_paucal(sg, pl):
+    """The phrase after 2-4 where the noun takes the genitive singular: an adjective (also a noun declined like one,
+    «пирожное») takes the genitive plural — «2 чайных ложки», «2 пирожных». sg / pl: the genitive singular / plural
+    of the whole phrase; a word whose two forms end like an adjective's takes the plural one."""
+    sg_words, pl_words = sg.split(" "), pl.split(" ")
+    if len(sg_words) != len(pl_words):
+        return sg
+    return " ".join(p if _ADJ_GEN_SG.search(s) and _ADJ_GEN_PL.search(p) else s for s, p in zip(sg_words, pl_words))
+
+
+def _numeral_phrase(noun, value, case):
+    """«(2 чайных ложки)»: digits and the noun in the form the Russian numeral requires."""
+    number, cell = ru_noun_cell(value, case, noun["ru_animate"])
+    forms = noun["ru_forms"]
+    if (number, cell) == ("sg", "род") and case != "род":
+        return "(%d %s)" % (value, ru_paucal(forms["sg"]["род"], forms["pl"]["род"]))
+    return "(%d %s)" % (value, forms[number][cell])
 
 
 def _pronoun_phrase(rec, arg):
@@ -222,6 +260,8 @@ def _pronoun_phrase(rec, arg):
 def _phrase(fill, case):
     if "pronoun" in fill:
         return _pronoun_phrase(fill["pronoun"], case)
+    if "num" in fill:
+        return _numeral_phrase(fill["noun"], fill["num"], case)
     noun, adj, number = fill["noun"], fill.get("adj"), ru_number(fill)
     words = [noun["ru_forms"][number][case]]
     if adj:
@@ -233,8 +273,9 @@ def _phrase(fill, case):
 
 
 def render_ru(template, fills):
-    """Template `ru` with every slot filled: fills = {slot: {"noun": rec, "number": "sg"|"pl", "adj": rec|None}}
-    or {slot: {"pronoun": rec}} (token `{a:дат}` / `{a:дат+н}`)."""
+    """Template `ru` with every slot filled: fills = {slot: {"noun": rec, "number": "sg"|"pl", "adj": rec|None}},
+    {slot: {"noun": rec, "num": value}} (a numeral place) or {slot: {"pronoun": rec}} (token `{a:дат}` /
+    `{a:дат+н}`)."""
     def token(m):
         parsed = parse_ru_token(m.group(1))
         if parsed is None:                  # validate_templates rejects it; left as written, as in the app

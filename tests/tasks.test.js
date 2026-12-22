@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { mulberry32 } from "../public/js/rng.js";
 import { CASES, index, eligible, hasNumeral } from "../public/js/fill.js";
-import { ruleText, ruleOf } from "../public/js/numerals.js";
+import { ruleText, ruleOf, ruPaucal } from "../public/js/numerals.js";
 import { asList } from "../public/js/answer.js";
 import { resolve, formOptions, checkAnswer, placeholderWords, euphony } from "../public/js/tasks.js";
 import { normalize, isAccepted } from "../public/js/answer.js";
@@ -277,6 +277,54 @@ test("numeral: every template x eligible noun x number gives 3-5 options with on
     }
   }
   assert.ok(checked.length > 500);
+});
+// After 2-4 in the nominative / inanimate accusative (and 22-24... in the animate accusative) the noun stands in the
+// genitive singular, an adjective in the genitive plural: [genitive sg phrase, genitive pl phrase, the phrase].
+// The same table as tools/tests/test_russian.py.
+const RU_PAUCAL = [
+  ["чайной ложки", "чайных ложек", "чайных ложки"],
+  ["крашеного пасхального яйца", "крашеных пасхальных яиц", "крашеных пасхальных яйца"],
+  ["шариковой ручки", "шариковых ручек", "шариковых ручки"],
+  ["пирожного", "пирожных", "пирожных"],
+  ["столовой", "столовых", "столовых"],
+  ["книжного магазина", "книжных магазинов", "книжных магазина"],
+  ["маленького котёнка", "маленьких котят", "маленьких котёнка"],
+  ["синей ручки", "синих ручек", "синих ручки"],
+  ["стола", "столов", "стола"],
+  ["кофе", "кофе", "кофе"],
+  ["бутылки воды", "бутылок воды", "бутылки воды"],
+  ["чашки горячего чая", "чашек горячего чая", "чашки горячего чая"],
+  ["Иванова дня", "ивановых дней", "Иванова дня"],
+  ["дня рождения", "дней рождения", "дня рождения"],
+  ["часов", "часов", "часов"],
+  ["сладкого перца", "сладких", "сладкого перца"],   // words do not align: the singular as is
+];
+test("ru after 2-4: adjective in the genitive plural, noun in the genitive singular", () => {
+  assert.deepEqual(RU_PAUCAL.map(([sg, pl]) => ruPaucal(sg, pl)), RU_PAUCAL.map(([, , want]) => want));
+});
+test("numeral ru: multiword glosses and nouns declined like adjectives (same as test_russian.py)", () => {
+  assert.equal(numTask("sk_mieste", "valgykla", 1).ru, "В городе есть (1 столовая).");
+  assert.equal(numTask("sk_mieste", "valgykla", 2).ru, "В городе есть (2 столовых).");
+  assert.equal(numTask("sk_mieste", "knygynas", 3).ru, "В городе есть (3 книжных магазина).");
+  assert.equal(numTask("sk_mieste", "knygynas", 5).ru, "В городе есть (5 книжных магазинов).");
+  assert.equal(numTask("sk_mieste_nera", "knygynas", 2).ru, "В городе нет (2 книжных магазинов).");
+  assert.equal(numTask("sk_nupirkau", "paprika", 2).ru, "Я купил (2 сладких перца).");
+  assert.equal(numTask("sk_nupirkau", "paprika", 1).ru, "Я купил (1 сладкий перец).");
+  assert.equal(numTask("sk_laukiu", "pusbrolis", 2).ru, "Я жду (2 двоюродных братьев).");
+  assert.equal(numTask("sk_atejau", "pusbrolis", 3).ru, "Я пришёл с (3 двоюродными братьями).");
+  assert.match(numTask("sk_buvau", "valgykla", 2).ru, / \(2 столовых\)\.$/);
+  // animate accusative: 21 → accusative sg, 22 → genitive sg with the adjective in the plural, 2 → genitive pl
+  const tpl = DN.byId.get("sk_padekojau");
+  const kitten = { ...DN.nouns.find((n) => n.lemma === "pusbrolis"), id: "n_kitten",
+    ru_forms: { sg: { вин: "маленького котёнка", род: "маленького котёнка" }, pl: { род: "маленьких котят" } } };
+  const slot = { ...tpl.slots.a, max: 1000, approved: [{ lemma: "pusbrolis", numbers: ["sg", "pl"] }] };
+  const DK = index({ nouns: [...load("nouns"), kitten], adjectives: load("adjectives"), numerals: load("numerals"),
+                     templates: [{ ...tpl, ru: "Вижу {a:вин}.", slots: { a: slot } }] });
+  const see = (num) => resolve({ key: "k", templateId: "sk_padekojau", kind: "numeral", blanks: ["a"],
+                                 fills: { a: { nounId: "n_kitten", num } } }, DK).ru;
+  assert.equal(see(21), "Вижу (21 маленького котёнка).");
+  assert.equal(see(22), "Вижу (22 маленьких котёнка).");
+  assert.equal(see(2), "Вижу (2 маленьких котят).");
 });
 test("numeral: Vardininkas task shows the V forms of both words, even the answer", () => {
   const t = numTask("sk_mieste", "parduotuvė", 19);
