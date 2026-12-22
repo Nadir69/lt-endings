@@ -197,6 +197,13 @@ const DN = index({ nouns: load("nouns"), adjectives: load("adjectives"), numeral
 const numSpec = (templateId, lemma, num) => ({ key: "k", templateId, kind: "numeral", blanks: ["a"],
   fills: { a: { nounId: DN.nouns.find((n) => n.lemma === lemma).id, num } } });
 const numTask = (templateId, lemma, num) => resolve(numSpec(templateId, lemma, num), DN);
+// sk_mieste_nera is not published since task 6c (negation with an exact numeral): its Kilmininkas place is rebuilt
+// from sk_mieste (same words, max 20) with the template's own text.
+const MIESTE = DN.byId.get("sk_mieste");
+const DNERA = index({ nouns: load("nouns"), adjectives: load("adjectives"), numerals: load("numerals"),
+  templates: [{ ...MIESTE, id: "sk_mieste_nera", lt: "Mieste nėra {a}.", ru: "В городе нет {a:род}.",
+                slots: { a: { ...MIESTE.slots.a, case: "K" } } }] });
+const neraTask = (lemma, num) => resolve(numSpec("sk_mieste_nera", lemma, num), DNERA);
 
 test("numeral: 22 + mergaitė in Įnagininkas", () => {
   const t = numTask("sk_atejau", "mergaitė", 22);
@@ -225,8 +232,7 @@ test("numeral: standalone 20 declines in oblique cases", () => {
   }
 });
 test("numeral: a standalone ten shows its undeclined variant as placeholder, not a dash", () => {
-  for (const [tpl, noun] of [["sk_atejau", "mergaitė"], ["sk_mieste_nera", "parduotuvė"]]) {   // Įnagininkas and Kilmininkas
-    const t = numTask(tpl, noun, 20);
+  for (const t of [numTask("sk_atejau", "mergaitė", 20), neraTask("parduotuvė", 20)]) {   // Įnagininkas and Kilmininkas
     assert.ok(isAccepted("dvidešimt", t.parts[0].accepted));
     assert.equal(placeholderWords(t)[0], "dvidešimt");
   }
@@ -307,9 +313,9 @@ test("numeral ru: multiword glosses and nouns declined like adjectives (same as 
   assert.equal(numTask("sk_mieste", "valgykla", 2).ru, "В городе есть (2 столовых).");
   assert.equal(numTask("sk_mieste", "knygynas", 3).ru, "В городе есть (3 книжных магазина).");
   assert.equal(numTask("sk_mieste", "knygynas", 5).ru, "В городе есть (5 книжных магазинов).");
-  assert.equal(numTask("sk_mieste_nera", "knygynas", 2).ru, "В городе нет (2 книжных магазинов).");
-  assert.equal(numTask("sk_nupirkau", "paprika", 2).ru, "Я купил (2 паприки).");
-  assert.equal(numTask("sk_nupirkau", "paprika", 1).ru, "Я купил (1 паприку).");
+  assert.equal(neraTask("knygynas", 2).ru, "В городе нет (2 книжных магазинов).");
+  assert.equal(numTask("sk_nupirkau", "paprika", 2).ru, "Я купил (2 болгарских перца).");
+  assert.equal(numTask("sk_nupirkau", "paprika", 1).ru, "Я купил (1 болгарский перец).");
   assert.equal(numTask("sk_laukiu", "pusbrolis", 2).ru, "Я жду (2 двоюродных братьев).");
   assert.equal(numTask("sk_atejau", "pusbrolis", 3).ru, "Я пришёл с (3 двоюродными братьями).");
   assert.match(numTask("sk_buvau", "valgykla", 2).ru, / \(2 столовых\)\.$/);
@@ -329,7 +335,7 @@ test("numeral ru: multiword glosses and nouns declined like adjectives (same as 
 test("numeral: Vardininkas task shows the V forms of both words, even the answer", () => {
   const t = numTask("sk_mieste", "parduotuvė", 19);
   assert.deepEqual(placeholderWords(t), ["devyniolika", "parduotuvė"]);
-  assert.deepEqual(placeholderWords(numTask("sk_parke", "gėlė", 21)), ["viena", "gėlė"]);   // gėlė is the answer, shown anyway (2026-12-18)
+  assert.deepEqual(placeholderWords(numTask("sk_parke", "eglė", 21)), ["viena", "eglė"]);   // eglė is the answer, shown anyway (2026-12-18)
 });
 test("nounGenders: lemma and gender of each blank's noun", () => {
   assert.deepEqual(resolve(KNYGA_STALAS, D).nounGenders, [{ lemma: "knyga", gender: "f" }, { lemma: "stalas", gender: "m" }]);

@@ -85,7 +85,7 @@
 - {id: sk_dirbau, lt: "Dirbau {a}.", ru: "Я работал {в|на@a} {a:мест}.",
    slots: {a: {case: Vt, numeral: true, max: 9, sem: [building], exclude: [namas], rule: "kur? → Vietininkas"}}}
 - {id: sk_pasivaiksciojau, lt: "Pasivaikščiojau {a}.", ru: "Я погулял {в|на@a} {a:мест}.",
-   slots: {a: {case: Vt, numeral: true, max: 9, sem: [place], exclude: [kelias], rule: "kur? → Vietininkas"}}}
+   slots: {a: {case: Vt, numeral: true, max: 3, sem: [place], exclude: [kelias], rule: "kur? → Vietininkas"}}}   # max 3 (задача 6c): pasivaikščiojau — одна прогулка, «в 9 садах» нет
 # ---- Местоимения, подэтап A (docs/plans/2026-12-18-pronouns-design.md): место {case, pronouns, rule} ----
 # Подлежащее 1-го лица — без aš/mes, 2-го — без tu/jūs; aš не стоит после русских «о», «в» (обо мне, во мне).
 - {id: pr_laukiu, lt: "Laukiu {a}.", ru: "Жду {a:род}.",

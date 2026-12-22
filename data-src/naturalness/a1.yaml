@@ -37,7 +37,7 @@ adjectives:
       balkonas, rūsys, liftas, kiemas, vartai, garažas, baldai, kėdė, fotelis, sofa, spinta, lentyna, veidrodis,
       kilimas, paveikslas, lempa, šviestuvas, laikrodis, televizorius, šaldytuvas, viryklė, orkaitė, virdulys,
       lygintuvas, dušas, patalynė, indai, puodas, peilis, daiktai, sodas, spintelė, rankšluostis, radiatorius, radijas,
-      miestas, kaimas, sostinė, gatvė, muziejus, teatras, kinas, biblioteka, ligoninė, vaistinė, bankas, paštas,
+      miestas, kaimas, sostinė, gatvė, muziejus, teatras, biblioteka, ligoninė, vaistinė, bankas, paštas,
       biuras, stadionas, baseinas, viešbutis, bendrabutis, sodyba, restoranas, kavinė, baras, picerija, valgykla,
       kepyklėlė, turgus, knygynas, kirpykla, valykla, skalbykla, siuvykla, taisykla, degalinė, salė, galerija,
       paplūdimys, automobilis, mašina, dviratis, paspirtukas, aerouostas, tvarkaraštis, bilietas, kelionė,
@@ -88,6 +88,7 @@ adjectives:
       - avis  # о скотине у хозяев (как gera karvė), в обычной речи редко
       - ožka  # о скотине у хозяев (как gera karvė), в обычной речи редко
       - gintaras  # «хороший янтарь» — о качестве, только у продавцов
+      - kinas  # независимая проверка: «geras kinas» читается прежде всего как кино (фильмы), ru «кинотеатр» — менее вероятное прочтение; решение порции: ok — kinas здесь здание (ru_forms «кинотеатр»)
   a_blogas:
     ok: [žmogus, vyras, moteris, vaikas, berniukas, mergaitė, vaikinas, mergina, draugas, draugė, kaimynas, kaimynė,
       svečias, žmonės, viešnia, šeima, tėvai, tėvas, tėtis, motina, mama, žmona, sūnus, dukra, duktė, brolis, sesuo,
@@ -153,12 +154,12 @@ adjectives:
     ok: [mergaitė, sūnus, duktė, brolis, galva, dantis, vaisius, namas, virtuvė, langas, durys, stalas, lova, parkas,
       parduotuvė, autobusas, traukinys, kelias, mokykla, knyga, akmuo, miškas, medis, gėlė, katė, koncertas, dovana,
       žmogus, vyras, moteris, vaikas, berniukas, vaikinas, mergina, tinginys, tinginė, šeima, dukra, sesuo, meistras,
-      meistrė, kūnas, veidas, nosis, burna, ranka, pirštas, koja, pilvas, širdis, kaulas, tabletė, kabinetas, palata,
+      meistrė, kūnas, veidas, nosis, burna, ranka, koja, pilvas, širdis, kaulas, tabletė, kabinetas, palata,
       poliklinika, klinika, batonas, bandelė, pyragas, pyragaitis, tortas, spurga, blynai, blynelis, sumuštinis,
-      cepelinai, pica, patiekalas, kepsnys, kumpis, dešra, dešrelės, žuvis, kiaušinis, omletas, sūris, daržovė, bulvė,
+      cepelinai, pica, patiekalas, dešra, dešrelės, žuvis, kiaušinis, omletas, daržovė, bulvė,
       morka, agurkas, pomidoras, kopūstas, burokėlis, svogūnas, česnakas, baklažanas, cukinija, moliūgas, pupelės,
       žirniai, obuolys, kriaušė, bananas, apelsinas, citrina, vynuogės, vyšnios, uogos, braškės, avietės, serbentai,
-      riešutai, šokoladas, saldainis, ledai, desertas, šakotis, kava, alus, pusryčiai, pietūs, vakarienė, staliukas,
+      riešutai, saldainis, ledai, desertas, šakotis, kava, alus, pusryčiai, pietūs, vakarienė, staliukas,
       grybas, paprika, ananasas, slyva, spanguolės, silkė, lašiša, tunas, koldūnai, balandėliai, riestainis, sausainis,
       marškiniai, marškinėliai, palaidinė, megztinis, džemperis, kelnės, džinsai, šortai, sijonas, suknelė, kostiumas,
       švarkas, liemenė, striukė, paltas, glaudės, kojinės, kepurė, šalikas, skarelė, pirštinės, diržas, batai,
@@ -176,7 +177,7 @@ adjectives:
       kolegija, akademija, universitetas, auditorija, klasė, vadovėlis, žodynas, sąsiuvinis, pieštukas, rašiklis,
       trintukas, fakultetas, tušinukas, darbas, įmonė, susirinkimas, kompiuteris, spausdintuvas, telefonas, laiškas,
       agentūra, administracija, pertrauka, pinigai, išpardavimas, maišelis, jūra, upė, ežeras, kalnas, krūmas, lapas,
-      sala, gintaras, gyvūnas, šuo, paukštis, arklys, karvė, kiaulė, avis, ožka, višta, gaidys, pelė, vilkas, lokys,
+      sala, gyvūnas, šuo, paukštis, arklys, karvė, kiaulė, avis, ožka, višta, gaidys, pelė, vilkas, lokys,
       voras, drugelis, bitė, vakarėlis, gitara, pianinas, fortepijonas, paroda, skulptūra, fotografija, žygis,
       suvenyras, šventė, eglė, eglutė, margutis, atvirukas, vėliava, vestuvės, verba, vainikas, papuošalas, kaukė,
       šalis]
@@ -250,15 +251,21 @@ adjectives:
       - baldai  # ru: «большая мебель» — по-русски скорее «крупная / небольшая мебель»
       - sriuba  # о порции (большой суп в кафе) — разговорно
       - salotos  # о порции салата — разговорно
+      - pirštas  # независимая проверка: ru «большой палец» = nykštys (thumb), учит не тому слову; решение порции: ok — lt «didelis pirštas» естественно
+      - kepsnys  # независимая проверка: ru «большое жаркое» — жаркое неисчисляемо, нужно «стейк / кусок жаркого» (только для пары); решение порции: ok — lt пара естественна (один кусок)
+      - kumpis  # независимая проверка: ru «большая ветчина» неестественно — целый kumpis = «окорок» (только для пары); решение порции: ok — lt пара естественна
+      - šokoladas  # независимая проверка: ru «большой шоколад» — говорят «шоколадка / плитка» (только для пары); решение порции: ok — lt пара (плитка) естественна
+      - gintaras  # независимая проверка: ru «большой янтарь» — янтарь материал, нужно «кусок янтаря» (только для пары); решение порции: ok — lt «didelis gintaras» (кусок) естественно
+      - sūris  # независимая проверка: ru «большой сыр» на грани — целый сыр = «головка сыра» (только для пары); решение порции: ok — lt пара естественна, ru понятно
   a_mažas:
     ok: [žmogus, vyras, moteris, vaikas, berniukas, mergaitė, mergina, draugas, draugė, kaimynas, kaimynė, svečias,
       viešnia, tinginys, tinginė, šeima, sūnus, dukra, duktė, brolis, sesuo, anūkas, anūkė, pusbrolis, pusseserė,
       sūnėnas, dukterėčia, sesė, mokinys, mokinė, kūnas, galva, veidas, nosis, burna, dantis, ranka, pirštas, koja,
       pilvas, skrandis, kaulas, ligonis, ligonė, tabletė, kabinetas, palata, poliklinika, klinika, batonas, bandelė,
-      pyragas, pyragaitis, tortas, spurga, blynai, blynelis, sumuštinis, cepelinai, pica, kepsnys, kumpis, dešra,
-      dešrelės, žuvis, kiaušinis, omletas, sūris, daržovė, bulvė, morka, agurkas, pomidoras, kopūstas, burokėlis,
+      pyragas, pyragaitis, tortas, spurga, blynai, blynelis, sumuštinis, cepelinai, pica, dešra,
+      dešrelės, žuvis, kiaušinis, omletas, daržovė, bulvė, morka, agurkas, pomidoras, kopūstas, burokėlis,
       svogūnas, česnakas, baklažanas, cukinija, moliūgas, pupelės, žirniai, vaisius, obuolys, kriaušė, bananas,
-      apelsinas, citrina, vynuogės, vyšnios, uogos, braškės, avietės, serbentai, riešutai, šokoladas, saldainis, ledai,
+      apelsinas, citrina, vynuogės, vyšnios, uogos, braškės, avietės, serbentai, riešutai, saldainis, ledai,
       desertas, šakotis, kava, alus, staliukas, grybas, paprika, ananasas, slyva, spanguolės, silkė, lašiša, tunas,
       koldūnai, balandėliai, riestainis, sausainis, marškiniai, marškinėliai, palaidinė, megztinis, džemperis, kelnės,
       džinsai, šortai, sijonas, suknelė, kostiumas, švarkas, liemenė, striukė, paltas, glaudės, kojinės, kepurė,
@@ -269,7 +276,7 @@ adjectives:
       lentyna, veidrodis, kilimas, paveikslas, lempa, šviestuvas, žvakė, žvakutė, laikrodis, televizorius, šaldytuvas,
       viryklė, orkaitė, virdulys, lygintuvas, dušas, puodas, lėkštė, puodelis, stiklinė, šaukštas, šakutė, peilis,
       daiktai, sodas, spintelė, rankšluostis, radiatorius, radijas, šaukštelis, miestas, kaimas, sostinė, senamiestis,
-      centras, gatvė, prospektas, alėja, aikštė, tiltas, parkas, pilis, bažnyčia, muziejus, teatras, biblioteka,
+      centras, gatvė, alėja, aikštė, tiltas, parkas, pilis, bažnyčia, muziejus, teatras, biblioteka,
       ligoninė, vaistinė, bankas, paštas, ambasada, biuras, stadionas, baseinas, viešbutis, bendrabutis, sodyba,
       restoranas, kavinė, baras, picerija, valgykla, kepyklėlė, parduotuvė, turgus, kioskas, knygynas, kirpykla,
       valykla, skalbykla, siuvykla, taisykla, degalinė, salė, bokštas, paminklas, katedra, galerija, kapinės,
@@ -277,7 +284,7 @@ adjectives:
       aerouostas, keleivis, keleivė, autoservisas, keltas, mokykla, kolegija, akademija, universitetas, auditorija,
       klasė, knyga, vadovėlis, žodynas, sąsiuvinis, pieštukas, rašiklis, trintukas, fakultetas, tušinukas, įmonė,
       kompiuteris, spausdintuvas, telefonas, laiškas, agentūra, maišelis, akmuo, upė, ežeras, kalnas, miškas, medis,
-      krūmas, gėlė, lapas, sala, gintaras, gyvūnas, šuo, katė, paukštis, arklys, karvė, kiaulė, avis, ožka, višta,
+      krūmas, gėlė, lapas, sala, gyvūnas, šuo, katė, paukštis, arklys, karvė, kiaulė, avis, ožka, višta,
       gaidys, pelė, vilkas, lokys, voras, drugelis, bitė, gitara, pianinas, fortepijonas, skulptūra, fotografija,
       suvenyras, kūčiukai, eglė, eglutė, margutis, dovana, atvirukas, vėliava, verba, vainikas, papuošalas, žaisliukas,
       kaukė, šalis]
@@ -298,7 +305,8 @@ adjectives:
       ryžiai, makaronai, druska, cukrus, pipirai, actas, garstyčios, krienai, majonezas, padažas, prieskoniai,
       bazilikai, raudonėliai, krapai, petražolės, kmynai, mėtos, medus, uogienė, saldumynai, vanduo, gėrimas, sultys,
       gira, vynas, valgis, produktas, imbieras, žolelės, dribsniai, rūgpienis, kisielius, aguonpienis, degtinė, midus,
-      avalynė, patalynė, troleibusas, bilietas, mikroautobusas, popierius, euras, centas, kalėdaitis]
+      avalynė, patalynė, troleibusas, bilietas, mikroautobusas, popierius, euras, centas, kalėdaitis,
+      prospektas]  # независимая проверка: «mažas prospektas» — проспект по определению широкий, сочетание противоречиво
     doubt:
       - vaikinas  # «маленький парень» — о невысоком или о мальчике, разговорно
       - ponia  # «маленькая госпожа» — шутливое обращение к девочке, редко
@@ -337,6 +345,11 @@ adjectives:
       - sriuba  # о порции (большой суп в кафе) — разговорно
       - salotos  # о порции салата — разговорно
       - pinigai  # maži pinigai = «небольшие деньги, мало платят»; ru «маленькие деньги» — разговорно
+      - kepsnys  # независимая проверка: ru «маленькое жаркое» — жаркое неисчисляемо, нужно «стейк / кусок жаркого» (только для пары); решение порции: ok — lt пара естественна (один кусок)
+      - kumpis  # независимая проверка: ru «маленькая ветчина» неестественно — целый kumpis = «окорок» (только для пары); решение порции: ok — lt пара естественна
+      - šokoladas  # независимая проверка: ru «маленький шоколад» — говорят «шоколадка / плитка» (только для пары); решение порции: ok — lt пара (плитка) естественна
+      - gintaras  # независимая проверка: ru «маленький янтарь» — янтарь материал, нужно «кусок янтаря» (только для пары); решение порции: ok — lt «didelis gintaras» (кусок) естественно
+      - sūris  # независимая проверка: ru «маленький сыр» на грани — целый сыр = «головка сыра» (только для пары); решение порции: ok — lt пара естественна, ru понятно
   a_naujas:
     ok: [žmogus, moteris, berniukas, mergaitė, vaikinas, mergina, draugas, draugė, kaimynas, kaimynė, svečias, žmonės,
       viešnia, šeima, žmona, patėvis, pamotė, administratorius, administratorė, aktorius, aktorė,
@@ -360,7 +373,7 @@ adjectives:
       veidrodis, kilimas, paveikslas, lempa, šviestuvas, žvakė, žvakutė, laikrodis, televizorius, šaldytuvas, viryklė,
       orkaitė, virdulys, lygintuvas, dušas, patalynė, indai, puodas, lėkštė, puodelis, stiklinė, šaukštas, šakutė,
       peilis, daiktai, spintelė, rankšluostis, radiatorius, radijas, šaukštelis, miestas, kaimas, sostinė, centras,
-      gatvė, prospektas, alėja, aikštė, tiltas, parkas, bažnyčia, muziejus, teatras, kinas, biblioteka, ligoninė,
+      gatvė, prospektas, alėja, aikštė, tiltas, parkas, bažnyčia, muziejus, teatras, biblioteka, ligoninė,
       vaistinė, bankas, paštas, ambasada, ministerija, biuras, stadionas, baseinas, viešbutis, bendrabutis, sodyba,
       restoranas, kavinė, baras, picerija, valgykla, kepyklėlė, parduotuvė, turgus, kioskas, knygynas, kirpykla,
       valykla, skalbykla, siuvykla, taisykla, degalinė, salė, bokštas, paminklas, galerija, kapinės, paplūdimys,
@@ -411,9 +424,10 @@ adjectives:
       - sportas  # «новый спорт» — о новом виде спорта, редко
       - narys  # ru: «новый член» — «член» без дополнения двусмыслен; чистой глоссы нет (задача 6b)
       - narė  # ru: «новый член» — «член» без дополнения двусмыслен; чистой глоссы нет (задача 6b)
+      - kinas  # независимая проверка: «naujas kinas» читается прежде всего как кино (фильмы), ru «кинотеатр» — менее вероятное прочтение; решение порции: ok — kinas здесь здание (ru_forms «кинотеатр»)
   a_senas:
-    ok: [žmogus, vyras, moteris, draugas, draugė, kaimynas, kaimynė, ponas, ponia, žmonės, lietuvis, lietuvė, tinginys,
-      tinginė, pensininkas, pensininkė, tėvai, tėvas, tėtis, motina, mama, žmona, senelis, senelė, močiutė, dėdė, teta,
+    ok: [žmogus, vyras, moteris, draugas, draugė, kaimynas, kaimynė, ponas, žmonės, lietuvis, lietuvė, tinginys,
+      tinginė, pensininkas, pensininkė, tėvai, tėvas, tėtis, motina, mama, senelis, senelė, močiutė, dėdė, teta,
       seneliai, tėtė, patėvis, pamotė, našlys, našlė, administratorius, administratorė, aktorius, aktorė, architektas,
       architektė, bendradarbis, bendradarbė, buhalteris, buhalterė, dainininkas, dainininkė, darbuotojas, darbuotoja,
       dėstytojas, dėstytoja, direktorius, direktorė, gydytojas, gydytoja, inžinierius, inžinierė, kirpėjas, kirpėja,
@@ -425,7 +439,7 @@ adjectives:
       ekonomistas, ekonomistė, filologas, filologė, istorikas, istorikė, kioskininkas, kioskininkė, kontrolierius,
       kontrolierė, mikrochirurgas, mikrochirurgė, politologas, politologė, režisierius, režisierė, ūkininkas, ūkininkė,
       vaistininkas, vaistininkė, vedėjas, vedėja, vertėjas, vertėja, ligonis, ligonė, vaistai, tabletė, receptas,
-      kabinetas, palata, poliklinika, klinika, maistas, duona, batonas, bandelė, žuvis, kiaušinis, pienas, sūris,
+      kabinetas, palata, poliklinika, klinika, duona, batonas, bandelė, kiaušinis, sūris,
       bulvė, medus, uogienė, vynas, sąskaita, staliukas, valgiaraštis, grybas, drabužiai, rūbai, marškiniai,
       marškinėliai, palaidinė, megztinis, džemperis, kelnės, džinsai, šortai, sijonas, suknelė, kostiumas, švarkas,
       liemenė, striukė, paltas, glaudės, kojinės, kepurė, šalikas, skarelė, pirštinės, diržas, batai, avalynė,
@@ -436,7 +450,7 @@ adjectives:
       šviestuvas, žvakė, žvakutė, laikrodis, televizorius, šaldytuvas, viryklė, orkaitė, virdulys, lygintuvas, dušas,
       patalynė, indai, puodas, lėkštė, puodelis, stiklinė, šaukštas, šakutė, peilis, daiktai, sodas, spintelė,
       rankšluostis, radiatorius, radijas, šaukštelis, miestas, kaimas, sostinė, centras, gatvė, prospektas, alėja,
-      aikštė, tiltas, parkas, pilis, bažnyčia, muziejus, teatras, kinas, biblioteka, ligoninė, vaistinė, bankas,
+      aikštė, tiltas, parkas, pilis, bažnyčia, muziejus, teatras, biblioteka, ligoninė, vaistinė, bankas,
       paštas, ambasada, ministerija, biuras, stadionas, baseinas, viešbutis, bendrabutis, sodyba, restoranas, kavinė,
       baras, picerija, valgykla, kepyklėlė, parduotuvė, turgus, kioskas, knygynas, kirpykla, valykla, skalbykla,
       siuvykla, taisykla, degalinė, salė, bokštas, paminklas, katedra, galerija, kapinės, autobusas, troleibusas,
@@ -491,10 +505,16 @@ adjectives:
       - šalis  # «старая страна» — редко
       - sausainis  # «старое печенье» — чёрствое; возможно, но редко
       - jogurtas  # «старый йогурт» — просроченный; возможно, но редко
+      - kinas  # независимая проверка: «senas kinas» читается прежде всего как кино (фильмы), ru «кинотеатр» — менее вероятное прочтение; решение порции: ok — kinas здесь здание (ru_forms «кинотеатр»)
+      - maistas  # независимая проверка: lt говорят «nešviežias / pasenęs maistas»; ru «старая еда» неестественно; решение порции: ok — разг. «senas maistas» (вчерашняя еда) встречается
+      - pienas  # независимая проверка: молоко — «nešviežias / surūgęs», не «senas»; ru «старое молоко» странно; решение порции: ok — разг. встречается
+      - žuvis  # независимая проверка: «sena žuvis» — либо старая рыба (животное), либо несвежая; в еде комично; решение порции: ok — о живой рыбе естественно
+      - žmona  # независимая проверка: «sena žmona» комично или обидно; ru «старая жена» читается как «прежняя»; решение порции: ok — о пожилой жене (как senas vyras)
+      - ponia  # независимая проверка: ru «старая госпожа» натянуто / не тот регистр, естественно «… дама»; общий перевод «дама» не годится (gerbiama ponia — «уважаемая госпожа»); решение порции: ok — lt пара естественна
   a_gražus:
     ok: [mergaitė, draugas, mama, sūnus, duktė, brolis, dėdė, vaisius, namas, virtuvė, langas, durys, stalas, lova,
       parkas, parduotuvė, kelias, mokykla, knyga, diena, naktis, akmuo, miškas, medis, gėlė, katė, koncertas, dovana,
-      žmogus, vyras, moteris, vaikas, berniukas, vaikinas, mergina, draugė, kaimynas, kaimynė, ponia, žmonės, jaunimas,
+      žmogus, vyras, moteris, vaikas, berniukas, vaikinas, mergina, draugė, kaimynas, kaimynė, žmonės, jaunimas,
       lietuvis, lietuvė, viešnia, šeima, tėvai, tėvas, tėtis, motina, žmona, dukra, sesuo, senelis, senelė, močiutė,
       anūkas, anūkė, teta, pusbrolis, pusseserė, sūnėnas, dukterėčia, seneliai, mamytė, tėtė, sesė, patėvis, pamotė,
       įbrolis, įseserė, našlys, našlė, administratorė, aktorius, aktorė, bendradarbė, dainininkas, dainininkė,
@@ -517,8 +537,8 @@ adjectives:
       maišelis, rytas, vakaras, jūra, upė, ežeras, kalnas, krūmas, žolė, lapas, sala, gintaras, gyvūnas, šuo, paukštis,
       arklys, gaidys, vilkas, lokys, drugelis, futbolas, krepšinis, tenisas, šachmatai, gitara, pianinas, fortepijonas,
       opera, baletas, spektaklis, filmas, paroda, skulptūra, fotografija, žaidimas, ekskursija, žygis, suvenyras,
-      šventė, Kalėdos, eglė, eglutė, Velykos, margutis, gimtadienis, vardadienis, jubiliejus, atvirukas, vėliava,
-      Užgavėnės, Joninės, vestuvės, krikštynos, verba, vainikas, papuošalas, žaisliukas, kaukė, mišios, šalis]
+      šventė, eglė, eglutė, margutis, jubiliejus, atvirukas, vėliava,
+      vestuvės, krikštynos, verba, vainikas, papuošalas, žaisliukas, kaukė, mišios, šalis]
     no: [narys, narė, vegetaras, vegetarė, tinginys, tinginė, pensininkas, pensininkė, administratorius, architektas,
       architektė, bendradarbis, buhalteris, buhalterė, darbuotojas, darbuotoja, dėstytojas, direktorius, direktorė,
       inžinierius, inžinierė, kirpėjas, klientas, meistras, meistrė, odontologas, odontologė, pardavėjas, prezidentas,
@@ -588,6 +608,13 @@ adjectives:
       - traukinys  # засев: «красивый поезд» — о ретро-поезде, редко
       - pamoka  # засев: «красивый урок» — странно
       - kolega  # засев: «красивый коллега» — как мужские профессии (no), редко
+      - ponia  # независимая проверка: ru «красивая госпожа» натянуто / не тот регистр, естественно «… дама»; общий перевод «дама» не годится (gerbiama ponia — «уважаемая госпожа»); решение порции: ok — lt пара естественна
+      - gimtadienis  # независимая проверка: ru «красивый день рождения» — калька, gražus здесь «чудесный / хороший» (только для пары); решение порции: ok — lt «graži šventė» естественно, ru «красивый праздник» говорят
+      - vardadienis  # независимая проверка: ru «красивые именины» — калька, gražus здесь «чудесный / хороший» (только для пары); решение порции: ok — lt «graži šventė» естественно, ru «красивый праздник» говорят
+      - Kalėdos  # независимая проверка: ru «красивое Рождество» — калька, gražus здесь «чудесный / хороший» (только для пары); решение порции: ok — lt «graži šventė» естественно, ru «красивый праздник» говорят
+      - Velykos  # независимая проверка: ru «красивая Пасха» — калька, gražus здесь «чудесный / хороший» (только для пары); решение порции: ok — lt «graži šventė» естественно, ru «красивый праздник» говорят
+      - Užgavėnės  # независимая проверка: ru «красивая Масленица» — калька, gražus здесь «чудесный / хороший» (только для пары); решение порции: ok — lt «graži šventė» естественно, ru «красивый праздник» говорят
+      - Joninės  # независимая проверка: ru «красивый Иванов день» — калька, gražus здесь «чудесный / хороший» (только для пары); решение порции: ok — lt «graži šventė» естественно, ru «красивый праздник» говорят
   a_bjaurus:
     ok: [gyvūnas, šuo, katė, voras]
     no: [draugas, draugė, svečias, ponas, ponia, jaunimas, lietuvis, lietuvė, narys, narė, viešnia, vegetaras,
@@ -625,7 +652,7 @@ adjectives:
       - pelė  # «некрасивая мышь» — по-литовски bjauri pelė скорее «мерзкая»; редко
       - vilkas  # «некрасивый волк» — сказочно, редко
   a_jaunas:
-    ok: [žmogus, vyras, moteris, vaikinas, mergina, draugas, draugė, kaimynas, kaimynė, ponas, ponia, žmonės, lietuvis,
+    ok: [žmogus, vyras, moteris, vaikinas, mergina, draugas, draugė, kaimynas, kaimynė, žmonės, lietuvis,
       lietuvė, viešnia, šeima, tėvai, tėvas, tėtis, motina, mama, žmona, dėdė, teta, mamytė, tėtė, patėvis, pamotė,
       našlys, našlė, administratorius, administratorė, aktorius, aktorė, architektas, architektė, bendradarbis,
       bendradarbė, buhalteris, buhalterė, dainininkas, dainininkė, darbuotojas, darbuotoja, dėstytojas, dėstytoja,
@@ -657,3 +684,5 @@ adjectives:
       - senelė  # «молодой дедушка/бабушка» — бывает, но звучит как противоречие
       - močiutė  # «молодой дедушка/бабушка» — бывает, но звучит как противоречие
       - seneliai  # «молодой дедушка/бабушка» — бывает, но звучит как противоречие
+      - ponia  # независимая проверка: ru «молодая госпожа» натянуто / не тот регистр, естественно «… дама»; общий перевод «дама» не годится (gerbiama ponia — «уважаемая госпожа»); решение порции: ok — lt пара естественна
+      - ponas  # независимая проверка: ru «молодой господин» = «young master» (речь слуги), естественно «молодой человек»; решение порции: ok — lt «jaunas ponas» естественно

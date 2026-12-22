@@ -2,7 +2,7 @@
 adjectives:
   a_protingas:
     ok: [žmogus, vyras, moteris, vaikas, berniukas, mergaitė, vaikinas, mergina, draugas, draugė, kaimynas, kaimynė,
-      ponas, ponia, žmonės, jaunimas, lietuvis, lietuvė, pensininkas, pensininkė, tėvai, tėvas, tėtis, motina, mama,
+      ponas, žmonės, jaunimas, lietuvis, lietuvė, pensininkas, pensininkė, tėvai, tėvas, tėtis, motina, mama,
       žmona, sūnus, dukra, duktė, brolis, sesuo, senelis, senelė, močiutė, anūkas, anūkė, dėdė, teta, pusbrolis,
       pusseserė, sūnėnas, dukterėčia, seneliai, mamytė, tėtė, sesė, patėvis, pamotė, įbrolis, įseserė,
       administratorius, administratorė, aktorius, aktorė, architektas, architektė, bendradarbis, bendradarbė,
@@ -22,9 +22,10 @@ adjectives:
       - tinginys  # оксюморон: «умный/глупый лентяй» — скорее «умный, но ленивый»; как пара нечасто
       - tinginė  # оксюморон: «умный/глупый лентяй» — скорее «умный, но ленивый»; как пара нечасто
       - kiaulė  # свиньи и правда умны, но «protinga kiaulė» звучит как шутка
+      - ponia  # независимая проверка: ru «умная госпожа» натянуто / не тот регистр, естественно «… дама»; общий перевод «дама» не годится (gerbiama ponia — «уважаемая госпожа»); решение порции: ok — lt пара естественна
   a_kvailas:
     ok: [žmogus, vyras, moteris, vaikas, berniukas, mergaitė, vaikinas, mergina, draugas, draugė, kaimynas, kaimynė,
-      ponas, ponia, žmonės, jaunimas, lietuvis, lietuvė, pensininkas, pensininkė, tėvai, tėvas, tėtis, motina, mama,
+      ponas, žmonės, jaunimas, lietuvis, lietuvė, pensininkas, pensininkė, tėvai, tėvas, tėtis, motina, mama,
       žmona, sūnus, dukra, duktė, brolis, sesuo, senelis, senelė, močiutė, anūkas, anūkė, dėdė, teta, pusbrolis,
       pusseserė, sūnėnas, dukterėčia, seneliai, mamytė, tėtė, sesė, patėvis, pamotė, įbrolis, įseserė,
       administratorius, administratorė, aktorius, aktorė, architektas, architektė, bendradarbis, bendradarbė,
@@ -45,6 +46,7 @@ adjectives:
       - tinginys  # оксюморон: «умный/глупый лентяй» — скорее «умный, но ленивый»; как пара нечасто
       - tinginė  # оксюморон: «умный/глупый лентяй» — скорее «умный, но ленивый»; как пара нечасто
       - kiaulė  # «kvaila kiaulė» — больше ругательство, чем описание животного
+      - ponia  # независимая проверка: ru «глупая госпожа» натянуто / не тот регистр, естественно «… дама»; общий перевод «дама» не годится (gerbiama ponia — «уважаемая госпожа»); решение порции: ok — lt пара естественна
   a_greitas:
     ok: [žmogus, vaikas, berniukas, mergaitė, vaikinas, mergina, darbuotojas, darbuotoja, kirpėjas, kirpėja, meistras,
       mokinys, mokinė, padavėjas, padavėja, pardavėjas, pardavėja, vairuotojas, vairuotoja, autobusas, troleibusas,
@@ -66,9 +68,9 @@ adjectives:
       vedėjas, vedėja, vertėjas, vertėja, ligonis, ligonė, žuvis, keleivis, keleivė, karvė, kiaulė, avis, ožka, višta,
       gaidys, lokys, voras, drugelis, bitė]
   a_lėtas:
-    ok: [žmogus, vaikas, berniukas, mergaitė, darbuotojas, darbuotoja, kirpėjas, kirpėja, meistras, mokinys, mokinė,
+    ok: [darbuotojas, darbuotoja, kirpėjas, kirpėja, meistras,
       padavėjas, padavėja, pardavėjas, pardavėja, vairuotojas, vairuotoja, autobusas, troleibusas, traukinys,
-      automobilis, mašina, dviratis, paspirtukas, tramvajus, mikroautobusas, keltas, gyvūnas, arklys, karvė, meistrė]
+      automobilis, mašina, paspirtukas, tramvajus, mikroautobusas, keltas, gyvūnas, arklys, karvė, meistrė]
     no: [vyras, moteris, draugas, draugė, kaimynas, kaimynė, svečias, ponas, ponia, žmonės, jaunimas, lietuvis,
       lietuvė, narys, narė, viešnia, vegetaras, vegetarė, tinginys, tinginė, pensininkas, pensininkė, šeima, tėvai,
       tėvas, tėtis, motina, mama, žmona, sūnus, dukra, duktė, brolis, sesuo, senelis, senelė, močiutė, anūkas, anūkė,
@@ -88,6 +90,13 @@ adjectives:
       - vaikinas  # «lėtas vaikinas» может читаться как «тугодум»
       - mergina  # «lėta mergina» может читаться как «тугодум»
       - šuo  # медленная (старая) собака — возможно, но нечасто
+      - žmogus  # независимая проверка: ru «медленный человек» — о характере человека говорят «медлительный» (перевод зависит от класса — код); решение порции: ok — lt пара естественна
+      - vaikas  # независимая проверка: ru «медленный ребёнок» — о характере человека говорят «медлительный» (перевод зависит от класса — код); решение порции: ok — lt пара естественна
+      - berniukas  # независимая проверка: ru «медленный мальчик» — о характере человека говорят «медлительный» (перевод зависит от класса — код); решение порции: ok — lt пара естественна
+      - mergaitė  # независимая проверка: ru «медленная девочка» — о характере человека говорят «медлительный» (перевод зависит от класса — код); решение порции: ok — lt пара естественна
+      - mokinys  # независимая проверка: ru «медленный ученик» — о характере человека говорят «медлительный» (перевод зависит от класса — код); решение порции: ok — lt пара естественна
+      - mokinė  # независимая проверка: ru «медленная ученица» — о характере человека говорят «медлительный» (перевод зависит от класса — код); решение порции: ok — lt пара естественна
+      - dviratis  # независимая проверка: «lėtas dviratis» — медленный не велосипед, а велосипедист; решение порции: ok — о тяжёлом городском велосипеде говорят
   a_ilgas:
     ok: [receptas, sąskaita, valgiaraštis, drabužiai, rūbai, marškiniai, marškinėliai, palaidinė, megztinis, džemperis,
       kelnės, džinsai, šortai, sijonas, suknelė, švarkas, striukė, paltas, kojinės, šalikas, pirštinės, diržas,
@@ -125,9 +134,9 @@ adjectives:
       - komandiruotė  # ru-adj: по-русски «долгий командировка», «длинный» тут не идиоматично
       - vakaras  # ru-adj: по-русски «долгий вечер», «длинный» тут не идиоматично
   a_trumpas:
-    ok: [receptas, pusryčiai, pietūs, vakarienė, valgiaraštis, drabužiai, rūbai, palaidinė, megztinis, džemperis,
+    ok: [receptas, pietūs, valgiaraštis, drabužiai, rūbai, palaidinė, megztinis, džemperis,
       kelnės, džinsai, šortai, sijonas, suknelė, švarkas, striukė, paltas, kojinės, šalikas, diržas, grandinėlė,
-      švarkelis, gatvė, prospektas, alėja, tiltas, paplūdimys, kelias, kelionė, paskaita, seminaras, pamoka, egzaminas,
+      švarkelis, gatvė, prospektas, alėja, tiltas, kelias, kelionė, paskaita, seminaras, pamoka, egzaminas,
       testas, taisyklė, tekstas, knyga, referatas, programa, kursai, komandiruotė, susirinkimas, susitikimas,
       dokumentas, sutartis, laiškas, pokalbis, pertrauka, anketa, skelbimas, kvitas, diena, naktis, savaitė, mėnuo,
       upė, atostogos, vakarėlis, koncertas, opera, baletas, spektaklis, filmas, žaidimas, ekskursija, žygis, mišios]
@@ -136,16 +145,19 @@ adjectives:
       senamiestis, centras, aikštė, parkas, paminklas, kapinės, stotelė, aikštelė, tvarkaraštis, bilietas, diplomas,
       vadovėlis, darbas, pažymėjimas, kopija, atidarymas, išpardavimas, rytas, vakaras, metai, valanda, minutė, jūra,
       ežeras, kalnas, miškas, sala, sportas, futbolas, krepšinis, tenisas, paroda, skulptūra, konkursas, Kalėdos,
-      Kūčios, Velykos, gimtadienis, vardadienis, jubiliejus, Užgavėnės, Joninės, Vėlinės, vestuvės, krikštynos, šalis]
+      Kūčios, Velykos, gimtadienis, vardadienis, jubiliejus, Užgavėnės, Joninės, Vėlinės, vestuvės, krikštynos, šalis,
+      paplūdimys]  # независимая проверка: пляж бывает mažas / siauras, не «trumpas»; ru «короткий пляж» тоже странно
     doubt:
       - marškiniai  # trumpi marškiniai — обычно «trumpomis rankovėmis»; ru мн. ч. «короткие рубашки»
       - žodynas  # lt ok («Trumpasis žodynas» = краткий словарь), ru: «короткий словарь» — по-русски «краткий»
       - šventė  # короткий праздник — понятно, но как пара нечасто
       - pirštinės  # короткие перчатки — возможно, но нечасто
       - marškinėliai  # trumpi marškinėliai — укороченная футболка; возможно, но нечасто
+      - pusryčiai  # независимая проверка: lt говорят «greiti pusryčiai»; «trumpi» на грани; решение порции: ok — «trumpi pusryčiai» (короткий перерыв на завтрак) встречается
+      - vakarienė  # независимая проверка: lt говорят «greita vakarienė»; «trumpa» на грани; решение порции: ok — «trumpa vakarienė» встречается
   a_aukštas:
     ok: [žmogus, vyras, moteris, vaikas, berniukas, mergaitė, vaikinas, mergina, draugas, draugė, kaimynas, kaimynė,
-      svečias, ponas, ponia, žmonės, lietuvis, lietuvė, viešnia, pensininkas, pensininkė, tėvai, tėvas, tėtis, motina,
+      svečias, ponas, žmonės, lietuvis, lietuvė, viešnia, pensininkas, pensininkė, tėvai, tėvas, tėtis, motina,
       mama, žmona, sūnus, dukra, duktė, brolis, sesuo, senelis, senelė, močiutė, anūkas, anūkė, dėdė, teta, pusbrolis,
       pusseserė, sūnėnas, dukterėčia, seneliai, mamytė, tėtė, sesė, patėvis, pamotė, įbrolis, įseserė, našlys, našlė,
       administratorius, administratorė, aktorius, aktorė, architektas, architektė, bendradarbis, bendradarbė,
@@ -175,8 +187,9 @@ adjectives:
       - lempa  # aukšta lempa = торшер? возможно, но чаще «pastatoma lempa»
       - bendrabutis  # высокое общежитие — о здании возможно, но слово скорее об учреждении
       - šuo  # по-литовски чаще «didelis šuo»; ru «высокая собака» необычно
+      - ponia  # независимая проверка: ru «высокая госпожа» натянуто / не тот регистр, естественно «… дама»; общий перевод «дама» не годится (gerbiama ponia — «уважаемая госпожа»); решение порции: ok — lt пара естественна
   a_žemas:
-    ok: [vyras, moteris, berniukas, mergaitė, vaikinas, mergina, staliukas, namas, garažas, baldai, stalas, kėdė,
+    ok: [staliukas, namas, garažas, baldai, stalas, kėdė,
       fotelis, sofa, lova, spinta, lentyna, šaldytuvas, spintelė, bokštas, medis, krūmas, žolė, gėlė, eglė, eglutė]
     no: [draugas, draugė, kaimynas, kaimynė, svečias, ponas, ponia, žmonės, jaunimas, lietuvis, lietuvė, narys, narė,
       viešnia, vegetaras, vegetarė, tinginys, tinginė, pensininkas, pensininkė, šeima, tėvai, tėvas, tėtis, motina,
@@ -202,9 +215,15 @@ adjectives:
     doubt:
       - žmogus  # lt «žemas žmogus» = невысокий, но ru «низкий человек» читается как «подлый»
       - vaikas  # дети и так невысокие; «žemas vaikas» возможно (для своего возраста), но нечасто
+      - berniukas  # независимая проверка: ru «низкий/низкая …» о человеке неестественно, говорят «невысокий» (перевод зависит от класса — код); решение порции: ok — lt пара естественна
+      - mergaitė  # независимая проверка: ru «низкий/низкая …» о человеке неестественно, говорят «невысокий» (перевод зависит от класса — код); решение порции: ok — lt пара естественна
+      - vyras  # независимая проверка: обычно «žemo ūgio …», голое «žemas/žema» — разговорно; ru «низкий» о человеке — «невысокий»; решение порции: ok — разг. «žemas vyras» говорят
+      - moteris  # независимая проверка: обычно «žemo ūgio …», голое «žemas/žema» — разговорно; ru «низкий» о человеке — «невысокий»; решение порции: ok — разг. «žemas vyras» говорят
+      - vaikinas  # независимая проверка: обычно «žemo ūgio …», голое «žemas/žema» — разговорно; ru «низкий» о человеке — «невысокий»; решение порции: ok — разг. «žemas vyras» говорят
+      - mergina  # независимая проверка: обычно «žemo ūgio …», голое «žemas/žema» — разговорно; ru «низкий» о человеке — «невысокий»; решение порции: ok — разг. «žemas vyras» говорят
   a_platus:
     ok: [drabužiai, rūbai, marškiniai, marškinėliai, palaidinė, megztinis, džemperis, kelnės, džinsai, šortai, sijonas,
-      suknelė, švarkas, striukė, paltas, šalikas, diržas, batai, žiedas, kambarys, koridorius, balkonas, laiptinė,
+      suknelė, švarkas, striukė, paltas, šalikas, diržas, batai, žiedas, kambarys, koridorius, balkonas,
       kiemas, vartai, langas, durys, stalas, fotelis, sofa, lova, spinta, lentyna, veidrodis, gatvė, prospektas, alėja,
       aikštė, tiltas, salė, paplūdimys, kelias, jūra, upė, ežeras]
     no: [kabinetas, palata, staliukas, kostiumas, liemenė, glaudės, kojinės, kepurė, skarelė, pirštinės, basutės,
@@ -218,9 +237,10 @@ adjectives:
       - šalis  # «plati šalis» — поэтично (широка страна), в быту редко
       - virtuvė  # plati virtuvė — по-литовски скорее «erdvi»; siaura virtuvė — обычно
       - bateliai  # широкие туфли — о полноте, специальный контекст
+      - laiptinė  # независимая проверка: ru «широкий подъезд» странно — тут laiptinė = лестничная клетка; общий перевод «подъезд» верен в других парах (только для пары); решение порции: ok — lt пара естественна
   a_siauras:
     ok: [drabužiai, rūbai, marškiniai, kelnės, džinsai, sijonas, suknelė, švarkas, šalikas, diržas, batai, bateliai,
-      žiedas, kambarys, virtuvė, tualetas, koridorius, balkonas, laiptinė, kiemas, vartai, langas, durys, stalas, sofa,
+      žiedas, kambarys, virtuvė, tualetas, koridorius, balkonas, kiemas, vartai, langas, durys, stalas, sofa,
       lova, spinta, lentyna, veidrodis, spintelė, gatvė, alėja, tiltas, paplūdimys, kelias, upė, ežeras]
     no: [kabinetas, palata, staliukas, marškinėliai, palaidinė, megztinis, džemperis, šortai, kostiumas, liemenė,
       striukė, paltas, glaudės, kojinės, kepurė, skarelė, pirštinės, avalynė, basutės, sportbačiai, akiniai, auskarai,
@@ -231,11 +251,12 @@ adjectives:
     doubt:
       - vonia  # lt ok (узкая ванна), ru: vonia переведена «ванная» (комната)
       - liftas  # siauras liftas — возможно, но чаще «mažas, ankštas»
+      - laiptinė  # независимая проверка: ru «узкий подъезд» странно — тут laiptinė = лестничная клетка; общий перевод «подъезд» верен в других парах (только для пары); решение порции: ok — lt пара естественна
   a_sunkus:
     ok: [pusryčiai, pietūs, vakarienė, drabužiai, rūbai, megztinis, striukė, paltas, batai, avalynė, auskarai, žiedas,
       rankinė, kuprinė, piniginė, rankinukas, baldai, stalas, kėdė, fotelis, sofa, lova, spinta, lentyna, veidrodis,
       kilimas, paveikslas, lempa, šviestuvas, laikrodis, televizorius, šaldytuvas, viryklė, lygintuvas, indai, puodas,
-      daiktai, spintelė, kelionė, paskaita, seminaras, pamoka, egzaminas, testas, knyga, vadovėlis, žodynas, kursai,
+      daiktai, spintelė, kelionė, paskaita, seminaras, pamoka, egzaminas, knyga, vadovėlis, žodynas, kursai,
       darbas, komandiruotė, susirinkimas, susitikimas, kompiuteris, spausdintuvas, telefonas, pokalbis, maišelis,
       diena, naktis, rytas, vakaras, savaitė, mėnuo, metai, valanda, minutė, akmuo, gitara, pianinas, fortepijonas,
       spektaklis, filmas, skulptūra, žaidimas, žygis, dovana]
@@ -253,6 +274,7 @@ adjectives:
       - vaistai  # sunkūs vaistai = сильнодействующие; разговорно, ru «тяжёлые лекарства» так же разговорно
       - sportas  # sunkus sportas — возможно (трудный вид спорта), но нечасто
       - konkursas  # sunkus konkursas — возможно (трудный конкурс), но нечасто
+      - testas  # независимая проверка: ru «тяжёлый тест» — говорят «трудный / сложный» (перевод прилагательного общий — код); решение порции: ok — lt пара естественна
   a_lengvas:
     ok: [pusryčiai, pietūs, vakarienė, staliukas, drabužiai, rūbai, marškiniai, marškinėliai, palaidinė, megztinis,
       džemperis, kelnės, sijonas, suknelė, kostiumas, švarkas, liemenė, striukė, paltas, kepurė, šalikas, skarelė,
@@ -394,7 +416,7 @@ adjectives:
   a_karštas:
     ok: [maistas, duona, batonas, bandelė, pyragas, spurga, blynai, blynelis, sumuštinis, košė, sriuba, cepelinai,
       pica, patiekalas, dešrelės, kiaušinienė, omletas, pienas, aliejus, bulvė, šokoladas, desertas, vanduo, gėrimas,
-      arbata, kava, vynas, valgis, koldūnai, balandėliai, kisielius, dušas, kepsnys, makaronai, ryžiai]
+      arbata, kava, valgis, koldūnai, balandėliai, kisielius, dušas, kepsnys, makaronai, ryžiai]
     no: [kabinetas, palata, pyragaitis, tortas, šaltibarščiai, salotos, jautiena, kiauliena, kalakutiena, kumpis,
       dešra, žuvis, kiaušinis, kefyras, jogurtas, grietinė, varškė, sūris, sviestas, daržovė, morka, agurkas,
       pomidoras, kopūstas, burokėlis, svogūnas, česnakas, baklažanas, cukinija, moliūgas, pupelės, žirniai, vaisius,
@@ -416,6 +438,7 @@ adjectives:
       - savaitė  # lt ok, ru: «горячий неделя» — по-русски «жаркий неделя» (горячий день = напряжённый)
       - vištiena  # горячая курятина — понятно, но нечасто
       - mėsa  # горячее мясо — понятно, но нечасто
+      - vynas  # независимая проверка: lt «karštas vynas» = глинтвейн; ru «горячее вино» — буквально (только для пары); решение порции: ok — lt пара естественна, ru понятно
   a_švarus:
     ok: [kūnas, galva, veidas, ranka, koja, širdis, oda, kabinetas, palata, staliukas, drabužiai, rūbai, marškiniai,
       marškinėliai, palaidinė, megztinis, džemperis, kelnės, džinsai, šortai, sijonas, suknelė, kostiumas, švarkas,
@@ -489,7 +512,7 @@ adjectives:
     doubt:
       - valanda  # ru: «тихий час» = дневной сон; lt «tylioji valanda» — тоже устойчиво, пара двусмысленна
   a_garsus:
-    ok: [pokalbis, vakarėlis]
+    ok: [pokalbis]
     no: [pusryčiai, pietūs, vakarienė, ragavimas, kelionė, paskaita, seminaras, pamoka, egzaminas, testas, kursai,
       darbas, komandiruotė, susirinkimas, susitikimas, atidarymas, išpardavimas, atostogos, sportas, futbolas,
       krepšinis, tenisas, opera, baletas, spektaklis, filmas, paroda, konkursas, žaidimas, ekskursija, žygis, Kalėdos,
@@ -498,6 +521,7 @@ adjectives:
       - koncertas  # lt garsus тут скорее «знаменитый», ru «громкий» передаёт «шумный» — смысл расходится
       - šventė  # lt garsus тут скорее «знаменитый», ru «громкий» передаёт «шумный» — смысл расходится
       - vestuvės  # garsios vestuvės — «знаменитая» или «шумная»; ru «громкая свадьба» тоже двусмысленна
+      - vakarėlis  # независимая проверка: громкая вечеринка — «triukšmingas vakarėlis»; «garsus vakarėlis» читается как «известная вечеринка»; решение порции: ok — garsus = громкий (как garsi muzika)
   a_linksmas:
     ok: [žmogus, vyras, moteris, vaikas, berniukas, mergaitė, vaikinas, mergina, draugas, draugė, kaimynas, kaimynė,
       svečias, ponas, ponia, žmonės, jaunimas, lietuvis, lietuvė, viešnia, pensininkas, pensininkė, šeima, tėvai,
@@ -516,7 +540,7 @@ adjectives:
       politologė, režisierius, režisierė, ūkininkas, ūkininkė, vaistininkas, vaistininkė, vedėjas, vedėja, vertėjas,
       vertėja, pusryčiai, pietūs, vakarienė, keleivis, keleivė, kelionė, pamoka, susitikimas, pokalbis, diena, vakaras,
       savaitė, gyvūnas, šuo, katė, atostogos, vakarėlis, koncertas, spektaklis, filmas, žaidimas, ekskursija, žygis,
-      šventė, Kalėdos, Velykos, gimtadienis, vardadienis, jubiliejus, Užgavėnės, Joninės, vestuvės, krikštynos]
+      šventė, gimtadienis, vardadienis, jubiliejus, Užgavėnės, Joninės, vestuvės, krikštynos]
     no: [narys, narė, vegetaras, vegetarė, tinginys, tinginė, ligonis, ligonė, žuvis, ragavimas, paskaita, seminaras,
       egzaminas, testas, kursai, darbas, komandiruotė, susirinkimas, pertrauka, atidarymas, išpardavimas, rytas, mėnuo,
       metai, valanda, minutė, arklys, karvė, kiaulė, avis, ožka, višta, gaidys, pelė, vilkas, lokys, voras, drugelis,
@@ -525,3 +549,5 @@ adjectives:
       - naktis  # linksma naktis — возможно (веселая ночь), но звучит двусмысленно
       - paukštis  # весёлая птица — детская речь, возможно
       - opera  # linksma opera — о комической опере; возможно, но нечасто
+      - Kalėdos  # независимая проверка: ru «весёлое Рождество / весёлая Пасха» — калька, естественно «радостное / светлое» (только для пары); решение порции: ok — lt «linksmos Kalėdos» — обычное поздравление
+      - Velykos  # независимая проверка: ru «весёлое Рождество / весёлая Пасха» — калька, естественно «радостное / светлое» (только для пары); решение порции: ok — lt «linksmos Kalėdos» — обычное поздравление

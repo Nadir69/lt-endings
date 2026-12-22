@@ -253,7 +253,7 @@ adjectives:
       - eglė  # мокрая ель/ёлочка — возможно, как medis
       - eglutė  # мокрая ель/ёлочка — возможно, как medis
   a_švelnus:
-    ok: [žmogus, vyras, moteris, vaikas, berniukas, mergaitė, vaikinas, mergina, tėvas, tėtis, motina, mama, žmona,
+    ok: [žmogus, vyras, moteris, mergaitė, vaikinas, mergina, tėvas, tėtis, motina, mama, žmona,
       sūnus, dukra, duktė, sesuo, senelis, senelė, močiutė, mamytė, tėtė, sesė]
     no: [kaimynas, kaimynė, svečias, ponas, ponia, jaunimas, lietuvis, lietuvė, narys, narė, viešnia, vegetaras,
       vegetarė, tinginys, tinginė, pensininkas, pensininkė, šeima, dėdė, teta, pusbrolis, pusseserė, sūnėnas,
@@ -295,6 +295,8 @@ adjectives:
       - katė  # ru-adj: ласковая/мягкая; lt švelni katė ок
       - arklys  # ru-adj: ласковая лошадь; lt возможно
       - drugelis  # нежная бабочка — поэтично, редко
+      - vaikas  # независимая проверка: ru «нежный ребёнок / мальчик» читается как «хрупкий», естественно «ласковый» (перевод зависит от класса — код); решение порции: ok — lt пара естественна
+      - berniukas  # независимая проверка: ru «нежный ребёнок / мальчик» читается как «хрупкий», естественно «ласковый» (перевод зависит от класса — код); решение порции: ok — lt пара естественна
   a_kietas:
     ok: [sūris, sviestas, bulvė, morka, obuolys, kriaušė, riešutai, saldainis, riestainis, sausainis, kūčiukai]
     no: [maistas, pyragaitis, tortas, spurga, blynai, blynelis, sumuštinis, košė, sriuba, šaltibarščiai, cepelinai,

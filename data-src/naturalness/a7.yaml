@@ -32,9 +32,9 @@ adjectives:
         pusbrolis, pusseserė, sūnėnas, dukterėčia, seneliai, mamytė, tėtė, sesė, patėvis, pamotė, įbrolis, įseserė,
         bendradarbis, bendradarbė, buhalteris, buhalterė, darbuotojas, darbuotoja, kolega, kolegė, meistras, meistrė,
         mokinys, mokinė, santechnikas, santechnikė, sekretorius, sekretorė, statybininkas, statybininkė, studentas,
-        studentė, vairuotojas, vairuotoja, kabinetas, palata, kambarys, miegamasis, svetainė, virtuvė, vonia,
-        tualetas, koridorius, balkonas, rūsys, laiptinė, kiemas, sodas, miestas, kaimas, senamiestis, gatvė, alėja,
-        aikštė, parkas, salė, aikštelė, auditorija, klasė]
+        studentė, vairuotojas, vairuotoja, kabinetas, kambarys, miegamasis, svetainė, virtuvė, vonia,
+        balkonas, kiemas, sodas, miestas, kaimas, senamiestis, gatvė, alėja,
+        parkas, aikštelė, klasė]
     no: [narys, narė, vegetaras, vegetarė, tinginys, tinginė, našlys, našlė, administratorius, administratorė,
         aktorius, aktorė, architektas, architektė, dainininkas, dainininkė, dėstytojas, dėstytoja, direktorius,
         direktorė, gydytojas, gydytoja, inžinierius, inžinierė, kirpėjas, kirpėja, mokytojas, mokytoja, muzikantas,
@@ -61,8 +61,16 @@ adjectives:
       - stotelė  # ru-adj: ухоженный/чистый (лит. естественно, «аккуратный» по-русски странно)
       - kelias  # ru-adj: ухоженный/чистый (лит. естественно, «аккуратный» по-русски странно)
       - šalis  # ru-adj: ухоженный/чистый (лит. естественно, «аккуратный» по-русски странно)
+      - tualetas  # независимая проверка: ru «аккуратный туалет» странно — о помещении «прибранный / ухоженный» (перевод зависит от класса — код); решение порции: ok — lt пара естественна, о людях «аккуратный» верно
+      - rūsys  # независимая проверка: ru «аккуратный подвал» странно — о помещении «прибранный / ухоженный» (перевод зависит от класса — код); решение порции: ok — lt пара естественна, о людях «аккуратный» верно
+      - laiptinė  # независимая проверка: ru «аккуратный подъезд» странно — о помещении «прибранный / ухоженный» (перевод зависит от класса — код); решение порции: ok — lt пара естественна, о людях «аккуратный» верно
+      - palata  # независимая проверка: ru «аккуратная палата» странно — о помещении «прибранный / ухоженный» (перевод зависит от класса — код); решение порции: ok — lt пара естественна, о людях «аккуратный» верно
+      - auditorija  # независимая проверка: ru «аккуратная аудитория» странно — о помещении «прибранный / ухоженный» (перевод зависит от класса — код); решение порции: ok — lt пара естественна, о людях «аккуратный» верно
+      - salė  # независимая проверка: ru «аккуратный зал» странно — о помещении «прибранный / ухоженный» (перевод зависит от класса — код); решение порции: ok — lt пара естественна, о людях «аккуратный» верно
+      - koridorius  # независимая проверка: ru «аккуратный коридор» странно — о помещении «прибранный / ухоженный» (перевод зависит от класса — код); решение порции: ok — lt пара естественна, о людях «аккуратный» верно
+      - aikštė  # независимая проверка: ru «аккуратная площадь» странно — о помещении «прибранный / ухоженный» (перевод зависит от класса — код); решение порции: ok — lt пара естественна, о людях «аккуратный» верно
   a_nešvarus:
-    ok: [kūnas, galva, veidas, ausis, dantis, ranka, pirštas, koja, oda, kabinetas, palata, staliukas, drabužiai,
+    ok: [kūnas, galva, veidas, ausis, ranka, pirštas, koja, oda, kabinetas, palata, staliukas, drabužiai,
         rūbai, palaidinė, megztinis, džemperis, kelnės, džinsai, šortai, sijonas, suknelė, kostiumas, švarkas,
         liemenė, striukė, paltas, glaudės, kojinės, kepurė, šalikas, skarelė, pirštinės, batai, avalynė, bateliai,
         basutės, sportbačiai, akiniai, rankinė, kuprinė, skėtis, kostiumėlis, švarkelis, pėdkelnės, rankinukas,
@@ -90,10 +98,11 @@ adjectives:
       - sąsiuvinis  # «грязная тетрадь» — скорее «замызганная»
       - kompiuteris  # «грязный компьютер» — скорее о клавиатуре/экране
       - telefonas  # «грязный телефон» — об экране, бывает
+      - dantis  # независимая проверка: «nešvarus dantis» (один зуб) странно, говорят «nevalyti / nešvarūs dantys»; решение порции: ok — lt пара понятна
   a_triukšmingas:
     ok: [vakarienė, namai, butas, kambarys, koridorius, kiemas, miestas, sostinė, senamiestis, centras, gatvė,
         prospektas, aikštė, biuras, stadionas, baseinas, viešbutis, bendrabutis, restoranas, kavinė, baras, picerija,
-        valgykla, turgus, salė, paplūdimys, stotis, aikštelė, aerouostas, kelias, mokykla, auditorija, klasė, pamoka,
+        valgykla, turgus, salė, paplūdimys, aikštelė, aerouostas, kelias, mokykla, auditorija, klasė, pamoka,
         vakarėlis, koncertas, žaidimas, šventė, gimtadienis, vardadienis, jubiliejus, Užgavėnės, Joninės, vestuvės,
         krikštynos]
     no: [kabinetas, palata, poliklinika, klinika, pusryčiai, pietūs, ragavimas, miegamasis, svetainė, virtuvė, vonia,
@@ -109,6 +118,7 @@ adjectives:
       - namas  # «шумный дом» — о жильцах; лучше namai
       - parkas  # шумный парк — бывает, но не типично
       - susirinkimas  # «шумное собрание» — можно, но оценка
+      - stotis  # независимая проверка: ru «шумная станция» — в городе stotis = «вокзал», естественно «шумный вокзал» (только для пары); решение порции: ok — lt пара естественна
   a_madingas:
     ok: [drabužiai, rūbai, palaidinė, megztinis, džemperis, kelnės, džinsai, šortai, sijonas, suknelė, kostiumas,
         švarkas, liemenė, striukė, paltas, glaudės, kojinės, kepurė, šalikas, skarelė, pirštinės, diržas, batai,
@@ -194,16 +204,16 @@ adjectives:
         dizainerė, ekonomistas, ekonomistė, filologas, filologė, istorikas, istorikė, kioskininkas, kioskininkė,
         kontrolierius, kontrolierė, mikrochirurgas, mikrochirurgė, politologas, politologė, režisierius, režisierė,
         ūkininkas, ūkininkė, vaistininkas, vaistininkė, vedėjas, vedėja, vertėjas, vertėja, ligonis, ligonė,
-        poliklinika, klinika, pusryčiai, pietūs, vakarienė, ragavimas, namas, namai, butas, kiemas, garažas, sodas,
+        poliklinika, klinika, vakarienė, ragavimas, namas, namai, butas, kiemas, garažas, sodas,
         miestas, kaimas, sostinė, senamiestis, centras, gatvė, prospektas, alėja, aikštė, tiltas, parkas, pilis,
         bažnyčia, muziejus, teatras, kinas, biblioteka, ligoninė, vaistinė, bankas, paštas, ambasada, ministerija,
         biuras, stadionas, baseinas, viešbutis, bendrabutis, sodyba, restoranas, kavinė, baras, picerija, valgykla,
         kepyklėlė, parduotuvė, turgus, kioskas, knygynas, kirpykla, valykla, skalbykla, siuvykla, taisykla, degalinė,
         bokštas, paminklas, katedra, galerija, kapinės, paplūdimys, automobilis, mašina, dviratis, paspirtukas,
-        stotis, aikštelė, aerouostas, keleivis, keleivė, kelias, kelionė, autoservisas, mokykla, kolegija, akademija,
-        universitetas, kursai, fakultetas, darbas, darbovietė, įmonė, komandiruotė, susitikimas, agentūra,
-        administracija, pokalbis, atidarymas, jūra, upė, ežeras, kalnas, miškas, sala, vakarėlis, koncertas, opera,
-        baletas, spektaklis, filmas, paroda, skulptūra, konkursas, žaidimas, ekskursija, žygis, šventė, vestuvės,
+        aikštelė, aerouostas, keleivis, keleivė, kelias, autoservisas, mokykla, kolegija, akademija,
+        universitetas, kursai, fakultetas, darbas, darbovietė, įmonė, komandiruotė, agentūra,
+        administracija, pokalbis, atidarymas, jūra, upė, ežeras, kalnas, miškas, sala, opera,
+        baletas, spektaklis, filmas, paroda, skulptūra, konkursas, žaidimas, žygis, vestuvės,
         krikštynos, šalis]
     no: [sportas, futbolas, krepšinis, tenisas]
     doubt:
@@ -244,6 +254,15 @@ adjectives:
       - mišios  # ru-adj: следующий (kita stotelė / kitas autobusas / kita pamoka — прежде всего «следующий»)
       - narys  # ru: «другой член» — «член» без дополнения двусмыслен; чистой глоссы нет (задача 6b)
       - narė  # ru: «другой член» — «член» без дополнения двусмыслен; чистой глоссы нет (задача 6b)
+      - stotis  # независимая проверка: «kita stotis» — устойчиво «следующая станция», ru «другая» сбивает (только для пары); решение порции: ok — «другая станция» тоже верно
+      - pusryčiai  # независимая проверка: «kiti pusryčiai» вне контекста странно, в предложении читается как «следующий»; решение порции: ok — «другой завтрак / обед» возможно
+      - pietūs  # независимая проверка: «kiti pietūs» вне контекста странно, в предложении читается как «следующий»; решение порции: ok — «другой завтрак / обед» возможно
+      - susitikimas  # независимая проверка: с событиями «kitas» обычно = «следующий» (kitas koncertas), ru «другой» сбивает (только для пары); решение порции: ok — «другой» тоже верное прочтение
+      - koncertas  # независимая проверка: с событиями «kitas» обычно = «следующий» (kitas koncertas), ru «другой» сбивает (только для пары); решение порции: ok — «другой» тоже верное прочтение
+      - kelionė  # независимая проверка: с событиями «kitas» обычно = «следующий» (kitas koncertas), ru «другой» сбивает (только для пары); решение порции: ok — «другой» тоже верное прочтение
+      - vakarėlis  # независимая проверка: с событиями «kitas» обычно = «следующий» (kitas koncertas), ru «другой» сбивает (только для пары); решение порции: ok — «другой» тоже верное прочтение
+      - ekskursija  # независимая проверка: с событиями «kitas» обычно = «следующий» (kitas koncertas), ru «другой» сбивает (только для пары); решение порции: ok — «другой» тоже верное прочтение
+      - šventė  # независимая проверка: с событиями «kitas» обычно = «следующий» (kitas koncertas), ru «другой» сбивает (только для пары); решение порции: ok — «другой» тоже верное прочтение
   a_vidurinis:
     ok: [namas, kambarys, mokykla]
     no: [poliklinika, klinika, namai, miegamasis, svetainė, virtuvė, vonia, tualetas, koridorius, balkonas, rūsys,
@@ -507,7 +526,7 @@ adjectives:
       - pianinas  # vaikiškas pianinas = игрушечное пианино
   a_vasarinis:
     ok: [drabužiai, rūbai, palaidinė, džemperis, kelnės, džinsai, šortai, sijonas, suknelė, kostiumas, švarkas,
-        liemenė, striukė, glaudės, kepurė, skarelė, batai, avalynė, bateliai, basutės, sportbačiai, kostiumėlis,
+        liemenė, striukė, skarelė, batai, avalynė, bateliai, basutės, sportbačiai, kostiumėlis,
         švarkelis, kursai, darbas, išpardavimas, atostogos, vestuvės]
     no: [pusryčiai, pietūs, vakarienė, ragavimas, pirštinės, diržas, akiniai, auskarai, žiedas, grandinėlė, paskaita,
         pamoka, egzaminas, testas, komandiruotė, susirinkimas, susitikimas, pokalbis, atidarymas, savaitė, mėnuo,
@@ -534,6 +553,8 @@ adjectives:
       - ekskursija  # лит. обычнее vasaros … (родит.); vasarinis — возможно, но слабее
       - žygis  # лит. обычнее vasaros … (родит.); vasarinis — возможно, но слабее
       - šventė  # лит. обычнее vasaros … (родит.); vasarinis — возможно, но слабее
+      - kepurė  # независимая проверка: ru «летняя шапка» странно — летом «шляпа / панама / кепка» (только для пары); решение порции: ok — lt «vasarinė kepurė» естественно
+      - glaudės  # независимая проверка: «vasarinės glaudės» — избыточно, плавки летние по определению; решение порции: ok — lt пара понятна
   a_žieminis:
     ok: [drabužiai, rūbai, megztinis, džemperis, kelnės, džinsai, sijonas, suknelė, kostiumas, liemenė, striukė,
         paltas, kojinės, kepurė, šalikas, pirštinės, batai, avalynė, sportbačiai, pėdkelnės]

@@ -8,7 +8,7 @@ sk_daviau:
     ok: [mergaitė, draugas, kolega, žmogus, vyras, moteris, vaikas, berniukas, vaikinas, mergina, draugė, kaimynas,
         kaimynė, svečias, viešnia, šeima, pensininkas, pensininkė, ligonis, ligonė, bendradarbis, bendradarbė, kolegė,
         darbuotojas, darbuotoja, klientas, klientė, mokinys, mokinė, mokytojas, mokytoja, studentas, studentė,
-        dėstytojas, dėstytoja, profesorius, profesorė, gydytojas, gydytoja, slaugytojas, slaugytoja]
+        dėstytojas, dėstytoja, gydytojas, gydytoja, slaugytoja]
     no: [ponas, ponia, lietuvis, lietuvė, narys, narė, vegetaras, vegetarė, tinginys, tinginė, našlys, našlė,
         keleivis, keleivė, tėvas, tėtis, motina, žmona, dukra, sesuo, senelis, senelė, močiutė, teta, pusbrolis,
         pusseserė, sūnėnas, dukterėčia, mamytė, tėtė, sesė, patėvis, pamotė, įbrolis, įseserė, administratorius,
@@ -27,13 +27,16 @@ sk_daviau:
       - odontologė      # то же, что odontologas
       - mikrochirurgas  # благодарственный подарок хирургу — бывает, но «šešiems mikrochirurgams» странно
       - mikrochirurgė   # то же, что mikrochirurgas
+      - slaugytojas  # независимая проверка: подарки 30 (slaugytojas) неправдоподобны; решение порции: ok — подарки персоналу / преподавателям группой бывают (max места 30)
+      - profesorius  # независимая проверка: подарки 30 (profesorius) неправдоподобны; решение порции: ok — подарки персоналу / преподавателям группой бывают (max места 30)
+      - profesorė  # независимая проверка: подарки 30 (profesorė) неправдоподобны; решение порции: ok — подарки персоналу / преподавателям группой бывают (max места 30)
 sk_padekojau:
   text: 8caa3e91
   a:
     ok: [mergaitė, draugas, kolega, vyras, moteris, vaikas, berniukas, vaikinas, mergina, draugė, kaimynas, kaimynė,
         svečias, viešnia, šeima, bendradarbis, bendradarbė, kolegė, darbuotojas, darbuotoja, klientas, klientė, mokinys,
         mokinė, mokytojas, mokytoja, studentas, studentė, dėstytojas, dėstytoja, profesorius, profesorė, gydytojas,
-        gydytoja, slaugytojas, slaugytoja, aktorius, aktorė, dainininkas, dainininkė, muzikantas, muzikantė, meistras,
+        gydytoja, slaugytoja, aktorius, aktorė, dainininkas, dainininkė, muzikantas, muzikantė, meistras,
         statybininkas]
     no: [ponas, ponia, lietuvis, lietuvė, narys, narė, vegetaras, vegetarė, tinginys, tinginė, pensininkas, pensininkė,
         našlys, našlė, ligonis, ligonė, keleivis, keleivė, tėvas, tėtis, motina, žmona, dukra, sesuo, senelis, senelė,
@@ -58,10 +61,11 @@ sk_padekojau:
       - žurnalistas     # благодарят журналистов на пресс-конференции — контекст организатора, не быт
       - žurnalistė      # то же, что žurnalistas
       - statybininkė    # ж. форма при ok statybininkas: женщины в стройке есть (маляр, штукатур), но группа из 5–9 — редкость
+      - slaugytojas  # независимая проверка: поблагодарить 30 медбратьев неправдоподобно; решение порции: ok — благодарят персонал отделения (max места 30)
 sk_paskambinau:
   text: '22413204'
   a:
-    ok: [mergaitė, draugas, kolega, žmogus, vaikinas, draugė, kaimynas, kaimynė, šeima, bendradarbis, bendradarbė,
+    ok: [draugas, kolega, žmogus, vaikinas, draugė, kaimynas, kaimynė, šeima, bendradarbis, bendradarbė,
         kolegė, darbuotojas, darbuotoja, klientas, klientė, meistras, santechnikas, pardavėjas, pardavėja]
     no: [vyras, moteris, vaikas, berniukas, mergina, ponas, ponia, lietuvis, lietuvė, narys, narė, vegetaras, vegetarė,
         tinginys, tinginė, pensininkas, pensininkė, našlys, našlė, ligonis, ligonė, keleivis, keleivė, tėvas, tėtis,
@@ -89,6 +93,7 @@ sk_paskambinau:
       - kirpėja         # то же, что kirpėjas
       - vertėjas        # ищут переводчика, обзванивая нескольких — бывает, но не бытовая ситуация ученика
       - vertėja         # то же, что vertėjas
+      - mergaitė  # засев; независимая проверка: взрослый звонит (10) девочкам — странно, естественно «merginoms»; решение порции: ok — разг. mergaitės = «девчонки, подруги»
 sk_kalbejau:
   text: 4e5ef32f
   a:

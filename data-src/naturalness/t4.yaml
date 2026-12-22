@@ -2,11 +2,11 @@
 padejau_ant:
   text: f1dcf4ee
   a:
-    ok: [knyga, dovana, vaistai, tabletė, kepurė, šalikas, skarelė, pirštinės, diržas, saga, akiniai, auskarai,
-         žiedas, grandinėlė, rankinė, kuprinė, piniginė, šukos, rankinukas, raktas, veidrodis, paveikslas,
-         laikrodis, patalynė, daiktai, rankšluostis, radijas, bilietas, vadovėlis, žodynas, sąsiuvinis, pieštukas,
-         rašiklis, trintukas, tušinukas, dokumentas, kompiuteris, telefonas, laiškas, pinigai, euras, maišelis,
-         {gintaras: sg}, šachmatai, šaškės, gitara, fotografija, suvenyras, atvirukas, lauktuvės, papuošalas,
+    ok: [knyga, dovana, vaistai, kepurė, šalikas, skarelė, pirštinės, diržas, saga, akiniai, auskarai,
+         žiedas, grandinėlė, rankinė, kuprinė, piniginė, šukos, rankinukas, raktas,
+         patalynė, daiktai, rankšluostis, bilietas, vadovėlis, žodynas, sąsiuvinis, pieštukas,
+         dokumentas, telefonas, laiškas, pinigai, euras, maišelis,
+         {gintaras: sg}, šachmatai, šaškės, fotografija, suvenyras, atvirukas, lauktuvės, papuošalas,
          žaisliukas, kaukė]
     no: [batai, avalynė, bateliai, basutės, sportbačiai, centas]
     doubt:
@@ -55,6 +55,16 @@ padejau_ant:
       - pėdkelnės  # одежда со stalas/staliukas («Padėjau kelnes ant stalo») странно; на кровать/стул — ok
       - kvitas  # квитанцию на кровать — странно; на стол — ok
       - popierius  # бумагу на кровать — странно; на стол — ok
+      - gitara  # независимая проверка: «Padėjau gitaras ant staliuko» — несколько гитар на столик / тумбочку не кладут (место b случайное); решение порции: ok — гитару кладут на диван, кровать, кресло
+      - radijas  # независимая проверка: мн. ч. «radijai» странно (говорят radijo imtuvai), ru «радио» прячет число; ru «положил» — для стоящего предмета «поставил» (T40); решение порции: ok — «padėjau radiją» естественно
+      - tabletė  # независимая проверка: «Padėjau … ant sofos» — странное место для tabletė (место b случайное); решение порции: ok — на стол, полку, тумбочку естественно
+      - trintukas  # независимая проверка: «Padėjau … ant sofos» — странное место для trintukas (место b случайное); решение порции: ok — на стол, полку, тумбочку естественно
+      - rašiklis  # независимая проверка: «Padėjau … ant sofos» — странное место для rašiklis (место b случайное); решение порции: ok — на стол, полку, тумбочку естественно
+      - tušinukas  # независимая проверка: «Padėjau … ant sofos» — странное место для tušinukas (место b случайное); решение порции: ok — на стол, полку, тумбочку естественно
+      - kompiuteris  # независимая проверка: ru «положил … на полку» — для стоящего предмета говорят «поставил» (правка текста шаблона — код); решение порции: ok — lt «padėjau» покрывает оба; ноутбук, часы, картину и кладут
+      - veidrodis  # независимая проверка: ru «положил … на полку» — для стоящего предмета говорят «поставил» (правка текста шаблона — код); решение порции: ok — lt «padėjau» покрывает оба; ноутбук, часы, картину и кладут
+      - paveikslas  # независимая проверка: ru «положил … на полку» — для стоящего предмета говорят «поставил» (правка текста шаблона — код); решение порции: ok — lt «padėjau» покрывает оба; ноутбук, часы, картину и кладут
+      - laikrodis  # независимая проверка: ru «положил … на полку» — для стоящего предмета говорят «поставил» (правка текста шаблона — код); решение порции: ok — lt «padėjau» покрывает оба; ноутбук, часы, картину и кладут
   b:
     ok: [stalas, lova, staliukas, kėdė, fotelis, sofa, lentyna, spintelė]
     no: [veidrodis, lempa, šviestuvas, televizorius, šaldytuvas, viryklė, radiatorius, fortepijonas]
@@ -113,7 +123,7 @@ miega_po:
 sk_kambaryje:
   text: aed11af5
   a:
-    ok: [knyga, gėlė, dovana, veidrodis, paveikslas, lempa, žvakė, žvakutė, vadovėlis, žodynas, kompiuteris, gitara,
+    ok: [knyga, gėlė, dovana, paveikslas, lempa, žvakė, žvakutė, vadovėlis, žodynas, kompiuteris,
          suvenyras]
     no: [tabletė, grybas, palaidinė, megztinis, džemperis, sijonas, suknelė, kostiumas, švarkas, liemenė, striukė,
          paltas, kepurė, šalikas, skarelė, diržas, saga, žiedas, grandinėlė, rankinė, kuprinė, piniginė, skėtis,
@@ -129,10 +139,12 @@ sk_kambaryje:
       - virdulys  # одна вещь в комнате (гостиничный номер) — ok; 2–10 — странно
       - telefonas  # одна вещь в комнате (гостиничный номер) — ok; 2–10 — странно
       - radijas  # одна вещь в комнате (гостиничный номер) — ok; 2–10 — странно
+      - gitara  # независимая проверка: 6–10 штук (gitara) в одной комнате странно; решение порции: ok — с 1–2 естественно (max места 10)
+      - veidrodis  # независимая проверка: 6–10 штук (veidrodis) в одной комнате странно; решение порции: ok — с 1–2 естественно (max места 10)
 sk_parke:
   text: 8e15595e
   a:
-    ok: [akmuo, medis, gėlė, krūmas, eglė, skulptūra]
+    ok: [medis, krūmas, eglė, skulptūra]
     no: [tabletė, palaidinė, megztinis, džemperis, sijonas, suknelė, kostiumas, švarkas, liemenė, striukė, paltas,
          kepurė, šalikas, skarelė, diržas, saga, žiedas, grandinėlė, rankinė, kuprinė, piniginė, skėtis,
          kostiumėlis, švarkelis, rankinukas, raktas, veidrodis, paveikslas, lempa, žvakė, žvakutė, laikrodis,
@@ -143,13 +155,15 @@ sk_parke:
     doubt:
       - grybas  # грибы в парке растут, но пересчитывать «В парке есть 8 грибов» — странно
       - eglutė  # eglutė — прежде всего новогодняя ёлка; молодые ели в парке — обычно eglės
+      - akmuo  # засев; независимая проверка: «Parke yra šimtas akmenų» — считать 100 камней в парке странно; решение порции: ok — камни в парке есть, с малыми числами естественно (max места 100)
+      - gėlė  # засев; независимая проверка: «Parke yra viena gėlė» — парк с одним цветком странен; решение порции: ok — с 2–100 естественно
 sk_mieste:
   text: caccd443
   a:
-    ok: [parkas, parduotuvė, mokykla, poliklinika, klinika, gatvė, prospektas, alėja, aikštė, tiltas, bažnyčia,
+    ok: [parkas, parduotuvė, mokykla, poliklinika, klinika, prospektas, alėja, aikštė, tiltas, bažnyčia,
          muziejus, teatras, biblioteka, ligoninė, vaistinė, bankas, paštas, ambasada, baseinas, viešbutis,
          bendrabutis, restoranas, kavinė, baras, picerija, valgykla, kepyklėlė, turgus, kioskas, knygynas, kirpykla,
-         valykla, skalbykla, siuvykla, degalinė, paminklas, galerija, stotelė, autoservisas, kolegija, įmonė,
+         valykla, skalbykla, siuvykla, degalinė, paminklas, galerija, stotelė, autoservisas, kolegija,
          skulptūra]
     no:
       - namas  # засев: «Mieste yra vienas / penki namai» — домов в городе тысячи, счёт абсурден
@@ -188,14 +202,12 @@ sk_mieste:
       - universitetas  # с max 20: «Mieste yra devyniolika …» — неправдоподобно; 1–5 — ok
       - stadionas  # с max 20: «Mieste yra devyniolika …» — неправдоподобно; 1–5 — ok
       - stotis  # с max 20: «Mieste yra devyniolika …» — неправдоподобно; 1–5 — ok
+      - gatvė  # независимая проверка: «Mieste yra viena gatvė» — город с одной улицей странен; решение порции: ok — с 2–20 естественно
+      - įmonė  # независимая проверка: «Mieste yra viena įmonė» — город с одним предприятием странен; решение порции: ok — с 2–20 естественно; в посёлке одно предприятие бывает
 sk_mieste_nera:
   text: 17afb13b
   a:
-    ok: [parkas, parduotuvė, mokykla, poliklinika, klinika, gatvė, prospektas, alėja, aikštė, tiltas, bažnyčia,
-         muziejus, teatras, biblioteka, ligoninė, vaistinė, bankas, paštas, ambasada, baseinas, viešbutis,
-         bendrabutis, restoranas, kavinė, baras, picerija, valgykla, kepyklėlė, turgus, kioskas, knygynas, kirpykla,
-         valykla, skalbykla, siuvykla, degalinė, paminklas, galerija, stotelė, autoservisas, kolegija, įmonė,
-         skulptūra]
+    ok: []
     no:
       - namas  # засев: «Mieste yra vienas / penki namai» — домов в городе тысячи, счёт абсурден
       - butas
@@ -233,18 +245,61 @@ sk_mieste_nera:
       - universitetas  # с max 20: «Mieste yra devyniolika …» — неправдоподобно; 1–5 — ok
       - stadionas  # с max 20: «Mieste yra devyniolika …» — неправдоподобно; 1–5 — ok
       - stotis  # с max 20: «Mieste yra devyniolika …» — неправдоподобно; 1–5 — ok
+      - parkas  # засев; независимая проверка: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - parduotuvė  # засев; независимая проверка: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - mokykla  # засев; независимая проверка: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - poliklinika  # независимая проверка: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - klinika  # независимая проверка: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - gatvė  # независимая проверка: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - prospektas  # независимая проверка: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - alėja  # независимая проверка: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - aikštė  # независимая проверка: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - tiltas  # независимая проверка: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - bažnyčia  # независимая проверка: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - muziejus  # независимая проверка: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - teatras  # независимая проверка: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - biblioteka  # независимая проверка: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - ligoninė  # независимая проверка: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - vaistinė  # независимая проверка: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - bankas  # независимая проверка: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - paštas  # независимая проверка: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - ambasada  # независимая проверка: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - baseinas  # независимая проверка: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - viešbutis  # независимая проверка: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - bendrabutis  # независимая проверка: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - restoranas  # независимая проверка: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - kavinė  # независимая проверка: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - baras  # независимая проверка: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - picerija  # независимая проверка: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - valgykla  # независимая проверка: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - kepyklėlė  # независимая проверка: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - turgus  # независимая проверка: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - kioskas  # независимая проверка: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - knygynas  # независимая проверка: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - kirpykla  # независимая проверка: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - valykla  # независимая проверка: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - skalbykla  # независимая проверка: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - siuvykla  # независимая проверка: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - degalinė  # независимая проверка: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - paminklas  # независимая проверка: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - galerija  # независимая проверка: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - stotelė  # независимая проверка: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - autoservisas  # независимая проверка: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - kolegija  # независимая проверка: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - įmonė  # независимая проверка: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - skulptūra  # независимая проверка: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
 sk_nupirkau:
   text: b7a22d75
   a:
-    ok: [knyga, dovana, batonas, bandelė, pyragas, tortas, spurga, blynelis, riestainis, sausainis, saldainis,
-         šakotis, sumuštinis, pica, desertas, jogurtas, kokteilis, gėrimas, kiaušinis, dešra, silkė, žuvis, obuolys,
+    ok: [knyga, dovana, batonas, bandelė, spurga, blynelis, riestainis, saldainis,
+         šakotis, sumuštinis, pica, desertas, jogurtas, kokteilis, gėrimas, kiaušinis, silkė, žuvis, obuolys,
          kriaušė, citrina, apelsinas, bananas, ananasas, agurkas, pomidoras, paprika, moliūgas, cukinija,
          baklažanas, morka, palaidinė, megztinis, džemperis, sijonas, suknelė, kostiumas, švarkas,
          liemenė, striukė, paltas, kepurė, šalikas, skarelė, diržas, kostiumėlis, švarkelis, saga, žiedas,
          grandinėlė, rankinė, kuprinė, piniginė, rankinukas, skėtis, veidrodis, paveikslas, lempa, žvakė, žvakutė,
-         virdulys, lygintuvas, puodas, lėkštė, puodelis, stiklinė, šaukštas, šakutė, peilis, rankšluostis, radijas,
+         puodas, lėkštė, puodelis, stiklinė, šaukštas, šakutė, peilis, rankšluostis,
          bilietas, vadovėlis, žodynas, sąsiuvinis, pieštukas, rašiklis, trintukas, kompiuteris, spausdintuvas,
-         telefonas, maišelis, gitara, skulptūra, suvenyras, atvirukas, vėliava, verba, vainikas, papuošalas, kaukė]
+         telefonas, maišelis, suvenyras, atvirukas, vėliava, verba, vainikas, papuošalas, kaukė]
     no:
       - vaisius  # засев: «Nupirkau penkis vaisius» — обобщающее слово не считают (как daržovė, produktas)
       - tabletė
@@ -275,3 +330,12 @@ sk_nupirkau:
       - lašiša  # лосося покупают куском/филе; «devynias lašišas» — целые рыбы, странно
       - gintaras  # покупают изделие из янтаря; «8 янтарей» и по-русски, и по-литовски странно
       - burokėlis  # ru: «9 свёкл», «10 свёкл» — у «свёкла» нет счётного мн. ч.; нужна счётная форма (задача 6b)
+      - dešra  # независимая проверка: ru «5 / 10 колбас» — неестественный счёт (нужно «палок колбасы»), данными не выразить; решение порции: lt ok, колбасу покупают батонами; «колбас» грамматически верно
+      - tortas  # независимая проверка: «Nupirkau dešimt …» — 10 штук для бытовой фразы странно; решение порции: ok — к празднику покупают и несколько; с 1–3 естественно (max места 10)
+      - pyragas  # независимая проверка: «Nupirkau dešimt …» — 10 штук для бытовой фразы странно; решение порции: ok — к празднику покупают и несколько; с 1–3 естественно (max места 10)
+      - radijas  # независимая проверка: купить 7–10 штук (radijas) частному лицу неправдоподобно; решение порции: ok — с 1–2 естественно (max места 10)
+      - lygintuvas  # независимая проверка: купить 7–10 штук (lygintuvas) частному лицу неправдоподобно; решение порции: ok — с 1–2 естественно (max места 10)
+      - virdulys  # независимая проверка: купить 7–10 штук (virdulys) частному лицу неправдоподобно; решение порции: ok — с 1–2 естественно (max места 10)
+      - skulptūra  # независимая проверка: купить 7–10 штук (skulptūra) частному лицу неправдоподобно; решение порции: ok — с 1–2 естественно (max места 10)
+      - gitara  # независимая проверка: купить 7–10 штук (gitara) частному лицу неправдоподобно; решение порции: ok — с 1–2 естественно (max места 10)
+      - sausainis  # независимая проверка: ru «7 печений» — книжно, говорят «печенек / штук печенья»; решение порции: ok — «7 печений» — литературная норма

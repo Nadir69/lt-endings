@@ -50,7 +50,7 @@ padekojau:
 pas:
   text: df1c5ba0
   a:
-    ok: [mergaitė, draugas, mama, sūnus, duktė, brolis, dėdė, kolega, vaikas, {vaikinas: sg}, {mergina: sg}, draugė,
+    ok: [mergaitė, draugas, sūnus, duktė, brolis, dėdė, kolega, vaikas, {vaikinas: sg}, {mergina: sg}, draugė,
         kaimynas, kaimynė, {svečias: pl}, {šeima: sg}, tėvai, {tėvas: sg}, {tėtis: sg}, {motina: sg}, {žmona: sg},
         {senelis: sg}, {mamytė: sg}, {tėtė: sg}, {patėvis: sg}, {pamotė: sg}, dukra, sesuo, senelė, močiutė, anūkas,
         anūkė, teta, pusbrolis, pusseserė, sūnėnas, dukterėčia, sesė, įbrolis, įseserė, seneliai, bendradarbis,
@@ -72,12 +72,13 @@ pas:
         politologas, politologė, režisierius, režisierė, vaistininkas, vaistininkė, keleivis, keleivė]
     doubt:
       - vyras   # ru: «pas vyrą» читается «к мужу», не «к мужчине»; ok бы только sg с ru «к мужу»
+      - mama  # засев; независимая проверка: «Einu pas mamas» — к нескольким мамам странно без контекста (мн. ч.); решение порции: ok — «pas mamą» естественно; кандидат: {mama: sg}
 sk_laukiu:
   text: 782c6a13
   a:
     ok: [mergaitė, draugas, kolega, vyras, moteris, vaikas, berniukas, vaikinas, mergina, draugė, kaimynas, kaimynė,
-        dukra, sesuo, močiutė, anūkas, anūkė, teta, pusbrolis, pusseserė, sūnėnas, dukterėčia, sesė, įbrolis,
-        įseserė, bendradarbis, bendradarbė, kolegė, darbuotojas, darbuotoja, studentas, studentė, mokinys, mokinė,
+        anūkas, anūkė, teta, pusbrolis, pusseserė, sūnėnas, dukterėčia,
+        bendradarbis, bendradarbė, kolegė, darbuotojas, darbuotoja, studentas, studentė, mokinys, mokinė,
         mokytojas, mokytoja, klientas, klientė, statybininkas, meistras, muzikantas, muzikantė, svečias, viešnia,
         šeima, keleivis, keleivė, ligonis, ligonė]
     no: [ponas, ponia, lietuvis, lietuvė, narys, narė, vegetaras, vegetarė, tinginys, tinginė, pensininkas,
@@ -97,13 +98,19 @@ sk_laukiu:
       - meistrė   # meistras ok; 2–9 мастериц-ремонтниц — редкость
       - statybininkė   # statybininkas ok; бригада строительниц — редкость
       - senelė   # senelių = и «дедушек/бабушки с дедушкой»; перевод «2 бабушек» не однозначен
+      - močiutė  # независимая проверка: «Laukiu devynių močiučių» — абсурд, бабушек не больше двух; решение порции: ok — с 1–2 естественно
+      - dukra  # независимая проверка: ждать 7–9 (dukra) неправдоподобно; решение порции: ok — с 1–3 естественно (max места 9)
+      - sesuo  # независимая проверка: ждать 7–9 (sesuo) неправдоподобно; решение порции: ok — с 1–3 естественно (max места 9)
+      - sesė  # независимая проверка: ждать 7–9 (sesė) неправдоподобно; решение порции: ok — с 1–3 естественно (max места 9)
+      - įbrolis  # независимая проверка: ждать 7–9 (įbrolis) неправдоподобно; решение порции: ok — с 1–3 естественно (max места 9)
+      - įseserė  # независимая проверка: ждать 7–9 (įseserė) неправдоподобно; решение порции: ok — с 1–3 естественно (max места 9)
 sk_atejau:
   text: 9279cf6b
   a:
     ok: [mergaitė, draugas, kolega, žmogus, vyras, moteris, vaikas, berniukas, vaikinas, mergina, draugė, kaimynas,
-        kaimynė, dukra, sesuo, močiutė, anūkas, anūkė, teta, pusbrolis, pusseserė, sūnėnas, dukterėčia, sesė,
-        įbrolis, įseserė, bendradarbis, bendradarbė, kolegė, darbuotojas, darbuotoja, studentas, studentė, mokinys,
-        mokinė, mokytojas, mokytoja, klientas, klientė, statybininkas, meistras, muzikantas, muzikantė, senelė]
+        kaimynė, anūkas, anūkė, teta, pusbrolis, pusseserė, sūnėnas, dukterėčia,
+        bendradarbis, bendradarbė, kolegė, darbuotojas, darbuotoja, studentas, studentė, mokinys,
+        mokinė, mokytojas, mokytoja, klientas, klientė, statybininkas, meistras, muzikantas, muzikantė]
     no: [svečias, ponas, ponia, lietuvis, lietuvė, narys, narė, viešnia, vegetaras, vegetarė, tinginys, tinginė,
         pensininkas, pensininkė, šeima, tėvas, tėtis, motina, žmona, senelis, mamytė, tėtė, patėvis, pamotė, našlys,
         našlė, administratorius, administratorė, aktorius, aktorė, architektas, architektė, buhalteris, buhalterė,
@@ -119,3 +126,10 @@ sk_atejau:
     doubt:
       - meistrė   # meistras ok; 2–9 мастериц-ремонтниц — редкость
       - statybininkė   # statybininkas ok; бригада строительниц — редкость
+      - senelė  # независимая проверка: прийти с 3–9 бабушками — абсурд, бабушек не больше двух; решение порции: ok — с 1–2 естественно (senelė ещё и «старушка»)
+      - močiutė  # независимая проверка: прийти с 3–9 бабушками — абсурд, бабушек не больше двух; решение порции: ok — с 1–2 естественно (senelė ещё и «старушка»)
+      - dukra  # независимая проверка: прийти с 9 (dukra) неправдоподобно; решение порции: ok — с 1–3 естественно (max места 9)
+      - sesuo  # независимая проверка: прийти с 9 (sesuo) неправдоподобно; решение порции: ok — с 1–3 естественно (max места 9)
+      - sesė  # независимая проверка: прийти с 9 (sesė) неправдоподобно; решение порции: ok — с 1–3 естественно (max места 9)
+      - įbrolis  # независимая проверка: прийти с 9 (įbrolis) неправдоподобно; решение порции: ok — с 1–3 естественно (max места 9)
+      - įseserė  # независимая проверка: прийти с 9 (įseserė) неправдоподобно; решение порции: ok — с 1–3 естественно (max места 9)

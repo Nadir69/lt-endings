@@ -214,7 +214,7 @@ adjectives:
     doubt:
       - šalis  # nuobodi šalis — можно («скучная страна»), но звучит как оценка туриста; не уверен в обычности
   a_sveikas:
-    ok: [žmogus, vyras, moteris, vaikas, berniukas, mergaitė, vaikinas, mergina, žmonės, pensininkas, pensininkė,
+    ok: [žmogus, moteris, vaikas, berniukas, mergaitė, mergina, žmonės, pensininkas, pensininkė,
         šeima, tėvai, tėvas, tėtis, motina, mama, žmona, sūnus, dukra, duktė, brolis, sesuo, senelis, senelė,
         močiutė, anūkas, anūkė, dėdė, teta, pusbrolis, pusseserė, sūnėnas, dukterėčia, seneliai, mamytė, tėtė, sesė,
         kūnas, akis, dantis, ranka, koja, nugara, skrandis, širdis, oda, kaulas, gyvūnas, šuo, katė, paukštis,
@@ -238,6 +238,8 @@ adjectives:
       - gerklė  # sveika gerklė — в разговоре о здоровье встречается, но реже, чем sveiki dantys/akys
       - žuvis   # sveika žuvis — и «здоровая (не больная) рыба», и «полезная рыба» (žuvis ещё и food)
       - gaidys  # sveikas gaidys — для хозяйства возможно, но редко
+      - vaikinas  # независимая проверка: ru разг. «здоровый парень / мужчина» = крупный, двусмысленно; решение порции: ok — lt «sveikas vyras» = не больной
+      - vyras  # независимая проверка: ru разг. «здоровый парень / мужчина» = крупный, двусмысленно; решение порции: ok — lt «sveikas vyras» = не больной
   a_ligotas:
     ok: [žmogus, vyras, moteris, vaikas, berniukas, mergaitė, draugas, draugė, kaimynas, kaimynė, žmonės, pensininkas,
         pensininkė, tėvai, tėvas, tėtis, motina, mama, žmona, sūnus, dukra, duktė, brolis, sesuo, senelis, senelė,
@@ -315,7 +317,7 @@ adjectives:
       - pokalbis   # tikras pokalbis — «настоящий разговор» по душам; возможно, но не частотно
       - Užgavėnės  # tikros Užgavėnės — «настоящая Масленица» с традициями; возможно, но редко
   a_netikras:
-    ok: [draugas, draugė, vegetaras, vegetarė, tėvas, motina, mama, gydytojas, gydytoja]
+    ok: [draugas, draugė, vegetaras, vegetarė, gydytojas, gydytoja]
     no: [žmogus, vyras, moteris, vaikas, berniukas, mergaitė, vaikinas, mergina, kaimynas, kaimynė, svečias, ponas,
         ponia, žmonės, jaunimas, narys, narė, viešnia, tinginys, tinginė, pensininkas, pensininkė, šeima, tėvai,
         tėtis, žmona, sūnus, dukra, duktė, brolis, sesuo, senelis, senelė, močiutė, anūkas, anūkė, dėdė, teta,
@@ -347,6 +349,9 @@ adjectives:
       - žolė         # netikra žolė (искусственный газон) — разговорно; обычно dirbtinė žolė
       - gėlė         # netikros gėlės/netikra eglutė — разговорно; норма — dirbtinė (как и netikra žolė)
       - eglutė       # то же, что gėlė
+      - tėvas  # независимая проверка: ru «ненастоящий отец / мать» — естественно «неродной / неродная» (только для пары); решение порции: ok — lt пара естественна
+      - motina  # независимая проверка: ru «ненастоящий отец / мать» — естественно «неродной / неродная» (только для пары); решение порции: ok — lt пара естественна
+      - mama  # независимая проверка: ru «ненастоящий отец / мать» — естественно «неродной / неродная» (только для пары); решение порции: ok — lt пара естественна
   a_laisvas:
     ok: [žmogus, žmonės, kabinetas, palata, staliukas, kambarys, stalas, kėdė, fotelis, lova, lentyna, spintelė, salė,
         auditorija, klasė, diena, rytas, vakaras, savaitė, valanda, minutė]

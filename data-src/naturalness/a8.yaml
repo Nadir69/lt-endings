@@ -330,10 +330,10 @@ adjectives:
       - auskarai  # ploni auskarai — о тонких серьгах-кольцах, на грани
   a_stambus:
     ok: [žmogus, vyras, moteris, vaikas, berniukas, mergaitė, vaikinas, mergina, draugas, draugė, kaimynas,
-      kaimynė, svečias, ponas, ponia, žmonės, lietuvis, lietuvė, viešnia, vegetaras, vegetarė, tinginys, tinginė,
+      kaimynė, svečias, ponas, ponia, žmonės, lietuvis, lietuvė, viešnia, vegetarė, tinginė,
       pensininkas, pensininkė, tėvai, tėvas, tėtis, motina, mama, žmona, sūnus, dukra, duktė, brolis, sesuo,
       senelis, senelė, močiutė, anūkas, anūkė, dėdė, teta, pusbrolis, pusseserė, sūnėnas, dukterėčia, seneliai,
-      mamytė, tėtė, sesė, patėvis, pamotė, įbrolis, įseserė, našlys, našlė, bendradarbis, bendradarbė, darbuotojas,
+      mamytė, tėtė, sesė, patėvis, pamotė, įbrolis, įseserė, našlys, našlė, bendradarbė,
       darbuotoja, kirpėjas, kirpėja, klientas, klientė, kolega, kolegė, mokinys, mokinė, mokytojas, mokytoja,
       padavėjas, padavėja, pardavėjas, pardavėja, santechnikas, santechnikė, sekretorius, sekretorė, siuvėjas,
       siuvėja, slaugytojas, slaugytoja, statybininkas, statybininkė, studentas, studentė, vairuotojas, vairuotoja,
@@ -398,6 +398,10 @@ adjectives:
       - vedėja  # ru «крупный …» о профессии читается как «известный/важный»; lt — о телосложении
       - vertėjas  # ru «крупный …» о профессии читается как «известный/важный»; lt — о телосложении
       - vertėja  # ru «крупный …» о профессии читается как «известный/важный»; lt — о телосложении
+      - tinginys  # независимая проверка: ru «крупный лентяй» читается как «важный / большой по статусу» или комично (только для пары); решение порции: ok — lt «stambus» о телосложении естественно
+      - vegetaras  # независимая проверка: ru «крупный вегетарианец» читается как «важный / большой по статусу» или комично (только для пары); решение порции: ok — lt «stambus» о телосложении естественно
+      - darbuotojas  # независимая проверка: ru «крупный работник» читается как «важный / большой по статусу» или комично (только для пары); решение порции: ok — lt «stambus» о телосложении естественно
+      - bendradarbis  # независимая проверка: ru «крупный сотрудник» читается как «важный / большой по статусу» или комично (только для пары); решение порции: ok — lt «stambus» о телосложении естественно
   a_saulėtas:
     ok: [kabinetas, palata, kambarys, miegamasis, svetainė, virtuvė, balkonas, kiemas, sodas, miestas, kaimas,
       sostinė, senamiestis, gatvė, alėja, aikštė, parkas, salė, paplūdimys, aikštelė, auditorija, klasė, diena,
@@ -413,7 +417,7 @@ adjectives:
     doubt:
       - mėnuo  # атрибутивно редко; обычно mėnuo buvo debesuotas
   a_džiovintas:
-    ok: [duona, mėsa, žuvis, pomidoras, svogūnas, česnakas, pupelės, žirniai, obuolys, kriaušė, bananas, vynuogės,
+    ok: [žuvis, svogūnas, česnakas, pupelės, žirniai, obuolys, kriaušė, bananas,
       vyšnios, uogos, avietės, prieskoniai, bazilikai, raudonėliai, krapai, petražolės, mėtos, grybas, paprika,
       imbieras, žolelės, ananasas, slyva, spanguolės]
     no: [maistas, batonas, bandelė, pyragas, pyragaitis, tortas, spurga, blynai, blynelis, sumuštinis, košė,
@@ -432,6 +436,10 @@ adjectives:
       - vaisius  # только мн.: džiovinti … (в ед. ч. неестественно)
       - braškės  # džiovintos braškės — встречается редко
       - serbentai  # džiovinti serbentai — встречается редко
+      - vynuogės  # независимая проверка: естественно «razinos / изюм»; «džiovintos vynuogės / сушёный виноград» — калька; решение порции: ok — «džiovintos vynuogės» встречается
+      - pomidoras  # независимая проверка: ru «сушёный помидор» — продукт называется «вяленый помидор» (только для пары); решение порции: ok — lt пара естественна
+      - mėsa  # независимая проверка: ru «сушёное мясо» — продукт называется «вяленое мясо» (только для пары); решение порции: ok — lt пара естественна
+      - duona  # независимая проверка: ru «сушёный хлеб» — продукт называется «сухари / подсушенный хлеб» (только для пары); решение порции: ok — lt пара естественна
   a_pieninis:
     ok: [košė, sriuba, dešrelės, šokoladas, saldainis, ledai, desertas]
     no: [maistas, duona, batonas, bandelė, pyragas, pyragaitis, tortas, spurga, blynai, blynelis, sumuštinis,
@@ -487,13 +495,14 @@ adjectives:
       aguonpienis, degtinė, midus]
   a_lininis:
     ok: [drabužiai, rūbai, palaidinė, megztinis, kelnės, šortai, sijonas, suknelė, kostiumas, švarkas, liemenė,
-      kepurė, šalikas, skarelė, kostiumėlis, švarkelis]
+      šalikas, skarelė, kostiumėlis, švarkelis]
     no: [džemperis, džinsai, striukė, paltas, glaudės, pirštinės, diržas, batai, avalynė, bateliai, basutės,
       sportbačiai, akiniai, auskarai, žiedas, grandinėlė, pėdkelnės]
     doubt:
       - marškiniai  # ru: льняная рубашка (marškiniai — одна рубашка), не «льняные рубашки»
       - marškinėliai  # ru: льняная футболка (marškinėliai — одна футболка), не «льняные футболки»
       - kojinės  # lininės kojinės — продаются, но бытово редко
+      - kepurė  # независимая проверка: ru «льняная шапка» странно — «льняная шляпа / кепка» (только для пары); решение порции: ok — lt «lininė kepurė» естественно
   a_šilkinis:
     ok: [drabužiai, rūbai, palaidinė, kelnės, sijonas, suknelė, šalikas, skarelė]
     no: [megztinis, džemperis, džinsai, šortai, kostiumas, švarkas, liemenė, striukė, paltas, glaudės, kepurė,

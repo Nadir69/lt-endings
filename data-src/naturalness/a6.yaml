@@ -35,7 +35,7 @@ adjectives:
       laikrodis, virdulys, lygintuvas, patalynė, indai, puodas, lėkštė, puodelis, stiklinė, spintelė, rankšluostis,
       autobusas, troleibusas, traukinys, automobilis, mašina, dviratis, paspirtukas, tramvajus, mikroautobusas, knyga,
       vadovėlis, žodynas, sąsiuvinis, popierius, pieštukas, rašiklis, trintukas, tušinukas, telefonas, maišelis, akmuo,
-      medis, krūmas, gėlė, lapas, gitara, margutis, vėliava, žaisliukas, kaukė]
+      krūmas, gėlė, lapas, gitara, margutis, vėliava, žaisliukas, kaukė]
     no: [vaistai, vaistažolės, žiedas, grandinėlė, langas, raktas, veidrodis, paveikslas, televizorius, šaldytuvas,
       viryklė, šaukštas, šakutė, peilis, daiktai, radiatorius, radijas, šaukštelis, bilietas, keltas, dokumentas,
       kompiuteris, spausdintuvas, laiškas, pinigai, euras, centas, kvitas, žolė, šachmatai, šaškės, pianinas,
@@ -43,6 +43,7 @@ adjectives:
       papuošalas]
     doubt:
       - gintaras  # красный (вишнёвый) янтарь — бывает, но редко
+      - medis  # независимая проверка: ru «красное дерево» — термин (махагони), lt «raudonas medis» тоже читается так; решение порции: ok — дерево с красной листвой
   a_geltonas:
     ok: [tabletė, staliukas, grybas, drabužiai, rūbai, marškiniai, marškinėliai, palaidinė, megztinis, džemperis,
       kelnės, džinsai, šortai, sijonas, suknelė, kostiumas, švarkas, liemenė, striukė, paltas, glaudės, kojinės,
@@ -123,7 +124,7 @@ adjectives:
       kėdė, fotelis, sofa, lova, spinta, lentyna, kilimas, lempa, šviestuvas, žvakė, žvakutė, laikrodis, virdulys,
       lygintuvas, patalynė, indai, puodas, lėkštė, puodelis, spintelė, rankšluostis, radijas, automobilis, mašina,
       dviratis, paspirtukas, knyga, vadovėlis, žodynas, sąsiuvinis, popierius, pieštukas, rašiklis, trintukas,
-      tušinukas, maišelis, akmuo, gintaras, šuo, katė, paukštis, arklys, karvė, ožka, višta, gaidys, pelė, lokys,
+      tušinukas, maišelis, akmuo, gintaras, šuo, katė, paukštis, ožka, višta, gaidys, pelė,
       voras, drugelis, gitara, pianinas, fortepijonas, margutis, žaisliukas, kaukė]
     no: [vaistai, žiedas, grandinėlė, raktas, veidrodis, paveikslas, televizorius, šaldytuvas, viryklė, stiklinė,
       šaukštas, šakutė, peilis, daiktai, radiatorius, šaukštelis, autobusas, troleibusas, traukinys, bilietas,
@@ -136,6 +137,9 @@ adjectives:
       - langas  # коричневое окно — о цвете пластиковой рамы, натянуто
       - kiaulė  # чёрные/коричневые свиньи бывают, но типичная свинья розовая
       - avis  # коричневая овца — бывает, но обычно не так описывают
+      - lokys  # независимая проверка: ru — «бурый медведь», «коричневый медведь» неестественно (только для пары); решение порции: ok — lt «rudas lokys» естественно
+      - arklys  # независимая проверка: ru масть лошади — «гнедая / бурая», «коричневая» по-детски (только для пары); решение порции: ok — lt пара естественна
+      - karvė  # независимая проверка: ru естественно «бурая корова» (только для пары); решение порции: ok — lt пара естественна
   a_rausvas:
     ok: [tabletė, staliukas, drabužiai, rūbai, marškiniai, marškinėliai, palaidinė, megztinis, džemperis, kelnės,
       džinsai, šortai, sijonas, suknelė, kostiumas, švarkas, liemenė, striukė, paltas, glaudės, kojinės, kepurė,
@@ -258,7 +262,7 @@ adjectives:
   a_margas:
     ok: [žuvis, drabužiai, rūbai, marškiniai, marškinėliai, palaidinė, megztinis, džemperis, kelnės, šortai, sijonas,
       suknelė, liemenė, striukė, glaudės, kojinės, kepurė, šalikas, skarelė, pirštinės, pėdkelnės, šuo, katė, paukštis,
-      arklys, karvė, višta, gaidys, drugelis]
+      karvė, višta, gaidys, drugelis]
     no: [džinsai, diržas, avalynė, akiniai, žiedas, grandinėlė, gyvūnas, avis, pelė, vilkas, lokys, voras, bitė]
     doubt:
       - kostiumas  # пёстрый костюм — разве что карнавальный
@@ -273,6 +277,7 @@ adjectives:
       - švarkelis  # пёстрый жакет — редко
       - kiaulė  # пёстрая свинья — бывает, но редко говорят
       - ožka  # пёстрая коза — бывает, но редко говорят
+      - arklys  # независимая проверка: ru естественно «пегая лошадь», не «пёстрая» (только для пары); решение порции: ok — lt пара естественна
   a_vienspalvis:
     ok: [drabužiai, rūbai, marškiniai, marškinėliai, palaidinė, megztinis, džemperis, kelnės, šortai, sijonas, suknelė,
       kostiumas, švarkas, liemenė, striukė, paltas, glaudės, kojinės, kepurė, šalikas, skarelė, pirštinės, kostiumėlis,
@@ -313,7 +318,7 @@ adjectives:
       svečias, ponas, ponia, žmonės, lietuvis, lietuvė, viešnia, vegetaras, vegetarė, tinginys, tinginė, pensininkas,
       pensininkė, šeima, tėvai, tėvas, tėtis, motina, mama, žmona, sūnus, dukra, duktė, brolis, sesuo, senelis, senelė,
       močiutė, anūkas, anūkė, dėdė, teta, pusbrolis, pusseserė, sūnėnas, dukterėčia, seneliai, mamytė, tėtė, sesė,
-      patėvis, pamotė, įbrolis, įseserė, našlys, našlė, administratorius, administratorė, aktorius, aktorė,
+      patėvis, pamotė, įbrolis, įseserė, administratorius, administratorė, aktorius, aktorė,
       architektas, architektė, bendradarbis, bendradarbė, buhalteris, buhalterė, dainininkas, dainininkė, darbuotojas,
       darbuotoja, dėstytojas, dėstytoja, direktorius, direktorė, gydytojas, gydytoja, inžinierius, inžinierė, kirpėjas,
       kirpėja, klientas, klientė, kolega, kolegė, meistras, meistrė, mokinys, mokinė, mokytojas, mokytoja, muzikantas,
@@ -331,6 +336,8 @@ adjectives:
       - jaunimas  # голодная молодёжь — скорее образно («жаждущая»)
       - drugelis  # голодная бабочка — детская сказка, в жизни редко
       - bitė  # голодная пчела — редко
+      - našlys  # независимая проверка: «alkanas našlys» — комично, естественного контекста нет; решение порции: ok — голодным может быть любой человек
+      - našlė  # независимая проверка: «alkana našlė» — комично, естественного контекста нет; решение порции: ok — голодным может быть любой человек
   a_sotus:
     ok: [žmogus, vaikas, berniukas, mergaitė, svečias, žmonės, viešnia, šeima, sūnus, dukra, duktė, anūkas, anūkė,
       gyvūnas, šuo, katė, paukštis, arklys, karvė, kiaulė, avis, ožka, višta, gaidys, pelė, vilkas, lokys]
@@ -627,7 +634,7 @@ adjectives:
       - lokys  # милый медведь — скорее meškiukas
       - bitė  # милая пчела — детское, редко
   a_mylimas:
-    ok: [žmogus, vyras, moteris, vaikas, berniukas, mergaitė, vaikinas, mergina, draugas, draugė, žmonės, šeima, tėvai,
+    ok: [žmogus, moteris, vaikas, berniukas, mergaitė, vaikinas, mergina, draugas, draugė, žmonės, šeima, tėvai,
       tėvas, tėtis, motina, mama, žmona, sūnus, dukra, duktė, brolis, sesuo, senelis, senelė, močiutė, anūkas, anūkė,
       dėdė, teta, pusbrolis, pusseserė, sūnėnas, dukterėčia, seneliai, mamytė, tėtė, sesė, įbrolis, įseserė, aktorius,
       aktorė, dainininkas, dainininkė, mokytojas, mokytoja, gyvūnas, šuo, katė, arklys]
@@ -665,6 +672,7 @@ adjectives:
       - režisierė  # пара к režisierius
       - paukštis  # любимая птица — скорее mėgstamas (= любимая порода)
       - karvė  # любимая корова — деревенское, редко
+      - vyras  # независимая проверка: «mylimas vyras» читается прежде всего как «любимый муж», ru «мужчина» сбивает (только для пары); решение порции: ok — lt пара естественна
   a_gerbiamas:
     ok: [žmogus, svečias, ponas, ponia, viešnia, tėvai, aktorius, aktorė, architektas, architektė, dainininkas,
       dainininkė, dėstytojas, dėstytoja, direktorius, direktorė, gydytojas, gydytoja, inžinierius, inžinierė, klientas,
