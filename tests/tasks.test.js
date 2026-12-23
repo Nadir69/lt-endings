@@ -35,7 +35,7 @@ test("two blanks: tokens, hints, primaryFull", () => {
   assert.deepEqual(t.tokens, ["Padėjau ", { blank: 0 }, " ant ", { blank: 1 }, "."]);
   assert.equal(t.primaryFull, "knygą … stalo");
   assert.equal(t.ru, "Я положил (книгу) на (стол).");
-  assert.deepEqual(t.rules, ["padėti ką? → Galininkas", "ant + Kilmininkas — на чём?"]);
+  assert.deepEqual(t.rules, ["padėti ką? → Galininkas", "ant (Ko?) + Kilmininkas — на чём?"]);
   assert.deepEqual(t.hints, [{ base: "knyga", number: "sg", caseName: "Galininkas" },
                              { base: "stalas", number: "sg", caseName: "Kilmininkas" }]);
 });
@@ -370,7 +370,7 @@ test("pronoun task: parts, hint, placeholder, translation", () => {
   assert.deepEqual(placeholderWords(t), ["jis"]);
   assert.equal(t.ru, "Иду к (нему).");
   assert.deepEqual(t.nounGenders, [null]);
-  assert.deepEqual(t.rules, ["pas + Galininkas — к кому?"]);
+  assert.deepEqual(t.rules, ["pas (Ką?) + Galininkas — к кому?"]);
   assert.equal(pron("pr_laukiu", "tu").ru, "Жду (тебя).");
 });
 test("savęs placeholder is savęs", () => {

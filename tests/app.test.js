@@ -32,30 +32,30 @@ test("genderText: noun lemma with its gender", () => {
   assert.equal(genderText({ lemma: "dėdė", gender: "m" }), "dėdė — м. р.");
 });
 
-const two = { parts: [{ slot: "a" }, { slot: "b" }], rules: ["padėti ką? → Galininkas", "ant + Kilmininkas — на чём?"],
+const two = { parts: [{ slot: "a" }, { slot: "b" }], rules: ["padėti ką? → Galininkas", "ant (Ko?) + Kilmininkas — на чём?"],
               nounGenders: [{ lemma: "knyga", gender: "f" }, { lemma: "stalas", gender: "m" }], numeralRule: null };
 
 test("feedbackLines: right answer lists every place", () => {
   assert.deepEqual(feedbackLines(two, [true, true]),
-    ["¹ padėti ką? → Galininkas", "¹ knyga — ж. р.", "² ant + Kilmininkas — на чём?", "² stalas — м. р."]);
+    ["¹ padėti ką? → Galininkas", "¹ knyga — ж. р.", "² ant (Ko?) + Kilmininkas — на чём?", "² stalas — м. р."]);
 });
 
 test("feedbackLines: wrong answer lists only places with a mistake", () => {
-  assert.deepEqual(feedbackLines(two, [true, false]), ["² ant + Kilmininkas — на чём?", "² stalas — м. р."]);
+  assert.deepEqual(feedbackLines(two, [true, false]), ["² ant (Ko?) + Kilmininkas — на чём?", "² stalas — м. р."]);
 });
 
 test("feedbackLines: numeral rule once, no marks for one place", () => {
-  const t = { parts: [{ slot: "a", numeral: true }, { slot: "a" }], rules: ["yra + Vardininkas — что есть?"],
+  const t = { parts: [{ slot: "a", numeral: true }, { slot: "a" }], rules: ["yra (Kas?) + Vardininkas — что есть?"],
               nounGenders: [{ lemma: "mokykla", gender: "f" }],
               numeralRule: "71: последнее слово — 1 → ед. ч., тот же падеж" };
   assert.deepEqual(feedbackLines(t, [true, true]),
-    ["yra + Vardininkas — что есть?", "mokykla — ж. р.", "71: последнее слово — 1 → ед. ч., тот же падеж"]);
+    ["yra (Kas?) + Vardininkas — что есть?", "mokykla — ж. р.", "71: последнее слово — 1 → ед. ч., тот же падеж"]);
 });
 
 test("feedbackLines: pronoun place has a rule line and no gender line", () => {
-  const task = { parts: [{ slot: "a" }], rules: ["pas + Galininkas — к кому?"], nounGenders: [null], numeralRule: null };
-  assert.deepEqual(feedbackLines(task, [true]), ["pas + Galininkas — к кому?"]);
-  assert.deepEqual(feedbackLines(task, [false]), ["pas + Galininkas — к кому?"]);
+  const task = { parts: [{ slot: "a" }], rules: ["pas (Ką?) + Galininkas — к кому?"], nounGenders: [null], numeralRule: null };
+  assert.deepEqual(feedbackLines(task, [true]), ["pas (Ką?) + Galininkas — к кому?"]);
+  assert.deepEqual(feedbackLines(task, [false]), ["pas (Ką?) + Galininkas — к кому?"]);
 });
 
 test("feedbackLines: demonstrative place has a rule line and a gender line", () => {

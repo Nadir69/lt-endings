@@ -1,6 +1,6 @@
 # Отчёт генератора
 
-Собрано: 2026-12-22
+Собрано: 2026-12-23
 
 ## Списки слов
 
@@ -5475,7 +5475,7 @@ ispell-lt принимает эти формы — они не предлага�
 
 ### 40. pr_be: Be {a} negaliu.
 
-Местоимения: tu, jis, ji, jūs, jie, jos. Правило: be + Kilmininkas — без кого?
+Местоимения: tu, jis, ji, jūs, jie, jos. Правило: be (Ko?) + Kilmininkas — без кого?
 
 - Be tavęs negaliu. — Без (тебя) не могу.
 - Be jo negaliu. — Без (него) не могу.
@@ -5528,7 +5528,7 @@ ispell-lt принимает эти формы — они не предлага�
 
 ### 45. pr_pas: Einu pas {a}.
 
-Местоимения: tu, jis, ji, jūs, jie, jos. Правило: pas + Galininkas — к кому?
+Местоимения: tu, jis, ji, jūs, jie, jos. Правило: pas (Ką?) + Galininkas — к кому?
 
 - Einu pas tave. — Иду к (тебе).
 - Einu pas jį. — Иду к (нему).
@@ -5539,7 +5539,7 @@ ispell-lt принимает эти формы — они не предлага�
 
 ### 46. pr_apie: Galvoju apie {a}.
 
-Местоимения: tu, jis, ji, jūs, jie, jos. Правило: apie + Galininkas — о ком?
+Местоимения: tu, jis, ji, jūs, jie, jos. Правило: apie (Ką?) + Galininkas — о ком?
 
 - Galvoju apie tave. — Думаю о (тебе).
 - Galvoju apie jį. — Думаю о (нём).
@@ -5550,7 +5550,7 @@ ispell-lt принимает эти формы — они не предлага�
 
 ### 47. pr_pasakoja: Ji pasakoja apie {a}.
 
-Местоимения: tu, jis, ji, mes, jūs, jie, jos, savęs. Правило: apie + Galininkas — о ком?
+Местоимения: tu, jis, ji, mes, jūs, jie, jos, savęs. Правило: apie (Ką?) + Galininkas — о ком?
 
 - Ji pasakoja apie tave. — Она рассказывает о (тебе).
 - Ji pasakoja apie jį. — Она рассказывает о (нём).
@@ -5576,7 +5576,7 @@ ispell-lt принимает эти формы — они не предлага�
 
 ### 49. pr_su: Kalbu su {a}.
 
-Местоимения: tu, jis, ji, jūs, jie, jos. Правило: su + Įnagininkas — с кем?
+Местоимения: tu, jis, ji, jūs, jie, jos. Правило: su (Kuo?) + Įnagininkas — с кем?
 
 - Kalbu su tavimi. — Говорю с (тобой).
 - Kalbu su juo. — Говорю с (ним).
@@ -5678,7 +5678,7 @@ ispell-lt принимает эти формы — они не предлага�
 
 ### 59. dm_is: Grįžau iš {a}.
 
-Указательные + сущ. Слова: parduotuvė, mokykla, parkas, miškas. Число: sg. Правило: iš + Kilmininkas — откуда?
+Указательные + сущ. Слова: parduotuvė, mokykla, parkas, miškas. Число: sg. Правило: iš (Ko?) + Kilmininkas — откуда?
 
 - Grįžau iš tos parduotuvės. — Я вернулся из (того магазина).
 - Grįžau iš tos mokyklos. — Я вернулся из (той школы).
@@ -5739,7 +5739,7 @@ ispell-lt принимает эти формы — они не предлага�
 
 ### 66. dm_einu: Einu į {a}.
 
-Указательные + сущ. Слова: parduotuvė, mokykla, parkas, koncertas, pamoka. Число: sg. Правило: į + Galininkas — куда?
+Указательные + сущ. Слова: parduotuvė, mokykla, parkas, koncertas, pamoka. Число: sg. Правило: į (Ką?) + Galininkas — куда?
 
 - Einu į šią parduotuvę. — Иду в (этот магазин).
 - Einu į tą mokyklą. — Иду в (ту школу).
@@ -5756,7 +5756,7 @@ ispell-lt принимает эти формы — они не предлага�
 
 ### 68. dm_kalbejau: Kalbėjau su {a}.
 
-Указательные + сущ. Слова: draugas, kolega, mergaitė. Число: any. Правило: su + Įnagininkas — с кем?
+Указательные + сущ. Слова: draugas, kolega, mergaitė. Число: any. Правило: su (Kuo?) + Įnagininkas — с кем?
 
 - Kalbėjau su šitais draugais. — Я говорил с (этими друзьями).
 - Kalbėjau su šituo kolega. — Я говорил с (этим коллегой).
@@ -5764,7 +5764,7 @@ ispell-lt принимает эти формы — они не предлага�
 
 ### 69. dm_po: Kas yra po {a}?
 
-Указательные + сущ. Слова: stalas, lova, medis. Число: sg. Правило: po + Įnagininkas — под чем?
+Указательные + сущ. Слова: stalas, lova, medis. Число: sg. Правило: po (Kuo?) + Įnagininkas — под чем?
 
 - Kas yra po tuo stalu? — Что под (тем столом)?
 - Kas yra po ta lova? — Что под (той кроватью)?
@@ -5801,7 +5801,7 @@ ispell-lt принимает эти формы — они не предлага�
 
 ### 74. q_be: Be {a} negali gyventi?
 
-Вопросительные и отрицательные: kas. Правило: be + Kilmininkas — без чего?
+Вопросительные и отрицательные: kas. Правило: be (Ko?) + Kilmininkas — без чего?
 
 - Be ko negali gyventi? — Без (чего) ты не можешь жить?
 
@@ -5843,25 +5843,25 @@ ispell-lt принимает эти формы — они не предлага�
 
 ### 81. q_galvoji: Apie {a} galvoji?
 
-Вопросительные и отрицательные: kas. Правило: apie + Galininkas — о чём?
+Вопросительные и отрицательные: kas. Правило: apie (Ką?) + Galininkas — о чём?
 
 - Apie ką galvoji? — О (чём) ты думаешь?
 
 ### 82. q_pas: Pas {a} eini?
 
-Вопросительные и отрицательные: kas. Правило: pas + Galininkas — к кому?
+Вопросительные и отрицательные: kas. Правило: pas (Ką?) + Galininkas — к кому?
 
 - Pas ką eini? — К (кому) ты идёшь?
 
 ### 83. q_negalvoju: Apie {a} negalvoju.
 
-Вопросительные и отрицательные: niekas. Правило: apie + Galininkas — о чём?
+Вопросительные и отрицательные: niekas. Правило: apie (Ką?) + Galininkas — о чём?
 
 - Apie nieką negalvoju. — Я (ни о чём) не думаю.
 
 ### 84. q_kalbejai: Su {a} kalbėjai?
 
-Вопросительные и отрицательные: kas. Правило: su + Įnagininkas — с кем?
+Вопросительные и отрицательные: kas. Правило: su (Kuo?) + Įnagininkas — с кем?
 
 - Su kuo kalbėjai? — С (кем) ты говорил?
 
@@ -5873,7 +5873,7 @@ ispell-lt принимает эти формы — они не предлага�
 
 ### 86. q_nekalbejau: Su {a} nekalbėjau.
 
-Вопросительные и отрицательные: niekas. Правило: su + Įnagininkas — с кем?
+Вопросительные и отрицательные: niekas. Правило: su (Kuo?) + Įnagininkas — с кем?
 
 - Su niekuo nekalbėjau. — Я (ни с кем) не говорил.
 
@@ -5917,7 +5917,7 @@ ispell-lt принимает эти формы — они не предлага�
 
 ### 92. q_is: Iš {a} grįžai?
 
-Вопросительные + сущ. (koks, kuris). Слова: parduotuvė, mokykla, parkas, miškas. Число: sg. Правило: iš + Kilmininkas — откуда?
+Вопросительные + сущ. (koks, kuris). Слова: parduotuvė, mokykla, parkas, miškas. Число: sg. Правило: iš (Ko?) + Kilmininkas — откуда?
 
 - Iš kurios parduotuvės grįžai? — Из (которого магазина) ты вернулся?
 - Iš kurios mokyklos grįžai? — Из (которой школы) ты вернулся?
@@ -5950,7 +5950,7 @@ ispell-lt принимает эти формы — они не предлага�
 
 ### 96. q_i: Į {a} eini?
 
-Вопросительные + сущ. (koks). Слова: parduotuvė, mokykla, parkas, koncertas. Число: sg. Правило: į + Galininkas — куда?
+Вопросительные + сущ. (koks). Слова: parduotuvė, mokykla, parkas, koncertas. Число: sg. Правило: į (Ką?) + Galininkas — куда?
 
 - Į kokią parduotuvę eini? — В (какой магазин) ты идёшь?
 - Į kokią mokyklą eini? — В (какую школу) ты идёшь?
@@ -5965,7 +5965,7 @@ ispell-lt принимает эти формы — они не предлага�
 
 ### 98. q_su: Su {a} kalbėjai?
 
-Вопросительные + сущ. (koks, kuris). Слова: draugas, kolega, mergaitė. Число: any. Правило: su + Įnagininkas — с кем?
+Вопросительные + сущ. (koks, kuris). Слова: draugas, kolega, mergaitė. Число: any. Правило: su (Kuo?) + Įnagininkas — с кем?
 
 - Su kokiais draugais kalbėjai? — С (какими друзьями) ты говорил?
 - Su kuriais kolegomis kalbėjai? — С (которыми коллегами) ты говорил?
@@ -6022,7 +6022,7 @@ ispell-lt принимает эти формы — они не предлага�
 
 ### 107. q_kalbu: Su {a} kalbu.
 
-Вопросительные и отрицательные: kažkas. Правило: su + Įnagininkas — с кем?
+Вопросительные и отрицательные: kažkas. Правило: su (Kuo?) + Įnagininkas — с кем?
 
 - Su kažkuo kalbu. — Я говорю с (кем-то).
 
@@ -6052,7 +6052,7 @@ ispell-lt принимает эти формы — они не предлага�
 
 ### 112. q_aciu: Ačiū už {a}!
 
-Вопросительные и отрицательные: viskas. Правило: už + Galininkas — за что?
+Вопросительные и отрицательные: viskas. Правило: už (Ką?) + Galininkas — за что?
 
 - Ačiū už viską! — Спасибо за (всё)!
 
