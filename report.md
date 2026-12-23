@@ -2601,63 +2601,21 @@ ispell-lt принимает эти формы — они не предлага�
 - mėnesinis
 - vienkartinis
 - panašus
-- negražus
 - nelaimingas
-- nemadingas
-- keistas
-- nuostabus
-- saugus
-- nesaugus
-- pavojingas
 - atsargus
 - neatsargus
-- atskiras
-- neskanus
-- liesas
-- raugintas
-- marinuotas
-- sūdytas
-- vėlus
 - ankstus
-- vėsus
-- tvankus
-- drėgnas
 - giedras
 - lietingas
-- snieguotas
 - vėjuotas
-- slidus
-- tirštas
-- ryškus
 - šiurkštus
-- gėlėtas
-- dryžuotas
-- languotas
 - taškuotas
-- raštuotas
-- pailgas
 - kampuotas
 - kumpas
 - riestas
 - banguotas
-- garbanotas
-- žilas
 - plikas
-- strazdanotas
 - apsvaigęs
-- dirbtinis
-- ąžuolinis
-- plytinis
-- blokinis
-- stiklinis
-- plastikinis
-- molinis
-- keraminis
-- naminis
-- kambarinis
-- kailinis
-- gintarinis
-- stalinis
 
 ## Варианты форм
 
@@ -3246,198 +3204,17 @@ ispell-lt принимает эти формы — они не предлага�
 - ištekėjusi (замужняя): не разобрано, все формы = «замужняя»
 - ištekėjusi (замужняя): формы из overrides.ru_forms: m.им, m.род, m.дат, m.вин_од, m.вин_неод, m.тв, m.пр, f.им, f.род, f.дат, f.вин_од, f.вин_неод, f.тв, f.пр, n.им, n.род, n.дат, n.вин_од, n.вин_неод, n.тв, n.пр, pl.им, pl.род, pl.дат, pl.вин_од, pl.вин_неод, pl.тв, pl.пр
 - gėlėtas (в цветочек): не разобрано, все формы = «в цветочек»
+- gėlėtas (в цветочек): формы из overrides.ru_forms: m.им, m.род, m.дат, m.вин_од, m.вин_неод, m.тв, m.пр, f.им, f.род, f.дат, f.вин_од, f.вин_неод, f.тв, f.пр, n.им, n.род, n.дат, n.вин_од, n.вин_неод, n.тв, n.пр, pl.им, pl.род, pl.дат, pl.вин_од, pl.вин_неод, pl.тв, pl.пр
 - taškuotas (в горошек): не разобрано, все формы = «в горошек»
 - apsvaigęs (испытывающий головокружение): не разобрано, все формы = «испытывающий головокружение»
 
 ## Непроверенные сочетания
 
-Кандидаты по `sem` (у прилагательных — по тегам), которых нет ни в ok, ни в no, ни в doubt (`data-src/naturalness*.yaml`); в задания не попадают. Материал для проверки — `tools/review_dump.py`. Шаблон × место: 0; прилагательное × сущ.: 16729.
+Кандидаты по `sem` (у прилагательных — по тегам), которых нет ни в ok, ни в no, ни в doubt (`data-src/naturalness*.yaml`) и среди подобранных (`data-src/picked/`); в задания не попадают. Материал для проверки — `tools/review_dump.py`. Шаблон × место: 0; прилагательное × сущ.: 0.
 
 шаблоны: нет
 
-- a_geras: 346
-- a_blogas: 278
-- a_didelis: 343
-- a_mažas: 332
-- a_naujas: 239
-- a_senas: 324
-- a_gražus: 343
-- a_bjaurus: 141
-- a_jaunas: 158
-- a_protingas: 141
-- a_kvailas: 141
-- a_greitas: 142
-- a_lėtas: 142
-- a_ilgas: 65
-- a_trumpas: 49
-- a_aukštas: 193
-- a_žemas: 134
-- a_platus: 45
-- a_siauras: 45
-- a_sunkus: 102
-- a_lengvas: 102
-- a_stiprus: 152
-- a_silpnas: 154
-- a_šiltas: 86
-- a_šaltas: 74
-- a_karštas: 48
-- a_švarus: 126
-- a_purvinas: 168
-- a_tylus: 122
-- a_garsus: 11
-- a_linksmas: 152
-- a_liūdnas: 141
-- a_laimingas: 141
-- a_piktas: 141
-- a_ramus: 158
-- a_drąsus: 141
-- a_baisus: 169
-- a_įdomus: 145
-- a_nuobodus: 136
-- a_sveikas: 152
-- a_ligotas: 158
-- a_gyvas: 158
-- a_tikras: 110
-- a_netikras: 125
-- a_laisvas: 114
-- a_užimtas: 15
-- a_turtingas: 99
-- a_neturtingas: 99
-- a_brangus: 154
-- a_pigus: 154
-- a_saldus: 42
-- a_sūrus: 42
-- a_kartus: 42
-- a_rūgštus: 42
-- a_skanus: 42
-- a_šviežias: 56
-- a_sausas: 68
-- a_šlapias: 198
-- a_švelnus: 141
-- a_kietas: 51
-- a_minkštas: 63
-- a_kreivas: 26
-- a_apvalus: 10
-- a_patogus: 37
-- a_nepatogus: 37
-- a_naudingas: 62
-- a_kenksmingas: 42
-- a_paprastas: 119
-- a_sudėtingas: 9
-- a_svarbus: 119
-- a_nesvarbus: 119
-- a_tikslus: 108
-- a_malonus: 110
-- a_nemalonus: 110
-- a_draugiškas: 141
-- a_mandagus: 99
-- a_nemandagus: 99
-- a_tingus: 141
-- a_darbštus: 141
-- a_gabus: 99
-- a_sąžiningas: 99
-- a_nesąžiningas: 99
-- a_gilus: 37
-- a_seklus: 20
-- a_tolimas: 17
-- a_artimas: 2
-- a_pilnas: 36
-- a_tuščias: 53
-- a_šviesus: 36
-- a_tamsus: 53
-- a_populiarus: 136
-- a_paskutinis: 162
-- a_pirmas: 120
-- a_antras: 120
-- a_vienintelis: 110
-- a_kitoks: 127
-- a_bendras: 28
-- a_baltas: 152
-- a_juodas: 135
-- a_raudonas: 110
-- a_geltonas: 110
-- a_žalias: 110
-- a_mėlynas: 110
-- a_žydras: 110
-- a_rudas: 135
-- a_rausvas: 110
-- a_oranžinis: 110
-- a_violetinis: 110
-- a_auksinis: 86
-- a_sidabrinis: 86
-- a_margas: 54
-- a_vienspalvis: 12
-- a_spalvingas: 40
-- a_alkanas: 141
-- a_sotus: 141
-- a_aštrus: 42
-- a_riebus: 42
-- a_keptas: 42
-- a_virtas: 42
-- a_rūkytas: 42
-- a_puikus: 178
-- a_mielas: 141
-- a_mylimas: 141
-- a_gerbiamas: 99
-- a_jaukus: 32
-- a_normalus: 99
-- a_tvarkingas: 122
-- a_nešvarus: 168
-- a_triukšmingas: 43
-- a_madingas: 12
-- a_senamadiškas: 21
-- a_mokamas: 26
-- a_nemokamas: 26
-- a_kitas: 137
-- a_vidurinis: 15
-- a_jaunesnis: 2
-- a_jauniausias: 2
-- a_vyresnis: 2
-- a_vyriausias: 2
-- a_pavargęs: 141
-- a_užsiėmęs: 99
-- a_alergiškas: 99
-- a_išsiskyręs: 97
-- a_miręs: 141
-- a_vedęs: 49
-- a_ištekėjusi: 48
-- a_moteriškas: 12
-- a_vyriškas: 12
-- a_vaikiškas: 21
-- a_vasarinis: 23
-- a_žieminis: 12
-- a_medinis: 101
-- a_medvilninis: 12
-- a_vilnonis: 12
-- a_odinis: 41
-- a_sintetinis: 12
-- a_pilkas: 135
-- a_lietuviškas: 62
-- a_nacionalinis: 20
-- a_valstybinis: 29
-- a_tarptautinis: 30
-- a_baigiamasis: 11
-- a_vidutinis: 24
-- a_įvairus: 53
-- a_natūralus: 42
-- a_nuoširdus: 99
-- a_netvarkingas: 122
-- a_lieknas: 99
-- a_storas: 152
-- a_plonas: 23
-- a_stambus: 141
-- a_saulėtas: 23
-- a_džiovintas: 42
-- a_pieninis: 42
-- a_šokoladinis: 42
-- a_vaisinis: 42
-- a_mineralinis: 2
-- a_lininis: 12
-- a_šilkinis: 12
-- a_rezervuotas: 15
-- a_užsakytas: 66
-- a_stebuklingas: 28
-- a_šventas: 11
+прилагательные: нет
 
 ## Сомнительные
 
@@ -7284,6 +7061,12 @@ ispell-lt принимает эти формы — они не предлага�
 Текст шаблона не совпадает с ключом text: прежние решения не действуют.
 
 нет
+
+## Существительные вне заданий
+
+Все их сочетания проверены, но ни одно место опубликованных шаблонов их не берёт. Не попали в nouns.json: 422.
+
+ponas, ponia, vardas, pavardė, narys, narė, gyventoja, svajotojas, svajotoja, panelė, žiūrovė, našlys, našlė, prezidentas, prezidentė, profesija, ekonomistas, ekonomistė, filologas, filologė, istorikas, istorikė, mikrochirurgas, mikrochirurgė, politologas, politologė, ambasadorius, ambasadorė, diplomatas, diplomatė, jūreivė, jūrininkė, grafikas, grafikė, plaukai, oda, kraujas, sveikata, liga, alergija, angina, bronchitas, gripas, virusas, kosulys, sloga, temperatūra, kraujospūdis, antibiotikai, lašai, purškalas, receptas, miegas, uždegimas, skiepai, tyrimai, sirupas, antakis, blakstiena, išvaizda, figūra, ūgis, svoris, strazdanos, šukuosena, kuodas, barzda, kirpčiukai, smegenys, skausmas, žaizda, alkis, badas, svaigulys, kepsnys, kiaušinienė, omletas, bulvė, kopūstas, burokėlis, svogūnas, bazilikai, raudonėliai, sultys, sąskaita, gabaliukas, gabalėlis, valgis, valgiaraštis, apetitas, ragavimas, sausainis, aguonpienis, manai, riekė, kepalas, plytelė, marškiniai, marškinėliai, kišenė, rankovė, užtrauktukas, medvilnė, linas, šilkas, vilna, apranga, sintetika, kailis, namai, laiptai, siena, grindys, lubos, durys, baldai, spinta, kilimas, šviestuvas, šviesa, televizorius, šaldytuvas, viryklė, orkaitė, indaplovė, skalbyklė, džiovyklė, čiaupas, vamzdis, dujos, dulkės, purvas, dėmė, šiukšlės, radiatorius, elektra, patalpa, stogas, kaminas, lovytė, kriauklė, konteineris, krosnis, skambutis, tvarka, švara, veja, šulinys, gardas, būda, varteliai, adresas, biuras, kapinės, bankomatas, kasa, sankryža, lėktuvas, peronas, tvarkaraštis, bagažas, vieta, kelias, greitis, benzinas, dyzelinas, degalai, kuras, kolonėlė, vairas, padangos, stabdžiai, valytuvai, salonas, tepalai, nuoma, paėmimas, grąžinimas, laivas, keltas, bauda, nakvynė, transportas, greitkelis, takas, takelis, valtis, kryptis, maršrutas, viza, kursas, išsilavinimas, diplomas, pažymys, užduotis, pratimas, klaida, klausimas, atsakymas, taisyklė, kalba, žodis, sakinys, tekstas, puslapis, biologija, chemija, fizika, matematika, informatika, geografija, istorija, literatūra, ekonomika, filologija, psichologija, politologija, medicina, teisė, vadyba, žurnalistika, abėcėlė, raidė, gramatika, tarimas, giminė, pavyzdys, pavadinimas, mįslė, referatas, priedai, programa, grupė, semestras, bakalauras, magistrantūra, laipsnis, stipendija, studijos, mokslas, žinios, darbovietė, sutartis, pažymėjimas, parašas, kopija, informacija, verslas, pareigos, alga, atlyginimas, patirtis, anketa, numeris, skelbimas, faksas, internetas, uždarymas, dizainas, skyrius, susitarimas, ekranas, draudimas, prašymas, skaičiuoklė, stalčius, kaina, mokestis, nuolaida, dydis, rezervacija, remontas, valymas, grąža, kreditas, garantija, etiketė, paskola, skola, valiuta, įpakavimas, laikas, savaitė, mėnuo, metai, valanda, minutė, sekundė, pusvalandis, vidurdienis, vidurnaktis, pradžia, pabaiga, vidurys, saulė, mėnulis, žvaigždė, dangus, oras, lietus, sniegas, vėjas, ledas, žemė, smėlis, ugnis, dūmas, jūra, upė, ežeras, šaknis, šaltis, šiluma, perkūnija, šlapdriba, debesis, rūkas, krituliai, pragiedruliai, griaustinis, žaibas, audra, pūga, vaivorykštė, kopa, lyguma, kalva, tvenkinys, raganė, kardžuvė, varnas, balandėlis, avilys, voratinklis, laisvalaikis, atostogos, muzika, pianinas, fortepijonas, dailė, daina, džiazas, rokas, gotika, parteris, sektorius, baidarė, pomėgis, poilsis, choras, orkestras, vargonai, vaidmuo, kūrinys, grafika, tapyba, eilėraštis, Kalėdos, Velykos, fejerverkai, himnas, proga, tradicija, Užgavėnės, Joninės, Vėlinės, tostas, laužas, kryžius, altorius, išleistuvės, kapas, Dievas, Seimas, respublika, konstitucija, pilietybė, herbas, trispalvė, simbolis, pasaulis, spalva, amžius, pusė, eilė, centimetras, kilogramas, aukštas, džiaugsmas, laimė, meilė, sėkmė, charakteris, nuotaika, lytis, dalis, kartas, aukštis, litras, procentas, šiaurė, rytai, vakarai, undinėlė, dešinė, kairė, gramas, tuzinas, ilgis, plotis, plotas, medžiaga, sidabras, auksas, emocija, kantrybė, vaikystė, šaulys, Ožiaragis, Vandenis, Žuvys, Mergelė
 
 ## Шаблоны
 
