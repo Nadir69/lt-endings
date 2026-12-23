@@ -19,7 +19,8 @@ from templates import (CLASSES, eligible_nouns, fixed_words, has_demonstrative, 
                        load_templates, lt_sentence, sample_fills, slot_demonstratives, validate_templates)
 from rules import CASES6, RuleResult, derive_ne, feminine_lemma, rule_adj, rule_noun, spelling_notes
 from manual_forms import as_lists, load_manual_forms, manual_distractors, validate_manual_forms
-from naturalness import doubts, gate_adjectives, gate_templates, load_naturalness, validate_naturalness
+from naturalness import (doubts, gate_adjectives, gate_templates, load_naturalness, needed_nouns,
+                         validate_naturalness)
 from wordlists import parse_adjectives, parse_countries, parse_nouns
 
 SOURCE_LABEL = {"wiktionary": "Викисловарь", "rule": "по образцу", "derived": "производное", "manual": "вручную"}
@@ -570,7 +571,7 @@ def _rules_section(by_rule, deferred):
 def _report(synced, meta, table, missing, ambiguous, spelling, variants, hunspell_dict, built, no_tags,
             templates=(), nouns=(), ru_problems=(), numerals=(), pronouns=(), demonstratives=(), failed=(), stats=None,
             by_rule=(), deferred=(), against_rule=None, replaced=(), manual_rows=(),
-            dropped_distractors=(), gate=None, adj_todo=(), doubtful=(), no_sem=()):
+            dropped_distractors=(), gate=None, adj_todo=(), doubtful=(), no_sem=(), left_out=()):
     L = ["# Отчёт генератора", "", "Собрано: %s" % built, "", "## Списки слов", ""]
     if synced:
         L += ["Скопированы из `../wordlists/`:", ""]
@@ -618,6 +619,9 @@ def _report(synced, meta, table, missing, ambiguous, spelling, variants, hunspel
     L += _russian_section(ru_problems)
     if gate is not None:
         L += _naturalness_section(gate, adj_todo, doubtful)
+    L += ["", "## Существительные вне заданий", "",
+          "Все их сочетания проверены, но ни одно место опубликованных шаблонов их не берёт. "
+          "Не попали в nouns.json: %d." % len(left_out), "", ", ".join(left_out) or "нет"]
     L += _templates_section(templates, nouns, pronouns, demonstratives)
     L += _numerals_section(numerals)
     L += _pronouns_section(pronouns)
@@ -832,11 +836,16 @@ def main(argv=None):
         sys.exit("naturalness problems:\n" + "\n".join("- " + p for p in problems))
     templates, gate = gate_templates(templates, items["noun"], nat)
     adj_todo = gate_adjectives(items["adj"], items["noun"], nat)
+    needed = needed_nouns(templates, gate, adj_todo)
+    published = [n for n in items["noun"] if n["lemma"] in needed]
+    left_out = [n["lemma"] for n in items["noun"] if n["lemma"] not in needed]
+    for adj in items["adj"]:
+        adj["exclude"] = [lemma for lemma in adj["exclude"] if lemma in needed]
 
     built = datetime.date.today().isoformat()
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    _write_json(out / "nouns.json", items["noun"], built)
+    _write_json(out / "nouns.json", published, built)
     _write_json(out / "adjectives.json", items["adj"], built)
     _write_json(out / "templates.json", templates, built)
     _write_json(out / "numerals.json", [{k: v for k, v in n.items() if k != "source"} for n in numerals], built)
@@ -847,7 +856,7 @@ def main(argv=None):
                      templates, items["noun"], ru_problems, numerals, pronouns, demonstratives, failed,
                      _stats(items, missing, failed, by_rule, deferred, against_rule), by_rule, deferred,
                      against_rule if a.hunspell_dict is not None else None, replaced, manual_rows,
-                     dropped_distractors, gate, adj_todo, doubts(nat), no_sem)
+                     dropped_distractors, gate, adj_todo, doubts(nat), no_sem, left_out)
     report = with_manual_notes(report, a.report)
     with open(a.report, "w", encoding="utf-8") as f:
         f.write(report)
@@ -855,10 +864,10 @@ def main(argv=None):
     print("naturalness: unreviewed place pairs %d, adjective pairs %d; templates without words: %d"
           % (sum(len(v) for _, places in gate["unreviewed"] for v in places.values()),
              sum(len(v) for _, v in adj_todo), len(gate["no_words"])))
-    print("nouns: %d, adjectives: %d, templates: %d, numerals: %d, pronouns: %d, missing: %d, failed: %d, "
-          "by rule: %d, deferred: %d, spelling flags: %d"
-          % (len(items["noun"]), len(items["adj"]), len(templates), len(numerals), len(pronouns), len(missing),
-             len(failed), len(by_rule), len(deferred), len(spelling)))
+    print("nouns: %d (published %d), adjectives: %d, templates: %d, numerals: %d, pronouns: %d, missing: %d, "
+          "failed: %d, by rule: %d, deferred: %d, spelling flags: %d"
+          % (len(items["noun"]), len(published), len(items["adj"]), len(templates), len(numerals), len(pronouns),
+             len(missing), len(failed), len(by_rule), len(deferred), len(spelling)))
 
 
 if __name__ == "__main__":

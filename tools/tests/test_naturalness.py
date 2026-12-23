@@ -13,7 +13,8 @@ import pytest
 import yaml
 from build_data import main as build_main
 from naturalness import (LISTS, _entry, adj_candidates, approved, candidates, doubt_notes, gate_adjectives,
-                         gate_templates, load_naturalness, template_decisions, text_key, validate_naturalness)
+                         gate_templates, is_gated, load_naturalness, template_decisions, text_key,
+                         validate_naturalness)
 from templates import load_templates, sample_fills
 
 ROOT = Path(__file__).parents[2]
@@ -21,13 +22,15 @@ ROOT = Path(__file__).parents[2]
 
 def _slice_build():
     """Nouns and adjectives of the slice (data-src/stage1-words.txt), built into a temporary folder: the seeded
-    decisions describe the slice, while public/data holds the whole dictionary."""
+    decisions describe the slice, while public/data holds the whole dictionary. No decisions here: every word is
+    unreviewed, so none is left out."""
     cwd = os.getcwd()
     with tempfile.TemporaryDirectory(prefix="lt-endings-slice-") as tmp:
         out = Path(tmp)
         os.chdir(ROOT)
         try:
-            build_main(["--only", "data-src/stage1-words.txt", "--out", str(out), "--report", str(out / "report.md")])
+            build_main(["--only", "data-src/stage1-words.txt", "--out", str(out), "--report", str(out / "report.md"),
+                        "--naturalness", str(out / "none.yaml")])
         finally:
             os.chdir(cwd)
         return [json.loads((out / name).read_text(encoding="utf-8"))["items"]
@@ -508,7 +511,7 @@ def build(monkeypatch, tmp_path, naturalness):
     main(["--only", "data-src/stage1-words.txt", "--out", str(tmp_path / "o"), "--report", str(tmp_path / "r.md"),
           "--naturalness", str(naturalness)])
     out = {name: json.loads((tmp_path / "o" / ("%s.json" % name)).read_text(encoding="utf-8"))["items"]
-           for name in ("templates", "adjectives")}
+           for name in ("templates", "adjectives", "nouns")}
     return out, (tmp_path / "r.md").read_text(encoding="utf-8")
 
 
@@ -561,6 +564,42 @@ def test_build_writes_the_gate(monkeypatch, tmp_path):
     assert "pas" in todo and "a_pavargęs: 6" in todo and "padekojau" not in todo
     assert "katė" in section(report, "Сомнительные") and "кошка устала?" in section(report, "Сомнительные")
     assert ". pas: Einu pas {a}." not in section(report, "Шаблоны")
+
+
+def test_build_leaves_out_nouns_no_task_can_use(monkeypatch, tmp_path):
+    """Every pair is decided `no`, but: miega takes mergaitė, draugas and the irregular duktė; geras + naktis and
+    miega + sūnus are unreviewed; pas has one approved word (brolis), so it is not published."""
+    data = {"adjectives": {a["id"]: {"no": lemmas(adj_candidates(a, NOUNS))} for a in ADJS}}
+    for t in TEMPLATES:
+        gated = {name: {"no": lemmas(candidates(slot, NOUNS))} for name, slot in t["slots"].items() if is_gated(slot)}
+        if gated:
+            data[t["id"]] = {"text": text_key(t), **gated}
+
+    def move(decisions, words, to=None):
+        decisions["no"] = [w for w in decisions["no"] if w not in words]
+        if to:
+            decisions[to] = words
+    move(data["miega"]["a"], ["mergaitė", "draugas", "duktė"], "ok")
+    move(data["miega"]["a"], ["sūnus"])
+    move(data["pas"]["a"], ["brolis"], "ok")
+    move(data["adjectives"]["a_geras"], ["mergaitė"], "ok")
+    move(data["adjectives"]["a_geras"], ["naktis"])
+    nat = tmp_path / "naturalness.yaml"
+    nat.write_text(yaml.safe_dump(data, allow_unicode=True), encoding="utf-8")
+    out, report = build(monkeypatch, tmp_path, nat)
+
+    listed = {w for t in out["templates"] for slot in t["slots"].values() for w in slot.get("nouns", [])}
+    built = set(lemmas(NOUNS))
+    assert "knyga" in listed and not {"brolis", "naktis", "sūnus"} & listed
+    kept = set(lemmas(out["nouns"]))
+    assert kept == {"mergaitė", "draugas", "duktė", "sūnus", "naktis"} | (listed & built)
+    assert "brolis" in built - kept
+    geras = next(a for a in out["adjectives"] if a["id"] == "a_geras")
+    assert set(geras["exclude"]) == kept - {"mergaitė"}
+    left_out = section(report, "Существительные вне заданий")
+    assert "Не попали в nouns.json: %d." % len(built - kept) in left_out
+    assert set(left_out.strip().split("\n")[-1].split(", ")) == built - kept
+    assert "| brolis | noun |" in section(report, "Слова")               # the other sections still see every noun
 
 
 def test_duplicate_key_in_one_file_is_an_error(tmp_path):

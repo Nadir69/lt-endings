@@ -37,7 +37,8 @@ PICKED = ("nouns", "adjectives")
 MIN_WORDS = 2           # a template whose gated place has fewer approved (regular) words is not published
 
 __all__ = ["adj_candidates", "approved", "candidates", "doubt_notes", "doubts", "gate_adjectives", "gate_templates",
-           "is_gated", "load_naturalness", "template_decisions", "text_key", "unreviewed", "validate_naturalness"]
+           "is_gated", "load_naturalness", "needed_nouns", "template_decisions", "text_key", "unreviewed",
+           "validate_naturalness"]
 
 
 def text_key(template):
@@ -153,6 +154,17 @@ def gate_adjectives(adjectives, nouns, data):
         out.append((a["id"], [lemma for lemma in cands
                               if not (looked or lemma in ok or lemma in seen or lemma in by_noun)]))
     return out
+
+
+def needed_nouns(templates, gate, adj_todo):
+    """Lemmas to publish: those a place of the published templates takes (`approved` or an explicit `nouns` list) and
+    those with an unreviewed pair (tools/review_dump.py reads the built nouns). gate, adj_todo: what gate_templates
+    and gate_adjectives returned."""
+    slots = [slot for t in templates for slot in t["slots"].values()]
+    todo = [left for _, places in gate["unreviewed"] for left in places.values()] + [left for _, left in adj_todo]
+    return ({a["lemma"] for slot in slots for a in slot.get("approved", [])}
+            | {lemma for slot in slots for lemma in slot.get("nouns", [])}
+            | {lemma for left in todo for lemma in left})
 
 
 def _lists_problems(where, decisions, cands, built, known_nouns, slot=None):

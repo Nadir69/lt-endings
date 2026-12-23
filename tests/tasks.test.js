@@ -24,11 +24,11 @@ test("combo gender comes from noun", () => {
   assert.equal(t.ru, "(Хороший дядя) спит.");
 });
 test("combo with pluralia tantum: hint is V pl of the adjective", () => {
-  const t = resolve({ key: "k", templateId: "pro", kind: "combo", blanks: ["a"],
-                      fills: { a: { nounId: "n_durys", number: "pl", adjId: "a_medinis" } } }, D);
-  assert.equal(t.hints[0].base, "medinės durys");
-  assert.deepEqual(t.hints[0], { base: "medinės durys", number: "pl", caseName: "Galininkas" });
-  assert.equal(t.primaryFull, "medines duris");
+  const t = resolve({ key: "k", templateId: "daug", kind: "combo", blanks: ["a"],
+                      fills: { a: { nounId: "n_salotos", number: "pl", adjId: "a_geras" } } }, D);
+  assert.equal(t.hints[0].base, "geros salotos");
+  assert.deepEqual(t.hints[0], { base: "geros salotos", number: "pl", caseName: "Kilmininkas" });
+  assert.equal(t.primaryFull, "gerų salotų");
 });
 test("two blanks: tokens, hints, primaryFull", () => {
   const t = resolve(KNYGA_STALAS, D);
@@ -52,8 +52,8 @@ test("ru takes the first meaning only", () => {
     fills: { a: { nounId: "n_parkas", number: "sg" } } }, D);
   assert.equal(t.ru, "Мы гуляли по (парку).");
   const k = resolve({ key: "k", templateId: "einu_su", kind: "noun", blanks: ["b"],
-    fills: { a: { nounId: "n_kelias", number: "sg" }, b: { nounId: "n_mama", number: "sg" } } }, D);
-  assert.equal(k.ru, "Иду в (дорогу) с (мамой).");
+    fills: { a: { nounId: "n_sodyba", number: "sg" }, b: { nounId: "n_mama", number: "sg" } } }, D);
+  assert.equal(k.ru, "Иду в (усадьбу) с (мамой).");
 });
 test("ru: agreement and number", () => {
   const ru = (templateId, fills, kind = "noun") =>
@@ -61,7 +61,7 @@ test("ru: agreement and number", () => {
   assert.equal(ru("po_g", { a: { nounId: "n_miškas", number: "sg" } }), "Мы гуляли по (лесу).");
   assert.equal(ru("miega", { a: { nounId: "n_katė", number: "pl" } }), "(Кошки) спят.");
   assert.equal(ru("i", { a: { nounId: "n_koncertas", number: "sg" } }), "Иду на (концерт).");
-  assert.equal(ru("pro", { a: { nounId: "n_durys", number: "pl" } }), "Смотрю через (дверь).");
+  assert.equal(ru("po_k", { a: { nounId: "n_pusryčiai", number: "pl" } }), "После (завтрака) иду домой.");
   const spec = { key: "k", templateId: "padejau_ant", kind: "combo", blanks: ["a"],
     fills: { a: { nounId: "n_knyga", number: "sg", adjId: "a_gražus" }, b: { nounId: "n_lova", number: "sg" } } };
   assert.equal(resolve(spec, D).ru, "Я положил (красивую книгу) на (кровать).");
@@ -89,9 +89,9 @@ test("placeholderWords: V form in the task's number, per part", () => {
   const pl = { ...KNYGA_STALAS, fills: { ...KNYGA_STALAS.fills, b: { nounId: "n_stalas", number: "pl" } } };
   assert.deepEqual(placeholderWords(resolve(KNYGA_STALAS, D)), ["knyga", "stalas"]);
   assert.deepEqual(placeholderWords(resolve(pl, D)), ["knyga", "stalai"]);
-  const combo = resolve({ key: "k", templateId: "pro", kind: "combo", blanks: ["a"],
-                          fills: { a: { nounId: "n_durys", number: "pl", adjId: "a_medinis" } } }, D);
-  assert.deepEqual(placeholderWords(combo), ["medinės", "durys"]);
+  const combo = resolve({ key: "k", templateId: "daug", kind: "combo", blanks: ["a"],
+                          fills: { a: { nounId: "n_salotos", number: "pl", adjId: "a_geras" } } }, D);
+  assert.deepEqual(placeholderWords(combo), ["geros", "salotos"]);
 });
 
 test("placeholderWords: the V form even when it is the answer", () => {

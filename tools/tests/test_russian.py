@@ -118,7 +118,7 @@ def test_render_ru_examples():   # записи из собранных JSON
     assert render_ru(T("zaidzia"), {"a": fill("parkas", "sg")}) == "Дети играют в (парке)."
     assert render_ru(T("i"), {"a": fill("koncertas", "sg")}) == "Иду на (концерт)."
     assert render_ru(T("miega"), {"a": fill("katė", "pl")}) == "(Кошки) спят."
-    assert render_ru(T("pro"), {"a": fill("durys", "pl")}) == "Смотрю через (дверь)."
+    assert render_ru(T("po_k"), {"a": fill("pusryčiai", "pl")}) == "После (завтрака) иду домой."
     assert render_ru(T("skauda"), {"a": fill("dantis", "pl")}) == "У меня болят (зубы)."
     assert render_ru(T("padejau_ant"), {"a": fill("knyga", "sg", adj="gražus"), "b": fill("lova", "sg")}) \
         == "Я положил (красивую книгу) на (кровать)."

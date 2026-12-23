@@ -112,14 +112,14 @@ def test_class_without_words_in_the_build_is_not_a_template_problem():
     class is still too few."""
     t, others = template("vaziuoju_i"), [n for n in NOUNS if "country" not in n["sem"]]
     assert validate_templates([t], others) == []
-    country = {**noun("sveikata"), "lemma": "Lietuva", "sem": ["country"]}
+    country = {**noun("knyga"), "lemma": "Lietuva", "sem": ["country"]}
     assert any("подходящих слов 1" in p for p in validate_templates([t], others + [country]))
 
 
 def test_slot_numbers():
     slot = {"number": "any"}
-    assert slot_numbers(slot, noun("durys")) == ["pl"]
-    assert slot_numbers({"number": "sg"}, noun("durys")) == []
+    assert slot_numbers(slot, noun("pusryčiai")) == ["pl"]
+    assert slot_numbers({"number": "sg"}, noun("pusryčiai")) == []
     assert slot_numbers({"number": "daug"}, noun("knyga")) == ["pl"]
     assert slot_numbers({"number": "daug"}, {**noun("knyga"), "countable": False}) == ["sg"]
     assert slot_numbers({"number": "pl"}, {**noun("knyga"), "countable": False}) == []
@@ -127,7 +127,8 @@ def test_slot_numbers():
 
 def test_eligible_respects_exclude_and_irregular():
     po_g = template("po_g")["slots"]["a"]
-    assert "kelias" not in lemmas(eligible_nouns(po_g, NOUNS))
+    assert "parkas" in lemmas(eligible_nouns(po_g, NOUNS))
+    assert "parkas" not in lemmas(eligible_nouns({**po_g, "exclude": ["parkas"]}, NOUNS))
     pas = template("pas")["slots"]["a"]
     assert "duktė" not in lemmas(eligible_nouns(pas, NOUNS))      # irregular
 
@@ -200,7 +201,7 @@ def test_numeral_slot_takes_only_countable_both():
     assert lemmas(eligible_nouns(slot, NOUNS)) >= {"knyga", "namas"}
     assert eligible_nouns({"numeral": True, "sem": ["building"]}, [{**noun("namas"), "number": "pl_only"}]) == []
     assert eligible_nouns({"numeral": True, "sem": ["building"]}, [{**noun("namas"), "countable": False}]) == []
-    assert "durys" not in lemmas(eligible_nouns({"numeral": True, "sem": noun("durys")["sem"]}, NOUNS))
+    assert "pusryčiai" not in lemmas(eligible_nouns({"numeral": True, "sem": noun("pusryčiai")["sem"]}, NOUNS))
 
 
 def test_real_numeral_templates():
@@ -237,7 +238,7 @@ def test_demonstrative_slot_validation():
     assert "nouns" in problems(_dem_template(nouns=[]))
     assert "stalai" in problems(_dem_template(nouns=["knyga", "stalai"]))
     assert "повтор" in problems(_dem_template(nouns=["knyga", "dovana", "knyga"]))
-    assert "durys" in problems(_dem_template(nouns=["knyga", "durys"], number="sg"))
+    assert "pusryčiai" in problems(_dem_template(nouns=["knyga", "pusryčiai"], number="sg"))
     assert "sem" in problems(_dem_template(sem=["object"]))
     assert "numeral" in problems(_dem_template(numeral=True))
     assert "exclude" in problems(_dem_template(exclude=["knyga"]))

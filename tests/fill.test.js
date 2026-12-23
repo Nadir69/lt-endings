@@ -30,11 +30,11 @@ test("rng is deterministic and helpers stay in range", () => {
   assert.equal(new Set(sample(arr, 3, mulberry32(3))).size, 3);
 });
 test("slotNumbers mirrors python rule", () => {
-  assert.deepEqual(slotNumbers({ number: "any" }, N("durys")), ["pl"]);
+  assert.deepEqual(slotNumbers({ number: "any" }, N("pusryčiai")), ["pl"]);
   assert.deepEqual(slotNumbers({ number: "daug" }, { ...N("knyga"), countable: false }), ["sg"]);
   assert.deepEqual(slotNumbers({ number: "daug" }, N("knyga")), ["pl"]);
   assert.deepEqual(slotNumbers({ number: "any" }, N("knyga")), ["sg", "pl"]);
-  assert.deepEqual(slotNumbers({ number: "sg" }, N("durys")), []);
+  assert.deepEqual(slotNumbers({ number: "sg" }, N("pusryčiai")), []);
   assert.deepEqual(slotNumbers({ number: "pl" }, { ...N("knyga"), countable: false }), []);
 });
 test("eligible: sem, exclude, irregular by flag", () => {
@@ -47,9 +47,9 @@ test("eligible: sem, exclude, irregular by flag", () => {
   assert.ok(eligible(person, D, { ...DEF, irregular: true }).some((n) => n.lemma === "duktė"));
 });
 test("adjectivesFor: 'any' or matching tags", () => {
-  const forDurys = adjectivesFor(N("durys"), D, DEF).map((a) => a.id);
-  assert.ok(forDurys.includes("a_medinis") && forDurys.includes("a_geras"));
-  assert.ok(!forDurys.includes("a_pavargęs"));
+  const forLangas = adjectivesFor(N("langas"), D, DEF).map((a) => a.id);
+  assert.ok(forLangas.includes("a_medinis") && forLangas.includes("a_geras"));
+  assert.ok(!forLangas.includes("a_pavargęs"));
   assert.ok(adjectivesFor(N("mama"), D, DEF).some((a) => a.id === "a_pavargęs"));
 });
 test("tasks respect case and number filters", () => {
@@ -228,7 +228,7 @@ test("fitsPlace: nouns list replaces sem", () => {
   const S = { irregular: false };
   assert.ok(fitsPlace(slot, N("knyga"), S) && fitsPlace(slot, N("dovana"), S));
   assert.ok(!fitsPlace(slot, N("stalas"), S));
-  assert.ok(!fitsPlace({ ...slot, number: "pl" }, N("durys"), S));
+  assert.ok(!fitsPlace({ ...slot, number: "pl" }, N("pusryčiai"), S));
 });
 
 // ---- pronoun kind ----
@@ -473,15 +473,15 @@ test("approved places: only approved words in their numbers, in 300 tasks", () =
 });
 
 test("adjectivesFor skips nouns in the adjective's exclude", () => {
-  const adjectives = load("adjectives").map((a) => (a.id === "a_medinis" ? { ...a, exclude: ["durys"] } : a));
+  const adjectives = load("adjectives").map((a) => (a.id === "a_medinis" ? { ...a, exclude: ["langas"] } : a));
   const D3 = index({ nouns: load("nouns"), adjectives, templates: load("templates") });
-  const forDurys = adjectivesFor(N("durys"), D3, DEF).map((a) => a.id);
-  assert.ok(!forDurys.includes("a_medinis") && forDurys.includes("a_geras"));
+  const forLangas = adjectivesFor(N("langas"), D3, DEF).map((a) => a.id);
+  assert.ok(!forLangas.includes("a_medinis") && forLangas.includes("a_geras"));
   assert.ok(adjectivesFor(N("stalas"), D3, DEF).some((a) => a.id === "a_medinis"));
   for (let seed = 1; seed <= 100; seed++) {
     for (const spec of makeBatch(D3, { ...DEF, kinds: ["combo"] }, 10, mulberry32(seed))) {
       for (const f of Object.values(spec.fills)) {
-        assert.ok(!(f.adjId === "a_medinis" && f.nounId === "n_durys"));
+        assert.ok(!(f.adjId === "a_medinis" && f.nounId === "n_langas"));
       }
     }
   }
@@ -489,14 +489,14 @@ test("adjectivesFor skips nouns in the adjective's exclude", () => {
 
 test("an adjective with numbers: ['sg'] never stands with the plural of a noun that has both numbers", () => {
   // a_geras (tags on almost every class) made singular-only: every combo draw that picks it keeps the noun sg;
-  // a plural-only noun (durys: one door) still gets it in its plural; with the number setting "pl" it is chosen
+  // a plural-only noun (pusryčiai: one breakfast) still gets it in its plural; with the number setting "pl" it is chosen
   // only for plural-only nouns.
   const adjectives = load("adjectives").map((a) => (a.id === "a_geras" ? { ...a, numbers: ["sg"] } : a));
   const D4 = index({ nouns: load("nouns"), adjectives, templates: load("templates") });
   assert.ok(!adjectivesFor(N("knyga"), D4, DEF, "pl").some((a) => a.id === "a_geras"));
   assert.ok(adjectivesFor(N("knyga"), D4, DEF, "sg").some((a) => a.id === "a_geras"));
   assert.ok(adjectivesFor(N("knyga"), D4, DEF).some((a) => a.id === "a_geras"));   // no number: tags and exclude only
-  assert.ok(adjectivesFor(N("durys"), D4, DEF, "pl").some((a) => a.id === "a_geras"));
+  assert.ok(adjectivesFor(N("pusryčiai"), D4, DEF, "pl").some((a) => a.id === "a_geras"));
   let geras = 0, plural = 0;
   for (let seed = 1; seed <= 400; seed++) {
     for (const spec of makeBatch(D4, { ...DEF, kinds: ["combo"] }, 10, mulberry32(seed))) {

@@ -35,8 +35,8 @@ test("combo: adjective in the noun's gender, one table", () => {
 });
 
 test("pluralia tantum: one column; V task case: one row", () => {
-  const t = resolve({ key: "k", templateId: "pro", kind: "noun", blanks: ["a"],
-    fills: { a: { nounId: "n_durys", number: "pl" } } }, D);
+  const t = resolve({ key: "k", templateId: "po_k", kind: "noun", blanks: ["a"],
+    fills: { a: { nounId: "n_pusryčiai", number: "pl" } } }, D);
   assert.deepEqual(paradigmTables(t, [false], D)[0].columns, ["pl"]);
   const m = resolve({ key: "k", templateId: "miega", kind: "noun", blanks: ["a"],
     fills: { a: { nounId: "n_mama", number: "sg" } } }, D);
