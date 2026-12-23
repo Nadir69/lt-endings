@@ -6,9 +6,10 @@
 
 Скопированы из `../wordlists/`:
 
-- `01_nouns.md` (изменён 2026-12-09)
-- `02_adjectives.md` (изменён 2026-12-09)
-- `14_sekmes_a1_phrases.md` (изменён 2026-12-09)
+- `01_nouns.md` (изменён 2026-12-23)
+- `02_adjectives.md` (изменён 2026-12-23)
+- `14_sekmes_a1_phrases.md` (изменён 2026-12-23)
+- `15_countries.md` (изменён 2026-12-23)
 
 ## Источник форм (kaikki.org / Викисловарь)
 
@@ -50,6 +51,31 @@
 | tinginė | noun | n_e | both | по образцу |
 | pensininkas | noun | n_as | both | Викисловарь |
 | pensininkė | noun | n_e | both | по образцу |
+| kūdikis | noun | n_is | both | Викисловарь |
+| turistas | noun | n_as | both | по образцу |
+| turistė | noun | n_e | both | по образцу |
+| gyventojas | noun | n_as | both | Викисловарь |
+| gyventoja | noun | n_a | both | Викисловарь |
+| svajotojas | noun | n_as | both | вручную |
+| svajotoja | noun | n_a | both | по образцу |
+| panelė | noun | n_e | both | по образцу |
+| bedarbis | noun | n_is | both | Викисловарь |
+| bedarbė | noun | n_e | both | Викисловарь |
+| dalyvis | noun | n_is | both | Викисловарь |
+| dalyvė | noun | n_e | both | по образцу |
+| pacientas | noun | n_as | both | Викисловарь |
+| pacientė | noun | n_e | both | Викисловарь |
+| žiūrovas | noun | n_as | both | Викисловарь |
+| žiūrovė | noun | n_e | both | по образцу |
+| dviratininkas | noun | n_as | both | Викисловарь |
+| dviratininkė | noun | n_e | both | Викисловарь |
+| bėgikas | noun | n_as | both | по образцу |
+| bėgikė | noun | n_e | both | по образцу |
+| plaukikas | noun | n_as | both | Викисловарь |
+| plaukikė | noun | n_e | both | по образцу |
+| jaunasis | noun | n_pron (irregular) | both | вручную |
+| jaunoji | noun | n_pron (irregular) | both | вручную |
+| nuotaka | noun | n_a | both | по образцу |
 | šeima | noun | n_a | both | Викисловарь |
 | tėvai | noun | n_as | pl_only | по образцу |
 | tėvas | noun | n_as | both | Викисловарь |
@@ -83,6 +109,8 @@
 | įseserė | noun | n_e | both | Викисловарь |
 | našlys | noun | n_is | both | по образцу |
 | našlė | noun | n_e | both | по образцу |
+| prosenelis | noun | n_is | both | по образцу |
+| prosenelė | noun | n_e | both | по образцу |
 | administratorius | noun | n_ius | both | Викисловарь |
 | administratorė | noun | n_e | both | по образцу |
 | aktorius | noun | n_ius | both | Викисловарь |
@@ -182,6 +210,68 @@
 | vedėja | noun | n_a | both | Викисловарь |
 | vertėjas | noun | n_as | both | по образцу |
 | vertėja | noun | n_a | both | вручную |
+| sportininkas | noun | n_as | both | Викисловарь |
+| sportininkė | noun | n_e | both | по образцу |
+| mokslininkas | noun | n_as | both | Викисловарь |
+| mokslininkė | noun | n_e | both | по образцу |
+| darbininkas | noun | n_as | both | Викисловарь |
+| darbininkė | noun | n_e | both | по образцу |
+| policininkas | noun | n_as | both | Викисловарь |
+| policininkė | noun | n_e | both | по образцу |
+| šokėjas | noun | n_as | both | Викисловарь |
+| šokėja | noun | n_a | both | по образцу |
+| virėjas | noun | n_as | both | Викисловарь |
+| virėja | noun | n_a | both | по образцу |
+| fotografas | noun | n_as | both | Викисловарь |
+| fotografė | noun | n_e | both | по образцу |
+| valytojas | noun | n_as | both | вручную |
+| valytoja | noun | n_a | both | по образцу |
+| advokatas | noun | n_as | both | Викисловарь |
+| advokatė | noun | n_e | both | по образцу |
+| ambasadorius | noun | n_ius | both | Викисловарь |
+| ambasadorė | noun | n_e | both | Викисловарь |
+| diplomatas | noun | n_as | both | Викисловарь |
+| diplomatė | noun | n_e | both | по образцу |
+| jūreivis | noun | n_is | both | Викисловарь |
+| jūreivė | noun | n_e | both | по образцу |
+| jūrininkas | noun | n_as | both | Викисловарь |
+| jūrininkė | noun | n_e | both | по образцу |
+| lakūnas | noun | n_as | both | по образцу |
+| lakūnė | noun | n_e | both | по образцу |
+| tarnautojas | noun | n_as | both | вручную |
+| tarnautoja | noun | n_a | both | по образцу |
+| viršininkas | noun | n_as | both | Викисловарь |
+| viršininkė | noun | n_e | both | по образцу |
+| registratorius | noun | n_ius | both | по образцу |
+| registratorė | noun | n_e | both | по образцу |
+| dantistas | noun | n_as | both | Викисловарь |
+| daktaras | noun | n_as | both | Викисловарь |
+| daktarė | noun | n_e | both | по образцу |
+| alergologas | noun | n_as | both | вручную |
+| chirurgas | noun | n_as | both | по образцу |
+| chirurgė | noun | n_e | both | по образцу |
+| dermatologas | noun | n_as | both | по образцу |
+| dermatologė | noun | n_e | both | вручную |
+| kardiologas | noun | n_as | both | по образцу |
+| kardiologė | noun | n_e | both | по образцу |
+| neurologas | noun | n_as | both | по образцу |
+| neurologė | noun | n_e | both | по образцу |
+| oftalmologas | noun | n_as | both | по образцу |
+| oftalmologė | noun | n_e | both | по образцу |
+| psichiatras | noun | n_as | both | по образцу |
+| psichiatrė | noun | n_e | both | по образцу |
+| dirigentas | noun | n_as | both | по образцу |
+| dirigentė | noun | n_e | both | по образцу |
+| grafikas | noun | n_as | both | по образцу |
+| grafikė | noun | n_e | both | по образцу |
+| skulptorius | noun | n_ius | both | по образцу |
+| skulptorė | noun | n_e | both | по образцу |
+| tapytojas | noun | n_as | both | по образцу |
+| tapytoja | noun | n_a | both | по образцу |
+| muzikas | noun | n_as | both | Викисловарь |
+| muzikė | noun | n_e | both | по образцу |
+| žvejys | noun | n_is | both | вручную |
+| žvejė | noun | n_e | both | по образцу |
 | kūnas | noun | n_as | both | Викисловарь |
 | galva | noun | n_a | both | Викисловарь |
 | veidas | noun | n_as | both | Викисловарь |
@@ -231,6 +321,42 @@
 | tyrimai | noun | n_as | pl_only | по образцу |
 | sirupas | noun | n_as | both | по образцу |
 | vaistažolės | noun | n_e | pl_only | по образцу |
+| kaklas | noun | n_as | both | Викисловарь |
+| krūtinė | noun | n_e | both | Викисловарь |
+| petys | noun | n_is | both | Викисловарь |
+| pėda | noun | n_a | both | Викисловарь |
+| kakta | noun | n_a | both | Викисловарь |
+| skruostas | noun | n_as | both | Викисловарь |
+| smakras | noun | n_as | both | по образцу |
+| antakis | noun | n_is | both | Викисловарь |
+| blakstiena | noun | n_a | both | Викисловарь |
+| lūpa | noun | n_a | both | Викисловарь |
+| išvaizda | noun | n_a | both | Викисловарь |
+| figūra | noun | n_a | both | по образцу |
+| ūgis | noun | n_is | both | Викисловарь |
+| svoris | noun | n_is | both | Викисловарь |
+| strazdanos | noun | n_a | pl_only | по образцу |
+| šukuosena | noun | n_a | both | по образцу |
+| kuodas | noun | n_as | both | по образцу |
+| barzda | noun | n_a | both | Викисловарь |
+| kirpčiukai | noun | n_as | pl_only | вручную |
+| plaučiai | noun | n_as | pl_only | Викисловарь |
+| inkstai | noun | n_as | pl_only | по образцу |
+| kepenys | noun | n_is3 | pl_only | Викисловарь |
+| smegenys | noun | n_is3 | pl_only | Викисловарь |
+| registratūra | noun | n_a | both | по образцу |
+| vitaminai | noun | n_as | pl_only | по образцу |
+| tepalas | noun | n_as | both | по образцу |
+| ampulė | noun | n_e | both | по образцу |
+| pleistras | noun | n_as | both | по образцу |
+| mikstūra | noun | n_a | both | по образцу |
+| tvarstis | noun | n_is | both | по образцу |
+| skausmas | noun | n_as | both | Викисловарь |
+| žaizda | noun | n_a | both | Викисловарь |
+| operacija | noun | n_a | both | по образцу |
+| alkis | noun | n_is | both | Викисловарь |
+| badas | noun | n_as | both | Викисловарь |
+| svaigulys | noun | n_is | both | по образцу |
 | maistas | noun | n_as | sg_only | Викисловарь |
 | duona | noun | n_a | both | Викисловарь |
 | batonas | noun | n_as | both | по образцу |
@@ -363,6 +489,49 @@
 | aguonpienis | noun | n_is | sg_only | Викисловарь |
 | degtinė | noun | n_e | both | Викисловарь |
 | midus | noun | n_us | both | Викисловарь |
+| grietinėlė | noun | n_e | sg_only | Викисловарь |
+| karpis | noun | n_is | both | Викисловарь |
+| paštetas | noun | n_as | both | Викисловарь |
+| džiūvėsis | noun | n_is | both | по образцу |
+| abrikosas | noun | n_as | both | Викисловарь |
+| kivis | noun | n_is | both | вручную |
+| mandarinas | noun | n_as | both | по образцу |
+| persikas | noun | n_as | both | Викисловарь |
+| mėlynės | noun | n_e | pl_only | по образцу |
+| bruknės | noun | n_e | pl_only | по образцу |
+| žemuogės | noun | n_e | pl_only | по образцу |
+| gervuogės | noun | n_e | pl_only | по образцу |
+| migdolai | noun | n_as | pl_only | по образцу |
+| razinos | noun | n_a | pl_only | по образцу |
+| alyvuogės | noun | n_e | pl_only | по образцу |
+| brokolis | noun | n_is | both | по образцу |
+| kalafioras | noun | n_as | both | по образцу |
+| burokas | noun | n_as | both | по образцу |
+| salierai | noun | n_as | pl_only | по образцу |
+| baravykas | noun | n_as | both | по образцу |
+| voveraitė | noun | n_e | both | по образцу |
+| pievagrybis | noun | n_is | both | по образцу |
+| miltai | noun | n_as | pl_only | по образцу |
+| grikiai | noun | n_as | pl_only | по образцу |
+| manai | noun | n_as | pl_only | вручную |
+| čiobreliai | noun | n_as | pl_only | по образцу |
+| aguonos | noun | n_a | pl_only | по образцу |
+| cinamonas | noun | n_as | both | Викисловарь |
+| vanilė | noun | n_e | both | по образцу |
+| kečupas | noun | n_as | both | вручную |
+| kremas | noun | n_as | both | по образцу |
+| kakava | noun | n_a | sg_only | Викисловарь |
+| limonadas | noun | n_as | sg_only | Викисловарь |
+| barščiai | noun | n_as | pl_only | Викисловарь |
+| sultinys | noun | n_is | both | по образцу |
+| kotletas | noun | n_as | both | по образцу |
+| kukulis | noun | n_is | both | по образцу |
+| troškinys | noun | n_is | both | по образцу |
+| virtiniai | noun | n_as | pl_only | по образцу |
+| didžkukuliai | noun | n_as | pl_only | по образцу |
+| riekė | noun | n_e | both | Викисловарь |
+| kepalas | noun | n_as | both | Викисловарь |
+| plytelė | noun | n_e | both | по образцу |
 | drabužiai | noun | n_as | pl_only | по образцу |
 | rūbai | noun | n_as | pl_only | по образцу |
 | marškiniai | noun | n_as | pl_only | Викисловарь |
@@ -413,6 +582,22 @@
 | linas | noun | n_as | both | Викисловарь |
 | šilkas | noun | n_as | both | Викисловарь |
 | vilna | noun | n_a | both | Викисловарь |
+| apranga | noun | n_a | both | по образцу |
+| pižama | noun | n_a | both | по образцу |
+| šlepetės | noun | n_e | pl_only | по образцу |
+| kaklaraištis | noun | n_is | both | Викисловарь |
+| skara | noun | n_a | both | Викисловарь |
+| skrybėlė | noun | n_e | both | по образцу |
+| liemenėlė | noun | n_e | both | Викисловарь |
+| sintetika | noun | n_a | both | по образцу |
+| kailis | noun | n_is | both | Викисловарь |
+| karoliai | noun | n_as | pl_only | по образцу |
+| apyrankė | noun | n_e | both | по образцу |
+| segė | noun | n_e | both | по образцу |
+| vėrinys | noun | n_is | both | по образцу |
+| pakabukas | noun | n_as | both | по образцу |
+| krepšys | noun | n_is | both | Викисловарь |
+| portfelis | noun | n_is | both | по образцу |
 | namas | noun | n_as | both | Викисловарь |
 | namai | noun | n_as | pl_only | по образцу |
 | butas | noun | n_as | both | Викисловарь |
@@ -488,6 +673,60 @@
 | radijas | noun | n_as | both | Викисловарь |
 | elektra | noun | n_a | both | Викисловарь |
 | šaukštelis | noun | n_is | both | по образцу |
+| patalpa | noun | n_a | both | Викисловарь |
+| stogas | noun | n_as | both | Викисловарь |
+| kaminas | noun | n_as | both | Викисловарь |
+| palėpė | noun | n_e | both | по образцу |
+| prieškambaris | noun | n_is | both | по образцу |
+| palangė | noun | n_e | both | по образцу |
+| muilas | noun | n_as | both | Викисловарь |
+| šampūnas | noun | n_as | both | Викисловарь |
+| antklodė | noun | n_e | both | Викисловарь |
+| pagalvė | noun | n_e | both | по образцу |
+| paklodė | noun | n_e | both | по образцу |
+| lovytė | noun | n_e | both | по образцу |
+| kriauklė | noun | n_e | both | Викисловарь |
+| konteineris | noun | n_is | both | Викисловарь |
+| šildytuvas | noun | n_as | both | по образцу |
+| ventiliatorius | noun | n_ius | both | по образцу |
+| šepetys | noun | n_is | both | Викисловарь |
+| šluota | noun | n_a | both | Викисловарь |
+| šluostė | noun | n_e | both | по образцу |
+| kibiras | noun | n_as | both | по образцу |
+| lemputė | noun | n_e | both | по образцу |
+| mėsmalė | noun | n_e | both | по образцу |
+| krosnis | noun | n_is3 | both | Викисловарь |
+| skrudintuvas | noun | n_as | both | Викисловарь |
+| keptuvė | noun | n_e | both | по образцу |
+| lėkštutė | noun | n_e | both | по образцу |
+| taurė | noun | n_e | both | Викисловарь |
+| puodukas | noun | n_as | both | Викисловарь |
+| samtis | noun | n_is | both | по образцу |
+| mentelė | noun | n_e | both | по образцу |
+| butelis | noun | n_is | both | Викисловарь |
+| stiklainis | noun | n_is | both | по образцу |
+| dėžutė | noun | n_e | both | Викисловарь |
+| dėžė | noun | n_e | both | Викисловарь |
+| indelis | noun | n_is | both | по образцу |
+| pakelis | noun | n_is | both | вручную |
+| maišas | noun | n_as | both | Викисловарь |
+| spyna | noun | n_a | both | Викисловарь |
+| skambutis | noun | n_is | both | по образцу |
+| tvarka | noun | n_a | both | Викисловарь |
+| švara | noun | n_a | both | по образцу |
+| gėlynas | noun | n_as | both | по образцу |
+| veja | noun | n_a | both | Викисловарь |
+| suolas | noun | n_as | both | по образцу |
+| tvora | noun | n_a | both | Викисловарь |
+| tvartas | noun | n_as | both | Викисловарь |
+| šulinys | noun | n_is | both | Викисловарь |
+| gardas | noun | n_as | both | Викисловарь |
+| būda | noun | n_a | both | по образцу |
+| varteliai | noun | n_as | pl_only | по образцу |
+| daržas | noun | n_as | both | Викисловарь |
+| kirvis | noun | n_is | both | Викисловарь |
+| kastuvas | noun | n_as | both | по образцу |
+| grėblys | noun | n_is | both | по образцу |
 | miestas | noun | n_as | both | Викисловарь |
 | kaimas | noun | n_as | both | Викисловарь |
 | sostinė | noun | n_e | both | Викисловарь |
@@ -543,6 +782,16 @@
 | paplūdimys | noun | n_is | both | Викисловарь |
 | bankomatas | noun | n_as | both | Викисловарь |
 | kasa | noun | n_a | both | Викисловарь |
+| fontanas | noun | n_as | both | по образцу |
+| sankryža | noun | n_a | both | Викисловарь |
+| šviesoforas | noun | n_as | both | Викисловарь |
+| uostas | noun | n_as | both | Викисловарь |
+| pliažas | noun | n_as | both | по образцу |
+| klubas | noun | n_as | both | Викисловарь |
+| pastatas | noun | n_as | both | Викисловарь |
+| darželis | noun | n_is | both | по образцу |
+| gamykla | noun | n_a | both | Викисловарь |
+| varpinė | noun | n_e | both | по образцу |
 | autobusas | noun | n_as | both | Викисловарь |
 | troleibusas | noun | n_as | both | Викисловарь |
 | traukinys | noun | n_is | both | Викисловарь |
@@ -586,6 +835,19 @@
 | keltas | noun | n_as | both | по образцу |
 | bauda | noun | n_a | both | по образцу |
 | nakvynė | noun | n_e | both | Викисловарь |
+| transportas | noun | n_as | both | Викисловарь |
+| motociklas | noun | n_as | both | Викисловарь |
+| greitkelis | noun | n_is | both | по образцу |
+| takas | noun | n_as | both | Викисловарь |
+| takelis | noun | n_is | both | по образцу |
+| valtis | noun | n_is3 | both | Викисловарь |
+| kryptis | noun | n_is3 | both | Викисловарь |
+| maršrutas | noun | n_as | both | Викисловарь |
+| žemėlapis | noun | n_is | both | Викисловарь |
+| viza | noun | n_a | both | по образцу |
+| lagaminas | noun | n_as | both | Викисловарь |
+| palapinė | noun | n_e | both | Викисловарь |
+| miegmaišis | noun | n_is | both | по образцу |
 | mokykla | noun | n_a | both | Викисловарь |
 | kolegija | noun | n_a | both | по образцу |
 | akademija | noun | n_a | both | Викисловарь |
@@ -692,6 +954,30 @@
 | atidarymas | noun | n_as | both | по образцу |
 | uždarymas | noun | n_as | both | по образцу |
 | dizainas | noun | n_as | both | Викисловарь |
+| skyrius | noun | n_ius | both | Викисловарь |
+| susitarimas | noun | n_as | both | по образцу |
+| konferencija | noun | n_a | both | по образцу |
+| posėdis | noun | n_is | both | Викисловарь |
+| klaviatūra | noun | n_a | both | Викисловарь |
+| ekranas | noun | n_as | both | Викисловарь |
+| pažyma | noun | n_a | both | по образцу |
+| draudimas | noun | n_as | both | Викисловарь |
+| pasas | noun | n_as | both | Викисловарь |
+| prašymas | noun | n_as | both | Викисловарь |
+| blankas | noun | n_as | both | по образцу |
+| aplankas | noun | n_as | both | Викисловарь |
+| segtuvas | noun | n_as | both | Викисловарь |
+| segiklis | noun | n_is | both | Викисловарь |
+| sąvaržėlė | noun | n_e | both | по образцу |
+| smeigtukas | noun | n_as | both | по образцу |
+| klijai | noun | n_as | pl_only | Викисловарь |
+| skeneris | noun | n_is | both | по образцу |
+| žirklės | noun | n_e | pl_only | Викисловарь |
+| liniuotė | noun | n_e | both | по образцу |
+| skaičiuoklė | noun | n_e | both | по образцу |
+| stalčius | noun | n_ius | both | по образцу |
+| vokas | noun | n_as | both | Викисловарь |
+| siuntinys | noun | n_is | both | Викисловарь |
 | pinigai | noun | n_as | pl_only | Викисловарь |
 | euras | noun | n_as | both | Викисловарь |
 | centas | noun | n_as | both | Викисловарь |
@@ -709,6 +995,13 @@
 | kreditas | noun | n_as | both | Викисловарь |
 | garantija | noun | n_a | both | Викисловарь |
 | etiketė | noun | n_e | both | Викисловарь |
+| banknotas | noun | n_as | both | Викисловарь |
+| moneta | noun | n_a | both | Викисловарь |
+| čekis | noun | n_is | both | Викисловарь |
+| paskola | noun | n_a | both | по образцу |
+| skola | noun | n_a | both | Викисловарь |
+| valiuta | noun | n_a | both | по образцу |
+| įpakavimas | noun | n_as | both | по образцу |
 | laikas | noun | n_as | both | Викисловарь |
 | diena | noun | n_a | both | Викисловарь |
 | naktis | noun | n_is3 | both | Викисловарь |
@@ -719,6 +1012,14 @@
 | metai | noun | n_as | pl_only | Викисловарь |
 | valanda | noun | n_a | both | Викисловарь |
 | minutė | noun | n_e | both | вручную |
+| sekundė | noun | n_e | both | по образцу |
+| pusvalandis | noun | n_is | both | Викисловарь |
+| vidurdienis | noun | n_is | both | Викисловарь |
+| vidurnaktis | noun | n_is | both | по образцу |
+| pradžia | noun | n_a | both | Викисловарь |
+| pabaiga | noun | n_a | both | Викисловарь |
+| vidurys | noun | n_is | both | Викисловарь |
+| kalendorius | noun | n_ius | both | Викисловарь |
 | saulė | noun | n_e | both | Викисловарь |
 | mėnulis | noun | n_is | both | Викисловарь |
 | žvaigždė | noun | n_e | both | Викисловарь |
@@ -750,6 +1051,37 @@
 | šlapdriba | noun | n_a | both | по образцу |
 | sala | noun | n_a | both | Викисловарь |
 | gintaras | noun | n_as | both | Викисловарь |
+| gamta | noun | n_a | both | Викисловарь |
+| debesis | noun | n_is3 | both | Викисловарь |
+| rūkas | noun | n_as | both | Викисловарь |
+| krituliai | noun | n_as | pl_only | по образцу |
+| pragiedruliai | noun | n_as | pl_only | по образцу |
+| griaustinis | noun | n_is | both | Викисловарь |
+| žaibas | noun | n_as | both | Викисловарь |
+| audra | noun | n_a | both | Викисловарь |
+| pūga | noun | n_a | both | Викисловарь |
+| bala | noun | n_a | both | Викисловарь |
+| vaivorykštė | noun | n_e | both | Викисловарь |
+| krantas | noun | n_as | both | Викисловарь |
+| pajūris | noun | n_is | both | Викисловарь |
+| kopa | noun | n_a | both | Викисловарь |
+| lyguma | noun | n_a | both | по образцу |
+| pieva | noun | n_a | both | Викисловарь |
+| kalva | noun | n_a | both | Викисловарь |
+| tvenkinys | noun | n_is | both | по образцу |
+| obelis | noun | n_is3 | both | вручную |
+| vaismedis | noun | n_is | both | по образцу |
+| papartis | noun | n_is | both | по образцу |
+| rūta | noun | n_a | both | Викисловарь |
+| rožė | noun | n_e | both | Викисловарь |
+| tulpė | noun | n_e | both | Викисловарь |
+| levanda | noun | n_a | both | по образцу |
+| narcizas | noun | n_as | both | по образцу |
+| lelija | noun | n_a | both | Викисловарь |
+| krokas | noun | n_as | both | по образцу |
+| kiaulpienė | noun | n_e | both | по образцу |
+| ežiuolė | noun | n_e | both | вручную |
+| raganė | noun | n_e | both | по образцу |
 | gyvūnas | noun | n_as | both | Викисловарь |
 | šuo | noun | n_uo (irregular) | both | вручную |
 | katė | noun | n_e | both | Викисловарь |
@@ -767,6 +1099,49 @@
 | voras | noun | n_as | both | Викисловарь |
 | drugelis | noun | n_is | both | Викисловарь |
 | bitė | noun | n_e | both | Викисловарь |
+| katinas | noun | n_as | both | Викисловарь |
+| šuniukas | noun | n_as | both | Викисловарь |
+| žirgas | noun | n_as | both | Викисловарь |
+| asilas | noun | n_as | both | Викисловарь |
+| avinas | noun | n_as | both | Викисловарь |
+| jautis | noun | n_is | both | Викисловарь |
+| ožys | noun | n_is | both | Викисловарь |
+| antis | noun | n_is3 | both | Викисловарь |
+| ančiukas | noun | n_as | both | по образцу |
+| žąsis | noun | n_is3 | both | Викисловарь |
+| žąsinas | noun | n_as | both | Викисловарь |
+| kalakutas | noun | n_as | both | Викисловарь |
+| viščiukas | noun | n_as | both | Викисловарь |
+| kiškis | noun | n_is | both | Викисловарь |
+| elnias | noun | n_as | both | Викисловарь |
+| stirna | noun | n_a | both | по образцу |
+| briedis | noun | n_is | both | Викисловарь |
+| liūtas | noun | n_as | both | Викисловарь |
+| tigras | noun | n_as | both | Викисловарь |
+| tigrė | noun | n_e | both | по образцу |
+| dramblys | noun | n_is | both | Викисловарь |
+| delfinas | noun | n_as | both | Викисловарь |
+| kardžuvė | noun | n_e | both | по образцу |
+| vėžys | noun | n_is | both | Викисловарь |
+| skorpionas | noun | n_as | both | Викисловарь |
+| gyvatė | noun | n_e | both | Викисловарь |
+| žiurkė | noun | n_e | both | Викисловарь |
+| sraigė | noun | n_e | both | Викисловарь |
+| kregždė | noun | n_e | both | Викисловарь |
+| žvirblis | noun | n_is | both | Викисловарь |
+| vieversys | noun | n_is | both | Викисловарь |
+| gandras | noun | n_as | both | Викисловарь |
+| gulbė | noun | n_e | both | Викисловарь |
+| gulbinas | noun | n_as | both | Викисловарь |
+| varnas | noun | n_as | both | Викисловарь |
+| varna | noun | n_a | both | Викисловарь |
+| karvelis | noun | n_is | both | Викисловарь |
+| balandėlis | noun | n_is | both | по образцу |
+| erkė | noun | n_e | both | Викисловарь |
+| musė | noun | n_e | both | Викисловарь |
+| uodas | noun | n_as | both | Викисловарь |
+| avilys | noun | n_is | both | Викисловарь |
+| voratinklis | noun | n_is | both | Викисловарь |
 | laisvalaikis | noun | n_is | both | Викисловарь |
 | atostogos | noun | n_a | pl_only | Викисловарь |
 | vakarėlis | noun | n_is | both | Викисловарь |
@@ -801,6 +1176,31 @@
 | žygis | noun | n_is | both | по образцу |
 | baidarė | noun | n_e | both | по образцу |
 | suvenyras | noun | n_as | both | Викисловарь |
+| vakaronė | noun | n_e | both | по образцу |
+| pomėgis | noun | n_is | both | по образцу |
+| poilsis | noun | n_is | sg_only | Викисловарь |
+| tinklinis | noun | n_is | both | по образцу |
+| badmintonas | noun | n_as | sg_only | Викисловарь |
+| varžybos | noun | n_a | pl_only | Викисловарь |
+| kamuolys | noun | n_is | both | Викисловарь |
+| kamuoliukas | noun | n_as | both | по образцу |
+| raketė | noun | n_e | both | по образцу |
+| čiuožykla | noun | n_a | both | Викисловарь |
+| pačiūžos | noun | n_a | pl_only | вручную |
+| slidės | noun | n_e | pl_only | по образцу |
+| rogutės | noun | n_e | pl_only | вручную |
+| žvejyba | noun | n_a | both | Викисловарь |
+| meškerė | noun | n_e | both | по образцу |
+| choras | noun | n_as | both | Викисловарь |
+| orkestras | noun | n_as | both | Викисловарь |
+| vargonai | noun | n_as | pl_only | Викисловарь |
+| vaidmuo | noun | n_uo | both | Викисловарь |
+| kūrinys | noun | n_is | both | Викисловарь |
+| grafika | noun | n_a | both | по образцу |
+| tapyba | noun | n_a | both | по образцу |
+| drobė | noun | n_e | both | по образцу |
+| eilėraštis | noun | n_is | both | Викисловарь |
+| žurnalas | noun | n_as | both | вручную |
 | šventė | noun | n_e | both | по образцу |
 | Kalėdos | noun | n_a | pl_only | по образцу |
 | Kūčios | noun | n_a | pl_only | по образцу |
@@ -836,6 +1236,11 @@
 | kryžius | noun | n_ius | both | Викисловарь |
 | altorius | noun | n_ius | both | Викисловарь |
 | mišios | noun | n_a | pl_only | по образцу |
+| įkurtuvės | noun | n_e | pl_only | Викисловарь |
+| išleistuvės | noun | n_e | pl_only | по образцу |
+| laidotuvės | noun | n_e | pl_only | по образцу |
+| kapas | noun | n_as | both | Викисловарь |
+| Dievas | noun | n_as | both | по образцу |
 | Seimas | noun | n_as | both | по образцу |
 | respublika | noun | n_a | both | Викисловарь |
 | konstitucija | noun | n_a | both | Викисловарь |
@@ -870,6 +1275,39 @@
 | undinėlė | noun | n_e | both | по образцу |
 | dešinė | noun | n_e | both | Викисловарь |
 | kairė | noun | n_e | both | Викисловарь |
+| gramas | noun | n_as | both | Викисловарь |
+| tuzinas | noun | n_as | both | по образцу |
+| ilgis | noun | n_is | both | Викисловарь |
+| plotis | noun | n_is | both | по образцу |
+| plotas | noun | n_as | both | Викисловарь |
+| medžiaga | noun | n_a | both | Викисловарь |
+| sidabras | noun | n_as | both | по образцу |
+| auksas | noun | n_as | sg_only | Викисловарь |
+| ginklas | noun | n_as | both | Викисловарь |
+| emocija | noun | n_a | both | Викисловарь |
+| kantrybė | noun | n_e | both | Викисловарь |
+| vaikystė | noun | n_e | both | Викисловарь |
+| dvyniai | noun | n_as | pl_only | по образцу |
+| svarstyklės | noun | n_e | pl_only | по образцу |
+| šaulys | noun | n_is | both | по образцу |
+| Ožiaragis | noun | n_is | both | по образцу |
+| Vandenis | noun | n_is | both | по образцу |
+| Žuvys | noun | n_is3 | pl_only | вручную |
+| Mergelė | noun | n_e | both | Викисловарь |
+| Ispanija | noun | n_a | sg_only | по образцу |
+| Japonija | noun | n_a | sg_only | по образцу |
+| Lietuva | noun | n_a | sg_only | по образцу |
+| Prancūzija | noun | n_a | sg_only | по образцу |
+| Ukraina | noun | n_a | sg_only | по образцу |
+| Vokietija | noun | n_a | sg_only | по образцу |
+| ispanas | noun | n_as | both | Викисловарь |
+| ispanė | noun | n_e | both | Викисловарь |
+| prancūzas | noun | n_as | both | Викисловарь |
+| prancūzė | noun | n_e | both | по образцу |
+| ukrainietis | noun | n_is | both | Викисловарь |
+| ukrainietė | noun | n_e | both | по образцу |
+| vokietis | noun | n_is | both | Викисловарь |
+| vokietė | noun | n_e | both | Викисловарь |
 | geras | adj | a_as | both | Викисловарь |
 | blogas | adj | a_as | both | Викисловарь |
 | didelis | adj | a_is | both | Викисловарь |
@@ -1061,8 +1499,65 @@
 | užsakytas | adj | a_as | both | по образцу |
 | stebuklingas | adj | a_as | both | по образцу |
 | šventas | adj | a_as | both | Викисловарь |
+| negražus | adj | a_us | both | производное |
+| nelaimingas | adj | a_as | both | производное |
+| nemadingas | adj | a_as | both | по образцу |
+| keistas | adj | a_as | both | Викисловарь |
+| nuostabus | adj | a_us | both | Викисловарь |
+| saugus | adj | a_us | both | Викисловарь |
+| nesaugus | adj | a_us | both | производное |
+| pavojingas | adj | a_as | both | Викисловарь |
+| atsargus | adj | a_us | both | по образцу |
+| neatsargus | adj | a_us | both | по образцу |
+| atskiras | adj | a_as | both | Викисловарь |
+| neskanus | adj | a_us | both | производное |
+| liesas | adj | a_as | both | Викисловарь |
+| raugintas | adj | a_as | both | по образцу |
+| marinuotas | adj | a_as | both | по образцу |
+| sūdytas | adj | a_as | both | по образцу |
+| vėlus | adj | a_us | both | Викисловарь |
+| ankstus | adj | a_us | both | Викисловарь |
+| vėsus | adj | a_us | both | Викисловарь |
+| tvankus | adj | a_us | both | по образцу |
+| drėgnas | adj | a_as | both | по образцу |
+| giedras | adj | a_as | both | Викисловарь |
+| lietingas | adj | a_as | both | по образцу |
+| snieguotas | adj | a_as | both | по образцу |
+| vėjuotas | adj | a_as | both | по образцу |
+| slidus | adj | a_us | both | Викисловарь |
+| tirštas | adj | a_as | both | по образцу |
+| ryškus | adj | a_us | both | Викисловарь |
+| šiurkštus | adj | a_us | both | по образцу |
+| gėlėtas | adj | a_as | both | по образцу |
+| dryžuotas | adj | a_as | both | по образцу |
+| languotas | adj | a_as | both | по образцу |
+| taškuotas | adj | a_as | both | по образцу |
+| raštuotas | adj | a_as | both | по образцу |
+| pailgas | adj | a_as | both | по образцу |
+| kampuotas | adj | a_as | both | по образцу |
+| kumpas | adj | a_as | both | вручную |
+| riestas | adj | a_as | both | по образцу |
+| banguotas | adj | a_as | both | по образцу |
+| garbanotas | adj | a_as | both | по образцу |
+| žilas | adj | a_as | both | Викисловарь |
+| plikas | adj | a_as | both | Викисловарь |
+| strazdanotas | adj | a_as | both | по образцу |
+| apsvaigęs | adj | a_part (irregular) | both | вручную |
+| dirbtinis | adj | a_is | both | Викисловарь |
+| ąžuolinis | adj | a_is | both | по образцу |
+| plytinis | adj | a_is | both | по образцу |
+| blokinis | adj | a_is | both | по образцу |
+| stiklinis | adj | a_is | both | по образцу |
+| plastikinis | adj | a_is | both | по образцу |
+| molinis | adj | a_is | both | по образцу |
+| keraminis | adj | a_is | both | по образцу |
+| naminis | adj | a_is | both | Викисловарь |
+| kambarinis | adj | a_is | both | по образцу |
+| kailinis | adj | a_is | both | по образцу |
+| gintarinis | adj | a_is | both | по образцу |
+| stalinis | adj | a_is | both | по образцу |
 
-Из Викисловаря: сущ. 544, прил. 118; без таблицы: 348; не удалось разобрать: 0; по образцу: сущ. 279, прил. 65; вручную: 35; Викисловарь расходится с правилом: 0; отложено: 4.
+Из Викисловаря: сущ. 761, прил. 134; без таблицы: 590; не удалось разобрать: 0; по образцу: сущ. 480, прил. 104; вручную: 56; Викисловарь расходится с правилом: 0; отложено: 6.
 
 ## Не найдено в Викисловаре
 
@@ -1076,6 +1571,16 @@
 - vegetarė (noun)
 - tinginė (noun)
 - pensininkė (noun)
+- turistas (noun)
+- turistė (noun)
+- svajotoja (noun)
+- panelė (noun)
+- dalyvė (noun)
+- žiūrovė (noun)
+- bėgikas (noun)
+- bėgikė (noun)
+- plaukikė (noun)
+- nuotaka (noun)
 - giminės (noun)
 - tėvai (noun)
 - tėtis (noun)
@@ -1087,6 +1592,8 @@
 - patėvis (noun)
 - našlys (noun)
 - našlė (noun)
+- prosenelis (noun)
+- prosenelė (noun)
 - administratorė (noun)
 - architektė (noun)
 - bendradarbis (noun)
@@ -1134,6 +1641,48 @@
 - vaistininkas (noun)
 - vaistininkė (noun)
 - vertėjas (noun)
+- sportininkė (noun)
+- mokslininkė (noun)
+- darbininkė (noun)
+- policininkė (noun)
+- šokėja (noun)
+- virėja (noun)
+- fotografė (noun)
+- valytoja (noun)
+- advokatė (noun)
+- diplomatė (noun)
+- jūreivė (noun)
+- jūrininkė (noun)
+- lakūnas (noun)
+- lakūnė (noun)
+- tarnautoja (noun)
+- viršininkė (noun)
+- registratorius (noun)
+- registratorė (noun)
+- dantistė (noun)
+- daktarė (noun)
+- alergologė (noun)
+- chirurgas (noun)
+- chirurgė (noun)
+- dermatologas (noun)
+- kardiologas (noun)
+- kardiologė (noun)
+- neurologas (noun)
+- neurologė (noun)
+- oftalmologas (noun)
+- oftalmologė (noun)
+- psichiatras (noun)
+- psichiatrė (noun)
+- dirigentas (noun)
+- dirigentė (noun)
+- grafikas (noun)
+- grafikė (noun)
+- skulptorius (noun)
+- skulptorė (noun)
+- tapytojas (noun)
+- tapytoja (noun)
+- muzikė (noun)
+- žvejė (noun)
 - plaukai (noun)
 - skrandis (noun)
 - angina (noun)
@@ -1157,6 +1706,21 @@
 - tyrimai (noun)
 - sirupas (noun)
 - vaistažolės (noun)
+- smakras (noun)
+- figūra (noun)
+- strazdanos (noun)
+- šukuosena (noun)
+- kuodas (noun)
+- inkstai (noun)
+- registratūra (noun)
+- vitaminai (noun)
+- tepalas (noun)
+- ampulė (noun)
+- pleistras (noun)
+- mikstūra (noun)
+- tvarstis (noun)
+- operacija (noun)
+- svaigulys (noun)
 - batonas (noun)
 - pyragaitis (noun)
 - blynai (noun)
@@ -1207,6 +1771,35 @@
 - riestainis (noun)
 - dribsniai (noun)
 - kisielius (noun)
+- džiūvėsis (noun)
+- mandarinas (noun)
+- mėlynės (noun)
+- bruknės (noun)
+- žemuogės (noun)
+- gervuogės (noun)
+- migdolai (noun)
+- razinos (noun)
+- alyvuogės (noun)
+- brokolis (noun)
+- kalafioras (noun)
+- burokas (noun)
+- salierai (noun)
+- baravykas (noun)
+- voveraitė (noun)
+- pievagrybis (noun)
+- miltai (noun)
+- grikiai (noun)
+- čiobreliai (noun)
+- aguonos (noun)
+- vanilė (noun)
+- kremas (noun)
+- sultinys (noun)
+- kotletas (noun)
+- kukulis (noun)
+- troškinys (noun)
+- virtiniai (noun)
+- didžkukuliai (noun)
+- plytelė (noun)
 - drabužiai (noun)
 - rūbai (noun)
 - marškinėliai (noun)
@@ -1237,6 +1830,17 @@
 - švarkelis (noun)
 - pėdkelnės (noun)
 - rankinukas (noun)
+- apranga (noun)
+- pižama (noun)
+- šlepetės (noun)
+- skrybėlė (noun)
+- sintetika (noun)
+- karoliai (noun)
+- apyrankė (noun)
+- segė (noun)
+- vėrinys (noun)
+- pakabukas (noun)
+- portfelis (noun)
 - namai (noun)
 - baldai (noun)
 - lentyna (noun)
@@ -1251,6 +1855,32 @@
 - daiktai (noun)
 - dulkės (noun)
 - šaukštelis (noun)
+- palėpė (noun)
+- prieškambaris (noun)
+- palangė (noun)
+- pagalvė (noun)
+- paklodė (noun)
+- lovytė (noun)
+- šildytuvas (noun)
+- ventiliatorius (noun)
+- šluostė (noun)
+- kibiras (noun)
+- lemputė (noun)
+- mėsmalė (noun)
+- keptuvė (noun)
+- lėkštutė (noun)
+- samtis (noun)
+- mentelė (noun)
+- stiklainis (noun)
+- indelis (noun)
+- skambutis (noun)
+- švara (noun)
+- gėlynas (noun)
+- suolas (noun)
+- būda (noun)
+- varteliai (noun)
+- kastuvas (noun)
+- grėblys (noun)
 - alėja (noun)
 - kioskas (noun)
 - valykla (noun)
@@ -1260,6 +1890,10 @@
 - degalinė (noun)
 - paminklas (noun)
 - galerija (noun)
+- fontanas (noun)
+- pliažas (noun)
+- darželis (noun)
+- varpinė (noun)
 - paspirtukas (noun)
 - tvarkaraštis (noun)
 - degalai (noun)
@@ -1279,6 +1913,10 @@
 - taksi (noun)
 - keltas (noun)
 - bauda (noun)
+- greitkelis (noun)
+- takelis (noun)
+- viza (noun)
+- miegmaišis (noun)
 - kolegija (noun)
 - auditorija (noun)
 - kursas (noun)
@@ -1313,14 +1951,45 @@
 - internetas (noun)
 - atidarymas (noun)
 - uždarymas (noun)
+- susitarimas (noun)
+- konferencija (noun)
+- pažyma (noun)
+- blankas (noun)
+- sąvaržėlė (noun)
+- smeigtukas (noun)
+- skeneris (noun)
+- liniuotė (noun)
+- skaičiuoklė (noun)
+- stalčius (noun)
 - išpardavimas (noun)
 - maišelis (noun)
 - rezervacija (noun)
 - remontas (noun)
 - valymas (noun)
+- paskola (noun)
+- valiuta (noun)
+- įpakavimas (noun)
+- sekundė (noun)
+- vidurnaktis (noun)
 - šiluma (noun)
 - perkūnija (noun)
 - šlapdriba (noun)
+- krituliai (noun)
+- pragiedruliai (noun)
+- lyguma (noun)
+- tvenkinys (noun)
+- vaismedis (noun)
+- papartis (noun)
+- levanda (noun)
+- narcizas (noun)
+- krokas (noun)
+- kiaulpienė (noun)
+- raganė (noun)
+- ančiukas (noun)
+- stirna (noun)
+- tigrė (noun)
+- kardžuvė (noun)
+- balandėlis (noun)
 - šaškės (noun)
 - fortepijonas (noun)
 - baletas (noun)
@@ -1331,6 +2000,16 @@
 - ekskursija (noun)
 - žygis (noun)
 - baidarė (noun)
+- vakaronė (noun)
+- pomėgis (noun)
+- tinklinis (noun)
+- kamuoliukas (noun)
+- raketė (noun)
+- slidės (noun)
+- meškerė (noun)
+- grafika (noun)
+- tapyba (noun)
+- drobė (noun)
 - šventė (noun)
 - Kalėdos (noun)
 - Kūčios (noun)
@@ -1347,10 +2026,29 @@
 - verba (noun)
 - žaisliukas (noun)
 - mišios (noun)
+- išleistuvės (noun)
+- laidotuvės (noun)
+- Dievas (noun)
 - Seimas (noun)
 - trispalvė (noun)
 - aukštis (noun)
 - undinėlė (noun)
+- tuzinas (noun)
+- plotis (noun)
+- sidabras (noun)
+- dvyniai (noun)
+- svarstyklės (noun)
+- šaulys (noun)
+- Ožiaragis (noun)
+- Vandenis (noun)
+- Ispanija (noun)
+- Japonija (noun)
+- Lietuva (noun)
+- Prancūzija (noun)
+- Ukraina (noun)
+- Vokietija (noun)
+- prancūzė (noun)
+- ukrainietė (noun)
 - purvinas (adj)
 - tylus (adj)
 - sveikas (adj)
@@ -1416,6 +2114,45 @@
 - rezervuotas (adj)
 - užsakytas (adj)
 - stebuklingas (adj)
+- negražus (adj)
+- nelaimingas (adj)
+- nemadingas (adj)
+- nesaugus (adj)
+- atsargus (adj)
+- neatsargus (adj)
+- neskanus (adj)
+- raugintas (adj)
+- marinuotas (adj)
+- sūdytas (adj)
+- tvankus (adj)
+- drėgnas (adj)
+- lietingas (adj)
+- snieguotas (adj)
+- vėjuotas (adj)
+- tirštas (adj)
+- šiurkštus (adj)
+- gėlėtas (adj)
+- dryžuotas (adj)
+- languotas (adj)
+- taškuotas (adj)
+- raštuotas (adj)
+- pailgas (adj)
+- kampuotas (adj)
+- riestas (adj)
+- banguotas (adj)
+- garbanotas (adj)
+- strazdanotas (adj)
+- ąžuolinis (adj)
+- plytinis (adj)
+- blokinis (adj)
+- stiklinis (adj)
+- plastikinis (adj)
+- molinis (adj)
+- keraminis (adj)
+- kambarinis (adj)
+- kailinis (adj)
+- gintarinis (adj)
+- stalinis (adj)
 
 ## Не удалось разобрать
 
@@ -1431,6 +2168,9 @@
 |---|---|---|---|
 | žmogus | noun | n_us | https://en.wiktionary.org/wiki/žmogus, https://lt.wiktionary.org/wiki/žmogus, https://kalbu.vdu.lt/mokymosi-priemones/kirciuoklis/ |
 | žmonės | noun | n_e | https://en.wiktionary.org/wiki/žmogus, https://lt.wiktionary.org/wiki/žmogus, https://kalbu.vdu.lt/mokymosi-priemones/kirciuoklis/ |
+| svajotojas | noun | n_as | tools/rules.py, https://en.wiktionary.org/wiki/svajotojas |
+| jaunasis | noun | n_pron | https://en.wiktionary.org/wiki/jaunas, https://kalbu.vdu.lt/mokymosi-priemones/kirciuoklis/ |
+| jaunoji | noun | n_pron | https://en.wiktionary.org/wiki/jaunas, https://kalbu.vdu.lt/mokymosi-priemones/kirciuoklis/ |
 | pusseserė | noun | n_e | tools/rules.py, https://kalbu.vdu.lt/mokymosi-priemones/kirciuoklis/ |
 | tėtė | noun | n_e | tools/rules.py, https://kalbu.vdu.lt/mokymosi-priemones/kirciuoklis/ |
 | pamotė | noun | n_e | https://en.wiktionary.org/wiki/pamotė, https://kalbu.vdu.lt/mokymosi-priemones/kirciuoklis/ |
@@ -1440,22 +2180,38 @@
 | mikrochirurgė | noun | n_e | tools/rules.py, https://kalbu.vdu.lt/mokymosi-priemones/kirciuoklis/ |
 | vedėjas | noun | n_as | https://en.wiktionary.org/wiki/vedėjas, https://kalbu.vdu.lt/mokymosi-priemones/kirciuoklis/ |
 | vertėja | noun | n_a | tools/rules.py, https://kalbu.vdu.lt/mokymosi-priemones/kirciuoklis/ |
+| valytojas | noun | n_as | tools/rules.py, https://en.wiktionary.org/wiki/valytojas |
+| tarnautojas | noun | n_as | tools/rules.py, https://en.wiktionary.org/wiki/tarnautojas |
+| alergologas | noun | n_as | tools/rules.py, https://kalbu.vdu.lt/mokymosi-priemones/kirciuoklis/ |
+| dermatologė | noun | n_e | tools/rules.py, https://kalbu.vdu.lt/mokymosi-priemones/kirciuoklis/ |
+| žvejys | noun | n_is | https://en.wiktionary.org/wiki/žvejys, https://de.wiktionary.org/wiki/žvejys, https://kalbu.vdu.lt/mokymosi-priemones/kirciuoklis/ |
+| kirpčiukai | noun | n_as | tools/rules.py, https://kalbu.vdu.lt/mokymosi-priemones/kirciuoklis/ |
 | blynelis | noun | n_is | tools/rules.py, https://kalbu.vdu.lt/mokymosi-priemones/kirciuoklis/ |
 | petražolės | noun | n_e | tools/rules.py, https://kalbu.vdu.lt/mokymosi-priemones/kirciuoklis/ |
 | sultys | noun | n_is3 | https://en.wiktionary.org/wiki/sultys, https://kalbu.vdu.lt/mokymosi-priemones/kirciuoklis/ |
 | lašiša | noun | n_a | tools/rules.py, https://kalbu.vdu.lt/mokymosi-priemones/kirciuoklis/ |
+| kivis | noun | n_is | tools/rules.py, https://kalbu.vdu.lt/mokymosi-priemones/kirciuoklis/ |
+| manai | noun | n_as | tools/rules.py, https://kalbu.vdu.lt/mokymosi-priemones/kirciuoklis/ |
+| kečupas | noun | n_as | tools/rules.py, https://kalbu.vdu.lt/mokymosi-priemones/kirciuoklis/ |
 | glaudės | noun | n_e | tools/rules.py, https://kalbu.vdu.lt/mokymosi-priemones/kirciuoklis/ |
 | miegamasis | noun | n_pron | https://en.wiktionary.org/wiki/miegamasis, https://lt.wiktionary.org/wiki/miegamasis, https://kalbu.vdu.lt/mokymosi-priemones/kirciuoklis/ |
 | skalbyklė | noun | n_e | tools/rules.py, https://kalbu.vdu.lt/mokymosi-priemones/kirciuoklis/ |
 | džiovyklė | noun | n_e | tools/rules.py, https://kalbu.vdu.lt/mokymosi-priemones/kirciuoklis/ |
+| pakelis | noun | n_is | tools/rules.py, https://kalbu.vdu.lt/mokymosi-priemones/kirciuoklis/ |
 | kepyklėlė | noun | n_e | tools/rules.py, https://kalbu.vdu.lt/mokymosi-priemones/kirciuoklis/ |
 | politologija | noun | n_a | tools/rules.py, https://kalbu.vdu.lt/mokymosi-priemones/kirciuoklis/ |
 | mėnuo | noun | n_uo | https://en.wiktionary.org/wiki/mėnuo, https://lt.wiktionary.org/wiki/mėnuo, https://kalbu.vdu.lt/mokymosi-priemones/kirciuoklis/ |
 | minutė | noun | n_e | https://en.wiktionary.org/wiki/minutė, https://lt.wiktionary.org/wiki/minutė, https://kalbu.vdu.lt/mokymosi-priemones/kirciuoklis/ |
 | šaknis | noun | n_is3 | https://en.wiktionary.org/wiki/šaknis, https://lt.wiktionary.org/wiki/šaknis, https://kalbu.vdu.lt/mokymosi-priemones/kirciuoklis/ |
+| obelis | noun | n_is3 | https://en.wiktionary.org/wiki/obelis, https://lt.wiktionary.org/wiki/obelis, https://de.wiktionary.org/wiki/obelis, https://kalbu.vdu.lt/mokymosi-priemones/kirciuoklis/ |
+| ežiuolė | noun | n_e | tools/rules.py, https://kalbu.vdu.lt/mokymosi-priemones/kirciuoklis/ |
 | šuo | noun | n_uo | https://en.wiktionary.org/wiki/šuo, https://lt.wiktionary.org/wiki/šuo, https://kalbu.vdu.lt/mokymosi-priemones/kirciuoklis/ |
+| pačiūžos | noun | n_a | https://en.wiktionary.org/wiki/pačiūža, https://kalbu.vdu.lt/mokymosi-priemones/kirciuoklis/ |
+| rogutės | noun | n_e | tools/rules.py, https://kalbu.vdu.lt/mokymosi-priemones/kirciuoklis/ |
+| žurnalas | noun | n_as | tools/rules.py, https://en.wiktionary.org/wiki/žurnalas |
 | kūčiukai | noun | n_as | tools/rules.py, https://kalbu.vdu.lt/mokymosi-priemones/kirciuoklis/ |
 | Užgavėnės | noun | n_e | tools/rules.py, https://kalbu.vdu.lt/mokymosi-priemones/kirciuoklis/ |
+| Žuvys | noun | n_is3 | https://en.wiktionary.org/wiki/žuvis, https://lt.wiktionary.org/wiki/žuvis |
 | šviežias | adj | a_as | https://en.wiktionary.org/wiki/šviežias, https://kalbu.vdu.lt/mokymosi-priemones/kirciuoklis/ |
 | šlapias | adj | a_as | https://en.wiktionary.org/wiki/šlapias, https://kalbu.vdu.lt/mokymosi-priemones/kirciuoklis/ |
 | kitoks | adj | a_as | https://en.wiktionary.org/wiki/toks, https://kalbu.vdu.lt/mokymosi-priemones/kirciuoklis/ |
@@ -1464,23 +2220,36 @@
 | vedęs | adj | a_part | https://en.wiktionary.org/wiki/miręs, https://kalbu.vdu.lt/mokymosi-priemones/kirciuoklis/ |
 | ištekėjusi | adj | a_part | https://en.wiktionary.org/wiki/miręs, https://kalbu.vdu.lt/mokymosi-priemones/kirciuoklis/ |
 | baigiamasis | adj | a_pron | https://en.wiktionary.org/wiki/baigiamas, https://lt.wiktionary.org/wiki/baigiamasis, https://kalbu.vdu.lt/mokymosi-priemones/kirciuoklis/ |
+| kumpas | adj | a_as | tools/rules.py, https://kalbu.vdu.lt/mokymosi-priemones/kirciuoklis/ |
+| apsvaigęs | adj | a_part | https://en.wiktionary.org/wiki/miręs, https://kalbu.vdu.lt/mokymosi-priemones/kirciuoklis/ |
 
 ### Неверные варианты, которые оказались словами
 
 ispell-lt принимает эти формы — они не предлагаются как неверные (настоящие слова). Формы, которые знает анализатор ВДУ, исключены в данных (`not_distractors`).
 
 - žmonės: žmonas, žmonomis, žmonoms, žmonos, žmonose, žmonų
+- svajotojas: svajotojyje
+- jaunasis: jaunais, jaunam, jauname, jaunas, jauni, jauniems, jauno, jaunu, jaunuose, jaunus, jauną, jaunų
+- jaunoji: jauna, jaunai, jaunas, jaunoje, jaunomis, jaunoms, jaunos, jaunose, jauną, jaunų
 - pamotė: pamota, pamotai, pamotas, pamotoje, pamotomis, pamotoms, pamotos, pamotose, pamotą, pamotų
 - darbuotojas: darbuotojyje
 - kirpėjas: kirpėjyje
 - vedėjas: vedėjyje
 - vertėja: vertėje, vertėję
+- valytojas: valytojyje
+- tarnautojas: tarnautojyje
+- dermatologė: dermatologai, dermatologas, dermatologą, dermatologų
+- žvejys: žvejas, žvejių, žveją
+- manai: manius
 - glaudės: glaudas, glaudomis, glaudoms, glaudos, glaudose, glaudų
 - miegamasis: miegamais, miegamam, miegamame, miegamas, miegami, miegamiems, miegamo, miegamu, miegamuose, miegamus, miegamą, miegamų
 - skalbyklė: skalbykla, skalbyklai, skalbyklas, skalbykloje, skalbyklomis, skalbykloms, skalbyklos, skalbyklose, skalbyklą, skalbyklų
 - džiovyklė: džiovykla, džiovyklai, džiovyklas, džiovykloje, džiovyklomis, džiovykloms, džiovyklos, džiovyklose, džiovyklą, džiovyklų
+- pakelis: pakelys
+- Žuvys: Žuviai, Žuviais, Žuviams, Žuviuose, Žuvius, Žuvių
 - šlapias: šlapai, šlapo, šlapus
 - baigiamasis: baigiama, baigiamai, baigiamais, baigiamam, baigiamame, baigiamas, baigiami, baigiamiems, baigiamo, baigiamoje, baigiamomis, baigiamoms, baigiamos, baigiamose, baigiamu, baigiamuose, baigiamus, baigiamą, baigiamų
+- kumpas: kumpiai, kumpiais, kumpiams, kumpio, kumpis, kumpiu, kumpiuose, kumpius, kumpių, kumpį
 
 ## Слова по образцу
 
@@ -1488,14 +2257,14 @@ ispell-lt принимает эти формы — они не предлага�
 
 | тип | слов | слова |
 |---|---|---|
-| a_as | 34 | purvinas, sveikas, ligotas, netikras (производное), neteisingas (производное), užimtas, turtingas, neturtingas, kenksmingas, sudėtingas, draugiškas, nesąžiningas (производное), tuščias, mėlynas, rausvas, margas, spalvingas, keptas, virtas, rūkytas, mylimas, gerbiamas, madingas, senamadiškas, mokamas, kitas, jauniausias, vyriausias, alergiškas, vaikiškas, džiovintas, rezervuotas, užsakytas, stebuklingas |
-| a_is | 14 | sidabrinis, vienspalvis, jaunesnis, vasarinis, žieminis, medvilninis, vilnonis, sintetinis, mėnesinis, pieninis, šokoladinis, vaisinis, lininis, šilkinis |
-| a_us | 17 | tylus, sūrus, nepatogus (производное), nesvarbus (производное), tikslus, nemalonus (производное), nemandagus (производное), tingus, darbštus, seklus, sotus, riebus, jaukus, normalus, nešvarus (производное), natūralus, stambus |
-| n_a | 58 | ponia, viešnia, dukterėčia, dėstytoja, kirpėja, padavėja, siuvėja, slaugytoja, angina, palata, poliklinika, klinika, salotos, cukinija, vyšnios, uogos, garstyčios, mėtos, paprika, šukos, lentyna, dujos, alėja, valykla, skalbykla, siuvykla, taisykla, galerija, padangos, nuoma, bauda, kolegija, auditorija, chemija, matematika, informatika, filologija, vadyba, žurnalistika, magistrantūra, stipendija, studijos, žinios, pareigos, pertrauka, rezervacija, šiluma, perkūnija, šlapdriba, paroda, gotika, ekskursija, Kalėdos, Kūčios, Velykos, krikštynos, verba, mišios |
-| n_as | 116 | vegetaras, tėvai, sūnėnas, seneliai, dėstytojas, meistras, muzikantas, odontologas, padavėjas, siuvėjas, slaugytojas, vadybininkas, filologas, kioskininkas, politologas, vaistininkas, vertėjas, plaukai, bronchitas, gripas, virusas, vaistai, antibiotikai, lašai, purškalas, receptas, kabinetas, uždegimas, skiepai, tyrimai, sirupas, batonas, blynai, cepelinai, omletas, ryžiai, makaronai, žirniai, serbentai, riešutai, pipirai, krienai, majonezas, prieskoniai, bazilikai, raudonėliai, krapai, kmynai, saldumynai, desertas, gabaliukas, ragavimas, tunas, koldūnai, balandėliai, dribsniai, drabužiai, rūbai, marškinėliai, džinsai, šortai, kostiumas, švarkas, batai, bateliai, sportbačiai, užtrauktukas, auskarai, rankinukas, namai, baldai, šviestuvas, indai, daiktai, kioskas, paminklas, paspirtukas, degalai, kuras, autoservisas, stabdžiai, valytuvai, salonas, tepalai, paėmimas, grąžinimas, mikroautobusas, keltas, kursas, seminaras, išsilavinimas, diplomas, testas, pratimas, trintukas, referatas, priedai, kursai, bakalauras, tušinukas, susirinkimas, parašas, skelbimas, internetas, atidarymas, uždarymas, išpardavimas, remontas, valymas, fortepijonas, baletas, atvirukas, fejerverkai, tostas, žaisliukas, Seimas |
-| n_e | 70 | kaimynė, narė, vegetarė, tinginė, pensininkė, anūkė, mamytė, našlė, administratorė, architektė, bendradarbė, buhalterė, kolegė, meistrė, muzikantė, odontologė, profesorė, santechnikė, sekretorė, statybininkė, vadybininkė, verslininkė, veterinarė, dailininkė, ekonomistė, filologė, istorikė, kioskininkė, kontrolierė, politologė, režisierė, ūkininkė, vaistininkė, tabletė, vaistažolės, dešrelės, kiaušinienė, pupelės, vynuogės, braškės, avietės, žolelės, spanguolės, suknelė, striukė, kojinės, skarelė, pirštinės, avalynė, basutės, rankovė, grandinėlė, rankinė, piniginė, pėdkelnės, indaplovė, patalynė, šakutė, dulkės, degalinė, kolonėlė, šaškės, baidarė, šventė, eglutė, Joninės, Vėlinės, lauktuvės, trispalvė, undinėlė |
-| n_is | 32 | tėtis, patėvis, našlys, bendradarbis, dizaineris, skrandis, kosulys, kraujospūdis, pyragaitis, kepsnys, burokėlis, šakotis, gabalėlis, valgis, valgiaraštis, riestainis, megztinis, džemperis, kostiumėlis, švarkelis, vamzdis, puodelis, šaukštelis, tvarkaraštis, sąsiuvinis, rašiklis, maišelis, spektaklis, parteris, žygis, margutis, aukštis |
-| n_ius | 3 | sekretorius, kontrolierius, kisielius |
+| a_as | 55 | purvinas, sveikas, ligotas, netikras (производное), neteisingas (производное), užimtas, turtingas, neturtingas, kenksmingas, sudėtingas, draugiškas, nesąžiningas (производное), tuščias, mėlynas, rausvas, margas, spalvingas, keptas, virtas, rūkytas, mylimas, gerbiamas, madingas, senamadiškas, mokamas, kitas, jauniausias, vyriausias, alergiškas, vaikiškas, džiovintas, rezervuotas, užsakytas, stebuklingas, nelaimingas (производное), nemadingas, raugintas, marinuotas, sūdytas, drėgnas, lietingas, snieguotas, vėjuotas, tirštas, gėlėtas, dryžuotas, languotas, taškuotas, raštuotas, pailgas, kampuotas, riestas, banguotas, garbanotas, strazdanotas |
+| a_is | 25 | sidabrinis, vienspalvis, jaunesnis, vasarinis, žieminis, medvilninis, vilnonis, sintetinis, mėnesinis, pieninis, šokoladinis, vaisinis, lininis, šilkinis, ąžuolinis, plytinis, blokinis, stiklinis, plastikinis, molinis, keraminis, kambarinis, kailinis, gintarinis, stalinis |
+| a_us | 24 | tylus, sūrus, nepatogus (производное), nesvarbus (производное), tikslus, nemalonus (производное), nemandagus (производное), tingus, darbštus, seklus, sotus, riebus, jaukus, normalus, nešvarus (производное), natūralus, stambus, negražus (производное), nesaugus (производное), atsargus, neatsargus, neskanus (производное), tvankus, šiurkštus |
+| n_a | 94 | ponia, viešnia, svajotoja, nuotaka, dukterėčia, dėstytoja, kirpėja, padavėja, siuvėja, slaugytoja, šokėja, virėja, valytoja, tarnautoja, tapytoja, angina, palata, poliklinika, klinika, figūra, strazdanos, šukuosena, registratūra, mikstūra, operacija, salotos, cukinija, vyšnios, uogos, garstyčios, mėtos, paprika, razinos, aguonos, šukos, apranga, pižama, sintetika, lentyna, dujos, švara, būda, alėja, valykla, skalbykla, siuvykla, taisykla, galerija, padangos, nuoma, bauda, viza, kolegija, auditorija, chemija, matematika, informatika, filologija, vadyba, žurnalistika, magistrantūra, stipendija, studijos, žinios, pareigos, pertrauka, konferencija, pažyma, rezervacija, paskola, valiuta, šiluma, perkūnija, šlapdriba, lyguma, levanda, stirna, paroda, gotika, ekskursija, grafika, tapyba, Kalėdos, Kūčios, Velykos, krikštynos, verba, mišios, Ispanija, Japonija, Lietuva, Prancūzija, Ukraina, Vokietija |
+| n_as | 171 | vegetaras, turistas, bėgikas, tėvai, sūnėnas, seneliai, dėstytojas, meistras, muzikantas, odontologas, padavėjas, siuvėjas, slaugytojas, vadybininkas, filologas, kioskininkas, politologas, vaistininkas, vertėjas, lakūnas, chirurgas, dermatologas, kardiologas, neurologas, oftalmologas, psichiatras, dirigentas, grafikas, tapytojas, plaukai, bronchitas, gripas, virusas, vaistai, antibiotikai, lašai, purškalas, receptas, kabinetas, uždegimas, skiepai, tyrimai, sirupas, smakras, kuodas, inkstai, vitaminai, tepalas, pleistras, batonas, blynai, cepelinai, omletas, ryžiai, makaronai, žirniai, serbentai, riešutai, pipirai, krienai, majonezas, prieskoniai, bazilikai, raudonėliai, krapai, kmynai, saldumynai, desertas, gabaliukas, ragavimas, tunas, koldūnai, balandėliai, dribsniai, mandarinas, migdolai, kalafioras, burokas, salierai, baravykas, miltai, grikiai, čiobreliai, kremas, kotletas, virtiniai, didžkukuliai, drabužiai, rūbai, marškinėliai, džinsai, šortai, kostiumas, švarkas, batai, bateliai, sportbačiai, užtrauktukas, auskarai, rankinukas, karoliai, pakabukas, namai, baldai, šviestuvas, indai, daiktai, šildytuvas, kibiras, gėlynas, suolas, varteliai, kastuvas, kioskas, paminklas, fontanas, pliažas, paspirtukas, degalai, kuras, autoservisas, stabdžiai, valytuvai, salonas, tepalai, paėmimas, grąžinimas, mikroautobusas, keltas, kursas, seminaras, išsilavinimas, diplomas, testas, pratimas, trintukas, referatas, priedai, kursai, bakalauras, tušinukas, susirinkimas, parašas, skelbimas, internetas, atidarymas, uždarymas, susitarimas, blankas, smeigtukas, išpardavimas, remontas, valymas, įpakavimas, krituliai, pragiedruliai, narcizas, krokas, ančiukas, fortepijonas, baletas, kamuoliukas, atvirukas, fejerverkai, tostas, žaisliukas, Dievas, Seimas, tuzinas, sidabras, dvyniai |
+| n_e | 143 | kaimynė, narė, vegetarė, tinginė, pensininkė, turistė, panelė, dalyvė, žiūrovė, bėgikė, plaukikė, anūkė, mamytė, našlė, prosenelė, administratorė, architektė, bendradarbė, buhalterė, kolegė, meistrė, muzikantė, odontologė, profesorė, santechnikė, sekretorė, statybininkė, vadybininkė, verslininkė, veterinarė, dailininkė, ekonomistė, filologė, istorikė, kioskininkė, kontrolierė, politologė, režisierė, ūkininkė, vaistininkė, sportininkė, mokslininkė, darbininkė, policininkė, fotografė, advokatė, diplomatė, jūreivė, jūrininkė, lakūnė, viršininkė, registratorė, daktarė, chirurgė, kardiologė, neurologė, oftalmologė, psichiatrė, dirigentė, grafikė, skulptorė, muzikė, žvejė, tabletė, vaistažolės, ampulė, dešrelės, kiaušinienė, pupelės, vynuogės, braškės, avietės, žolelės, spanguolės, mėlynės, bruknės, žemuogės, gervuogės, alyvuogės, voveraitė, vanilė, plytelė, suknelė, striukė, kojinės, skarelė, pirštinės, avalynė, basutės, rankovė, grandinėlė, rankinė, piniginė, pėdkelnės, šlepetės, skrybėlė, apyrankė, segė, indaplovė, patalynė, šakutė, dulkės, palėpė, palangė, pagalvė, paklodė, lovytė, šluostė, lemputė, mėsmalė, keptuvė, lėkštutė, mentelė, degalinė, varpinė, kolonėlė, sąvaržėlė, liniuotė, skaičiuoklė, sekundė, kiaulpienė, raganė, tigrė, kardžuvė, šaškės, baidarė, vakaronė, raketė, slidės, meškerė, drobė, šventė, eglutė, Joninės, Vėlinės, lauktuvės, išleistuvės, laidotuvės, trispalvė, undinėlė, svarstyklės, prancūzė, ukrainietė |
+| n_is | 65 | tėtis, patėvis, našlys, prosenelis, bendradarbis, dizaineris, skrandis, kosulys, kraujospūdis, tvarstis, svaigulys, pyragaitis, kepsnys, burokėlis, šakotis, gabalėlis, valgis, valgiaraštis, riestainis, džiūvėsis, brokolis, pievagrybis, sultinys, kukulis, troškinys, megztinis, džemperis, kostiumėlis, švarkelis, vėrinys, portfelis, vamzdis, puodelis, šaukštelis, prieškambaris, samtis, stiklainis, indelis, skambutis, grėblys, darželis, tvarkaraštis, greitkelis, takelis, miegmaišis, sąsiuvinis, rašiklis, skeneris, maišelis, vidurnaktis, tvenkinys, vaismedis, papartis, balandėlis, spektaklis, parteris, žygis, pomėgis, tinklinis, margutis, aukštis, plotis, šaulys, Ožiaragis, Vandenis |
+| n_ius | 7 | sekretorius, kontrolierius, registratorius, skulptorius, kisielius, ventiliatorius, stalčius |
 
 ## Отложены
 
@@ -1508,9 +2277,14 @@ ispell-lt принимает эти формы — они не предлага�
 - metro (noun): тип не поддержан правилами: -uo, -er-, причастия, местоименные формы, несклоняемые
 - taksi (noun): тип не поддержан правилами: -uo, -er-, причастия, местоименные формы, несклоняемые
 
-### род неясен (1)
+### род неясен (2)
 
 - giminės (noun): род неясен: окончание ж. р., а русский перевод «родственники» — одушевлённое слово м. р. — n_e: мн. giminės giminių giminėms gimines giminėmis giminėse
+- dantistė (noun): род неясен: окончание ж. р., а русский перевод «стоматолог (ж., разг.)» — одушевлённое слово м. р. — n_e: ед. dantistė dantistės dantistei dantistę dantiste dantistėje; мн. dantistės dantisčių dantistėms dantistes dantistėmis dantistėse
+
+### ispell-lt отклонил (1)
+
+- alergologė (noun): ispell-lt отклонил: alergologe, alergologei, alergologes, alergologių, alergologė, alergologėje, alergologėmis, alergologėms, alergologės, alergologėse, alergologę — n_e: ед. alergologė alergologės alergologei alergologę alergologe alergologėje; мн. alergologės alergologių alergologėms alergologes alergologėmis alergologėse
 
 ## Викисловарь расходится с правилом
 
@@ -1518,17 +2292,23 @@ ispell-lt принимает эти формы — они не предлага�
 
 Не опубликованных нет.
 
-### Заменены ручной записью (9)
+### Заменены ручной записью (15)
 
 - darbuotojas (noun): Vt ед. ч. «darbuotoje» (VDU: только прил. ж. р.; сущ. — darbuotojuje, как mokytojuje, gydytojuje)
 - kirpėjas (noun): Vt ед. ч. «kirpėje» (VDU и ispell-lt не знают; -jas → -juje, как mokytojuje)
 - minutė (noun): Į ед. ч. «mintte» и G мн. ч. «minttes» — опечатки
+- obelis (noun): таблица верна, но сборка её не разбирает (в выгрузке первой в K ед. ч. стоит «obels»)
 - pamotė (noun): род m — мачеха женского рода (VDU: mot. g.)
 - pusseserė (noun): во всех клетках «pussesserė» (лишняя s): VDU и ispell-lt её не знают
+- svajotojas (noun): Vt ед. ч. «svajotoje» в выгрузке; на странице «svajotojuje»
+- tarnautojas (noun): Vt ед. ч. «tarnautoje» в выгрузке; на странице «tarnautojuje»
+- valytojas (noun): Vt ед. ч. «valytoje» в выгрузке; на странице «valytojuje»
 - vedėjas (noun): Vt ед. ч. «vedėje» (VDU и ispell-lt не знают; -jas → -juje, как mokytojuje)
 - vyresnis (adj): положительная степень пустая («—»): формы из колонок сравнительной степени той же таблицы
 - šlapias (adj): м. р. мн. ч. V «šlapii», N «šlapiiems» (лишняя i)
 - šviežias (adj): м. р. мн. ч. V «šviežii», N «šviežiiems» (лишняя i)
+- žurnalas (noun): знак ударения внутри форм выгрузки: «žurnālas»
+- žvejys (noun): таблица верна, но сборка её не разбирает (K «žvejo» без i)
 
 ## Неоднозначные статьи
 
@@ -1539,9 +2319,12 @@ ispell-lt принимает эти формы — они не предлага�
 - kilimas (noun)
 - baras (noun)
 - kasa (noun)
+- takas (noun)
+- valtis (noun)
 - kreditas (noun)
 - laikas (noun)
 - gaidys (noun)
+- antis (noun)
 
 ## Не прошли ispell-lt
 
@@ -1582,6 +2365,35 @@ ispell-lt принимает эти формы — они не предлага�
 | vertėja | pl/N | vertėjoms |
 | vertėja | pl/Į | vertėjomis |
 | vertėja | pl/Vt | vertėjose |
+| alergologas | sg/V | alergologas |
+| alergologas | sg/K | alergologo |
+| alergologas | sg/N | alergologui |
+| alergologas | sg/G | alergologą |
+| alergologas | sg/Į | alergologu |
+| alergologas | sg/Vt | alergologe |
+| alergologas | pl/V | alergologai |
+| alergologas | pl/K | alergologų |
+| alergologas | pl/N | alergologams |
+| alergologas | pl/G | alergologus |
+| alergologas | pl/Į | alergologais |
+| alergologas | pl/Vt | alergologuose |
+| dermatologė | sg/V | dermatologė |
+| dermatologė | sg/K | dermatologės |
+| dermatologė | sg/N | dermatologei |
+| dermatologė | sg/G | dermatologę |
+| dermatologė | sg/Vt | dermatologėje |
+| dermatologė | pl/V | dermatologės |
+| dermatologė | pl/K | dermatologių |
+| dermatologė | pl/N | dermatologėms |
+| dermatologė | pl/G | dermatologes |
+| dermatologė | pl/Į | dermatologėmis |
+| dermatologė | pl/Vt | dermatologėse |
+| kirpčiukai | pl/V | kirpčiukai |
+| kirpčiukai | pl/K | kirpčiukų |
+| kirpčiukai | pl/N | kirpčiukams |
+| kirpčiukai | pl/G | kirpčiukus |
+| kirpčiukai | pl/Į | kirpčiukais |
+| kirpčiukai | pl/Vt | kirpčiukuose |
 | blynelis | sg/V | blynelis |
 | blynelis | sg/K | blynelio |
 | blynelis | sg/N | blyneliui |
@@ -1594,6 +2406,31 @@ ispell-lt принимает эти формы — они не предлага�
 | blynelis | pl/G | blynelius |
 | blynelis | pl/Į | blyneliais |
 | blynelis | pl/Vt | blyneliuose |
+| kivis | sg/V | kivis |
+| kivis | sg/K | kivio |
+| kivis | sg/N | kiviui |
+| kivis | sg/G | kivį |
+| kivis | sg/Į | kiviu |
+| kivis | sg/Vt | kivyje |
+| kivis | pl/V | kiviai |
+| kivis | pl/K | kivių |
+| kivis | pl/N | kiviams |
+| kivis | pl/G | kivius |
+| kivis | pl/Į | kiviais |
+| kivis | pl/Vt | kiviuose |
+| manai | pl/N | manams |
+| kečupas | sg/V | kečupas |
+| kečupas | sg/K | kečupo |
+| kečupas | sg/N | kečupui |
+| kečupas | sg/G | kečupą |
+| kečupas | sg/Į | kečupu |
+| kečupas | sg/Vt | kečupe |
+| kečupas | pl/V | kečupai |
+| kečupas | pl/K | kečupų |
+| kečupas | pl/N | kečupams |
+| kečupas | pl/G | kečupus |
+| kečupas | pl/Į | kečupais |
+| kečupas | pl/Vt | kečupuose |
 | glaudės | pl/N | glaudėms |
 | glaudės | pl/G | glaudes |
 | glaudės | pl/Į | glaudėmis |
@@ -1622,6 +2459,22 @@ ispell-lt принимает эти формы — они не предлага�
 | džiovyklė | pl/G | džiovykles |
 | džiovyklė | pl/Į | džiovyklėmis |
 | džiovyklė | pl/Vt | džiovyklėse |
+| skrudintuvas | sg/V | skrudintuvas |
+| skrudintuvas | sg/K | skrudintuvo |
+| skrudintuvas | sg/N | skrudintuvui |
+| skrudintuvas | sg/G | skrudintuvą |
+| skrudintuvas | sg/Į | skrudintuvu |
+| skrudintuvas | sg/Vt | skrudintuve |
+| skrudintuvas | sg/Š | skrudintuve |
+| skrudintuvas | pl/V | skrudintuvai |
+| skrudintuvas | pl/K | skrudintuvų |
+| skrudintuvas | pl/N | skrudintuvams |
+| skrudintuvas | pl/G | skrudintuvus |
+| skrudintuvas | pl/Į | skrudintuvais |
+| skrudintuvas | pl/Vt | skrudintuvuose |
+| skrudintuvas | pl/Š | skrudintuvai |
+| puodukas | sg/Š | puoduk |
+| pakelis | sg/V | pakelis |
 | kepyklėlė | sg/V | kepyklėlė |
 | kepyklėlė | sg/K | kepyklėlės |
 | kepyklėlė | sg/N | kepyklėlei |
@@ -1641,9 +2494,43 @@ ispell-lt принимает эти формы — они не предлага�
 | politologija | sg/G | politologiją |
 | politologija | sg/Į | politologija |
 | politologija | sg/Vt | politologijoje |
+| segiklis | sg/V | segiklis |
+| segiklis | sg/K | segiklio |
+| segiklis | sg/N | segikliui |
+| segiklis | sg/G | segiklį |
+| segiklis | sg/Į | segikliu |
+| segiklis | sg/Vt | segiklyje |
+| segiklis | sg/Š | segikli |
+| segiklis | pl/V | segikliai |
+| segiklis | pl/K | segiklių |
+| segiklis | pl/N | segikliams |
+| segiklis | pl/G | segiklius |
+| segiklis | pl/Į | segikliais |
+| segiklis | pl/Vt | segikliuose |
+| segiklis | pl/Š | segikliai |
 | naktis | pl/K | nakčių |
+| obelis | sg/K | obels |
+| ežiuolė | sg/V | ežiuolė |
+| ežiuolė | sg/K | ežiuolės |
+| ežiuolė | sg/N | ežiuolei |
+| ežiuolė | sg/G | ežiuolę |
+| ežiuolė | sg/Į | ežiuole |
+| ežiuolė | sg/Vt | ežiuolėje |
+| ežiuolė | pl/V | ežiuolės |
+| ežiuolė | pl/K | ežiuolių |
+| ežiuolė | pl/N | ežiuolėms |
+| ežiuolė | pl/G | ežiuoles |
+| ežiuolė | pl/Į | ežiuolėmis |
+| ežiuolė | pl/Vt | ežiuolėse |
 | šuo | pl/K | šunių |
 | šuo | pl/N | šunims |
+| elnias | sg/Š | elni |
+| rogutės | pl/V | rogutės |
+| rogutės | pl/K | rogučių |
+| rogutės | pl/N | rogutėms |
+| rogutės | pl/G | rogutes |
+| rogutės | pl/Į | rogutėmis |
+| rogutės | pl/Vt | rogutėse |
 | kūčiukai | pl/V | kūčiukai |
 | kūčiukai | pl/K | kūčiukų |
 | kūčiukai | pl/N | kūčiukams |
@@ -1656,6 +2543,29 @@ ispell-lt принимает эти формы — они не предлага�
 | Užgavėnės | pl/G | Užgavėnes |
 | Užgavėnės | pl/Į | Užgavėnėmis |
 | Užgavėnės | pl/Vt | Užgavėnėse |
+| kumpas | m/sg/V | kumpas |
+| kumpas | m/sg/K | kumpo |
+| kumpas | m/sg/N | kumpam |
+| kumpas | m/sg/G | kumpą |
+| kumpas | m/sg/Į | kumpu |
+| kumpas | m/sg/Vt | kumpame |
+| kumpas | m/pl/K | kumpų |
+| kumpas | m/pl/N | kumpiems |
+| kumpas | m/pl/G | kumpus |
+| kumpas | m/pl/Į | kumpais |
+| kumpas | m/pl/Vt | kumpuose |
+| kumpas | f/sg/V | kumpa |
+| kumpas | f/sg/K | kumpos |
+| kumpas | f/sg/N | kumpai |
+| kumpas | f/sg/G | kumpą |
+| kumpas | f/sg/Į | kumpa |
+| kumpas | f/sg/Vt | kumpoje |
+| kumpas | f/pl/V | kumpos |
+| kumpas | f/pl/K | kumpų |
+| kumpas | f/pl/N | kumpoms |
+| kumpas | f/pl/G | kumpas |
+| kumpas | f/pl/Į | kumpomis |
+| kumpas | f/pl/Vt | kumpose |
 | dešimt | m/Į | dešimčia |
 | dvidešimt | m/Į | dvidešimčia |
 | trisdešimt | m/Į | trisdešimčia |
@@ -1676,7 +2586,12 @@ ispell-lt принимает эти формы — они не предлага�
 
 Класс взят по разделу словаря; разметка — `sem` в `data-src/overrides.yaml` (может быть пустой).
 
-нет
+- Ispanija
+- Japonija
+- Lietuva
+- Prancūzija
+- Ukraina
+- Vokietija
 
 ## Прилагательные без тегов (не участвуют в сочетаниях)
 
@@ -1686,6 +2601,63 @@ ispell-lt принимает эти формы — они не предлага�
 - mėnesinis
 - vienkartinis
 - panašus
+- negražus
+- nelaimingas
+- nemadingas
+- keistas
+- nuostabus
+- saugus
+- nesaugus
+- pavojingas
+- atsargus
+- neatsargus
+- atskiras
+- neskanus
+- liesas
+- raugintas
+- marinuotas
+- sūdytas
+- vėlus
+- ankstus
+- vėsus
+- tvankus
+- drėgnas
+- giedras
+- lietingas
+- snieguotas
+- vėjuotas
+- slidus
+- tirštas
+- ryškus
+- šiurkštus
+- gėlėtas
+- dryžuotas
+- languotas
+- taškuotas
+- raštuotas
+- pailgas
+- kampuotas
+- kumpas
+- riestas
+- banguotas
+- garbanotas
+- žilas
+- plikas
+- strazdanotas
+- apsvaigęs
+- dirbtinis
+- ąžuolinis
+- plytinis
+- blokinis
+- stiklinis
+- plastikinis
+- molinis
+- keraminis
+- naminis
+- kambarinis
+- kailinis
+- gintarinis
+- stalinis
 
 ## Варианты форм
 
@@ -1697,6 +2669,7 @@ ispell-lt принимает эти формы — они не предлага�
 | sesuo | sg/Į | seseria, seserimi |
 | pieštukas | sg/Š | pieštuk, pieštuke |
 | naktis | pl/K | naktų, nakčių |
+| obelis | sg/K | obelies, obels |
 | šuo | sg/Į | šuniu, šunimi |
 | šuo | pl/K | šunų, šunių |
 
@@ -1712,6 +2685,11 @@ ispell-lt принимает эти формы — они не предлага�
 - lietuvė (литовка): одушевлённость из overrides.ru_animate: True
 - narys (член): неоднозначно, выбран m од. (NOUN,anim,masc sing,nomn); есть ещё: m неод.
 - narė (член): неоднозначно, выбран m од. (NOUN,anim,masc sing,nomn); есть ещё: m неод.
+- bedarbė (безработная): не разобрано, все формы = «безработная»
+- bedarbė (безработная): формы из overrides.ru_forms: sg.им, sg.род, sg.дат, sg.вин, sg.тв, sg.пр, sg.мест, pl.им, pl.род, pl.дат, pl.вин, pl.тв, pl.пр, pl.мест
+- bedarbė (безработная): род из overrides.ru_gender: f
+- bedarbė (безработная): одушевлённость из overrides.ru_animate: True
+- bėgikas (бегун): неоднозначно, выбран m од. (NOUN,anim,masc sing,nomn); есть ещё: f од.
 - tėvai (родители): не разобрано, все формы = «родители»
 - tėvai (родители): формы из overrides.ru_forms: pl.им, pl.род, pl.дат, pl.вин, pl.тв, pl.пр, pl.мест
 - tėvai (родители): одушевлённость из overrides.ru_animate: True
@@ -1738,6 +2716,25 @@ ispell-lt принимает эти формы — они не предлага�
 - vedėja (заведующая): род из overrides.ru_gender: f
 - vedėja (заведующая): одушевлённость из overrides.ru_animate: True
 - vertėjas (переводчик): неоднозначно, выбран m од. (NOUN,anim,masc sing,nomn); есть ещё: m неод.
+- darbininkė (рабочая): не разобрано, все формы = «рабочая»
+- darbininkė (рабочая): формы из overrides.ru_forms: sg.им, sg.род, sg.дат, sg.вин, sg.тв, sg.пр, sg.мест, pl.им, pl.род, pl.дат, pl.вин, pl.тв, pl.пр, pl.мест
+- darbininkė (рабочая): род из overrides.ru_gender: f
+- darbininkė (рабочая): одушевлённость из overrides.ru_animate: True
+- ambasadorius (посол): неоднозначно, выбран m од. (NOUN,anim,masc sing,nomn); есть ещё: m неод.
+- ambasadorė (посол): неоднозначно, выбран m од. (NOUN,anim,masc sing,nomn); есть ещё: m неод.
+- tarnautojas (служащий): не разобрано, все формы = «служащий»
+- tarnautojas (служащий): формы из overrides.ru_forms: sg.им, sg.род, sg.дат, sg.вин, sg.тв, sg.пр, sg.мест, pl.им, pl.род, pl.дат, pl.вин, pl.тв, pl.пр, pl.мест
+- tarnautojas (служащий): одушевлённость из overrides.ru_animate: True
+- tarnautoja (служащая): не разобрано, все формы = «служащая»
+- tarnautoja (служащая): формы из overrides.ru_forms: sg.им, sg.род, sg.дат, sg.вин, sg.тв, sg.пр, sg.мест, pl.им, pl.род, pl.дат, pl.вин, pl.тв, pl.пр, pl.мест
+- tarnautoja (служащая): род из overrides.ru_gender: f
+- tarnautoja (служащая): одушевлённость из overrides.ru_animate: True
+- grafikas (график): неоднозначно, выбран m неод. (NOUN,inan,masc sing,nomn); есть ещё: m од.
+- grafikas (график): формы из overrides.ru_forms: sg.им, sg.род, sg.дат, sg.вин, sg.тв, sg.пр, sg.мест, pl.им, pl.род, pl.дат, pl.вин, pl.тв, pl.пр, pl.мест
+- grafikas (график): одушевлённость из overrides.ru_animate: True
+- grafikė (график): неоднозначно, выбран m неод. (NOUN,inan,masc sing,nomn); есть ещё: m од.
+- grafikė (график): формы из overrides.ru_forms: sg.им, sg.род, sg.дат, sg.вин, sg.тв, sg.пр, sg.мест, pl.им, pl.род, pl.дат, pl.вин, pl.тв, pl.пр, pl.мест
+- grafikė (график): одушевлённость из overrides.ru_animate: True
 - galva (голова): неоднозначно, выбран f неод. (NOUN,inan,femn sing,nomn); есть ещё: m од.
 - veidas (лицо): неоднозначно, выбран n неод. (NOUN,inan,neut sing,nomn); есть ещё: n од.
 - akis (глаз): второй предложный: sg «глазу» (пр «глазе») — проверить
@@ -1763,6 +2760,17 @@ ispell-lt принимает эти формы — они не предлага�
 - vaistažolės (лекарственные травы): «лекарственные травы»: «травы» оставлено как есть, хотя есть разбор в им. п. (NOUN,inan,femn plur,nomn)
 - vaistažolės (лекарственные травы): «лекарственные травы»: не разобрано, все формы = «лекарственные травы»
 - vaistažolės (лекарственные травы): формы из overrides.ru_forms: pl.им, pl.род, pl.дат, pl.вин, pl.тв, pl.пр, pl.мест
+- kakta (лоб): второй предложный: sg «лбу» (пр «лбе») — проверить
+- svoris (вес): формы из overrides.ru_forms: sg.мест
+- strazdanos (веснушки): не разобрано, все формы = «веснушки»
+- strazdanos (веснушки): формы из overrides.ru_forms: pl.им, pl.род, pl.дат, pl.вин, pl.тв, pl.пр, pl.мест
+- plaučiai (лёгкие): не разобрано, все формы = «лёгкие»
+- plaučiai (лёгкие): формы из overrides.ru_forms: pl.им, pl.род, pl.дат, pl.вин, pl.тв, pl.пр, pl.мест
+- inkstai (почки): не разобрано, все формы = «почки»
+- inkstai (почки): формы из overrides.ru_forms: pl.им, pl.род, pl.дат, pl.вин, pl.тв, pl.пр, pl.мест
+- smegenys (мозг): второй предложный: sg «мозгу» (пр «мозге») — проверить
+- vitaminai (витамины): не разобрано, все формы = «витамины»
+- vitaminai (витамины): формы из overrides.ru_forms: pl.им, pl.род, pl.дат, pl.вин, pl.тв, pl.пр, pl.мест
 - maistas (еда): нет мн. ч. (Sgtm), мн. ч. = ед. ч.
 - blynai (блины): не разобрано, все формы = «блины»
 - blynai (блины): формы из overrides.ru_forms: pl.им, pl.род, pl.дат, pl.вин, pl.тв, pl.пр, pl.мест
@@ -1826,6 +2834,34 @@ ispell-lt принимает эти формы — они не предлага�
 - dribsniai (хлопья): нет формы sg.мест у «хлопья», оставлено «хлопья»
 - aguonpienis (маковое молоко): «маковое молоко»: нет мн. ч. (Sgtm), мн. ч. = ед. ч.
 - aguonpienis (маковое молоко): «маковое молоко»: многословный перевод — проверить: ед.: им маковое молоко, род макового молока, дат маковому молоку, вин маковое молоко, тв маковым молоком, пр маковом молоке, мест маковом молоке; мн.: им маковое молоко, род макового молока, дат маковому молоку, вин маковое молоко, тв маковым молоком, пр маковом молоке, мест маковом молоке
+- grietinėlė (сливки): род не определён (NOUN,inan,GNdr,Pltm plur,nomn), взят м. р.
+- grietinėlė (сливки): нет формы sg.им у «сливки», оставлено «сливки»
+- grietinėlė (сливки): нет формы sg.род у «сливки», оставлено «сливки»
+- grietinėlė (сливки): нет формы sg.дат у «сливки», оставлено «сливки»
+- grietinėlė (сливки): нет формы sg.вин у «сливки», оставлено «сливки»
+- grietinėlė (сливки): нет формы sg.тв у «сливки», оставлено «сливки»
+- grietinėlė (сливки): нет формы sg.пр у «сливки», оставлено «сливки»
+- grietinėlė (сливки): нет формы sg.мест у «сливки», оставлено «сливки»
+- grietinėlė (сливки): формы из overrides.ru_forms: sg.им, sg.род, sg.дат, sg.вин, sg.тв, sg.пр, sg.мест
+- džiūvėsis (сухарь): неоднозначно, выбран m неод. (NOUN,inan,masc sing,nomn); есть ещё: m од.
+- kivis (киви): неоднозначно, выбран m од. (NOUN,anim,masc,Fixd plur,nomn); есть ещё: n неод.
+- kivis (киви): одушевлённость из overrides.ru_animate: False
+- mandarinas (мандарин): неоднозначно, выбран m неод. (NOUN,inan,masc sing,nomn); есть ещё: m од.
+- alyvuogės (оливки): не разобрано, все формы = «оливки»
+- alyvuogės (оливки): формы из overrides.ru_forms: pl.им, pl.род, pl.дат, pl.вин, pl.тв, pl.пр, pl.мест
+- kalafioras (цветная капуста): «цветная капуста»: многословный перевод — проверить: ед.: им цветная капуста, род цветной капусты, дат цветной капусте, вин цветную капусту, тв цветной капустой, пр цветной капусте, мест цветной капусте; мн.: им цветные капусты, род цветных капуст, дат цветным капустам, вин цветные капусты, тв цветными капустами, пр цветных капустах, мест цветных капустах
+- baravykas (белый гриб): «белый гриб»: многословный перевод — проверить: ед.: им белый гриб, род белого гриба, дат белому грибу, вин белый гриб, тв белым грибом, пр белом грибе, мест белом грибе; мн.: им белые грибы, род белых грибов, дат белым грибам, вин белые грибы, тв белыми грибами, пр белых грибах, мест белых грибах
+- voveraitė (лисичка): неоднозначно, выбран f од. (NOUN,anim,femn sing,nomn); есть ещё: f неод.
+- voveraitė (лисичка): формы из overrides.ru_forms: pl.вин
+- voveraitė (лисичка): одушевлённость из overrides.ru_animate: False
+- aguonos (мак): нет мн. ч. (Sgtm), мн. ч. = ед. ч.
+- aguonos (мак): формы из overrides.ru_forms: sg.им, sg.род, sg.дат, sg.вин, sg.тв, sg.пр, sg.мест
+- kremas (крем): формы из overrides.ru_forms: sg.мест
+- virtiniai (вареники): не разобрано, все формы = «вареники»
+- virtiniai (вареники): формы из overrides.ru_forms: pl.им, pl.род, pl.дат, pl.вин, pl.тв, pl.пр, pl.мест
+- didžkukuliai (цеппелины): не разобрано, все формы = «цеппелины»
+- didžkukuliai (цеппелины): формы из overrides.ru_forms: pl.им, pl.род, pl.дат, pl.вин, pl.тв, pl.пр, pl.мест
+- riekė (ломоть): формы из overrides.ru_forms: sg.тв
 - kelnės (брюки): род не определён (NOUN,inan,GNdr,Pltm plur,nomn), взят м. р.
 - kelnės (брюки): нет формы sg.им у «брюки», оставлено «брюки»
 - kelnės (брюки): нет формы sg.род у «брюки», оставлено «брюки»
@@ -1888,6 +2924,26 @@ ispell-lt принимает эти формы — они не предлага�
 - pėdkelnės (колготки): нет формы sg.мест у «колготки», оставлено «колготки»
 - linas (лён): второй предложный: sg «льну» (пр «льне») — проверить
 - šilkas (шёлк): второй предложный: sg «шелку» (пр «шёлке») — проверить
+- šlepetės (тапочки): род не определён (NOUN,inan,GNdr,Pltm plur,nomn), взят м. р.
+- šlepetės (тапочки): нет формы sg.им у «тапочки», оставлено «тапочки»
+- šlepetės (тапочки): нет формы sg.род у «тапочки», оставлено «тапочки»
+- šlepetės (тапочки): нет формы sg.дат у «тапочки», оставлено «тапочки»
+- šlepetės (тапочки): нет формы sg.вин у «тапочки», оставлено «тапочки»
+- šlepetės (тапочки): нет формы sg.тв у «тапочки», оставлено «тапочки»
+- šlepetės (тапочки): нет формы sg.пр у «тапочки», оставлено «тапочки»
+- šlepetės (тапочки): нет формы sg.мест у «тапочки», оставлено «тапочки»
+- skrybėlė (шляпа): неоднозначно, выбран f неод. (NOUN,inan,femn sing,nomn); есть ещё: m од.
+- kailis (мех): второй предложный: sg «меху» (пр «мехе») — проверить
+- karoliai (бусы): род не определён (NOUN,inan,GNdr,Pltm plur,nomn), взят м. р.
+- karoliai (бусы): нет формы sg.им у «бусы», оставлено «бусы»
+- karoliai (бусы): нет формы sg.род у «бусы», оставлено «бусы»
+- karoliai (бусы): нет формы sg.дат у «бусы», оставлено «бусы»
+- karoliai (бусы): нет формы sg.вин у «бусы», оставлено «бусы»
+- karoliai (бусы): нет формы sg.тв у «бусы», оставлено «бусы»
+- karoliai (бусы): нет формы sg.пр у «бусы», оставлено «бусы»
+- karoliai (бусы): нет формы sg.мест у «бусы», оставлено «бусы»
+- vėrinys (ожерелье): нет мн. ч. (Sgtm), мн. ч. = ед. ч.
+- vėrinys (ожерелье): формы из overrides.ru_forms: pl.им, pl.род, pl.дат, pl.вин, pl.тв, pl.пр, pl.мест
 - namas (дом): формы из overrides.ru_forms: sg.мест
 - namai (дом): формы из overrides.ru_forms: sg.мест
 - vartai (ворота): род не определён (NOUN,inan,GNdr,Pltm plur,nomn), взят м. р.
@@ -1926,6 +2982,26 @@ ispell-lt принимает эти формы — они не предлага�
 - sodas (сад): второй предложный: sg «саду» (пр «саде») — проверить
 - šaukštelis (чайная ложка): «чайная ложка»: главным может быть любое из слов чайная, ложка; выбрано «ложка»
 - šaukštelis (чайная ложка): «чайная ложка»: многословный перевод — проверить: ед.: им чайная ложка, род чайной ложки, дат чайной ложке, вин чайную ложку, тв чайной ложкой, пр чайной ложке, мест чайной ложке; мн.: им чайные ложки, род чайных ложек, дат чайным ложкам, вин чайные ложки, тв чайными ложками, пр чайных ложках, мест чайных ложках
+- lovytė (детская кроватка): «детская кроватка»: главным может быть любое из слов детская, кроватка; выбрано «кроватка»
+- lovytė (детская кроватка): «детская кроватка»: многословный перевод — проверить: ед.: им детская кроватка, род детской кроватки, дат детской кроватке, вин детскую кроватку, тв детской кроваткой, пр детской кроватке, мест детской кроватке; мн.: им детские кроватки, род детских кроваток, дат детским кроваткам, вин детские кроватки, тв детскими кроватками, пр детских кроватках, мест детских кроватках
+- šluostė (тряпка): неоднозначно, выбран f неод. (NOUN,inan,femn sing,nomn); есть ещё: f од.
+- keptuvė (сковорода): неоднозначно, выбран f неод. (NOUN,inan,femn sing,nomn); есть ещё: f од., m од.
+- samtis (половник): неоднозначно, выбран m од. (NOUN,anim,masc sing,nomn); есть ещё: m неод.
+- samtis (половник): формы из overrides.ru_forms: sg.вин, pl.вин
+- samtis (половник): одушевлённость из overrides.ru_animate: False
+- stiklainis (стеклянная банка): «стеклянная банка»: многословный перевод — проверить: ед.: им стеклянная банка, род стеклянной банки, дат стеклянной банке, вин стеклянную банку, тв стеклянной банкой, пр стеклянной банке, мест стеклянной банке; мн.: им стеклянные банки, род стеклянных банок, дат стеклянным банкам, вин стеклянные банки, тв стеклянными банками, пр стеклянных банках, мест стеклянных банках
+- maišas (мешок): неоднозначно, выбран m неод. (NOUN,inan,masc sing,nomn); есть ещё: m од.
+- švara (чистота): нет мн. ч. (Sgtm), мн. ч. = ед. ч.
+- tvartas (хлев): второй предложный: sg «хлеву» (пр «хлеве») — проверить
+- grėblys (грабли): род не определён (NOUN,inan,GNdr,Pltm plur,nomn), взят м. р.
+- grėblys (грабли): нет формы sg.им у «грабли», оставлено «грабли»
+- grėblys (грабли): нет формы sg.род у «грабли», оставлено «грабли»
+- grėblys (грабли): нет формы sg.дат у «грабли», оставлено «грабли»
+- grėblys (грабли): нет формы sg.вин у «грабли», оставлено «грабли»
+- grėblys (грабли): нет формы sg.тв у «грабли», оставлено «грабли»
+- grėblys (грабли): нет формы sg.пр у «грабли», оставлено «грабли»
+- grėblys (грабли): нет формы sg.мест у «грабли», оставлено «грабли»
+- grėblys (грабли): формы из overrides.ru_forms: sg.им, sg.род, sg.дат, sg.вин, sg.тв, sg.пр, sg.мест, pl.им, pl.род, pl.дат, pl.вин, pl.тв, pl.пр, pl.мест
 - senamiestis (старый город): «старый город»: многословный перевод — проверить: ед.: им старый город, род старого города, дат старому городу, вин старый город, тв старым городом, пр старом городе, мест старом городе; мн.: им старые города, род старых городов, дат старым городам, вин старые города, тв старыми городами, пр старых городах, мест старых городах
 - tiltas (мост): второй предложный: sg «мосту» (пр «мосте») — проверить
 - kinas (кино): формы из overrides.ru_forms: sg.им, sg.род, sg.дат, sg.вин, sg.тв, sg.пр, sg.мест, pl.им, pl.род, pl.дат, pl.вин, pl.тв, pl.пр, pl.мест
@@ -1934,6 +3010,10 @@ ispell-lt принимает эти формы — они не предлага�
 - biuras (бюро): род из overrides.ru_gender: m
 - knygynas (книжный магазин): «книжный магазин»: многословный перевод — проверить: ед.: им книжный магазин, род книжного магазина, дат книжному магазину, вин книжный магазин, тв книжным магазином, пр книжном магазине, мест книжном магазине; мн.: им книжные магазины, род книжных магазинов, дат книжным магазинам, вин книжные магазины, тв книжными магазинами, пр книжных магазинах, мест книжных магазинах
 - paplūdimys (пляж): формы из overrides.ru_forms: sg.мест
+- uostas (порт): второй предложный: sg «порту» (пр «порте») — проверить
+- pliažas (пляж): формы из overrides.ru_forms: sg.мест
+- darželis (детский сад): «детский сад»: многословный перевод — проверить: ед.: им детский сад, род детского сада, дат детскому саду, вин детский сад, тв детским садом, пр детском саде, мест детском саду; мн.: им детские сады, род детских садов, дат детским садам, вин детские сады, тв детскими садами, пр детских садах, мест детских садах
+- darželis (детский сад): второй предложный: sg «детском саду» (пр «детском саде») — проверить
 - aerouostas (аэропорт): второй предложный: sg «аэропорту» (пр «аэропорте») — проверить
 - dyzelinas (дизельное топливо): «дизельное топливо»: многословный перевод — проверить: ед.: им дизельное топливо, род дизельного топлива, дат дизельному топливу, вин дизельное топливо, тв дизельным топливом, пр дизельном топливе, мест дизельном топливе; мн.: им дизельные топлива, род дизельных топлив, дат дизельным топливам, вин дизельные топлива, тв дизельными топливами, пр дизельных топливах, мест дизельных топливах
 - kolonėlė (топливная колонка): «топливная колонка»: многословный перевод — проверить: ед.: им топливная колонка, род топливной колонки, дат топливной колонке, вин топливную колонку, тв топливной колонкой, пр топливной колонке, мест топливной колонке; мн.: им топливные колонки, род топливных колонок, дат топливным колонкам, вин топливные колонки, тв топливными колонками, пр топливных колонках, мест топливных колонках
@@ -1942,6 +3022,8 @@ ispell-lt принимает эти формы — они не предлага�
 - valytuvai (дворники): не разобрано, все формы = «дворники»
 - tepalai (смазочные масла): «смазочные масла»: «масла» оставлено как есть, хотя есть разбор в им. п. (NOUN,inan,neut plur,nomn)
 - tepalai (смазочные масла): «смазочные масла»: не разобрано, все формы = «смазочные масла»
+- miegmaišis (спальный мешок): «спальный мешок»: неоднозначно, выбран m неод. (NOUN,inan,masc sing,nomn); есть ещё: m од.
+- miegmaišis (спальный мешок): «спальный мешок»: многословный перевод — проверить: ед.: им спальный мешок, род спального мешка, дат спальному мешку, вин спальный мешок, тв спальным мешком, пр спальном мешке, мест спальном мешке; мн.: им спальные мешки, род спальных мешков, дат спальным мешкам, вин спальные мешки, тв спальными мешками, пр спальных мешках, мест спальных мешках
 - kalba (язык): неоднозначно, выбран m неод. (NOUN,inan,masc sing,nomn); есть ещё: m од.
 - kalba (язык): второй предложный: sg «языку» (пр «языке») — проверить
 - informatika (информатика): нет мн. ч. (Sgtm), мн. ч. = ед. ч.
@@ -1955,11 +3037,29 @@ ispell-lt принимает эти формы — они не предлага�
 - darbovietė (место работы): «место работы»: многословный перевод — проверить: ед.: им место работы, род места работы, дат месту работы, вин место работы, тв местом работы, пр месте работы, мест месте работы; мн.: им места работы, род мест работы, дат местам работы, вин места работы, тв местами работы, пр местах работы, мест местах работы
 - darbovietė (место работы): формы из overrides.ru_forms: sg.им, sg.род, sg.дат, sg.вин, sg.тв, sg.пр, sg.мест, pl.им, pl.род, pl.дат, pl.вин, pl.тв, pl.пр, pl.мест
 - darbovietė (место работы): род из overrides.ru_gender: n
+- skyrius (отдел): формы из overrides.ru_forms: sg.им, sg.род, sg.дат, sg.вин, sg.тв, sg.пр, sg.мест, pl.им, pl.род, pl.дат, pl.вин, pl.тв, pl.пр, pl.мест
+- skyrius (отдел): род из overrides.ru_gender: n
+- segiklis (степлер): «степлер» нет в словаре pymorphy3, формы угаданы
+- segiklis (степлер): неоднозначно, выбран m од. (NOUN,anim,masc,Sgtm,Surn sing,nomn); есть ещё: f од.
+- segiklis (степлер): нет мн. ч. (Sgtm), мн. ч. = ед. ч.
+- segiklis (степлер): формы из overrides.ru_forms: sg.вин, pl.им, pl.род, pl.дат, pl.вин, pl.тв, pl.пр, pl.мест
+- segiklis (степлер): одушевлённость из overrides.ru_animate: False
+- klijai (клей): второй предложный: sg «клею» (пр «клее») — проверить
+- žirklės (ножницы): род не определён (NOUN,inan,GNdr,Pltm plur,nomn), взят м. р.
+- žirklės (ножницы): нет формы sg.им у «ножницы», оставлено «ножницы»
+- žirklės (ножницы): нет формы sg.род у «ножницы», оставлено «ножницы»
+- žirklės (ножницы): нет формы sg.дат у «ножницы», оставлено «ножницы»
+- žirklės (ножницы): нет формы sg.вин у «ножницы», оставлено «ножницы»
+- žirklės (ножницы): нет формы sg.тв у «ножницы», оставлено «ножницы»
+- žirklės (ножницы): нет формы sg.пр у «ножницы», оставлено «ножницы»
+- žirklės (ножницы): нет формы sg.мест у «ножницы», оставлено «ножницы»
 - pinigai (деньги): не разобрано, все формы = «деньги»
 - pinigai (деньги): формы из overrides.ru_forms: pl.им, pl.род, pl.дат, pl.вин, pl.тв, pl.пр, pl.мест
+- skola (долг): второй предложный: sg «долгу» (пр «долге») — проверить
 - diena (день): формы из overrides.ru_forms: sg.мест
 - metai (год): второй предложный: sg «году» (пр «годе») — проверить
 - valanda (час): второй предложный: sg «часу» (пр «часе») — проверить
+- pusvalandis (полчаса): формы из overrides.ru_forms: sg.мест
 - žvaigždė (звезда): неоднозначно, выбран f неод. (NOUN,inan,femn sing,nomn); есть ещё: f од.
 - sniegas (снег): второй предложный: sg «снегу» (пр «снеге») — проверить
 - vėjas (ветер): второй предложный: sg «ветру» (пр «ветре») — проверить
@@ -1973,10 +3073,47 @@ ispell-lt принимает эти формы — они не предлага�
 - šiluma (тепло): нет мн. ч. (Sgtm), мн. ч. = ед. ч.
 - šlapdriba (мокрый снег): «мокрый снег»: многословный перевод — проверить: ед.: им мокрый снег, род мокрого снега, дат мокрому снегу, вин мокрый снег, тв мокрым снегом, пр мокром снеге, мест мокром снегу; мн.: им мокрые снега, род мокрых снегов, дат мокрым снегам, вин мокрые снега, тв мокрыми снегами, пр мокрых снегах, мест мокрых снегах
 - šlapdriba (мокрый снег): второй предложный: sg «мокром снегу» (пр «мокром снеге») — проверить
+- krituliai (осадки): род не определён (NOUN,inan,GNdr,Pltm plur,nomn), взят м. р.
+- krituliai (осадки): нет формы sg.им у «осадки», оставлено «осадки»
+- krituliai (осадки): нет формы sg.род у «осадки», оставлено «осадки»
+- krituliai (осадки): нет формы sg.дат у «осадки», оставлено «осадки»
+- krituliai (осадки): нет формы sg.вин у «осадки», оставлено «осадки»
+- krituliai (осадки): нет формы sg.тв у «осадки», оставлено «осадки»
+- krituliai (осадки): нет формы sg.пр у «осадки», оставлено «осадки»
+- krituliai (осадки): нет формы sg.мест у «осадки», оставлено «осадки»
+- pragiedruliai (прояснения): не разобрано, все формы = «прояснения»
+- pragiedruliai (прояснения): формы из overrides.ru_forms: pl.им, pl.род, pl.дат, pl.вин, pl.тв, pl.пр, pl.мест
+- krantas (берег): второй предложный: sg «берегу» (пр «береге») — проверить
+- pieva (луг): второй предложный: sg «лугу» (пр «луге») — проверить
+- kalva (холм): формы из overrides.ru_forms: sg.мест
+- tvenkinys (пруд): второй предложный: sg «пруду» (пр «пруде») — проверить
+- vaismedis (плодовое дерево): «плодовое дерево»: многословный перевод — проверить: ед.: им плодовое дерево, род плодового дерева, дат плодовому дереву, вин плодовое дерево, тв плодовым деревом, пр плодовом дереве, мест плодовом дереве; мн.: им плодовые деревья, род плодовых деревьев, дат плодовым деревьям, вин плодовые деревья, тв плодовыми деревьями, пр плодовых деревьях, мест плодовых деревьях
+- rožė (роза): неоднозначно, выбран f од. (NOUN,anim,femn,Name sing,nomn); есть ещё: f неод.
+- rožė (роза): формы из overrides.ru_forms: pl.вин
+- rožė (роза): одушевлённость из overrides.ru_animate: False
+- lelija (лилия): неоднозначно, выбран f од. (NOUN,anim,femn,Name sing,nomn); есть ещё: f неод.
+- lelija (лилия): формы из overrides.ru_forms: pl.вин
+- lelija (лилия): одушевлённость из overrides.ru_animate: False
+- ežiuolė (эхинацея): «эхинацея» нет в словаре pymorphy3, формы угаданы
+- raganė (клематис): «клематис» нет в словаре pymorphy3, формы угаданы
+- raganė (клематис): неоднозначно, выбран m од. (NOUN,anim,masc,Name sing,nomn); есть ещё: m неод.
+- raganė (клематис): формы из overrides.ru_forms: sg.вин, pl.вин
+- raganė (клематис): одушевлённость из overrides.ru_animate: False
 - katė (кошка): неоднозначно, выбран f од. (NOUN,anim,femn sing,nomn); есть ещё: f неод.
 - višta (курица): формы из overrides.ru_forms: pl.им, pl.род, pl.дат, pl.вин, pl.тв, pl.пр, pl.мест
 - vilkas (волк): неоднозначно, выбран m од. (NOUN,anim,masc sing,nomn); есть ещё: m неод.
 - drugelis (бабочка): неоднозначно, выбран f од. (NOUN,anim,femn sing,nomn); есть ещё: f неод.
+- jautis (бык): неоднозначно, выбран m од. (NOUN,anim,masc sing,nomn); есть ещё: m неод.
+- ožys (козёл): неоднозначно, выбран m од. (NOUN,anim,masc sing,nomn); есть ещё: m неод.
+- antis (утка): неоднозначно, выбран f од. (NOUN,anim,femn sing,nomn); есть ещё: f неод.
+- stirna (косуля): неоднозначно, выбран f од. (NOUN,anim,femn sing,nomn); есть ещё: f неод.
+- liūtas (лев): неоднозначно, выбран m од. (NOUN,anim,masc,Name sing,nomn); есть ещё: m неод.
+- kardžuvė (меч-рыба): формы из overrides.ru_forms: sg.им, sg.род, sg.дат, sg.вин, sg.тв, sg.пр, sg.мест, pl.им, pl.род, pl.дат, pl.вин, pl.тв, pl.пр, pl.мест
+- vėžys (рак): неоднозначно, выбран m од. (NOUN,anim,masc sing,nomn); есть ещё: m неод.
+- sraigė (улитка): неоднозначно, выбран f од. (NOUN,anim,femn sing,nomn); есть ещё: f неод.
+- vieversys (жаворонок): неоднозначно, выбран m неод. (NOUN,inan,masc sing,nomn); есть ещё: m од.
+- vieversys (жаворонок): формы из overrides.ru_forms: sg.вин, pl.вин
+- vieversys (жаворонок): одушевлённость из overrides.ru_animate: True
 - atostogos (отпуск): второй предложный: sg «отпуску» (пр «отпуске») — проверить
 - šachmatai (шахматы): род не определён (NOUN,inan,GNdr,Pltm plur,nomn), взят м. р.
 - šachmatai (шахматы): нет формы sg.им у «шахматы», оставлено «шахматы»
@@ -1989,6 +3126,20 @@ ispell-lt принимает эти формы — они не предлага�
 - šaškės (шашки): не разобрано, все формы = «шашки»
 - šaškės (шашки): формы из overrides.ru_forms: pl.им, pl.род, pl.дат, pl.вин, pl.тв, pl.пр, pl.мест
 - dailė (изобразительное искусство): «изобразительное искусство»: многословный перевод — проверить: ед.: им изобразительное искусство, род изобразительного искусства, дат изобразительному искусству, вин изобразительное искусство, тв изобразительным искусством, пр изобразительном искусстве, мест изобразительном искусстве; мн.: им изобразительные искусства, род изобразительных искусств, дат изобразительным искусствам, вин изобразительные искусства, тв изобразительными искусствами, пр изобразительных искусствах, мест изобразительных искусствах
+- varžybos (соревнования): не разобрано, все формы = «соревнования»
+- varžybos (соревнования): формы из overrides.ru_forms: pl.им, pl.род, pl.дат, pl.вин, pl.тв, pl.пр, pl.мест
+- pačiūžos (коньки): не разобрано, все формы = «коньки»
+- pačiūžos (коньки): формы из overrides.ru_forms: pl.им, pl.род, pl.дат, pl.вин, pl.тв, pl.пр, pl.мест
+- slidės (лыжи): не разобрано, все формы = «лыжи»
+- slidės (лыжи): формы из overrides.ru_forms: pl.им, pl.род, pl.дат, pl.вин, pl.тв, pl.пр, pl.мест
+- rogutės (санки): род не определён (NOUN,inan,GNdr,Pltm plur,nomn), взят м. р.
+- rogutės (санки): нет формы sg.им у «санки», оставлено «санки»
+- rogutės (санки): нет формы sg.род у «санки», оставлено «санки»
+- rogutės (санки): нет формы sg.дат у «санки», оставлено «санки»
+- rogutės (санки): нет формы sg.вин у «санки», оставлено «санки»
+- rogutės (санки): нет формы sg.тв у «санки», оставлено «санки»
+- rogutės (санки): нет формы sg.пр у «санки», оставлено «санки»
+- rogutės (санки): нет формы sg.мест у «санки», оставлено «санки»
 - Kalėdos (Рождество): нет мн. ч. (Sgtm), мн. ч. = ед. ч.
 - Kalėdos (Рождество): формы из overrides.ru_forms: sg.им, sg.род, sg.дат, sg.вин, sg.тв, sg.пр, sg.мест
 - kūčiukai (кучюкай): «кучюкай» нет в словаре pymorphy3, формы угаданы
@@ -2011,10 +3162,10 @@ ispell-lt принимает эти формы — они не предлага�
 - proga (повод): второй предложный: sg «поводу» (пр «поводе») — проверить
 - Užgavėnės (Масленица): формы из overrides.ru_forms: sg.им, sg.род, sg.дат, sg.вин, sg.тв, sg.пр, sg.мест
 - Joninės (Иванов день): «Иванов день»: главным может быть любое из слов Иванов, день; выбрано «день»
-- Joninės (Иванов день): «Иванов день»: многословный перевод — проверить: ед.: им иванов день, род иванова дня, дат иванову дню, вин иванов день, тв ивановым днём, пр ивановом дне, мест ивановом дню; мн.: им ивановы дни, род ивановых дней, дат ивановым дням, вин ивановы дни, тв ивановыми днями, пр ивановых днях, мест ивановых днях
+- Joninės (Иванов день): «Иванов день»: многословный перевод — проверить: ед.: им Иванов день, род Иванова дня, дат Иванову дню, вин Иванов день, тв Ивановым днём, пр Ивановом дне, мест Ивановом дню; мн.: им Ивановы дни, род Ивановых дней, дат Ивановым дням, вин Ивановы дни, тв Ивановыми днями, пр Ивановых днях, мест Ивановых днях
 - Joninės (Иванов день): формы из overrides.ru_forms: sg.им, sg.род, sg.дат, sg.вин, sg.тв, sg.пр, sg.мест
 - Vėlinės (День поминовения усопших): «День поминовения усопших»: «поминовения» оставлено как есть, хотя есть разбор в им. п. (NOUN,inan,neut plur,nomn)
-- Vėlinės (День поминовения усопших): «День поминовения усопших»: многословный перевод — проверить: ед.: им день поминовения усопших, род дня поминовения усопших, дат дню поминовения усопших, вин день поминовения усопших, тв днём поминовения усопших, пр дне поминовения усопших, мест дню поминовения усопших; мн.: им дни поминовения усопших, род дней поминовения усопших, дат дням поминовения усопших, вин дни поминовения усопших, тв днями поминовения усопших, пр днях поминовения усопших, мест днях поминовения усопших
+- Vėlinės (День поминовения усопших): «День поминовения усопших»: многословный перевод — проверить: ед.: им День поминовения усопших, род Дня поминовения усопших, дат Дню поминовения усопших, вин День поминовения усопших, тв Днём поминовения усопших, пр Дне поминовения усопших, мест Дню поминовения усопших; мн.: им Дни поминовения усопших, род Дней поминовения усопших, дат Дням поминовения усопших, вин Дни поминовения усопших, тв Днями поминовения усопших, пр Днях поминовения усопших, мест Днях поминовения усопших
 - Vėlinės (День поминовения усопших): формы из overrides.ru_forms: sg.им, sg.род, sg.дат, sg.вин, sg.тв, sg.пр, sg.мест
 - krikštynos (крестины): род не определён (NOUN,inan,GNdr,Pltm plur,nomn), взят м. р.
 - krikštynos (крестины): нет формы sg.им у «крестины», оставлено «крестины»
@@ -2029,6 +3180,22 @@ ispell-lt принимает эти формы — они не предлага�
 - kalėdaitis (рождественская облатка): «рождественская облатка»: многословный перевод — проверить: ед.: им рождественская облатка, род рождественской облатки, дат рождественской облатке, вин рождественскую облатку, тв рождественской облаткой, пр рождественской облатке, мест рождественской облатке; мн.: им рождественские облатки, род рождественских облаток, дат рождественским облаткам, вин рождественские облатки, тв рождественскими облатками, пр рождественских облатках, мест рождественских облатках
 - žaisliukas (ёлочная игрушка): «ёлочная игрушка»: многословный перевод — проверить: ед.: им ёлочная игрушка, род ёлочной игрушки, дат ёлочной игрушке, вин ёлочную игрушку, тв ёлочной игрушкой, пр ёлочной игрушке, мест ёлочной игрушке; мн.: им ёлочные игрушки, род ёлочных игрушек, дат ёлочным игрушкам, вин ёлочные игрушки, тв ёлочными игрушками, пр ёлочных игрушках, мест ёлочных игрушках
 - žaisliukas (ёлочная игрушка): формы из overrides.ru_forms: sg.им, sg.род, sg.дат, sg.вин, sg.тв, sg.пр, sg.мест, pl.им, pl.род, pl.дат, pl.вин, pl.тв, pl.пр, pl.мест
+- išleistuvės (проводы): род не определён (NOUN,inan,GNdr,Pltm plur,nomn), взят м. р.
+- išleistuvės (проводы): нет формы sg.им у «проводы», оставлено «проводы»
+- išleistuvės (проводы): нет формы sg.род у «проводы», оставлено «проводы»
+- išleistuvės (проводы): нет формы sg.дат у «проводы», оставлено «проводы»
+- išleistuvės (проводы): нет формы sg.вин у «проводы», оставлено «проводы»
+- išleistuvės (проводы): нет формы sg.тв у «проводы», оставлено «проводы»
+- išleistuvės (проводы): нет формы sg.пр у «проводы», оставлено «проводы»
+- išleistuvės (проводы): нет формы sg.мест у «проводы», оставлено «проводы»
+- laidotuvės (похороны): род не определён (NOUN,inan,GNdr,Pltm plur,nomn), взят м. р.
+- laidotuvės (похороны): нет формы sg.им у «похороны», оставлено «похороны»
+- laidotuvės (похороны): нет формы sg.род у «похороны», оставлено «похороны»
+- laidotuvės (похороны): нет формы sg.дат у «похороны», оставлено «похороны»
+- laidotuvės (похороны): нет формы sg.вин у «похороны», оставлено «похороны»
+- laidotuvės (похороны): нет формы sg.тв у «похороны», оставлено «похороны»
+- laidotuvės (похороны): нет формы sg.пр у «похороны», оставлено «похороны»
+- laidotuvės (похороны): нет формы sg.мест у «похороны», оставлено «похороны»
 - pasaulis (мир): второй предложный: sg «миру» (пр «мире») — проверить
 - spalva (цвет): второй предложный: sg «цвету» (пр «цвете») — проверить
 - pusė (половина): неоднозначно, выбран f неод. (NOUN,inan,femn sing,nomn); есть ещё: f од.
@@ -2038,6 +3205,32 @@ ispell-lt принимает эти формы — они не предлага�
 - lytis (пол): неоднозначно, выбран m од. (NOUN,anim,masc,Name sing,nomn); есть ещё: f неод., m неод.
 - dešinė (правая сторона): «правая сторона»: многословный перевод — проверить: ед.: им правая сторона, род правой стороны, дат правой стороне, вин правую сторону, тв правой стороной, пр правой стороне, мест правой стороне; мн.: им правые стороны, род правых сторон, дат правым сторонам, вин правые стороны, тв правыми сторонами, пр правых сторонах, мест правых сторонах
 - kairė (левая сторона): «левая сторона»: многословный перевод — проверить: ед.: им левая сторона, род левой стороны, дат левой стороне, вин левую сторону, тв левой стороной, пр левой стороне, мест левой стороне; мн.: им левые стороны, род левых сторон, дат левым сторонам, вин левые стороны, тв левыми сторонами, пр левых сторонах, мест левых сторонах
+- plotis (ширина): нет мн. ч. (Sgtm), мн. ч. = ед. ч.
+- sidabras (серебро): нет мн. ч. (Sgtm), мн. ч. = ед. ч.
+- auksas (золото): нет мн. ч. (Sgtm), мн. ч. = ед. ч.
+- dvyniai (близнецы): не разобрано, все формы = «близнецы»
+- dvyniai (близнецы): формы из overrides.ru_forms: pl.им, pl.род, pl.дат, pl.вин, pl.тв, pl.пр, pl.мест
+- dvyniai (близнецы): одушевлённость из overrides.ru_animate: True
+- svarstyklės (весы): род не определён (NOUN,inan,GNdr,Pltm plur,nomn), взят м. р.
+- svarstyklės (весы): нет формы sg.им у «весы», оставлено «весы»
+- svarstyklės (весы): нет формы sg.род у «весы», оставлено «весы»
+- svarstyklės (весы): нет формы sg.дат у «весы», оставлено «весы»
+- svarstyklės (весы): нет формы sg.вин у «весы», оставлено «весы»
+- svarstyklės (весы): нет формы sg.тв у «весы», оставлено «весы»
+- svarstyklės (весы): нет формы sg.пр у «весы», оставлено «весы»
+- svarstyklės (весы): нет формы sg.мест у «весы», оставлено «весы»
+- Vandenis (Водолей): неоднозначно, выбран m од. (NOUN,anim,masc sing,nomn); есть ещё: m неод.
+- Žuvys (Рыбы): не разобрано, все формы = «Рыбы»
+- Žuvys (Рыбы): формы из overrides.ru_forms: pl.им, pl.род, pl.дат, pl.вин, pl.тв, pl.пр, pl.мест
+- Ispanija (Испания): нет мн. ч. (Sgtm), мн. ч. = ед. ч.
+- Japonija (Япония): нет мн. ч. (Sgtm), мн. ч. = ед. ч.
+- Lietuva (Литва): нет мн. ч. (Sgtm), мн. ч. = ед. ч.
+- Prancūzija (Франция): нет мн. ч. (Sgtm), мн. ч. = ед. ч.
+- Ukraina (Украина): нет мн. ч. (Sgtm), мн. ч. = ед. ч.
+- Vokietija (Германия): нет мн. ч. (Sgtm), мн. ч. = ед. ч.
+- ispanė (испанка): неоднозначно, выбран f неод. (NOUN,inan,femn sing,nomn); есть ещё: f од.
+- ispanė (испанка): формы из overrides.ru_forms: pl.вин
+- ispanė (испанка): одушевлённость из overrides.ru_animate: True
 - bjaurus (некрасивый): формы из overrides.ru_forms: m.им, m.род, m.дат, m.вин_од, m.вин_неод, m.тв, m.пр, f.им, f.род, f.дат, f.вин_од, f.вин_неод, f.тв, f.пр, n.им, n.род, n.дат, n.вин_од, n.вин_неод, n.тв, n.пр, pl.им, pl.род, pl.дат, pl.вин_од, pl.вин_неод, pl.тв, pl.пр
 - rausvas (розовый): формы из overrides.ru_forms: m.им, m.род, m.дат, m.вин_од, m.вин_неод, m.тв, m.пр, f.им, f.род, f.дат, f.вин_од, f.вин_неод, f.тв, f.пр, n.им, n.род, n.дат, n.вин_од, n.вин_неод, n.тв, n.пр, pl.им, pl.род, pl.дат, pl.вин_од, pl.вин_неод, pl.тв, pl.пр
 - vienspalvis (однотонный): «однотонный» нет в словаре pymorphy3, формы угаданы
@@ -2052,14 +3245,199 @@ ispell-lt принимает эти формы — они не предлага�
 - alergiškas (аллергичный): «аллергичный» нет в словаре pymorphy3, формы угаданы
 - ištekėjusi (замужняя): не разобрано, все формы = «замужняя»
 - ištekėjusi (замужняя): формы из overrides.ru_forms: m.им, m.род, m.дат, m.вин_од, m.вин_неод, m.тв, m.пр, f.им, f.род, f.дат, f.вин_од, f.вин_неод, f.тв, f.пр, n.им, n.род, n.дат, n.вин_од, n.вин_неод, n.тв, n.пр, pl.им, pl.род, pl.дат, pl.вин_од, pl.вин_неод, pl.тв, pl.пр
+- gėlėtas (в цветочек): не разобрано, все формы = «в цветочек»
+- taškuotas (в горошек): не разобрано, все формы = «в горошек»
+- apsvaigęs (испытывающий головокружение): не разобрано, все формы = «испытывающий головокружение»
 
 ## Непроверенные сочетания
 
-Кандидаты по `sem` (у прилагательных — по тегам), которых нет ни в ok, ни в no, ни в doubt (`data-src/naturalness*.yaml`); в задания не попадают. Материал для проверки — `tools/review_dump.py`. Шаблон × место: 0; прилагательное × сущ.: 0.
+Кандидаты по `sem` (у прилагательных — по тегам), которых нет ни в ok, ни в no, ни в doubt (`data-src/naturalness*.yaml`); в задания не попадают. Материал для проверки — `tools/review_dump.py`. Шаблон × место: 0; прилагательное × сущ.: 16729.
 
 шаблоны: нет
 
-прилагательные: нет
+- a_geras: 346
+- a_blogas: 278
+- a_didelis: 343
+- a_mažas: 332
+- a_naujas: 239
+- a_senas: 324
+- a_gražus: 343
+- a_bjaurus: 141
+- a_jaunas: 158
+- a_protingas: 141
+- a_kvailas: 141
+- a_greitas: 142
+- a_lėtas: 142
+- a_ilgas: 65
+- a_trumpas: 49
+- a_aukštas: 193
+- a_žemas: 134
+- a_platus: 45
+- a_siauras: 45
+- a_sunkus: 102
+- a_lengvas: 102
+- a_stiprus: 152
+- a_silpnas: 154
+- a_šiltas: 86
+- a_šaltas: 74
+- a_karštas: 48
+- a_švarus: 126
+- a_purvinas: 168
+- a_tylus: 122
+- a_garsus: 11
+- a_linksmas: 152
+- a_liūdnas: 141
+- a_laimingas: 141
+- a_piktas: 141
+- a_ramus: 158
+- a_drąsus: 141
+- a_baisus: 169
+- a_įdomus: 145
+- a_nuobodus: 136
+- a_sveikas: 152
+- a_ligotas: 158
+- a_gyvas: 158
+- a_tikras: 110
+- a_netikras: 125
+- a_laisvas: 114
+- a_užimtas: 15
+- a_turtingas: 99
+- a_neturtingas: 99
+- a_brangus: 154
+- a_pigus: 154
+- a_saldus: 42
+- a_sūrus: 42
+- a_kartus: 42
+- a_rūgštus: 42
+- a_skanus: 42
+- a_šviežias: 56
+- a_sausas: 68
+- a_šlapias: 198
+- a_švelnus: 141
+- a_kietas: 51
+- a_minkštas: 63
+- a_kreivas: 26
+- a_apvalus: 10
+- a_patogus: 37
+- a_nepatogus: 37
+- a_naudingas: 62
+- a_kenksmingas: 42
+- a_paprastas: 119
+- a_sudėtingas: 9
+- a_svarbus: 119
+- a_nesvarbus: 119
+- a_tikslus: 108
+- a_malonus: 110
+- a_nemalonus: 110
+- a_draugiškas: 141
+- a_mandagus: 99
+- a_nemandagus: 99
+- a_tingus: 141
+- a_darbštus: 141
+- a_gabus: 99
+- a_sąžiningas: 99
+- a_nesąžiningas: 99
+- a_gilus: 37
+- a_seklus: 20
+- a_tolimas: 17
+- a_artimas: 2
+- a_pilnas: 36
+- a_tuščias: 53
+- a_šviesus: 36
+- a_tamsus: 53
+- a_populiarus: 136
+- a_paskutinis: 162
+- a_pirmas: 120
+- a_antras: 120
+- a_vienintelis: 110
+- a_kitoks: 127
+- a_bendras: 28
+- a_baltas: 152
+- a_juodas: 135
+- a_raudonas: 110
+- a_geltonas: 110
+- a_žalias: 110
+- a_mėlynas: 110
+- a_žydras: 110
+- a_rudas: 135
+- a_rausvas: 110
+- a_oranžinis: 110
+- a_violetinis: 110
+- a_auksinis: 86
+- a_sidabrinis: 86
+- a_margas: 54
+- a_vienspalvis: 12
+- a_spalvingas: 40
+- a_alkanas: 141
+- a_sotus: 141
+- a_aštrus: 42
+- a_riebus: 42
+- a_keptas: 42
+- a_virtas: 42
+- a_rūkytas: 42
+- a_puikus: 178
+- a_mielas: 141
+- a_mylimas: 141
+- a_gerbiamas: 99
+- a_jaukus: 32
+- a_normalus: 99
+- a_tvarkingas: 122
+- a_nešvarus: 168
+- a_triukšmingas: 43
+- a_madingas: 12
+- a_senamadiškas: 21
+- a_mokamas: 26
+- a_nemokamas: 26
+- a_kitas: 137
+- a_vidurinis: 15
+- a_jaunesnis: 2
+- a_jauniausias: 2
+- a_vyresnis: 2
+- a_vyriausias: 2
+- a_pavargęs: 141
+- a_užsiėmęs: 99
+- a_alergiškas: 99
+- a_išsiskyręs: 97
+- a_miręs: 141
+- a_vedęs: 49
+- a_ištekėjusi: 48
+- a_moteriškas: 12
+- a_vyriškas: 12
+- a_vaikiškas: 21
+- a_vasarinis: 23
+- a_žieminis: 12
+- a_medinis: 101
+- a_medvilninis: 12
+- a_vilnonis: 12
+- a_odinis: 41
+- a_sintetinis: 12
+- a_pilkas: 135
+- a_lietuviškas: 62
+- a_nacionalinis: 20
+- a_valstybinis: 29
+- a_tarptautinis: 30
+- a_baigiamasis: 11
+- a_vidutinis: 24
+- a_įvairus: 53
+- a_natūralus: 42
+- a_nuoširdus: 99
+- a_netvarkingas: 122
+- a_lieknas: 99
+- a_storas: 152
+- a_plonas: 23
+- a_stambus: 141
+- a_saulėtas: 23
+- a_džiovintas: 42
+- a_pieninis: 42
+- a_šokoladinis: 42
+- a_vaisinis: 42
+- a_mineralinis: 2
+- a_lininis: 12
+- a_šilkinis: 12
+- a_rezervuotas: 15
+- a_užsakytas: 66
+- a_stebuklingas: 28
+- a_šventas: 11
 
 ## Сомнительные
 
@@ -2074,6 +3452,21 @@ ispell-lt принимает эти формы — они не предлага�
 - sk_daviau, место a: slaugytojas — независимая проверка: подарки 30 (slaugytojas) неправдоподобны; решение порции: ok — подарки персоналу / преподавателям группой бывают (max места 30)
 - sk_daviau, место a: profesorius — независимая проверка: подарки 30 (profesorius) неправдоподобны; решение порции: ok — подарки персоналу / преподавателям группой бывают (max места 30)
 - sk_daviau, место a: profesorė — независимая проверка: подарки 30 (profesorė) неправдоподобны; решение порции: ok — подарки персоналу / преподавателям группой бывают (max места 30)
+- sk_daviau, место a: kūdikis — младенцу дарят (крестины, роддом), но «dovanos kūdikiams» по счёту — скорее благотворительность; 30 — нет
+- sk_daviau, место a: panelė — как mergina, но слово с оттенком «барышня» (устар. / шутл.); «trisdešimčiai panelių» — странно
+- sk_daviau, место a: sportininkas — подарки спортсменам на соревнованиях — бывает, но это речь организатора, не быт
+- sk_daviau, место a: sportininkė — то же, что sportininkas
+- sk_daviau, место a: darbininkas — начальник дарит рабочим к празднику — можно; обычно скажут «darbuotojams»
+- sk_daviau, место a: darbininkė — то же, что darbininkas
+- sk_daviau, место a: valytoja — подарок уборщице к празднику — бывает; 6–9 и 30 — только от имени фирмы
+- sk_daviau, место a: valytojas — то же, что valytoja
+- sk_daviau, место a: chirurgė — как chirurgas; группа женщин-хирургов — ещё реже
+- sk_daviau, место a: dantistas — как odontologas: с 2–3 можно представить, с 6–9 и 30 — нет
+- sk_daviau, место a: chirurgas — с 2–3 можно представить, но подарки 30 хирургам неправдоподобны (max места 30)
+- sk_daviau, место a: daktaras — подарки тридцати врачам или пациентам — не обычная жизнь
+- sk_daviau, место a: daktarė — подарки тридцати врачам или пациентам — не обычная жизнь
+- sk_daviau, место a: pacientas — подарки тридцати врачам или пациентам — не обычная жизнь
+- sk_daviau, место a: pacientė — подарки тридцати врачам или пациентам — не обычная жизнь
 - sk_padekojau, место a: žmogus — ru_count: «Я поблагодарил (8 людей)» → нужно «8 человек» (счётная форма); lt — ok
 - sk_padekojau, место a: odontologas — поблагодарить 2–3 стоматологов после лечения — можно; 6–9 — странно
 - sk_padekojau, место a: odontologė — то же, что odontologas
@@ -2087,6 +3480,28 @@ ispell-lt принимает эти формы — они не предлага�
 - sk_padekojau, место a: žurnalistė — то же, что žurnalistas
 - sk_padekojau, место a: statybininkė — ж. форма при ok statybininkas: женщины в стройке есть (маляр, штукатур), но группа из 5–9 — редкость
 - sk_padekojau, место a: slaugytojas — независимая проверка: поблагодарить 30 медбратьев неправдоподобно; решение порции: ok — благодарят персонал отделения (max места 30)
+- sk_padekojau, место a: panelė — как mergina, но слово с оттенком «барышня» (устар. / шутл.)
+- sk_padekojau, место a: žiūrovas — «Padėkojau žiūrovams» — обычно, но всем сразу; по счёту (3 зрителям) — странно
+- sk_padekojau, место a: žiūrovė — то же, что žiūrovas
+- sk_padekojau, место a: sportininkas — благодарят тренер или организатор соревнований — не быт ученика
+- sk_padekojau, место a: sportininkė — то же, что sportininkas
+- sk_padekojau, место a: darbininkė — как statybininkė при ok statybininkas: группа из 5–9 работниц — редкость
+- sk_padekojau, место a: policininkė — с 1–2 — нормально; группа из 7 женщин-полицейских — редкость
+- sk_padekojau, место a: valytojas — как valytoja; группа мужчин-уборщиков — ещё реже
+- sk_padekojau, место a: fotografas — благодарят фотографа праздника — обычно одного; 6–9 — странно
+- sk_padekojau, место a: fotografė — то же, что fotografas
+- sk_padekojau, место a: lakūnas — после полёта благодарят 1–2 пилотов; 8–9 и 30 — нет
+- sk_padekojau, место a: lakūnė — то же, что lakūnas
+- sk_padekojau, место a: chirurgas — как mikrochirurgas: после операции благодарят 1–3, «šešiems chirurgams» странно
+- sk_padekojau, место a: chirurgė — то же, что chirurgas
+- sk_padekojau, место a: dantistas — как odontologas: 2–3 после лечения — можно; 7–9 — странно
+- sk_padekojau, место a: policininkas — одному-двум за помощь — обычно; 30 полицейским — нет (max места 30)
+- sk_padekojau, место a: valytoja — одной-двум уборщицам — обычно; 30 — нет (max места 30)
+- sk_padekojau, место a: virėja — поварам столовой — можно, но 30 — нет (max места 30)
+- sk_padekojau, место a: virėjas — то же, что virėja
+- sk_padekojau, место a: daktaras — благодарить тридцать по точному счёту — странно
+- sk_padekojau, место a: daktarė — благодарить тридцать по точному счёту — странно
+- sk_padekojau, место a: muzikė — благодарить тридцать по точному счёту — странно
 - sk_paskambinau, место a: svečias — обзвонить гостей перед праздником — бывает; но «Paskambinau septyniems svečiams» непривычно
 - sk_paskambinau, место a: viešnia — то же, что svečias
 - sk_paskambinau, место a: gydytojas — «Paskambinau gydytojui» — обычно; нескольким врачам — разве что знакомым за советом
@@ -2100,6 +3515,19 @@ ispell-lt принимает эти формы — они не предлага�
 - sk_paskambinau, место a: vertėjas — ищут переводчика, обзванивая нескольких — бывает, но не бытовая ситуация ученика
 - sk_paskambinau, место a: vertėja — то же, что vertėjas
 - sk_paskambinau, место a: mergaitė — засев; независимая проверка: взрослый звонит (10) девочкам — странно, естественно «merginoms»; решение порции: ok — разг. mergaitės = «девчонки, подруги»
+- sk_paskambinau, место a: dalyvis — как svečias: организатор обзванивает участников — бывает, но не быт ученика
+- sk_paskambinau, место a: dalyvė — то же, что dalyvis
+- sk_paskambinau, место a: pacientas — звонит врач или регистратура — речь сотрудника клиники, не ученика
+- sk_paskambinau, место a: pacientė — то же, что pacientas
+- sk_paskambinau, место a: darbininkas — звонят рабочим насчёт ремонта — бывает; чаще «meistrui», а statybininkas здесь no
+- sk_paskambinau, место a: fotografas — ищут фотографа на свадьбу, обзванивая нескольких — бывает; 6–10 — много
+- sk_paskambinau, место a: fotografė — то же, что fotografas
+- sk_paskambinau, место a: valytoja — ищут уборщицу по объявлениям — бывает; обычно звонят одной
+- sk_paskambinau, место a: valytojas — то же, что valytoja
+- sk_paskambinau, место a: advokatas — ищут адвоката, обзванивая нескольких — бывает, но не бытовая ситуация ученика
+- sk_paskambinau, место a: advokatė — то же, что advokatas
+- sk_paskambinau, место a: daktaras — как gydytojas: «Paskambinau daktarui» — обычно; нескольким докторам — редко
+- sk_paskambinau, место a: daktarė — то же, что daktaras
 - sk_kalbejau, место a: meistrė — без уточнения («manikiūro meistrė») слово редко; «su aštuoniomis meistrėmis» — странно
 - sk_kalbejau, место a: ekonomistas — с экономистами говорят на конференции / в интервью — не обычная жизнь ученика
 - sk_kalbejau, место a: ekonomistė — то же, что ekonomistas
@@ -2116,10 +3544,80 @@ ispell-lt принимает эти формы — они не предлага�
 - sk_kalbejau, место a: žurnalistas — как ekonomistas: с журналистами говорят на интервью / пресс-конференции, не в быту
 - sk_kalbejau, место a: žurnalistė — то же, что žurnalistas
 - sk_kalbejau, место a: statybininkė — ж. форма при ok statybininkas: женщины в стройке есть, но группа из 5–10 — редкость
+- sk_kalbejau, место a: bedarbis — человека называют по статусу: речь журналиста или соцработника, не быт
+- sk_kalbejau, место a: bedarbė — то же, что bedarbis
+- sk_kalbejau, место a: žiūrovas — зрителей опрашивают после спектакля — журналист; в быту — нет
+- sk_kalbejau, место a: žiūrovė — то же, что žiūrovas
+- sk_kalbejau, место a: bėgikas — разговор с бегунами — на соревнованиях; с 1–2 — нормально, с 7–10 — нет
+- sk_kalbejau, место a: bėgikė — то же, что bėgikas
+- sk_kalbejau, место a: plaukikas — то же, что bėgikas: контекст соревнований
+- sk_kalbejau, место a: plaukikė — то же, что plaukikas
+- sk_kalbejau, место a: mokslininkas — как ekonomistas: конференция или интервью, не обычная жизнь ученика
+- sk_kalbejau, место a: mokslininkė — то же, что mokslininkas
+- sk_kalbejau, место a: diplomatas — с дипломатами говорят на приёме или в интервью, не в быту
+- sk_kalbejau, место a: diplomatė — то же, что diplomatas
+- sk_kalbejau, место a: jūreivė — при ok jūreivis: женщины-моряки — редкость, «su trimis jūreivėmis» непривычно
+- sk_kalbejau, место a: jūrininkė — то же, что jūreivė
+- sk_kalbejau, место a: lakūnė — как lakūnas; группа из 3–10 лётчиц — ещё реже
+- sk_kalbejau, место a: tarnautojas — без уточнения («valstybės tarnautojas», «banko tarnautoja») неполно и канцелярски
+- sk_kalbejau, место a: tarnautoja — то же, что tarnautojas
+- sk_kalbejau, место a: registratorius — как registratorė; мужчины в регистратуре — редкость
+- sk_kalbejau, место a: chirurgas — перед операцией говорят с 1–2 хирургами — нормально; с 9–10 — нет
+- sk_kalbejau, место a: chirurgė — то же, что chirurgas
+- sk_kalbejau, место a: dirigentas — как režisierius: интервью или фестиваль; с 1 — нормально, с 7–10 — нет
+- sk_kalbejau, место a: dirigentė — то же, что dirigentas
+- sk_kalbejau, место a: žvejė — при ok žvejys: слово редкое, «su aštuoniomis žvejėmis» странно
+- sk_kalbejau, место a: šaulys — без контекста чаще член Союза стрелков (šauliai), а не «стрелок»; смысл перевода расходится
+- sk_kalbejau, место a: panelė — слово с оттенком «барышня» (устар. / шутл.)
+- sk_kalbejau, место a: gyventojas — без уточнения, чего житель («miesto», «namo»), неполно; речь репортёра
+- sk_kalbejau, место a: gyventoja — то же, что gyventojas
+- sk_kalbejau, место a: registratorė — с одной — обычно; с 3–10 регистраторами — не быт
+- sk_kalbejau, место a: skulptorius — с одним — можно; с 3–10 скульпторами — не быт
+- sk_kalbejau, место a: skulptorė — то же, что skulptorius
+- sk_kalbejau, место a: lakūnas — с одним — можно; с 3–10 лётчиками — не быт
+- sk_kalbejau, место a: dviratininkas — с 3–10 велосипедистами — контекст соревнований, не быт
+- sk_kalbejau, место a: dviratininkė — то же, что dviratininkas
+- sk_kalbejau, место a: viršininkas — 7–10 сразу — редкость
+- sk_kalbejau, место a: viršininkė — 7–10 сразу — редкость
+- sk_kalbejau, место a: daktaras — 7–10 сразу — редкость
+- sk_kalbejau, место a: policininkė — 7–10 сразу — редкость
+- sk_kalbejau, место a: advokatė — 7–10 сразу — редкость
+- sk_kalbejau, место a: tapytojas — 7–10 сразу — редкость
+- sk_kalbejau, место a: tapytoja — 7–10 сразу — редкость
+- sk_kalbejau, место a: virėja — 7–10 сразу — редкость
+- sk_kalbejau, место a: fotografė — 7–10 сразу — редкость
+- sk_kalbejau, место a: muzikė — 7–10 сразу — редкость
+- sk_kalbejau, место a: darbininkė — 7–10 сразу — редкость
+- miega, место a: darbininkas — darbuotojas ok, но statybininkas — no; «Рабочий спит» без контекста сомнительно
+- miega, место a: darbininkė — как darbininkas; ru «рабочие» во мн. ч. не показывает женский род
+- miega, место a: delfinas — дельфины спят, но так говорят скорее в рассказе о природе; žuvis — no
+- miega, место a: sraigė — улитка спит (детская речь, зимняя спячка); vėžys, voras — no
+- miega, место a: kregždė — спящими их почти не видят
+- miega, место a: vieversys — спящими их почти не видят
+- miega, место a: varnas — спящими их почти не видят
+- miega, место a: balandėlis — ru: «голубь» теряет уменьшительность; мн. ч. — прежде всего голубцы
 - padekojau, место a: santechnikė — женщина-сантехник редка (santechnikas ok); ru «сантехника» м. р. — норма
 - padekojau, место a: statybininkė — женщина-строитель редка (statybininkas ok); ru «строителя» м. р. — норма
+- padekojau, место a: turistas — lietuvis — no, keleivis — ok; гид благодарит туристов — можно, ед. ч. странно; кандидат: {turistas: pl}
+- padekojau, место a: panelė — panelė — «барышня», устаревшее или ироничное; ru «девушка» = mergina
+- padekojau, место a: gyventojas — звучит как речь мэра; кандидат: {gyventojas: pl}
+- padekojau, место a: ambasadorius — только на официальном мероприятии; кандидат: {ambasadorius: sg}
+- padekojau, место a: ambasadorė — только на официальном мероприятии; кандидат: {ambasadorė: sg}
+- padekojau, место a: tarnautojas — без «valstybės» звучит канцелярски; обычно darbuotojas
+- padekojau, место a: tarnautoja — без «valstybės» звучит канцелярски; обычно darbuotoja
+- padekojau, место a: muzikė — редкое слово, обычно muzikantė; muzikas ok
+- padekojau, место a: žvejė — žvejys ok; женщина-рыбак — редкость
 - pas, место a: vyras — ru: «pas vyrą» читается «к мужу», не «к мужчине»; ok бы только sg с ru «к мужу»
 - pas, место a: mama — засев; независимая проверка: «Einu pas mamas» — к нескольким мамам странно без контекста (мн. ч.); решение порции: ok — «pas mamą» естественно; кандидат: {mama: sg}
+- pas, место a: panelė — panelė — «барышня», устаревшее или ироничное; ru «девушка» = mergina; «к девушке» читается как «к своей девушке»
+- pas, место a: jaunasis — ru: «к жениху» — к своему жениху (sužadėtinis); jaunasis — жених на свадьбе; мн. ч. jaunieji — молодожёны, не «женихи»
+- pas, место a: jaunoji — ru: «к невесте» — к своей невесте (sužadėtinė); jaunoji — невеста на свадьбе; кандидат: {jaunoji: sg}
+- pas, место a: nuotaka — ru: «к невесте» — к своей невесте (sužadėtinė); nuotaka — невеста на свадьбе; кандидат: {nuotaka: sg}
+- pas, место a: policininkas — на улице подойти к полицейскому — можно, но обычно einu į policiją; кандидат: {policininkas: sg}
+- pas, место a: policininkė — как policininkas; ru «к полицейскому» не показывает женский род
+- pas, место a: registratorius — обычно einu į registratūrą; мужчина-регистратор — редкость
+- pas, место a: registratorė — обычно einu į registratūrą; кандидат: {registratorė: sg}
+- pas, место a: žvejys — за рыбой к рыбаку — можно (ūkininkas ok), но контекст редкий; кандидат: {žvejys: sg}
 - sk_laukiu, место a: žmogus — ru: после числа «жду 4 / 30 человек», а не «людей»; lt — ok
 - sk_laukiu, место a: meistrė — meistras ok; 2–9 мастериц-ремонтниц — редкость
 - sk_laukiu, место a: statybininkė — statybininkas ok; бригада строительниц — редкость
@@ -2130,6 +3628,23 @@ ispell-lt принимает эти формы — они не предлага�
 - sk_laukiu, место a: sesė — независимая проверка: ждать 7–9 (sesė) неправдоподобно; решение порции: ok — с 1–3 естественно (max места 9)
 - sk_laukiu, место a: įbrolis — независимая проверка: ждать 7–9 (įbrolis) неправдоподобно; решение порции: ok — с 1–3 естественно (max места 9)
 - sk_laukiu, место a: įseserė — независимая проверка: ждать 7–9 (įseserė) неправдоподобно; решение порции: ok — с 1–3 естественно (max места 9)
+- sk_laukiu, место a: turistė — turistas ok (говорит гид); группа из одних туристок — редкость
+- sk_laukiu, место a: darbininkė — darbininkas ok; бригада работниц — редкость (как statybininkė); ru «рабочих» не показывает женский род
+- sk_laukiu, место a: muzikė — muzikas ok; редкое слово, обычно muzikantė; ru «музыкант» не показывает женский род
+- sk_laukiu, место a: panelė — panelė — «барышня», устаревшее или ироничное; ru «девушка» = mergina
+- sk_laukiu, место a: dviratininkas — ждать велосипедистов на финише — можно, но контекст редкий
+- sk_laukiu, место a: bėgikas — ждать бегунов на финише — можно, но контекст редкий
+- sk_laukiu, место a: policininkas — вызвал и жду 2 — можно, но обычно laukiu policijos; 7–9 странно
+- sk_laukiu, место a: šokėjas — ждать группу танцоров — можно (muzikantas ok), но dainininkas, aktorius — no
+- sk_laukiu, место a: šokėja — как šokėjas: группа танцовщиц возможна, контекст редкий
+- sk_laukiu, место a: ispanas — lietuvis — no, но иностранцев в Литве называют по национальности; без контекста и с 7–9 сомнительно
+- sk_laukiu, место a: ispanė — как ispanas; группа из одних женщин ещё реже
+- sk_laukiu, место a: prancūzas — lietuvis — no, но иностранцев в Литве называют по национальности; без контекста и с 7–9 сомнительно
+- sk_laukiu, место a: prancūzė — как prancūzas; группа из одних женщин ещё реже
+- sk_laukiu, место a: ukrainietis — lietuvis — no, но иностранцев в Литве называют по национальности; без контекста и с 7–9 сомнительно
+- sk_laukiu, место a: ukrainietė — как ukrainietis; группа из одних женщин ещё реже
+- sk_laukiu, место a: vokietis — lietuvis — no, но иностранцев в Литве называют по национальности; без контекста и с 7–9 сомнительно
+- sk_laukiu, место a: vokietė — как vokietis; группа из одних женщин ещё реже
 - sk_atejau, место a: meistrė — meistras ok; 2–9 мастериц-ремонтниц — редкость
 - sk_atejau, место a: statybininkė — statybininkas ok; бригада строительниц — редкость
 - sk_atejau, место a: senelė — независимая проверка: прийти с 3–9 бабушками — абсурд, бабушек не больше двух; решение порции: ok — с 1–2 естественно (senelė ещё и «старушка»)
@@ -2139,6 +3654,26 @@ ispell-lt принимает эти формы — они не предлага�
 - sk_atejau, место a: sesė — независимая проверка: прийти с 9 (sesė) неправдоподобно; решение порции: ok — с 1–3 естественно (max места 9)
 - sk_atejau, место a: įbrolis — независимая проверка: прийти с 9 (įbrolis) неправдоподобно; решение порции: ok — с 1–3 естественно (max места 9)
 - sk_atejau, место a: įseserė — независимая проверка: прийти с 9 (įseserė) неправдоподобно; решение порции: ok — с 1–3 естественно (max места 9)
+- sk_atejau, место a: turistė — turistas ok (говорит гид); группа из одних туристок — редкость
+- sk_atejau, место a: darbininkė — darbininkas ok; бригада работниц — редкость (как statybininkė); ru «рабочих» не показывает женский род
+- sk_atejau, место a: muzikė — muzikas ok; редкое слово, обычно muzikantė; ru «музыкант» не показывает женский род
+- sk_atejau, место a: panelė — panelė — «барышня», устаревшее или ироничное; ru «девушка» = mergina
+- sk_atejau, место a: dalyvis — sk_laukiu ok (ждёт организатор); прийти с участниками — только тренер или руководитель группы
+- sk_atejau, место a: dalyvė — как dalyvis
+- sk_atejau, место a: policininkas — прийти с 2 полицейскими — можно; с 7–9 странно
+- sk_atejau, место a: šokėjas — прийти с группой танцоров — можно (muzikantas ok), но dainininkas, aktorius — no
+- sk_atejau, место a: šokėja — как šokėjas: группа танцовщиц возможна, контекст редкий
+- sk_atejau, место a: ispanas — lietuvis — no, но иностранцев в Литве называют по национальности; без контекста и с 7–9 сомнительно
+- sk_atejau, место a: ispanė — как ispanas; группа из одних женщин ещё реже
+- sk_atejau, место a: prancūzas — lietuvis — no, но иностранцев в Литве называют по национальности; без контекста и с 7–9 сомнительно
+- sk_atejau, место a: prancūzė — как prancūzas; группа из одних женщин ещё реже
+- sk_atejau, место a: ukrainietis — lietuvis — no, но иностранцев в Литве называют по национальности; без контекста и с 7–9 сомнительно
+- sk_atejau, место a: ukrainietė — как ukrainietis; группа из одних женщин ещё реже
+- sk_atejau, место a: vokietis — lietuvis — no, но иностранцев в Литве называют по национальности; без контекста и с 7–9 сомнительно
+- sk_atejau, место a: vokietė — как vokietis; группа из одних женщин ещё реже
+- sk_atejau, место a: turistas — так скажет только гид или тренер
+- sk_atejau, место a: sportininkas — так скажет только гид или тренер
+- sk_atejau, место a: sportininkė — так скажет только гид или тренер
 - daug, место a: narys — «daug narių» — членов чего? без контекста (клуб, партия) звучит пусто
 - daug, место a: narė — то же, что narys
 - daug, место a: viešnia — книжное; «много гостий» — редкая форма, обычно daug svečių
@@ -2167,6 +3702,45 @@ ispell-lt принимает эти формы — они не предлага�
 - daug, место a: marškinėliai — ru: ru_number sg («футболка») даёт «много футболки» (задача 6b)
 - daug, место a: šukos — ru: ru_number sg («расчёска») даёт «много расчёски» (задача 6b)
 - daug, место a: sausainis — независимая проверка: ru «много печений» — естественно «много печенья»; ru_number: sg сломал бы подсказку числа в других шаблонах — только кодом; решение порции: ok — «печений» грамматически верно
+- daug, место a: turistė — пол: ж. группа туристов нетипична, как keleivė; turistas — ok
+- daug, место a: gyventoja — пол: «много жительниц» — нетипично; gyventojas — ok, форма gyventojų та же
+- daug, место a: panelė — ирония или устаревшее «барышни»; нейтрально — daug merginų
+- daug, место a: žiūrovė — пол: «много зрительниц» — только в ж. контексте, как keleivė; žiūrovas — ok
+- daug, место a: dviratininkė — пол: ж. группа нетипична, как keleivė; dviratininkas — ok
+- daug, место a: bėgikė — пол: только на ж. забеге; bėgikas — ok
+- daug, место a: plaukikė — пол: только на ж. соревнованиях; plaukikas — ok
+- daug, место a: policininkė — пол: ж. группа полицейских нетипична, как kontrolierė; policininkas — ok
+- daug, место a: fotografė — пол: ж. группа фотографов нетипична; fotografas — ok
+- daug, место a: valytojas — пол: группа мужчин-уборщиков нетипична, как slaugytojas; valytoja — ok
+- daug, место a: diplomatas — только на приёме или в посольстве; как правило редкое
+- daug, место a: jūreivė — пол: ж. группа моряков нетипична; jūreivis — ok
+- daug, место a: jūrininkė — пол: то же, что jūreivė; jūrininkas — ok
+- daug, место a: lakūnas — только на авиабазе или авиашоу; как правило редкое
+- daug, место a: viršininkė — пол: «много начальниц» — нетипично; viršininkas — ok
+- daug, место a: chirurgas — только про большую больницу; остальные узкие врачи — no
+- daug, место a: muzikė — редкое слово, обычно muzikantė; muzikas — ok
+- daug, место a: žvejė — пол: ж. группа рыбаков нетипична; žvejys — ok
+- daug, место a: šaulys — без контекста неясно: член Союза стрелков, спортсмен или знак зодиака
+- daug, место a: mikstūra — микстура бывает во флаконе; «там много микстуры» — редкая ситуация
+- daug, место a: manai — обычно «manų kruopų»; одно «daug manų» читается и как «моих»
+- daug, место a: kepalas — обычно с уточнением: «daug duonos kepalų»; одно kepalų звучит неполно
+- daug, место a: apranga — apranga — экипировка, форма; про одежду вообще — daug drabužių
+- daug, место a: pasas — много паспортов «там» — только в паспортном столе
+- daug, место a: drobė — drobė чаще ткань (daug drobės); «холсты» — только в мастерской или галерее
+- daug, место a: raganė — редкое название; похоже на ragana (raganų), обычный носитель может не узнать цветок
+- daug, место a: žąsinas — о стае говорят daug žąsų; «много гусаков» — редкое
+- daug, место a: tigrė — обычно daug tigrų; «много тигриц» — редкое
+- daug, место a: kardžuvė — много меч-рыб — редкая тема, вне рассказа о море странно
+- daug, место a: gulbinas — о стае говорят daug gulbių; gulbinas — самец или поэтическое
+- daug, место a: varnas — форма varnų та же, что у varna: «daug varnų» поймут как «много ворон», а ru — «воронов»
+- daug, место a: balandėlis — «daug balandėlių» скорее поймут как голубцы; о птицах — daug balandžių / karvelių
+- daug, место a: svajotoja — пол: форма svajotojų та же, что у svajotojas, женский род не виден (как gyventoja)
+- daug, место a: skaičiuoklė — сегодня чаще электронная таблица; прибор — skaičiuotuvas
+- daug, место a: svajotojas — книжно, поэтично
+- daug, место a: mėsmalė — много — только в магазине или на особой встрече
+- daug, место a: skrudintuvas — много — только в магазине или на особой встрече
+- daug, место a: segė — много — только в магазине или на особой встрече
+- daug, место a: dvyniai — много — только в магазине или на особой встрече
 - einu_su, место a: gatvė — «einu į gatvę» — скорее «išeinu į lauką»; «на улицу» в смысле «наружу» по-литовски иначе
 - einu_su, место a: kioskas — в киоск не заходят: обычно «einu prie kiosko»; «į kioską» — разговорно
 - einu_su, место a: biuras — lt ok («einu į biurą» = в офис); ru: «в бюро» — другой смысл, нужно «в офис» (ru_forms)
@@ -2183,11 +3757,25 @@ ispell-lt принимает эти формы — они не предлага�
 - einu_su, место a: fakultetas — то же, что kolegija
 - einu_su, место a: baras — «Einu į barą su mergaite / su vaiku / su sūnumi (ребёнком)» — нет; со взрослыми — да
 - einu_su, место a: namas — засев; независимая проверка: «Einu į namą su …» странно — обычно «namo / į namus»; решение порции: ok — «į namą» = войти в здание (дом)
+- einu_su, место a: klubas — то же, что baras: с ребёнком или бабушкой — нет, со взрослыми — да
+- einu_su, место a: pastatas — то же, что namas: «иду в здание» без уточнения звучит пусто
+- einu_su, место a: gamykla — то же, что įmonė: в быту «einu į darbą»; с дочерью или бабушкой — странно
+- einu_su, место a: krantas — «einu į krantą» = выхожу из воды; к берегу — «einu prie kranto / į pakrantę»
+- einu_su, место a: pajūris — обычно «važiuoju į pajūrį» или «einu prie jūros»; с einu — только если уже на курорте
+- einu_su, место a: kopa — обычно мн. ч.: «einu į kopas»; «į kopą» — только про одну известную дюну
+- einu_su, место a: tvenkinys — то же, что ežeras: «einu į tvenkinį» = в воду; на пруд — «einu prie tvenkinio»
+- einu_su, место a: kalva — обычно «lipu į kalvą»; ru «иду на холм» — тоже обычно «поднимаюсь»
 - einu_su, место b: žmogus — «su žmogumi» / «su žmonėmis» без определения звучит пусто («с каким-то человеком»)
 - einu_su, место b: žmonės — то же, что žmogus (мн. ч.)
 - einu_su, место b: šuo — с собакой — в парк, в лес, домой; «į mokyklą / banką / kavinę su šunimis» — нет
 - einu_su, место b: viešnia — книжное; в быту «su svečiu / su viešnia» — только официально
 - einu_su, место b: šeima — независимая проверка: «su šeimomis» — идти с несколькими семьями неправдоподобно (мн. ч.); решение порции: ok — «su šeima» естественно; кандидат: {šeima: sg}
+- einu_su, место b: panelė — ирония или устаревшее; нейтрально — su mergina
+- einu_su, место b: viršininkas — в ресторан или кафе — да; в бассейн, общежитие, сад — странно; мн. ч. — нет
+- einu_su, место b: viršininkė — то же, что viršininkas
+- einu_su, место b: šuniukas — то же, что šuo: в парк, в лес — да; в банк, библиотеку — нет
+- einu_su, место b: turistas — с туристом ходит только гид; klientas, keleivis — no
+- einu_su, место b: turistė — то же, что turistas
 - sk_neturiu, место a: patiekalas — «neturiu šešių patiekalų» — только у повара/в меню, не в быту
 - sk_neturiu, место a: kepsnys — lt ok; ru: «нет 1 жаркого / 9 жарких» — нет; нужно «стейка / стейков» (ru_forms)
 - sk_neturiu, место a: bulvė — lt ok; ru: «нет 1 картофеля / 9 картофелей» → «картофелины / картофелин» (ru_forms)
@@ -2308,6 +3896,92 @@ ispell-lt принимает эти формы — они не предлага�
 - sk_neturiu, место a: papuošalas — независимая проверка: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
 - sk_neturiu, место a: žaisliukas — независимая проверка: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
 - sk_neturiu, место a: kaukė — независимая проверка: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: tepalas — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: ampulė — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: pleistras — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: tvarstis — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: karpis — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: džiūvėsis — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: abrikosas — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: kivis — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: mandarinas — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: persikas — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: brokolis — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: baravykas — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: voveraitė — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: pievagrybis — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: kotletas — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: kukulis — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: kepalas — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: pižama — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: kaklaraištis — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: skara — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: skrybėlė — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: liemenėlė — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: apyrankė — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: segė — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: vėrinys — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: pakabukas — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: krepšys — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: portfelis — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: šampūnas — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: antklodė — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: pagalvė — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: paklodė — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: šildytuvas — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: ventiliatorius — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: šepetys — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: šluota — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: šluostė — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: kibiras — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: lemputė — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: mėsmalė — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: skrudintuvas — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: keptuvė — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: lėkštutė — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: taurė — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: puodukas — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: samtis — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: mentelė — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: butelis — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: stiklainis — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: dėžutė — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: dėžė — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: indelis — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: pakelis — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: maišas — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: spyna — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: kirvis — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: kastuvas — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: žemėlapis — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: lagaminas — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: palapinė — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: miegmaišis — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: klaviatūra — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: pažyma — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: pasas — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: blankas — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: aplankas — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: segtuvas — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: segiklis — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: sąvaržėlė — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: smeigtukas — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: skeneris — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: liniuotė — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: skaičiuoklė — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: vokas — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: siuntinys — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: banknotas — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: moneta — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: čekis — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: kalendorius — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: vėžys — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: kamuolys — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: kamuoliukas — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: raketė — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: meškerė — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: drobė — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_neturiu, место a: žurnalas — то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
 - sk_zaidziau, место a: katė — засев: «su viena kate / dviem katėmis» — ok, «su devyniomis katėmis» — нет; {sg} в месте с числительным не действует
 - sk_zaidziau, место a: šuo — то же, что katė: с 1–3 собаками — да, с 7–9 — нет
 - sk_zaidziau, место a: lietuvis — национальность без контекста («играл с 7 литовцами») — только про иностранца/турнир
@@ -2324,6 +3998,25 @@ ispell-lt принимает эти формы — они не предлага�
 - sk_zaidziau, место a: pusseserė — то же, что pusbrolis
 - sk_zaidziau, место a: kaimynas — независимая проверка: играть с 9 соседями странно; решение порции: ok — с 1–2 естественно (max места 9)
 - sk_zaidziau, место a: kaimynė — независимая проверка: играть с 9 соседями странно; решение порции: ok — с 1–2 естественно (max места 9)
+- sk_zaidziau, место a: kūdikis — с 1–2 младенцами — да, с 8–9 — нет
+- sk_zaidziau, место a: turistas — то же, что lietuvis: без контекста (матч, кемпинг) странно
+- sk_zaidziau, место a: turistė — то же, что turistas
+- sk_zaidziau, место a: dalyvis — только про игру или турнир с участниками; без контекста неполно
+- sk_zaidziau, место a: dalyvė — то же, что dalyvis
+- sk_zaidziau, место a: sportininkas — только про матч или тренировку; без контекста странно
+- sk_zaidziau, место a: sportininkė — то же, что sportininkas
+- sk_zaidziau, место a: katinas — то же, что katė: с 1–2 котами — да, с 7–9 — нет
+- sk_zaidziau, место a: ančiukas — ребёнок в деревне — да, но не как правило
+- sk_zaidziau, место a: viščiukas — то же, что ančiukas
+- sk_zaidziau, место a: ispanas — то же, что lietuvis: национальность без контекста — только про турнир
+- sk_zaidziau, место a: ispanė — то же, что lietuvis: национальность без контекста — только про турнир
+- sk_zaidziau, место a: prancūzas — то же, что lietuvis: национальность без контекста — только про турнир
+- sk_zaidziau, место a: prancūzė — то же, что lietuvis: национальность без контекста — только про турнир
+- sk_zaidziau, место a: ukrainietis — то же, что lietuvis: национальность без контекста — только про турнир
+- sk_zaidziau, место a: ukrainietė — то же, что lietuvis: национальность без контекста — только про турнир
+- sk_zaidziau, место a: vokietis — то же, что lietuvis: национальность без контекста — только про турнир
+- sk_zaidziau, место a: vokietė — то же, что lietuvis: национальность без контекста — только про турнир
+- sk_zaidziau, место a: šuniukas — девять щенков — только у заводчика
 - padejau_ant, место a: skėtis — зонт обычно ставят в угол/вешают; на стол или кровать (примета) — странно
 - padejau_ant, место a: lempa — лампу ставят на стол — ok; «ant lovos» — нет
 - padejau_ant, место a: žvakė — на стол — ok; свечу на кровать — нет (огонь)
@@ -2379,9 +4072,52 @@ ispell-lt принимает эти формы — они не предлага�
 - padejau_ant, место a: veidrodis — независимая проверка: ru «положил … на полку» — для стоящего предмета говорят «поставил» (правка текста шаблона — код); решение порции: ok — lt «padėjau» покрывает оба; ноутбук, часы, картину и кладут
 - padejau_ant, место a: paveikslas — независимая проверка: ru «положил … на полку» — для стоящего предмета говорят «поставил» (правка текста шаблона — код); решение порции: ok — lt «padėjau» покрывает оба; ноутбук, часы, картину и кладут
 - padejau_ant, место a: laikrodis — независимая проверка: ru «положил … на полку» — для стоящего предмета говорят «поставил» (правка текста шаблона — код); решение порции: ok — lt «padėjau» покрывает оба; ноутбук, часы, картину и кладут
+- padejau_ant, место a: ampulė — ампулу кладут на стол; на диван/кровать — странно (хрупкая), слово медицинское
+- padejau_ant, место a: mikstūra — микстура — жидкость во флаконе: на стол «поставил», на диван/кровать — странно
+- padejau_ant, место a: apranga — одежда со stalas/staliukas странно; на кровать/стул — ok (как drabužiai)
+- padejau_ant, место a: pižama — одежда со stalas/staliukas странно; на кровать/стул — ok (как drabužiai)
+- padejau_ant, место a: liemenėlė — одежда со stalas/staliukas странно; на кровать/стул — ok (как drabužiai)
+- padejau_ant, место a: muilas — место мыла/шампуня — ванная; на полку ok, на кровать/кресло — странно
+- padejau_ant, место a: šampūnas — место мыла/шампуня — ванная; на полку ok, на кровать/кресло — странно
+- padejau_ant, место a: ventiliatorius — на стол — ok (ru «поставил»), на кровать/диван — нет
+- padejau_ant, место a: šepetys — щётка для волос — ok, для уборки или обуви на стол/кровать — нет; ru «щётка» не уточняет
+- padejau_ant, место a: šluostė — тряпку на стол — ok, на кровать/диван — странно
+- padejau_ant, место a: lemputė — лампочку на стол/полку — ok, на диван/кровать — странно
+- padejau_ant, место a: mėsmalė — ok со stalas, но «Padėjau … ant lovos» (посуда/техника на кровать) странно; b случайный, как puodas
+- padejau_ant, место a: skrudintuvas — ok со stalas, но «Padėjau … ant lovos» (посуда/техника на кровать) странно; b случайный, как puodas
+- padejau_ant, место a: keptuvė — ok со stalas, но «Padėjau … ant lovos» (посуда/техника на кровать) странно; b случайный, как puodas
+- padejau_ant, место a: lėkštutė — ok со stalas, но «Padėjau … ant lovos» (посуда/техника на кровать) странно; b случайный, как puodas
+- padejau_ant, место a: taurė — ok со stalas, но «Padėjau … ant lovos» (посуда/техника на кровать) странно; b случайный, как puodas
+- padejau_ant, место a: puodukas — ok со stalas, но «Padėjau … ant lovos» (посуда/техника на кровать) странно; b случайный, как puodas
+- padejau_ant, место a: samtis — ok со stalas, но «Padėjau … ant lovos» (посуда/техника на кровать) странно; b случайный, как puodas
+- padejau_ant, место a: mentelė — ok со stalas, но «Padėjau … ant lovos» (посуда/техника на кровать) странно; b случайный, как puodas
+- padejau_ant, место a: butelis — ёмкость на стол/полку — ok (ru «поставил»), на кровать/кресло — странно
+- padejau_ant, место a: stiklainis — ёмкость на стол/полку — ok (ru «поставил»), на кровать/кресло — странно
+- padejau_ant, место a: indelis — ёмкость на стол/полку — ok (ru «поставил»), на кровать/кресло — странно
+- padejau_ant, место a: maišas — мешок (картошки, мусора) на стол/кровать — странно; на стул/скамейку — можно
+- padejau_ant, место a: lagaminas — чемодан на кровать — ok (собирать вещи), на стол/полку/столик — странно
+- padejau_ant, место a: palapinė — только сложенная палатка; на стол/столик — странно
+- padejau_ant, место a: segiklis — канцелярская мелочь на стол/полку — ok, на диван/кровать — странно (как trintukas)
+- padejau_ant, место a: sąvaržėlė — канцелярская мелочь на стол/полку — ok, на диван/кровать — странно (как trintukas)
+- padejau_ant, место a: liniuotė — канцелярская мелочь на стол/полку — ok, на диван/кровать — странно (как trintukas)
+- padejau_ant, место a: smeigtukas — булавку на стол — ok, на кровать/диван/стул — опасно и странно
+- padejau_ant, место a: klijai — клей на стол — ok, на кровать/диван — странно
+- padejau_ant, место a: skeneris — сканер на стол — ok, на кровать — нет (как spausdintuvas)
+- padejau_ant, место a: moneta — монету на стол/полку — ok, на диван/кровать — странно; centas решён no
+- padejau_ant, место a: čekis — чек на стол — ok, на кровать — странно (как kvitas)
+- padejau_ant, место a: kamuolys — мяч на кровать/кресло — ok, на стол/столик — странно (скатится)
+- padejau_ant, место a: kamuoliukas — мяч на кровать/кресло — ok, на стол/столик — странно (скатится)
+- padejau_ant, место a: drobė — холст художника на стол — ok, на стул/кровать — странно; слово редкое в быту
+- padejau_ant, место a: svarstyklės — весы на стол — ok (ru «поставил»), на кресло/кровать — нет
+- padejau_ant, место a: miegmaišis — только сложенный спальник; на стол/столик — странно (как palapinė)
+- padejau_ant, место a: pagalvė — подушку на кровать/диван — ok, на стол/столик — странно
+- padejau_ant, место a: žirklės — ножницы на стол/полку — ok, на кровать/диван — странно (как peilis)
+- padejau_ant, место a: skaičiuoklė — сегодня чаще «электронная таблица»
 - padejau_ant, место b: spinta — на шкаф кладут, чтобы спрятать (dovanas) — ok; одежду/посуду «ant spintos» — странно
 - padejau_ant, место b: pianinas — книгу/ноты на пианино — ok; одежду, сумку — странно
 - padejau_ant, место b: kilimas — «на ковёр» = на пол; обычно «ant grindų»; книги ещё можно, одежду — странно
+- padejau_ant, место b: antklodė — мелкую вещь на одеяло — можно, но обычно «ant lovos»; одеяло/подушку на одеяло — странно
+- padejau_ant, место b: pagalvė — письмо, подарок на подушку — ok; сумку, коробку, шапку — странно
 - miega_po, место a: ekonomistas — узкая/учёная профессия: называть спящего под деревом/столом так — не быт
 - miega_po, место a: ekonomistė — узкая/учёная профессия: называть спящего под деревом/столом так — не быт
 - miega_po, место a: filologas — узкая/учёная профессия: называть спящего под деревом/столом так — не быт
@@ -2402,9 +4138,51 @@ ispell-lt принимает эти формы — они не предлага�
 - miega_po, место a: įseserė — ru «сводная сестра» верно (patėvio/pamotės duktė), но слово редкое в речи
 - miega_po, место a: kioskininkas — киоскёр — профессия уходящая, в бытовой сцене называть так странно
 - miega_po, место a: kioskininkė — киоскёрша — профессия уходящая, в бытовой сцене называть так странно
+- miega_po, место a: panelė — вежливое обращение, о третьем лице манерно (ponas, ponia — no)
+- miega_po, место a: bedarbis — называть спящего под деревом безработным — обидный стереотип
+- miega_po, место a: bedarbė — называть спящего под деревом безработным — обидный стереотип
+- miega_po, место a: jaunasis — жених/невеста — роль на свадьбе; под деревом спит — шутка
+- miega_po, место a: jaunoji — жених/невеста — роль на свадьбе; под деревом спит — шутка
+- miega_po, место a: nuotaka — жених/невеста — роль на свадьбе; под деревом спит — шутка
+- miega_po, место a: diplomatas — официальная профессия: называть спящего под деревом так — не быт
+- miega_po, место a: diplomatė — официальная профессия: называть спящего под деревом так — не быт
+- miega_po, место a: jūreivė — женская форма редка; ru «моряк» скрывает женский род
+- miega_po, место a: jūrininkė — женская форма редка; ru «моряк» скрывает женский род
+- miega_po, место a: tarnautojas — «служащий» — канцелярское слово, о спящем так не говорят
+- miega_po, место a: tarnautoja — «служащий» — канцелярское слово, о спящем так не говорят
+- miega_po, место a: registratorius — узкая должность: называть спящего под деревом так — не быт
+- miega_po, место a: registratorė — узкая должность: называть спящего под деревом так — не быт
+- miega_po, место a: alergologas — узкая/учёная профессия: называть спящего под деревом так — не быт (как odontologas)
+- miega_po, место a: dermatologas — узкая/учёная профессия: называть спящего под деревом так — не быт (как odontologas)
+- miega_po, место a: dermatologė — узкая/учёная профессия: называть спящего под деревом так — не быт (как odontologas)
+- miega_po, место a: kardiologas — узкая/учёная профессия: называть спящего под деревом так — не быт (как odontologas)
+- miega_po, место a: kardiologė — узкая/учёная профессия: называть спящего под деревом так — не быт (как odontologas)
+- miega_po, место a: neurologas — узкая/учёная профессия: называть спящего под деревом так — не быт (как odontologas)
+- miega_po, место a: neurologė — узкая/учёная профессия: называть спящего под деревом так — не быт (как odontologas)
+- miega_po, место a: oftalmologas — узкая/учёная профессия: называть спящего под деревом так — не быт (как odontologas)
+- miega_po, место a: oftalmologė — узкая/учёная профессия: называть спящего под деревом так — не быт (как odontologas)
+- miega_po, место a: psichiatras — узкая/учёная профессия: называть спящего под деревом так — не быт (как odontologas)
+- miega_po, место a: psichiatrė — узкая/учёная профессия: называть спящего под деревом так — не быт (как odontologas)
+- miega_po, место a: dirigentas — узкая профессия, как režisierius: не быт
+- miega_po, место a: dirigentė — узкая профессия, как režisierius: не быт
+- miega_po, место a: grafikas — узкая профессия; grafikas чаще «график, расписание»
+- miega_po, место a: grafikė — узкая профессия; grafikas чаще «график, расписание»
+- miega_po, место a: elnias — лесной зверь под деревом — правдоподобно, но наблюдают редко; vilkas, lokys решены no
+- miega_po, место a: stirna — лесной зверь под деревом — правдоподобно, но наблюдают редко; vilkas, lokys решены no
+- miega_po, место a: briedis — лесной зверь под деревом — правдоподобно, но наблюдают редко; vilkas, lokys решены no
+- miega_po, место a: liūtas — лев/тигр под деревом — ok, под елью (eglė) — странно; b случайный
+- miega_po, место a: tigras — лев/тигр под деревом — ok, под елью (eglė) — странно; b случайный
+- miega_po, место a: tigrė — лев/тигр под деревом — ok, под елью (eglė) — странно; b случайный
+- miega_po, место a: gyvatė — змея под деревом лежит (guli); «спит» — скорее сказка
+- miega_po, место a: šaulys — «стрелок» — военное/спортивное слово, в бытовой сцене редко
+- miega_po, место a: kiškis — заяц под елью — ok, «po antklode» (под одеялом) — странно; b случайный
+- miega_po, место a: žiurkė — крыса «po egle» / «po antklode» — странно; b случайный
 - miega_po, место b: stalas — засев: под столом естественно спит кошка/собака; взрослый (mama, dėdė, kolega) — только шутка о пьяном
 - miega_po, место b: krūmas — «Draugas miega po krūmu» — разговорно (пьяный), для кошки/собаки ok; mama, duktė — странно
 - miega_po, место b: eglutė — под ёлкой спит кошка или ребёнок — ok; dėdė, kolega под ёлочкой — странно
+- miega_po, место b: ventiliatorius — под потолочным вентилятором — можно, под настольным — нет
+- miega_po, место b: suolas — под скамейкой спит кошка/собака — ok; взрослый — только пьяный (как stalas)
+- miega_po, место b: vaismedis — родовое слово: обычно называют дерево (obelis) или просто medis
 - sk_kambaryje, место a: laikrodis — ru: «В комнате есть (1 часы)» → «одни часы»; 2–4 «2 часов» → «двое часов»; lt — ok с 1–3
 - sk_kambaryje, место a: rankšluostis — гостиничный номер: 2–3 полотенца — ok; 7–9 и «комната» — странно
 - sk_kambaryje, место a: skulptūra — скульптуры в жилой комнате редки; в музее говорят salė
@@ -2414,10 +4192,42 @@ ispell-lt принимает эти формы — они не предлага�
 - sk_kambaryje, место a: radijas — одна вещь в комнате (гостиничный номер) — ok; 2–10 — странно
 - sk_kambaryje, место a: gitara — независимая проверка: 6–10 штук (gitara) в одной комнате странно; решение порции: ok — с 1–2 естественно (max места 10)
 - sk_kambaryje, место a: veidrodis — независимая проверка: 6–10 штук (veidrodis) в одной комнате странно; решение порции: ok — с 1–2 естественно (max места 10)
+- sk_kambaryje, место a: antklodė — 1–4 одеяла в комнате (гостиница) — ok, 7–10 — странно
+- sk_kambaryje, место a: šildytuvas — один-два в комнате — ok, 5–10 — странно (max места 10)
+- sk_kambaryje, место a: ventiliatorius — один-два в комнате — ok, 5–10 — странно (max места 10)
+- sk_kambaryje, место a: lemputė — лампочки в люстре/комнате считают редко; без контекста странно
+- sk_kambaryje, место a: dėžutė — коробочки в комнате без указания места (на столе) — странно; dėžė — ok
+- sk_kambaryje, место a: žemėlapis — карта на стене — ok, 8–10 карт — только в классе
+- sk_kambaryje, место a: miegmaišis — спальники в комнате — только в походном ночлеге
+- sk_kambaryje, место a: siuntinys — посылки в комнате — ok для почты/офиса, дома 6–10 — странно
+- sk_kambaryje, место a: kalendorius — один на стене — ok, 6–10 — странно
+- sk_kambaryje, место a: papartis — комнатный папоротник 1–2 — ok, 8–10 — странно
+- sk_kambaryje, место a: narcizas — срезанные нарциссы — в вазе, а не «в комнате»; gėlė — ok
+- sk_kambaryje, место a: kamuolys — 1–4 мяча в детской — ok, 10 — странно
+- sk_kambaryje, место a: kamuoliukas — 1–4 мяча в детской — ok, 10 — странно
+- sk_kambaryje, место a: drobė — холсты — только в мастерской художника; слово редкое
+- sk_kambaryje, место a: lagaminas — 1–3 чемодана — ok, 10 — странно (max места 10)
+- sk_kambaryje, место a: pagalvė — 1–4 подушки — ok, 10 — странно (как antklodė)
+- sk_kambaryje, место a: tulpė — срезанные цветы — в вазе, а не «в комнате» (как narcizas)
+- sk_kambaryje, место a: lelija — срезанные цветы — в вазе, а не «в комнате» (как narcizas)
+- sk_kambaryje, место a: rožė — срезанные цветы — в вазе, а не «в комнате» (как narcizas)
 - sk_parke, место a: grybas — грибы в парке растут, но пересчитывать «В парке есть 8 грибов» — странно
 - sk_parke, место a: eglutė — eglutė — прежде всего новогодняя ёлка; молодые ели в парке — обычно eglės
 - sk_parke, место a: akmuo — засев; независимая проверка: «Parke yra šimtas akmenų» — считать 100 камней в парке странно; решение порции: ok — камни в парке есть, с малыми числами естественно (max места 100)
 - sk_parke, место a: gėlė — засев; независимая проверка: «Parke yra viena gėlė» — парк с одним цветком странен; решение порции: ok — с 2–100 естественно
+- sk_parke, место a: baravykas — грибы в парке растут, но пересчитывать их странно (как grybas)
+- sk_parke, место a: voveraitė — грибы в парке растут, но пересчитывать их странно (как grybas)
+- sk_parke, место a: pievagrybis — грибы в парке растут, но пересчитывать их странно (как grybas)
+- sk_parke, место a: palapinė — палатки в парке — только на празднике/ярмарке; 100 — странно
+- sk_parke, место a: vaismedis — плодовые деревья — в саду (sodas); в парке редко
+- sk_parke, место a: papartis — папоротник растёт зарослями, кусты не считают
+- sk_parke, место a: rožė — «Parke yra viena …» — парк с одним цветком странен (как gėlė); с большими числами — ok
+- sk_parke, место a: tulpė — «Parke yra viena …» — парк с одним цветком странен (как gėlė); с большими числами — ok
+- sk_parke, место a: narcizas — «Parke yra viena …» — парк с одним цветком странен (как gėlė); с большими числами — ok
+- sk_parke, место a: lelija — «Parke yra viena …» — парк с одним цветком странен (как gėlė); с большими числами — ok
+- sk_parke, место a: krokas — «Parke yra viena …» — парк с одним цветком странен (как gėlė); с большими числами — ok
+- sk_parke, место a: obelis — яблони — в саду (sodas); в парке редко (как vaismedis)
+- sk_parke, место a: gėlynas — несколько клумб — ok, 100 — странно (max места 100)
 - sk_mieste, место a: kinas — ru: «9 кино» — нужно «кинотеатр(ов)» (ru_forms); lt — ok
 - sk_mieste, место a: taisykla — без уточнения (batų, laikrodžių taisykla) звучит неполно
 - sk_mieste, место a: upė — 1–2 реки в городе — ok (Neris, Vilnia); 5–9 — нет
@@ -2435,6 +4245,13 @@ ispell-lt принимает эти формы — они не предлага�
 - sk_mieste, место a: stotis — с max 20: «Mieste yra devyniolika …» — неправдоподобно; 1–5 — ok
 - sk_mieste, место a: gatvė — независимая проверка: «Mieste yra viena gatvė» — город с одной улицей странен; решение порции: ok — с 2–20 естественно
 - sk_mieste, место a: įmonė — независимая проверка: «Mieste yra viena įmonė» — город с одним предприятием странен; решение порции: ok — с 2–20 естественно; в посёлке одно предприятие бывает
+- sk_mieste, место a: sankryža — «Mieste yra viena sankryža» — город с одним перекрёстком странен (как gatvė); с 5–20 — ok
+- sk_mieste, место a: uostas — 1–2 порта — ok, 7–20 — нет (как aerouostas)
+- sk_mieste, место a: pliažas — с max 20: 20 в одном городе — неправдоподобно; 1–5 — ok
+- sk_mieste, место a: varpinė — с max 20: 20 в одном городе — неправдоподобно; 1–5 — ok
+- sk_mieste, место a: tvenkinys — с max 20: 20 в одном городе — неправдоподобно; 1–5 — ok
+- sk_mieste, место a: čiuožykla — с max 20: 20 в одном городе — неправдоподобно; 1–5 — ok
+- sk_mieste, место a: kalva — 1–7 холмов в городе — ok, 20 — странно; считают редко
 - sk_mieste_nera, место a: kinas — ru: «9 кино» — нужно «кинотеатр(ов)» (ru_forms); lt — ok
 - sk_mieste_nera, место a: taisykla — без уточнения (batų, laikrodžių taisykla) звучит неполно
 - sk_mieste_nera, место a: upė — 1–2 реки в городе — ok (Neris, Vilnia); 5–9 — нет
@@ -2493,6 +4310,18 @@ ispell-lt принимает эти формы — они не предлага�
 - sk_mieste_nera, место a: kolegija — независимая проверка: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
 - sk_mieste_nera, место a: įmonė — независимая проверка: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
 - sk_mieste_nera, место a: skulptūra — независимая проверка: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_mieste_nera, место a: fontanas — отрицание с точным числом — не высказывание (как parkas, mokykla); кандидат на переделку «trūksta…»
+- sk_mieste_nera, место a: sankryža — отрицание с точным числом — не высказывание (как parkas, mokykla); кандидат на переделку «trūksta…»
+- sk_mieste_nera, место a: šviesoforas — отрицание с точным числом — не высказывание (как parkas, mokykla); кандидат на переделку «trūksta…»
+- sk_mieste_nera, место a: uostas — отрицание с точным числом — не высказывание (как parkas, mokykla); кандидат на переделку «trūksta…»
+- sk_mieste_nera, место a: pliažas — отрицание с точным числом — не высказывание (как parkas, mokykla); кандидат на переделку «trūksta…»
+- sk_mieste_nera, место a: klubas — отрицание с точным числом — не высказывание (как parkas, mokykla); кандидат на переделку «trūksta…»
+- sk_mieste_nera, место a: darželis — отрицание с точным числом — не высказывание (как parkas, mokykla); кандидат на переделку «trūksta…»
+- sk_mieste_nera, место a: gamykla — отрицание с точным числом — не высказывание (как parkas, mokykla); кандидат на переделку «trūksta…»
+- sk_mieste_nera, место a: varpinė — отрицание с точным числом — не высказывание (как parkas, mokykla); кандидат на переделку «trūksta…»
+- sk_mieste_nera, место a: kalva — отрицание с точным числом — не высказывание (как parkas, mokykla); кандидат на переделку «trūksta…»
+- sk_mieste_nera, место a: tvenkinys — отрицание с точным числом — не высказывание (как parkas, mokykla); кандидат на переделку «trūksta…»
+- sk_mieste_nera, место a: čiuožykla — отрицание с точным числом — не высказывание (как parkas, mokykla); кандидат на переделку «trūksta…»
 - sk_nupirkau, место a: bulvė — ru: «1 картофель / 9 картофелей» → «картофелину / картофелин»; lt: картошку поштучно не считают
 - sk_nupirkau, место a: svogūnas — ru: «1 лук / 9 луков» → «луковицу / луковиц»
 - sk_nupirkau, место a: kopūstas — ru: «9 капуст» → «кочанов капусты»; lt — ok
@@ -2518,8 +4347,51 @@ ispell-lt принимает эти формы — они не предлага�
 - sk_nupirkau, место a: skulptūra — независимая проверка: купить 7–10 штук (skulptūra) частному лицу неправдоподобно; решение порции: ok — с 1–2 естественно (max места 10)
 - sk_nupirkau, место a: gitara — независимая проверка: купить 7–10 штук (gitara) частному лицу неправдоподобно; решение порции: ok — с 1–2 естественно (max места 10)
 - sk_nupirkau, место a: sausainis — независимая проверка: ru «7 печений» — книжно, говорят «печенек / штук печенья»; решение порции: ok — «7 печений» — литературная норма
+- sk_nupirkau, место a: tepalas — 1–3 мази — ok, 10 — странно (max места 10)
+- sk_nupirkau, место a: džiūvėsis — сухари покупают пачкой/на вес, не поштучно
+- sk_nupirkau, место a: baravykas — белые на рынке берут поштучно редко, обычно кучкой/на вес (как grybas)
+- sk_nupirkau, место a: pievagrybis — шампиньоны покупают на вес/упаковкой (как grybas)
+- sk_nupirkau, место a: kukulis — фрикадельки покупают упаковкой/на вес; поштучно — нет
+- sk_nupirkau, место a: kepalas — без дополнения (kepalas duonos) неполно; ru «буханку» — то же
+- sk_nupirkau, место a: šildytuvas — купить 7–10 штук частному лицу неправдоподобно; 1–2 — ok (max места 10)
+- sk_nupirkau, место a: ventiliatorius — купить 7–10 штук частному лицу неправдоподобно; 1–2 — ok (max места 10)
+- sk_nupirkau, место a: mėsmalė — купить 7–10 штук частному лицу неправдоподобно; 1–2 — ok (max места 10)
+- sk_nupirkau, место a: skrudintuvas — купить 7–10 штук частному лицу неправдоподобно; 1–2 — ok (max места 10)
+- sk_nupirkau, место a: samtis — один-два половника — ok, 5–10 — странно
+- sk_nupirkau, место a: butelis — бутылку чего? без дополнения — намёк на спиртное
+- sk_nupirkau, место a: pakelis — пакетик чего? без дополнения (sėklų, arbatos) неполно
+- sk_nupirkau, место a: maišas — мешок чего? без дополнения (bulvių) неполно
+- sk_nupirkau, место a: blankas — бланки сейчас скачивают или дают бесплатно; покупать странно
+- sk_nupirkau, место a: vėžys — раков покупают на вес/десятками, «одного рака» странно; vėžys — ещё и болезнь
+- sk_nupirkau, место a: skeneris — один сканер — ok, 7–10 частному лицу — неправдоподобно (max места 10)
+- sk_nupirkau, место a: kirvis — 1–2 топора — ok, 10 — странно (max места 10)
+- sk_nupirkau, место a: abrikosas — абрикосы покупают на вес, не поштучно (как slyva)
+- sk_nupirkau, место a: pižama — 1–4 можно, 7–10 частный человек не покупает
+- sk_nupirkau, место a: skrybėlė — 1–4 можно, 7–10 частный человек не покупает
+- sk_nupirkau, место a: liemenėlė — 1–4 можно, 7–10 частный человек не покупает
+- sk_nupirkau, место a: lagaminas — 1–4 можно, 7–10 частный человек не покупает
+- sk_nupirkau, место a: palapinė — 1–4 можно, 7–10 частный человек не покупает
+- sk_nupirkau, место a: klaviatūra — 1–4 можно, 7–10 частный человек не покупает
+- sk_nupirkau, место a: segiklis — 1–4 можно, 7–10 частный человек не покупает
+- sk_nupirkau, место a: portfelis — 1–4 можно, 7–10 частный человек не покупает
+- sk_nupirkau, место a: keptuvė — 1–4 можно, 7–10 частный человек не покупает
+- sk_nupirkau, место a: šluota — 1–4 можно, 7–10 частный человек не покупает
+- sk_nupirkau, место a: spyna — 1–4 можно, 7–10 частный человек не покупает
+- sk_nupirkau, место a: meškerė — 1–4 можно, 7–10 частный человек не покупает
+- sk_nupirkau, место a: kaklaraištis — 1–4 можно, 7–10 частный человек не покупает
+- sk_nupirkau, место a: brokolis — 1–4 можно, 7–10 частный человек не покупает
+- sk_nupirkau, место a: segė — 1–4 можно, 7–10 частный человек не покупает
+- sk_nupirkau, место a: vėrinys — 1–4 можно, 7–10 частный человек не покупает
+- sk_nupirkau, место a: kibiras — 1–4 можно, 7–10 частный человек не покупает
+- sk_nupirkau, место a: kastuvas — 1–4 можно, 7–10 частный человек не покупает
+- sk_nupirkau, место a: žemėlapis — 1–4 можно, 7–10 частный человек не покупает
+- sk_nupirkau, место a: krepšys — 1–4 можно, 7–10 частный человек не покупает
+- sk_nupirkau, место a: karpis — ru: о рыбе как покупке говорят «2 карпа», показывается «2 карпов»
+- sk_nupirkau, место a: skaičiuoklė — сегодня чаще «электронная таблица»
 - po_k, место a: ragavimas — «ragavimas» без дополнения (vyno ragavimas) неясно; обычнее «degustacija»
 - po_k, место a: Joninės — «после Ивана дня иду домой» — с ночного праздника можно, но праздник длится всю ночь; на грани
+- po_k, место a: operacija — после операции пациент обычно лежит, а не идёт домой; фраза скорее хирурга
+- po_k, место a: išleistuvės — ru: «после проводов» читается и как «провода»; чаще всего išleistuvės — выпускной
 - uz_k, место a: ministerija — сад за министерством — возможно (старое здание с двором), но не типично
 - uz_k, место a: stadionas — сад за стадионом — странновато: обычно парк/поле, не сад
 - uz_k, место a: galerija — галерея — чаще помещение; с садом — только особняк
@@ -2533,7 +4405,9 @@ ispell-lt принимает эти формы — они не предлага�
 - uz_k, место a: baras — независимая проверка: «Sodas yra už …» — сад (у дома, фруктовый) за зданием (baras) странен; решение порции: ok — в посёлке сад за зданием бывает
 - uz_k, место a: knygynas — независимая проверка: «Sodas yra už …» — сад (у дома, фруктовый) за зданием (knygynas) странен; решение порции: ok — в посёлке сад за зданием бывает
 - uz_k, место a: parduotuvė — засев; независимая проверка: «Sodas yra už …» — сад (у дома, фруктовый) за зданием (parduotuvė) странен; решение порции: ok — в посёлке сад за зданием бывает
+- uz_k, место a: klubas — клуб часто помещение, а не здание; сад за ним — только сельский клуб
 - tarp, место a: gėlė — засев; независимая проверка: «Namas yra tarp gėlių» — дом «между цветами» странно, ru нужно «среди» (текст шаблона); решение порции: ok — lt «tarp gėlių» (среди цветов) естественно
+- tarp, место a: rožė — как gėlė: ru «между розами» странно, нужно «среди роз» (текст шаблона)
 - is, место a: palata — «вернулся из палаты» — только посетитель/медсестра; пациент туда возвращается
 - is, место a: biuras — ru: «из бюро» — по-литовски biuras = офис; нужно «из офиса»
 - is, место a: salė — «вернулся из зала» — неясно какого (sporto salė?); без уточнения странно
@@ -2541,6 +4415,10 @@ ispell-lt принимает эти формы — они не предлага�
 - is, место a: tualetas — ревью: «grįžau iš tualeto» разговорно; на грани
 - is, место a: dušas — ревью: «вернулся из душа» на грани
 - is, место a: kioskas — независимая проверка: в киоск не заходят — «Grįžau iš kiosko / вернулся из киоска» странно; решение порции: ok — «iš kiosko» о походе к киоску
+- is, место a: palapinė — «вернулся из палатки» — обычно возвращаются в палатку или из похода
+- is, место a: skyrius — без уточнения (больницы, банка, почты) неясно, какое отделение
+- is, место a: palėpė — оттуда спускаются (nulipau), а не возвращаются
+- is, место a: varpinė — оттуда спускаются (nulipau), а не возвращаются
 - ruosiuosi, место a: ragavimas — «ragavimas» без дополнения неясно; обычнее «degustacija»
 - ruosiuosi, место a: sportas — «готовлюсь к спорту» — по-русски странно; по-литовски тоже скорее «treniruotei»
 - ruosiuosi, место a: futbolas — ревью: готовятся к матчу (rungtynėms), а не к виду спорта
@@ -2548,6 +4426,8 @@ ispell-lt принимает эти формы — они не предлага�
 - ruosiuosi, место a: tenisas — ревью: как futbolas
 - ruosiuosi, место a: opera — ревью: «готовлюсь к опере» — собираться в театр или певцу к партии; неоднозначно
 - ruosiuosi, место a: baletas — ревью: как opera
+- ruosiuosi, место a: tinklinis — как futbolas: готовятся к матчу, а не к виду спорта
+- ruosiuosi, место a: badmintonas — как futbolas: готовятся к матчу, а не к виду спорта
 - i, место a: ragavimas — «ragavimas» без дополнения неясно; обычнее «degustacija»
 - i, место a: liftas — «einu į liftą» — возможно, но обычнее «įlipu į liftą»
 - i, место a: biuras — ru: «иду в бюро» — biuras = офис; нужно «в офис»
@@ -2557,15 +4437,37 @@ ispell-lt принимает эти формы — они не предлага�
 - i, место a: komandiruotė — «einu į komandiruotę» — обычнее «vykstu/važiuoju»; ru «иду в командировку» на грани
 - i, место a: pokalbis — lt: «darbo pokalbis» (собеседование); ru «иду на разговор» — смысл не тот
 - i, место a: sportas — «einu į sportą» — разговорно; ru «иду на спорт» странно
+- i, место a: operacija — «einu į operaciją» говорят, но обычнее «man darys operaciją», «guluosi operacijai»
+- i, место a: patalpa — «иду в помещение» без уточнения (какое?) странно
+- i, место a: pastatas — «иду в здание» без уточнения (какое?) странно
+- i, место a: skyrius — без уточнения (больницы, банка, почты) неясно, какое отделение
+- i, место a: žvejyba — обычнее «einu žvejoti», «važiuoju į žvejybą»
 - po_g, место a: gatvė — «po gatvę» (ед. ч.) странно; естественно «gatve» или «po gatves»
 - po_g, место a: prospektas — «po prospektą» странно; естественно «prospektu»
 - po_g, место a: alėja — «po alėją» странно; естественно «alėja» (Įn.)
 - po_g, место a: kalnas — естественно «po kalnus» (мн. ч.); «po kalną» на грани
+- po_g, место a: veja — гулять по одному газону — возможно, но не типично
+- po_g, место a: takas — «po taką» странно; естественно «taku» (как alėja)
+- po_g, место a: takelis — «po takelį» странно; естественно «takeliu» (как alėja)
+- po_g, место a: gamta — ru: «гуляли по природе» — не говорят; нужно «на природе» (текст шаблона)
+- po_g, место a: krantas — «po krantą» на грани; естественно «krantu», «pakrante»
+- po_g, место a: kopa — естественно «po kopas» (мн. ч.); ед. ч. на грани
+- po_g, место a: lyguma — «гуляли по равнине» — книжно, слово из географии
+- po_g, место a: kalva — естественно «po kalvas» (мн. ч.); как kalnas
 - uz_g, место a: marškiniai — ru: pluralia tantum = одна рубашка; «спасибо за рубашки» → «за рубашку» (ru_number: sg)
 - uz_g, место a: marškinėliai — ru: pluralia tantum = одна футболка; «за футболки» → «за футболку» (ru_number: sg)
 - uz_g, место a: šukos — ru: pluralia tantum = одна расчёска; «за расчёски» → «за расчёску» (ru_number: sg)
 - uz_g, место a: vėliava — «спасибо за флаг» — флаг дарят редко; на грани
 - uz_g, место a: žaisliukas — ru: žaisliukas = игрушечка вообще; «ёлочная игрушка» уже литовского значения
+- uz_g, место a: ampulė — «спасибо за ампулу» — ампулы получают пачкой, по рецепту; на грани
+- uz_g, место a: apranga — собирательное, как avalynė; обычнее «už drabužius», «už rūbus»
+- uz_g, место a: pakelis — pakelis без содержимого (pieno, arbatos) неясно; ru «пакетик» — скорее maišelis
+- uz_g, место a: pasas — паспорт выдаёт учреждение или возвращают на контроле; благодарят редко
+- uz_g, место a: skaičiuoklė — lt: skaičiuoklė сейчас чаще «электронная таблица»; калькулятор — skaičiuotuvas, kalkuliatorius
+- uz_g, место a: moneta — как centas: за монету благодарят редко (сувенирная, коллекция)
+- uz_g, место a: liemenėlė — вне магазина неловко
+- uz_g, место a: sąvaržėlė — слишком мелкая вещь для благодарности
+- uz_g, место a: smeigtukas — слишком мелкая вещь для благодарности
 - pro, место a: durys — засев; независимая проверка: ru «смотрю через дверь» — как сквозь закрытую дверь, естественно «в дверь» (текст шаблона); решение порции: ok — lt «pro duris» естественно
 - per, место a: savaitė — «per savaitę» обычно «за неделю» (Per savaitę perskaičiau); «lijo visą savaitę» естественнее
 - per, место a: mėnuo — как savaitė: «per mėnesį» = за месяц; «visą mėnesį lijo» естественнее
@@ -2574,11 +4476,20 @@ ispell-lt принимает эти формы — они не предлага�
 - vaziuoju, место a: keltas — паромом обычнее «plaukiu keltu»; ru «еду на пароме» на грани
 - esu, место a: biuras — ru: «я в бюро» — biuras = офис; нужно «в офисе»
 - esu, место a: įmonė — «esu įmonėje» — канцелярски; обычно «esu darbe»
+- esu, место a: skyrius — без уточнения (больницы, банка, почты) неясно, какое отделение
+- esu, место a: pastatas — «я в здании» без уточнения (какое?) странно
 - zaidzia, место a: alėja — дети играют на аллее — возможно, но не типично
 - zaidzia, место a: aikštė — дети играют на площади — возможно, но не типично
 - zaidzia, место a: jūra — ru: jūroje = в море (в воде); «на море» — другой смысл; нужно «в море» (ru_na)
 - zaidzia, место a: upė — ru: upėje = в реке (в воде); «на реке» — другой смысл; нужно «в реке» (ru_na)
 - zaidzia, место a: ežeras — ru: ežere = в озере (в воде); «на озере» — другой смысл; нужно «в озере» (ru_na)
+- zaidzia, место a: daržas — в огороде (грядки) играть обычно не дают; возможно, но не типично
+- zaidzia, место a: fontanas — летом дети плещутся в фонтане — возможно, но не типично
+- zaidzia, место a: takas — естественнее «ant tako»; «take» на грани
+- zaidzia, место a: takelis — естественнее «ant takelio»; «takelyje» на грани
+- zaidzia, место a: kopa — естественно «kopose» (мн. ч.); ед. ч. на грани
+- zaidzia, место a: tvenkinys — играют в воде пруда — возможно, но обычнее «prie tvenkinio»
+- zaidzia, место a: veja — обычнее «ant vejos», «ant žolės»
 - sk_nera, место a: sofa — обычно одна в комнате: «нет 4 диванов» странно (с 1 — ok)
 - sk_nera, место a: televizorius — обычно один: «нет 6 телевизоров» странно (с 1 — ok)
 - sk_nera, место a: šaldytuvas — в комнате (не кухне) и с 2–9 — странно; с 1 — ok (номер гостиницы)
@@ -2601,6 +4512,20 @@ ispell-lt принимает эти формы — они не предлага�
 - sk_nera, место a: šviestuvas — независимая проверка: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
 - sk_nera, место a: spintelė — независимая проверка: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
 - sk_nera, место a: radiatorius — независимая проверка: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+- sk_nera, место a: antklodė — отрицание с точным числом — не высказывание (как stalas, kėdė); кандидат на переделку, напр. «trūksta…»
+- sk_nera, место a: pagalvė — отрицание с точным числом — не высказывание (как stalas, kėdė); кандидат на переделку, напр. «trūksta…»
+- sk_nera, место a: lovytė — отрицание с точным числом — не высказывание (как stalas, kėdė); кандидат на переделку, напр. «trūksta…»
+- sk_nera, место a: šildytuvas — отрицание с точным числом — не высказывание (как stalas, kėdė); кандидат на переделку, напр. «trūksta…»
+- sk_nera, место a: ventiliatorius — отрицание с точным числом — не высказывание (как stalas, kėdė); кандидат на переделку, напр. «trūksta…»
+- sk_nera, место a: suolas — отрицание с точным числом — не высказывание (как stalas, kėdė); кандидат на переделку, напр. «trūksta…»
+- sk_nera, место a: palangė — отрицание с точным числом — не высказывание (как stalas, kėdė); подоконников в комнате один-два
+- sk_nera, место a: kriauklė — отрицание с точным числом — не высказывание (как stalas, kėdė); в комнате раковина одна (с 1 — ok)
+- sk_nera, место a: krosnis — отрицание с точным числом — не высказывание (как stalas, kėdė); печь одна (с 1 — ok)
+- sk_nera, место a: papartis — отрицание с точным числом — не высказывание (как stalas, kėdė); как gėlė
+- sk_nera, место a: rožė — отрицание с точным числом — не высказывание (как stalas, kėdė); как gėlė
+- sk_nera, место a: tulpė — отрицание с точным числом — не высказывание (как stalas, kėdė); как gėlė
+- sk_nera, место a: narcizas — отрицание с точным числом — не высказывание (как stalas, kėdė); как gėlė
+- sk_nera, место a: lelija — отрицание с точным числом — не высказывание (как stalas, kėdė); как gėlė
 - sk_ieskau, место a: laikrodis — ru: «ищу 1 часы» — с числительным «часы» неверно (одни часы / 6 часов = hours)
 - sk_ieskau, место a: radijas — ru: «ищу 9 радио» — несклоняемое с числом неуклюже; лучше «радиоприёмник»
 - sk_ieskau, место a: šaukštelis — ru: с 2–4 генератор даёт «2 чайной ложки» (нужно «чайные ложки»)
@@ -2611,6 +4536,42 @@ ispell-lt принимает эти формы — они не предлага�
 - sk_ieskau, место a: lygintuvas — независимая проверка: искать сразу 7–10 штук (lygintuvas) странно; решение порции: ok — с 1–2 естественно (max места 10)
 - sk_ieskau, место a: virdulys — независимая проверка: искать сразу 7–10 штук (virdulys) странно; решение порции: ok — с 1–2 естественно (max места 10)
 - sk_ieskau, место a: gitara — независимая проверка: искать сразу 7–10 штук (gitara) странно; решение порции: ok — с 1–2 естественно (max места 10)
+- sk_ieskau, место a: tepalas — мазь считают тюбиками; «ищу 10 мазей» странно
+- sk_ieskau, место a: šampūnas — шампунь считают бутылками; «ищу 10 шампуней» странно
+- sk_ieskau, место a: šildytuvas — искать сразу 7–10 штук странно (как lygintuvas); с 1–2 ok
+- sk_ieskau, место a: ventiliatorius — искать сразу 7–10 штук странно (как lygintuvas); с 1–2 ok
+- sk_ieskau, место a: mėsmalė — искать сразу 7–10 штук странно (как lygintuvas); с 1–2 ok
+- sk_ieskau, место a: skrudintuvas — искать сразу 7–10 штук странно (как lygintuvas); с 1–2 ok
+- sk_ieskau, место a: samtis — искать сразу 7–10 штук странно (как lygintuvas); с 1–2 ok
+- sk_ieskau, место a: mentelė — искать сразу 7–10 штук странно (как lygintuvas); с 1–2 ok
+- sk_ieskau, место a: pakelis — pakelis без содержимого (pieno, arbatos) неясно; ru «пакетик» — скорее maišelis
+- sk_ieskau, место a: skaičiuoklė — lt: skaičiuoklė сейчас чаще «электронная таблица»; калькулятор — skaičiuotuvas, kalkuliatorius
+- sk_ieskau, место a: drobė — холсты ищет только художник — узко
+- sk_ieskau, место a: pižama — 1–4 можно, 5–10 никто не ищет
+- sk_ieskau, место a: kaklaraištis — 1–4 можно, 5–10 никто не ищет
+- sk_ieskau, место a: skrybėlė — 1–4 можно, 5–10 никто не ищет
+- sk_ieskau, место a: liemenėlė — 1–4 можно, 5–10 никто не ищет
+- sk_ieskau, место a: segė — 1–4 можно, 5–10 никто не ищет
+- sk_ieskau, место a: vėrinys — 1–4 можно, 5–10 никто не ищет
+- sk_ieskau, место a: pakabukas — 1–4 можно, 5–10 никто не ищет
+- sk_ieskau, место a: apyrankė — 1–4 можно, 5–10 никто не ищет
+- sk_ieskau, место a: portfelis — 1–4 можно, 5–10 никто не ищет
+- sk_ieskau, место a: keptuvė — 1–4 можно, 5–10 никто не ищет
+- sk_ieskau, место a: kirvis — 1–4 можно, 5–10 никто не ищет
+- sk_ieskau, место a: spyna — 1–4 можно, 5–10 никто не ищет
+- sk_ieskau, место a: segiklis — 1–4 можно, 5–10 никто не ищет
+- sk_ieskau, место a: skeneris — 1–4 можно, 5–10 никто не ищет
+- sk_ieskau, место a: klaviatūra — 1–4 можно, 5–10 никто не ищет
+- sk_ieskau, место a: šluota — 1–4 можно, 5–10 никто не ищет
+- sk_ieskau, место a: meškerė — 1–4 можно, 5–10 никто не ищет
+- sk_ieskau, место a: pasas — 1–4 можно, 5–10 никто не ищет
+- sk_ieskau, место a: banknotas — 1–4 можно, 5–10 никто не ищет
+- sk_ieskau, место a: moneta — 1–4 можно, 5–10 никто не ищет
+- sk_ieskau, место a: ampulė — 1–4 можно, 5–10 никто не ищет
+- sk_ieskau, место a: čekis — 1–4 можно, 5–10 никто не ищет
+- sk_ieskau, место a: siuntinys — 1–4 можно, 5–10 никто не ищет
+- sk_ieskau, место a: kalendorius — 1–4 можно, 5–10 никто не ищет
+- sk_ieskau, место a: žemėlapis — 1–4 можно, 5–10 никто не ищет
 - sk_radau, место a: laikrodis — ru: «нашёл 1 часы» — с числительным «часы» неверно
 - sk_radau, место a: radijas — ru: «нашёл 7 радио» — неуклюже; лучше «радиоприёмник»
 - sk_radau, место a: šaukštelis — ru: с 2–4 генератор даёт «2 чайной ложки» (нужно «чайные ложки»)
@@ -2625,16 +4586,98 @@ ispell-lt принимает эти формы — они не предлага�
 - sk_radau, место a: lygintuvas — независимая проверка: «Radau dešimt …» — «нашёл» о потерянных вещах, с 5–10 штук комично; решение порции: ok — с 1–2 естественно (max места 10)
 - sk_radau, место a: virdulys — независимая проверка: «Radau dešimt …» — «нашёл» о потерянных вещах, с 5–10 штук комично; решение порции: ok — с 1–2 естественно (max места 10)
 - sk_radau, место a: gitara — независимая проверка: «Radau dešimt …» — «нашёл» о потерянных вещах, с 5–10 штук комично; решение порции: ok — с 1–2 естественно (max места 10)
+- sk_radau, место a: tepalas — мазь считают тюбиками; «нашёл 9 мазей» странно
+- sk_radau, место a: šampūnas — шампунь считают бутылками; «нашёл 9 шампуней» странно
+- sk_radau, место a: šildytuvas — «нашёл» о потерянных вещах, с 5–10 штук комично (как lygintuvas); с 1–2 ok
+- sk_radau, место a: ventiliatorius — «нашёл» о потерянных вещах, с 5–10 штук комично (как lygintuvas); с 1–2 ok
+- sk_radau, место a: mėsmalė — «нашёл» о потерянных вещах, с 5–10 штук комично (как lygintuvas); с 1–2 ok
+- sk_radau, место a: skrudintuvas — «нашёл» о потерянных вещах, с 5–10 штук комично (как lygintuvas); с 1–2 ok
+- sk_radau, место a: samtis — «нашёл» о потерянных вещах, с 5–10 штук комично (как lygintuvas); с 1–2 ok
+- sk_radau, место a: mentelė — «нашёл» о потерянных вещах, с 5–10 штук комично (как lygintuvas); с 1–2 ok
+- sk_radau, место a: palapinė — «нашёл» о потерянных вещах, с 5–10 штук комично (как lygintuvas); с 1–2 ok
+- sk_radau, место a: miegmaišis — «нашёл» о потерянных вещах, с 5–10 штук комично (как lygintuvas); с 1–2 ok
+- sk_radau, место a: klaviatūra — «нашёл» о потерянных вещах, с 5–10 штук комично (как lygintuvas); с 1–2 ok
+- sk_radau, место a: segiklis — «нашёл» о потерянных вещах, с 5–10 штук комично (как lygintuvas); с 1–2 ok
+- sk_radau, место a: skeneris — «нашёл» о потерянных вещах, с 5–10 штук комично (как lygintuvas); с 1–2 ok
+- sk_radau, место a: pakelis — pakelis без содержимого (pieno, arbatos) неясно; ru «пакетик» — скорее maišelis
+- sk_radau, место a: skaičiuoklė — lt: skaičiuoklė сейчас чаще «электронная таблица»; калькулятор — skaičiuotuvas, kalkuliatorius
+- sk_radau, место a: drobė — «нашёл 7 холстов» — узко (художник, чердак)
+- sk_radau, место a: rožė — садовый или купленный цветок обычно не «находят»; gėlė (полевая) — другое дело
+- sk_radau, место a: tulpė — садовый или купленный цветок обычно не «находят»; gėlė (полевая) — другое дело
+- sk_radau, место a: narcizas — садовый или купленный цветок обычно не «находят»; gėlė (полевая) — другое дело
+- sk_radau, место a: lelija — садовый или купленный цветок обычно не «находят»; gėlė (полевая) — другое дело
+- sk_radau, место a: krokas — садовый или купленный цветок обычно не «находят»; gėlė (полевая) — другое дело
+- sk_radau, место a: ežiuolė — садовый или купленный цветок обычно не «находят»; gėlė (полевая) — другое дело
+- sk_radau, место a: kiaulpienė — одуванчики растут везде, их не «находят»; с 1 (первый весной) — ok
+- sk_radau, место a: pižama — 1–4 можно, 5–10 не из обычной жизни
+- sk_radau, место a: kaklaraištis — 1–4 можно, 5–10 не из обычной жизни
+- sk_radau, место a: skrybėlė — 1–4 можно, 5–10 не из обычной жизни
+- sk_radau, место a: liemenėlė — 1–4 можно, 5–10 не из обычной жизни
+- sk_radau, место a: segė — 1–4 можно, 5–10 не из обычной жизни
+- sk_radau, место a: vėrinys — 1–4 можно, 5–10 не из обычной жизни
+- sk_radau, место a: pakabukas — 1–4 можно, 5–10 не из обычной жизни
+- sk_radau, место a: apyrankė — 1–4 можно, 5–10 не из обычной жизни
+- sk_radau, место a: portfelis — 1–4 можно, 5–10 не из обычной жизни
+- sk_radau, место a: keptuvė — 1–4 можно, 5–10 не из обычной жизни
+- sk_radau, место a: kirvis — 1–4 можно, 5–10 не из обычной жизни
+- sk_radau, место a: spyna — 1–4 можно, 5–10 не из обычной жизни
+- sk_radau, место a: lagaminas — 1–4 можно, 5–10 не из обычной жизни
+- sk_radau, место a: pasas — 1–4 можно, 5–10 не из обычной жизни
+- sk_radau, место a: raketė — 1–4 можно, 5–10 не из обычной жизни
+- sk_radau, место a: meškerė — 1–4 можно, 5–10 не из обычной жизни
+- sk_radau, место a: šluota — 1–4 можно, 5–10 не из обычной жизни
+- sk_radau, место a: siuntinys — 1–4 можно, 5–10 не из обычной жизни
+- sk_radau, место a: antklodė — 1–4 можно, 5–10 не из обычной жизни
+- sk_radau, место a: paklodė — 1–4 можно, 5–10 не из обычной жизни
+- sk_radau, место a: kalendorius — 1–4 можно, 5–10 не из обычной жизни
+- sk_radau, место a: žemėlapis — 1–4 можно, 5–10 не из обычной жизни
 - sk_maciau, место a: krūmas — «видел 2 куста» — куст не то, что отмечают как увиденное
 - sk_maciau, место a: višta — ru: «9 куриц» — нормативно «9 кур»
 - sk_maciau, место a: lokys — независимая проверка: «Mačiau dvidešimt …» — 20 штук (lokys) неправдоподобно; решение порции: ok — с 1–3 естественно (лес, зоопарк; max места 20)
 - sk_maciau, место a: vilkas — независимая проверка: «Mačiau dvidešimt …» — 20 штук (vilkas) неправдоподобно; решение порции: ok — с 1–3 естественно (лес, зоопарк; max места 20)
+- sk_maciau, место a: voveraitė — lt: «mačiau voveraitę» поймут как «белочку»; ru «видел лисичку» — как зверька
+- sk_maciau, место a: gėlynas — как krūmas: клумбы не отмечают как увиденное; 20 клумб странно
+- sk_maciau, место a: papartis — как krūmas: папоротники поштучно не отмечают как увиденное
+- sk_maciau, место a: raganė — лиана, поштучно не считают; редкое слово
+- sk_maciau, место a: briedis — 20 штук неправдоподобно (как lokys, vilkas); с 1–3 ok
+- sk_maciau, место a: liūtas — 20 штук неправдоподобно (как lokys, vilkas); с 1–3 ok
+- sk_maciau, место a: tigras — 20 штук неправдоподобно (как lokys, vilkas); с 1–3 ok
+- sk_maciau, место a: tigrė — 20 штук неправдоподобно (как lokys, vilkas); с 1–3 ok
+- sk_maciau, место a: skorpionas — 20 штук неправдоподобно (как lokys, vilkas); с 1–3 ok
+- sk_maciau, место a: gyvatė — 20 штук неправдоподобно (как lokys, vilkas); с 1–3 ok
+- sk_maciau, место a: kardžuvė — рыбу-меч видят редко; 8–20 штук неправдоподобно
+- sk_maciau, место a: žąsinas — гусак в стае один-два; считать 20 самцов странно
+- sk_maciau, место a: gulbinas — самцов лебедя отдельно не считают; ru «лебедь» не отличить от gulbė
+- sk_maciau, место a: balandėlis — ru: уменьшительное «голубок»; «голубь» — balandis, karvelis
+- sk_maciau, место a: erkė — клеща обычно находят или вынимают, а не «видят»; 20 — странно
+- sk_maciau, место a: dramblys — 20 слонов — только сафари; с 1–3 (зоопарк) ok
+- sk_maciau, место a: musė — до двадцати таких не считают
+- sk_maciau, место a: uodas — до двадцати таких не считают
+- sk_maciau, место a: kiaulpienė — до двадцати таких не считают
+- sk_maciau, место a: katinas — до двадцати таких не считают
+- sk_maciau, место a: asilas — до двадцати таких не считают
+- sk_maciau, место a: ožys — до двадцати таких не считают
+- sk_maciau, место a: žiurkė — до двадцати таких не считают
+- sk_maciau, место a: varnas — до двадцати таких не считают
+- sk_maciau, место a: ežiuolė — до двадцати таких не считают
+- sk_maciau, место a: krokas — до двадцати таких не считают
 - sk_buvau, место a: kinas — ru: «был в 6 кино» — нужно «кинотеатрах»; kinas как здание разговорно
 - sk_buvau, место a: biuras — ru: «в 3 бюро» — biuras = офис; нужно «офисах»
 - sk_buvau, место a: paštas — «был на 7 почтах» — обойти несколько почт странно
 - sk_buvau, место a: administracija — «был в 4 администрациях» — странно; с 1 — ok
 - sk_buvau, место a: senamiestis — ru: «в 4 старых городах» читается как «старинные города»; лучше «исторических центрах»
 - sk_buvau, место a: sodas — ревью: «был в 7 садах» (ботанических, садовых участках) возможно; на грани
+- sk_buvau, место a: tvartas — «был в 4 хлевах» — только ветеринар или экскурсия на ферму
+- sk_buvau, место a: daržas — как sodas: «был в 8 огородах» возможно, на грани
+- sk_buvau, место a: pieva — «был на 4 лугах» — возможно (miškas ok), но луга обычно не считают
+- sk_buvau, место a: varpinė — 5–9 — только отчёт о поездке или работе
+- sk_buvau, место a: čiuožykla — 5–9 — только отчёт о поездке или работе
+- sk_buvau, место a: pastatas — 5–9 — только отчёт о поездке или работе
+- sk_buvau, место a: uostas — 5–9 — только отчёт о поездке или работе
+- sk_buvau, место a: darželis — 5–9 — только отчёт о поездке или работе
+- sk_buvau, место a: gamykla — 5–9 — только отчёт о поездке или работе
+- sk_buvau, место a: klubas — 5–9 — только отчёт о поездке или работе
+- sk_buvau, место a: pliažas — 5–9 — только отчёт о поездке или работе
 - sk_dirbau, место a: kinas — ru: «работал в 8 кино» — нужно «кинотеатрах»
 - sk_dirbau, место a: biuras — ru: «в 8 бюро» — biuras = офис; нужно «офисах»
 - sk_dirbau, место a: bažnyčia — работа в церкви (органист, священник) — узкий круг; с 3 — на грани
@@ -2647,10 +4690,20 @@ ispell-lt принимает эти формы — они не предлага�
 - sk_dirbau, место a: aerouostas — независимая проверка: работать в 8–9 местах (aerouostas) неправдоподобно; решение порции: ok — с 1–3 естественно (max места 9)
 - sk_dirbau, место a: fakultetas — независимая проверка: работать в 8–9 местах (fakultetas) неправдоподобно; решение порции: ok — с 1–3 естественно (max места 9)
 - sk_dirbau, место a: poliklinika — независимая проверка: работать в 8–9 местах (poliklinika) неправдоподобно; решение порции: ok — с 1–3 естественно (max места 9)
+- sk_dirbau, место a: tvartas — работа в хлевах — узко; с 9 неправдоподобно
+- sk_dirbau, место a: uostas — как aerouostas: работать в 8–9 портах неправдоподобно; с 1–3 ok
+- sk_dirbau, место a: pastatas — «работал в 7 зданиях» — только уборщик или строитель; обычно называют место работы
+- sk_dirbau, место a: čiuožykla — как stadionas: узко; с 9 неправдоподобно
+- sk_dirbau, место a: klubas — 1–4 можно, 9 мест работы — нет
+- sk_dirbau, место a: darželis — 1–4 можно, 9 мест работы — нет
+- sk_dirbau, место a: gamykla — 1–4 можно, 9 мест работы — нет
 - sk_pasivaiksciojau, место a: senamiestis — ru: «в 3 старых городах» читается как «старинные города»; лучше «исторических центрах»
 - sk_pasivaiksciojau, место a: sostinė — независимая проверка: одна прогулка (pasivaikščiojau) в нескольких (sostinė) — абсурд, они далеко друг от друга; решение порции: ok — с 1 естественно, с числом — о поездке
 - sk_pasivaiksciojau, место a: miestas — независимая проверка: одна прогулка (pasivaikščiojau) в нескольких (miestas) — абсурд, они далеко друг от друга; решение порции: ok — с 1 естественно, с числом — о поездке
 - sk_pasivaiksciojau, место a: sala — независимая проверка: одна прогулка (pasivaikščiojau) в нескольких (sala) — абсурд, они далеко друг от друга; решение порции: ok — с 1 естественно, с числом — о поездке
+- sk_pasivaiksciojau, место a: kopa — гуляют «kopose», «po kopas»; считать дюны странно
+- sk_pasivaiksciojau, место a: pieva — возможно (miškas ok), но луга обычно не считают
+- sk_pasivaiksciojau, место a: pliažas — одна прогулка по нескольким пляжам — странно
 - a_geras: ponas — «хороший господин» — книжно/сказочно; сейчас ponas — в основном обращение
 - a_geras: ponia — «хорошая госпожа» — так почти не говорят; обычнее maloni ponia
 - a_geras: narys — ru: «хороший член» без «клуба/команды» двусмысленно; по-литовски обычно komandos narys
@@ -5231,279 +7284,287 @@ ispell-lt принимает эти формы — они не предлага�
 
 ## Шаблоны
 
-Шаблонов: 114. Подходящих слов по местам и 3 примера (основные формы) с переводом; у шаблонов с местоимением — пример с каждым допустимым местоимением; у шаблонов с указательным — пример с каждым словом списка; у шаблонов подэтапа C (question) — со всеми словами списка места.
+Шаблонов: 115. Подходящих слов по местам и 3 примера (основные формы) с переводом; у шаблонов с местоимением — пример с каждым допустимым местоимением; у шаблонов с указательным — пример с каждым словом списка; у шаблонов подэтапа C (question) — со всеми словами списка места.
 
 ### 1. miega: {a} miega.
 
-Подходящих слов: a: 78.
+Подходящих слов: a: 115.
 
-- Tėvas miega. — (Отец) спит.
-- Pusbrolis miega. — (Двоюродный брат) спит.
-- Keleivės miega. — (Пассажирки) спят.
+- Pacientė miega. — (Пациентка) спит.
+- Anūkė miega. — (Внучка) спит.
+- Vairuotojai miega. — (Водители) спят.
 
 ### 2. daug: Ten daug {a}.
 
-Подходящих слов: a: 304.
+Подходящих слов: a: 514.
 
-- Ten daug tėčių. — Там много (пап).
-- Ten daug klientų. — Там много (клиентов).
-- Ten daug blynelių. — Там много (блинчиков).
+- Ten daug klienčių. — Там много (клиенток).
+- Ten daug sportininkių. — Там много (спортсменок).
+- Ten daug vyšnių. — Там много (вишни).
 
 ### 3. padejau_ant: Padėjau {a} ant {b}.
 
-Подходящих слов: a: 43, b: 8.
+Подходящих слов: a: 77, b: 10.
 
-- Padėjau rankinuką ant lovos. — Я положил (сумочку) на (кровать).
-- Padėjau papuošalą ant staliuko. — Я положил (украшение) на (столик).
-- Padėjau raktą ant fotelio. — Я положил (ключ) на (кресло).
+- Padėjau raktą ant lovos. — Я положил (ключ) на (кровать).
+- Padėjau žaisliuką ant suolo. — Я положил (игрушку) на (скамейку).
+- Padėjau maišelius ant palangės. — Я положил (пакеты) на (подоконник).
 
 ### 4. po_k: Po {a} einu namo.
 
-Подходящих слов: a: 40.
+Подходящих слов: a: 49.
 
 - Po atidarymo einu namo. — После (открытия) иду домой.
 - Po pamokų einu namo. — После (уроков) иду домой.
-- Po ekskursijos einu namo. — После (экскурсии) иду домой.
+- Po konkurso einu namo. — После (конкурса) иду домой.
 
 ### 5. uz_k: Sodas yra už {a}.
 
-Подходящих слов: a: 23.
+Подходящих слов: a: 28.
 
-- Sodas yra už mokyklos. — Сад находится за (школой).
-- Sodas yra už viešbučio. — Сад находится за (гостиницей).
-- Sodas yra už restorano. — Сад находится за (рестораном).
+- Sodas yra už bokšto. — Сад находится за (башней).
+- Sodas yra už varpinės. — Сад находится за (колокольней).
+- Sodas yra už kolegijos. — Сад находится за (колледжем).
 
 ### 6. tarp: Namas yra tarp {a}.
 
-Подходящих слов: a: 3.
+Подходящих слов: a: 6.
 
-- Namas yra tarp eglių. — Дом стоит между (елями).
-- Namas yra tarp krūmų. — Дом стоит между (кустами).
-- Namas yra tarp medžių. — Дом стоит между (деревьями).
+- Namas yra tarp vaismedžių. — Дом стоит между (плодовыми деревьями).
+- Namas yra tarp obelų. — Дом стоит между (яблонями).
+- Namas yra tarp gėlynų. — Дом стоит между (клумбами).
 
 ### 7. is: Grįžau iš {a}.
 
-Подходящих слов: a: 50.
+Подходящих слов: a: 63.
 
-- Grįžau iš bendrabučio. — Я вернулся из (общежития).
-- Grįžau iš picerijos. — Я вернулся из (пиццерии).
-- Grįžau iš garažo. — Я вернулся из (гаража).
+- Grįžau iš baseino. — Я вернулся из (бассейна).
+- Grįžau iš kavinės. — Я вернулся из (кафе).
+- Grįžau iš rūsio. — Я вернулся из (подвала).
 
 ### 8. padekojau: Padėkojau {a}.
 
-Подходящих слов: a: 124.
+Подходящих слов: a: 179.
 
-- Padėkojau tetoms. — Я поблагодарил (тётей).
-- Padėkojau keleivėms. — Я поблагодарил (пассажирок).
-- Padėkojau tėčiui. — Я поблагодарил (папу).
+- Padėkojau dainininkams. — Я поблагодарил (певцов).
+- Padėkojau siuvėjai. — Я поблагодарил (портниху).
+- Padėkojau administratorei. — Я поблагодарил (администратора).
 
 ### 9. ruosiuosi: Ruošiuosi {a}.
 
-Подходящих слов: a: 26.
+Подходящих слов: a: 31.
 
-- Ruošiuosi vakarėliui. — Я готовлюсь к (вечеринке).
-- Ruošiuosi komandiruotei. — Я готовлюсь к (командировке).
-- Ruošiuosi egzaminui. — Я готовлюсь к (экзамену).
+- Ruošiuosi konferencijai. — Я готовлюсь к (конференции).
+- Ruošiuosi darbui. — Я готовлюсь к (работе).
+- Ruošiuosi pamokai. — Я готовлюсь к (уроку).
 
 ### 10. pas: Einu pas {a}.
 
-Подходящих слов: a: 87.
+Подходящих слов: a: 115.
 
-- Einu pas teisininką. — Иду к (юристу).
-- Einu pas klientes. — Иду к (клиенткам).
-- Einu pas pusseseres. — Иду к (двоюродным сёстрам).
+- Einu pas sekretorę. — Иду к (секретарше).
+- Einu pas gydytoją. — Иду к (врачу).
+- Einu pas dėdes. — Иду к (дядям).
 
 ### 11. i: Einu į {a}.
 
-Подходящих слов: a: 90.
+Подходящих слов: a: 105.
 
-- Einu į akademiją. — Иду в (академию).
-- Einu į banką. — Иду в (банк).
-- Einu į spektaklį. — Иду на (спектакль).
+- Einu į darželį. — Иду в (детский сад).
+- Einu į biblioteką. — Иду в (библиотеку).
+- Einu į atidarymą. — Иду на (открытие).
 
-### 12. po_g: Vaikščiojome po {a}.
+### 12. vaziuoju_i: Važiuoju į {a}.
 
-Подходящих слов: a: 12.
+Подходящих слов: a: 6.
+
+- Važiuoju į Prancūziją. — Еду во (Францию).
+- Važiuoju į Vokietiją. — Еду в (Германию).
+- Važiuoju į Japoniją. — Еду в (Японию).
+
+### 13. po_g: Vaikščiojome po {a}.
+
+Подходящих слов: a: 16.
 
 - Vaikščiojome po aikštę. — Мы гуляли по (площади).
-- Vaikščiojome po mišką. — Мы гуляли по (лесу).
-- Vaikščiojome po miestą. — Мы гуляли по (городу).
+- Vaikščiojome po sostinę. — Мы гуляли по (столице).
+- Vaikščiojome po kaimą. — Мы гуляли по (деревне).
 
-### 13. uz_g: Ačiū už {a}.
+### 14. uz_g: Ačiū už {a}.
 
-Подходящих слов: a: 96.
+Подходящих слов: a: 171.
 
-- Ačiū už kuprines. — Спасибо за (рюкзаки).
-- Ačiū už suvenyrą. — Спасибо за (сувенир).
-- Ačiū už šaškes. — Спасибо за (шашки).
+- Ačiū už pirštines. — Спасибо за (перчатки).
+- Ačiū už lėkštes. — Спасибо за (тарелки).
+- Ačiū už peilį. — Спасибо за (нож).
 
-### 14. pro: Žiūriu pro {a}.
+### 15. pro: Žiūriu pro {a}.
 
 Подходящих слов: a: 2.
 
 - Žiūriu pro vartus. — Смотрю через (ворота).
-- Žiūriu pro langus. — Смотрю через (окна).
 - Žiūriu pro langą. — Смотрю через (окно).
+- Žiūriu pro langus. — Смотрю через (окна).
 
-### 15. per: Per {a} lijo.
+### 16. per: Per {a} lijo.
 
 Подходящих слов: a: 5.
 
+- Per naktį lijo. — В течение (ночи) шёл дождь.
+- Per rytą lijo. — В течение (утра) шёл дождь.
 - Per dieną lijo. — В течение (дня) шёл дождь.
-- Per vakarą lijo. — В течение (вечера) шёл дождь.
-- Per pertrauką lijo. — В течение (перерыва) шёл дождь.
 
-### 16. skauda: Man skauda {a}.
+### 17. skauda: Man skauda {a}.
 
-Подходящих слов: a: 17.
+Подходящих слов: a: 28.
 
+- Man skauda kaulus. — У меня болят (кости).
+- Man skauda plaučius. — У меня болят (лёгкие).
 - Man skauda kojas. — У меня болят (ноги).
-- Man skauda širdį. — У меня болит (сердце).
-- Man skauda pilvą. — У меня болит (живот).
 
-### 17. miega_po: {a} miega po {b}.
+### 18. miega_po: {a} miega po {b}.
 
-Подходящих слов: a: 118, b: 2.
+Подходящих слов: a: 143, b: 4.
 
-- Meistras miega po egle. — (Мастер) спит под (елью).
 - Sesė miega po egle. — (Сестрёнка) спит под (елью).
-- Pelė miega po medžiu. — (Мышь) спит под (деревом).
+- Dainininkas miega po egle. — (Певец) спит под (елью).
+- Sesė miega po obelimi. — (Сестрёнка) спит под (яблоней).
 
-### 18. einu_su: Einu į {a} su {b}.
+### 19. einu_su: Einu į {a} su {b}.
 
-Подходящих слов: a: 55, b: 54.
+Подходящих слов: a: 64, b: 66.
 
-- Einu į parką su bendradarbiais. — Иду в (парк) с (сотрудниками).
-- Einu į paštą su lietuviais. — Иду на (почту) с (литовцами).
-- Einu į degalinę su jaunimu. — Иду на (автозаправку) с (молодёжью).
+- Einu į sodą su vokiete. — Иду в (сад) с (немкой).
+- Einu į varpinę su tėte. — Иду на (колокольню) с (папой).
+- Einu į kepyklėlę su sūnėnais. — Иду в (пекарню) с (племянниками).
 
-### 19. vaziuoju: Važiuoju {a}.
-
-Подходящих слов: a: 9.
-
-- Važiuoju autobusu. — Еду на (автобусе).
-- Važiuoju mikroautobusu. — Еду на (микроавтобусе).
-- Važiuoju paspirtuku. — Еду на (самокате).
-
-### 20. esu: Esu {a}.
-
-Подходящих слов: a: 65.
-
-- Esu muziejuje. — Я в (музее).
-- Esu rūsyje. — Я в (подвале).
-- Esu kine. — Я в (кинотеатре).
-
-### 21. zaidzia: Vaikai žaidžia {a}.
+### 20. vaziuoju: Važiuoju {a}.
 
 Подходящих слов: a: 10.
 
-- Vaikai žaidžia mieste. — Дети играют в (городе).
-- Vaikai žaidžia paplūdimyje. — Дети играют на (пляже).
-- Vaikai žaidžia aikštelėje. — Дети играют на (площадке).
+- Važiuoju traukiniu. — Еду на (поезде).
+- Važiuoju troleibusu. — Еду на (троллейбусе).
+- Važiuoju motociklu. — Еду на (мотоцикле).
 
-### 22. sk_kambaryje: Kambaryje yra {a}.
+### 21. esu: Esu {a}.
 
-Подходящих слов: a: 11.
+Подходящих слов: a: 83.
 
-Слова: dovana, gėlė, knyga, kompiuteris, lempa, paveikslas, suvenyras, vadovėlis, žodynas, žvakutė, žvakė. Примеры с числами — `node tools/numeral_samples.mjs`.
+- Esu tvarte. — Я в (хлеву).
+- Esu degalinėje. — Я на (автозаправке).
+- Esu gamykloje. — Я на (заводе).
 
-### 23. sk_parke: Parke yra {a}.
+### 22. zaidzia: Vaikai žaidžia {a}.
+
+Подходящих слов: a: 16.
+
+- Vaikai žaidžia gatvėje. — Дети играют на (улице).
+- Vaikai žaidžia kieme. — Дети играют во (дворе).
+- Vaikai žaidžia parke. — Дети играют в (парке).
+
+### 23. sk_kambaryje: Kambaryje yra {a}.
+
+Подходящих слов: a: 13.
+
+Слова: dovana, dėžė, gėlė, knyga, kompiuteris, lempa, paveikslas, suvenyras, vadovėlis, žodynas, žurnalas, žvakutė, žvakė. Примеры с числами — `node tools/numeral_samples.mjs`.
+
+### 24. sk_parke: Parke yra {a}.
 
 Подходящих слов: a: 4.
 
 Слова: eglė, krūmas, medis, skulptūra. Примеры с числами — `node tools/numeral_samples.mjs`.
 
-### 24. sk_mieste: Mieste yra {a}.
+### 25. sk_mieste: Mieste yra {a}.
 
-Подходящих слов: a: 41.
+Подходящих слов: a: 46.
 
-Слова: aikštė, alėja, ambasada, autoservisas, bankas, baras, baseinas, bažnyčia, bendrabutis, biblioteka, degalinė, galerija, kavinė, kepyklėlė, kioskas, kirpykla, klinika, knygynas, kolegija, ligoninė, mokykla, muziejus, paminklas, parduotuvė, parkas, paštas, picerija, poliklinika, prospektas, restoranas, siuvykla, skalbykla, skulptūra, stotelė, teatras, tiltas, turgus, vaistinė, valgykla, valykla, viešbutis. Примеры с числами — `node tools/numeral_samples.mjs`.
+Слова: aikštė, alėja, ambasada, autoservisas, bankas, baras, baseinas, bažnyčia, bendrabutis, biblioteka, darželis, degalinė, fontanas, galerija, gamykla, kavinė, kepyklėlė, kioskas, kirpykla, klinika, klubas, knygynas, kolegija, ligoninė, mokykla, muziejus, paminklas, parduotuvė, parkas, paštas, picerija, poliklinika, prospektas, restoranas, siuvykla, skalbykla, skulptūra, stotelė, teatras, tiltas, turgus, vaistinė, valgykla, valykla, viešbutis, šviesoforas. Примеры с числами — `node tools/numeral_samples.mjs`.
 
-### 25. sk_laukiu: Laukiu {a}.
+### 26. sk_laukiu: Laukiu {a}.
 
-Подходящих слов: a: 42.
+Подходящих слов: a: 51.
 
-Слова: anūkas, anūkė, bendradarbis, bendradarbė, berniukas, darbuotoja, darbuotojas, draugas, draugė, dukterėčia, kaimynas, kaimynė, keleivis, keleivė, klientas, klientė, kolega, kolegė, ligonis, ligonė, meistras, mergaitė, mergina, mokinys, mokinė, mokytoja, mokytojas, muzikantas, muzikantė, pusbrolis, pusseserė, statybininkas, studentas, studentė, svečias, sūnėnas, teta, vaikas, vaikinas, viešnia, vyras, šeima. Примеры с числами — `node tools/numeral_samples.mjs`.
+Слова: anūkas, anūkė, bendradarbis, bendradarbė, berniukas, dalyvis, dalyvė, darbininkas, darbuotoja, darbuotojas, draugas, draugė, dukterėčia, kaimynas, kaimynė, keleivis, keleivė, klientas, klientė, kolega, kolegė, ligonis, ligonė, meistras, mergaitė, mergina, mokinys, mokinė, mokytoja, mokytojas, muzikantas, muzikantė, muzikas, pacientas, pacientė, pusbrolis, pusseserė, sportininkas, sportininkė, statybininkas, studentas, studentė, svečias, sūnėnas, teta, turistas, vaikas, vaikinas, viešnia, vyras, šeima. Примеры с числами — `node tools/numeral_samples.mjs`.
 
-### 26. sk_ieskau: Ieškau {a}.
+### 27. sk_ieskau: Ieškau {a}.
 
-Подходящих слов: a: 64.
+Подходящих слов: a: 98.
 
-Слова: atvirukas, bilietas, centas, diržas, dokumentas, dovana, džemperis, euras, grandinėlė, kaukė, kepurė, knyga, kompiuteris, kostiumas, kostiumėlis, kuprinė, kvitas, laiškas, lempa, liemenė, lėkštė, maišelis, megztinis, palaidinė, paltas, papuošalas, paveikslas, peilis, pieštukas, piniginė, puodas, puodelis, raktas, rankinukas, rankinė, rankšluostis, rašiklis, saga, sijonas, skarelė, skėtis, spausdintuvas, stiklinė, striukė, suknelė, suvenyras, sąsiuvinis, tabletė, telefonas, trintukas, vadovėlis, vainikas, veidrodis, verba, vėliava, šakutė, šalikas, šaukštas, švarkas, švarkelis, žiedas, žodynas, žvakutė, žvakė. Примеры с числами — `node tools/numeral_samples.mjs`.
+Слова: antklodė, aplankas, atvirukas, bilietas, blankas, butelis, centas, diržas, dokumentas, dovana, dėžutė, dėžė, džemperis, euras, grandinėlė, indelis, kamuoliukas, kamuolys, kastuvas, kaukė, kepurė, kibiras, knyga, kompiuteris, kostiumas, kostiumėlis, krepšys, kuprinė, kvitas, lagaminas, laiškas, lempa, lemputė, liemenė, liniuotė, lėkštutė, lėkštė, maišas, maišelis, megztinis, miegmaišis, pagalvė, paklodė, palaidinė, palapinė, paltas, papuošalas, paveikslas, pažyma, peilis, pieštukas, piniginė, pleistras, puodas, puodelis, puodukas, raketė, raktas, rankinukas, rankinė, rankšluostis, rašiklis, saga, segtuvas, sijonas, skara, skarelė, skėtis, spausdintuvas, stiklainis, stiklinė, striukė, suknelė, suvenyras, sąsiuvinis, tabletė, taurė, telefonas, trintukas, tvarstis, vadovėlis, vainikas, veidrodis, verba, vokas, vėliava, šakutė, šalikas, šaukštas, šepetys, šluostė, švarkas, švarkelis, žiedas, žodynas, žurnalas, žvakutė, žvakė. Примеры с числами — `node tools/numeral_samples.mjs`.
 
-### 27. sk_daviau: Daviau dovanas {a}.
+### 28. sk_daviau: Daviau dovanas {a}.
 
-Подходящих слов: a: 36.
+Подходящих слов: a: 38.
 
-Слова: bendradarbis, bendradarbė, berniukas, darbuotoja, darbuotojas, draugas, draugė, dėstytoja, dėstytojas, gydytoja, gydytojas, kaimynas, kaimynė, klientas, klientė, kolega, kolegė, ligonis, ligonė, mergaitė, mergina, mokinys, mokinė, mokytoja, mokytojas, pensininkas, pensininkė, slaugytoja, studentas, studentė, svečias, vaikas, vaikinas, viešnia, vyras, šeima. Примеры с числами — `node tools/numeral_samples.mjs`.
+Слова: bendradarbis, bendradarbė, berniukas, dalyvis, dalyvė, darbuotoja, darbuotojas, draugas, draugė, dėstytoja, dėstytojas, gydytoja, gydytojas, kaimynas, kaimynė, klientas, klientė, kolega, kolegė, ligonis, ligonė, mergaitė, mergina, mokinys, mokinė, mokytoja, mokytojas, pensininkas, pensininkė, slaugytoja, studentas, studentė, svečias, vaikas, vaikinas, viešnia, vyras, šeima. Примеры с числами — `node tools/numeral_samples.mjs`.
 
-### 28. sk_padekojau: Padėkojau {a}.
+### 29. sk_padekojau: Padėkojau {a}.
 
-Подходящих слов: a: 42.
+Подходящих слов: a: 48.
 
-Слова: aktorius, aktorė, bendradarbis, bendradarbė, berniukas, dainininkas, dainininkė, darbuotoja, darbuotojas, draugas, draugė, dėstytoja, dėstytojas, gydytoja, gydytojas, kaimynas, kaimynė, klientas, klientė, kolega, kolegė, meistras, mergaitė, mergina, mokinys, mokinė, mokytoja, mokytojas, muzikantas, muzikantė, profesorius, profesorė, slaugytoja, statybininkas, studentas, studentė, svečias, vaikas, vaikinas, viešnia, vyras, šeima. Примеры с числами — `node tools/numeral_samples.mjs`.
+Слова: aktorius, aktorė, bendradarbis, bendradarbė, berniukas, dainininkas, dainininkė, dalyvis, dalyvė, darbininkas, darbuotoja, darbuotojas, draugas, draugė, dėstytoja, dėstytojas, gydytoja, gydytojas, kaimynas, kaimynė, klientas, klientė, kolega, kolegė, meistras, mergaitė, mergina, mokinys, mokinė, mokytoja, mokytojas, muzikantas, muzikantė, muzikas, profesorius, profesorė, slaugytoja, statybininkas, studentas, studentė, svečias, vaikas, vaikinas, viešnia, vyras, šeima, šokėja, šokėjas. Примеры с числами — `node tools/numeral_samples.mjs`.
 
-### 29. sk_paskambinau: Paskambinau {a}.
+### 30. sk_paskambinau: Paskambinau {a}.
 
 Подходящих слов: a: 18.
 
 Слова: bendradarbis, bendradarbė, darbuotoja, darbuotojas, draugas, draugė, kaimynas, kaimynė, klientas, klientė, kolega, kolegė, meistras, pardavėja, pardavėjas, santechnikas, vaikinas, šeima. Примеры с числами — `node tools/numeral_samples.mjs`.
 
-### 30. sk_nupirkau: Nupirkau {a}.
+### 31. sk_nupirkau: Nupirkau {a}.
 
-Подходящих слов: a: 86.
+Подходящих слов: a: 121.
 
-Слова: agurkas, ananasas, apelsinas, atvirukas, baklažanas, bananas, bandelė, batonas, bilietas, blynelis, citrina, cukinija, desertas, diržas, dovana, džemperis, grandinėlė, gėrimas, jogurtas, kaukė, kepurė, kiaušinis, knyga, kokteilis, kompiuteris, kostiumas, kostiumėlis, kriaušė, kuprinė, lempa, liemenė, lėkštė, maišelis, megztinis, moliūgas, morka, obuolys, palaidinė, paltas, paprika, papuošalas, paveikslas, peilis, pica, pieštukas, piniginė, pomidoras, puodas, puodelis, rankinukas, rankinė, rankšluostis, rašiklis, riestainis, saga, saldainis, sijonas, silkė, skarelė, skėtis, spausdintuvas, spurga, stiklinė, striukė, suknelė, sumuštinis, suvenyras, sąsiuvinis, telefonas, trintukas, vadovėlis, vainikas, veidrodis, verba, vėliava, šakotis, šakutė, šalikas, šaukštas, švarkas, švarkelis, žiedas, žodynas, žuvis, žvakutė, žvakė. Примеры с числами — `node tools/numeral_samples.mjs`.
+Слова: agurkas, ananasas, antklodė, apelsinas, aplankas, apyrankė, atvirukas, baklažanas, bananas, bandelė, batonas, bilietas, blynelis, citrina, cukinija, desertas, diržas, dovana, drobė, dėžutė, dėžė, džemperis, grandinėlė, gėrimas, indelis, jogurtas, kalendorius, kamuoliukas, kamuolys, kaukė, kepurė, kiaušinis, kivis, knyga, kokteilis, kompiuteris, kostiumas, kostiumėlis, kotletas, kriaušė, kuprinė, lempa, lemputė, liemenė, liniuotė, lėkštutė, lėkštė, maišelis, mandarinas, megztinis, mentelė, miegmaišis, moliūgas, morka, obuolys, pagalvė, pakabukas, paklodė, palaidinė, paltas, paprika, papuošalas, paveikslas, peilis, persikas, pica, pieštukas, piniginė, pleistras, pomidoras, puodas, puodelis, puodukas, raketė, rankinukas, rankinė, rankšluostis, rašiklis, riestainis, saga, saldainis, segtuvas, sijonas, silkė, skara, skarelė, skėtis, spausdintuvas, spurga, stiklainis, stiklinė, striukė, suknelė, sumuštinis, suvenyras, sąsiuvinis, taurė, telefonas, trintukas, tvarstis, vadovėlis, vainikas, veidrodis, verba, vokas, vėliava, šakotis, šakutė, šalikas, šampūnas, šaukštas, šepetys, šluostė, švarkas, švarkelis, žiedas, žodynas, žurnalas, žuvis, žvakutė, žvakė. Примеры с числами — `node tools/numeral_samples.mjs`.
 
-### 31. sk_radau: Radau {a}.
+### 32. sk_radau: Radau {a}.
 
-Подходящих слов: a: 65.
+Подходящих слов: a: 102.
 
-Слова: akmuo, atvirukas, bilietas, centas, diržas, dokumentas, dovana, džemperis, euras, grandinėlė, grybas, gėlė, kaukė, kepurė, knyga, kostiumas, kostiumėlis, kuprinė, kvitas, laiškas, lapas, lempa, liemenė, lėkštė, maišelis, megztinis, palaidinė, paltas, papuošalas, paveikslas, peilis, pieštukas, piniginė, puodas, puodelis, raktas, rankinukas, rankinė, rankšluostis, rašiklis, saga, sijonas, skarelė, skėtis, stiklinė, striukė, suknelė, suvenyras, sąsiuvinis, tabletė, telefonas, trintukas, vadovėlis, vainikas, veidrodis, vėliava, šakutė, šalikas, šaukštas, švarkas, švarkelis, žiedas, žodynas, žvakutė, žvakė. Примеры с числами — `node tools/numeral_samples.mjs`.
+Слова: akmuo, ampulė, aplankas, atvirukas, banknotas, baravykas, bilietas, blankas, butelis, centas, diržas, dokumentas, dovana, dėžutė, dėžė, džemperis, euras, grandinėlė, grybas, gėlė, indelis, kamuoliukas, kamuolys, kastuvas, kaukė, kepurė, kibiras, knyga, kostiumas, kostiumėlis, krepšys, kuprinė, kvitas, laiškas, lapas, lempa, lemputė, liemenė, liniuotė, lėkštutė, lėkštė, maišas, maišelis, megztinis, moneta, pagalvė, palaidinė, paltas, papuošalas, paveikslas, pažyma, peilis, pievagrybis, pieštukas, piniginė, pleistras, puodas, puodelis, puodukas, raktas, rankinukas, rankinė, rankšluostis, rašiklis, saga, segtuvas, sijonas, skara, skarelė, skėtis, smeigtukas, stiklainis, stiklinė, striukė, suknelė, suvenyras, sąsiuvinis, sąvaržėlė, tabletė, taurė, telefonas, trintukas, tvarstis, vadovėlis, vainikas, veidrodis, vokas, voveraitė, vėliava, čekis, šakutė, šalikas, šaukštas, šepetys, šluostė, švarkas, švarkelis, žiedas, žodynas, žurnalas, žvakutė, žvakė. Примеры с числами — `node tools/numeral_samples.mjs`.
 
-### 32. sk_maciau: Mačiau {a}.
+### 33. sk_maciau: Mačiau {a}.
 
-Подходящих слов: a: 19.
+Подходящих слов: a: 50.
 
-Слова: arklys, avis, bitė, drugelis, eglutė, eglė, gaidys, grybas, gyvūnas, gėlė, karvė, katė, kiaulė, medis, ožka, paukštis, pelė, voras, žuvis. Примеры с числами — `node tools/numeral_samples.mjs`.
+Слова: antis, ančiukas, arklys, avinas, avis, baravykas, bitė, delfinas, drugelis, eglutė, eglė, elnias, gaidys, gandras, grybas, gulbė, gyvūnas, gėlė, jautis, kalakutas, karpis, karvelis, karvė, katė, kiaulė, kiškis, kregždė, lelija, medis, narcizas, obelis, ožka, paukštis, pelė, pievagrybis, rožė, sraigė, stirna, tulpė, vaismedis, varna, vieversys, viščiukas, voras, vėžys, šuniukas, žirgas, žuvis, žvirblis, žąsis. Примеры с числами — `node tools/numeral_samples.mjs`.
 
-### 33. sk_atejau: Atėjau su {a}.
+### 34. sk_atejau: Atėjau su {a}.
 
-Подходящих слов: a: 35.
+Подходящих слов: a: 37.
 
-Слова: anūkas, anūkė, bendradarbis, bendradarbė, berniukas, darbuotoja, darbuotojas, draugas, draugė, dukterėčia, kaimynas, kaimynė, klientas, klientė, kolega, kolegė, meistras, mergaitė, mergina, mokinys, mokinė, mokytoja, mokytojas, muzikantas, muzikantė, pusbrolis, pusseserė, statybininkas, studentas, studentė, sūnėnas, teta, vaikas, vaikinas, vyras. Примеры с числами — `node tools/numeral_samples.mjs`.
+Слова: anūkas, anūkė, bendradarbis, bendradarbė, berniukas, darbininkas, darbuotoja, darbuotojas, draugas, draugė, dukterėčia, kaimynas, kaimynė, klientas, klientė, kolega, kolegė, meistras, mergaitė, mergina, mokinys, mokinė, mokytoja, mokytojas, muzikantas, muzikantė, muzikas, pusbrolis, pusseserė, statybininkas, studentas, studentė, sūnėnas, teta, vaikas, vaikinas, vyras. Примеры с числами — `node tools/numeral_samples.mjs`.
 
-### 34. sk_kalbejau: Kalbėjau su {a}.
+### 35. sk_kalbejau: Kalbėjau su {a}.
 
-Подходящих слов: a: 82.
+Подходящих слов: a: 112.
 
-Слова: administratorius, administratorė, aktorius, aktorė, architektas, architektė, bendradarbis, bendradarbė, berniukas, buhalteris, buhalterė, dailininkas, dailininkė, dainininkas, dainininkė, darbuotoja, darbuotojas, direktorius, direktorė, dizaineris, dizainerė, draugas, draugė, dėstytoja, dėstytojas, gydytoja, gydytojas, inžinierius, inžinierė, kaimynas, kaimynė, keleivis, keleivė, klientas, klientė, kolega, kolegė, lietuvis, lietuvė, ligonis, ligonė, meistras, mergaitė, mergina, mokinys, mokinė, mokytoja, mokytojas, muzikantas, muzikantė, pardavėja, pardavėjas, pensininkas, pensininkė, profesorius, profesorė, santechnikas, sekretorius, sekretorė, slaugytoja, slaugytojas, statybininkas, studentas, studentė, svečias, teisininkas, teisininkė, vadybininkas, vadybininkė, vaikas, vaikinas, vairuotoja, vairuotojas, verslininkas, verslininkė, vertėja, vertėjas, viešnia, vyras, šeima, ūkininkas, ūkininkė. Примеры с числами — `node tools/numeral_samples.mjs`.
+Слова: administratorius, administratorė, advokatas, aktorius, aktorė, architektas, architektė, bendradarbis, bendradarbė, berniukas, buhalteris, buhalterė, dailininkas, dailininkė, dainininkas, dainininkė, daktarė, dalyvis, dalyvė, darbininkas, darbuotoja, darbuotojas, direktorius, direktorė, dizaineris, dizainerė, draugas, draugė, dėstytoja, dėstytojas, fotografas, gydytoja, gydytojas, inžinierius, inžinierė, ispanas, ispanė, jūreivis, jūrininkas, kaimynas, kaimynė, keleivis, keleivė, klientas, klientė, kolega, kolegė, lietuvis, lietuvė, ligonis, ligonė, meistras, mergaitė, mergina, mokinys, mokinė, mokytoja, mokytojas, muzikantas, muzikantė, muzikas, pacientas, pacientė, pardavėja, pardavėjas, pensininkas, pensininkė, policininkas, prancūzas, prancūzė, profesorius, profesorė, santechnikas, sekretorius, sekretorė, slaugytoja, slaugytojas, sportininkas, sportininkė, statybininkas, studentas, studentė, svečias, teisininkas, teisininkė, turistas, turistė, ukrainietis, ukrainietė, vadybininkas, vadybininkė, vaikas, vaikinas, vairuotoja, vairuotojas, valytoja, valytojas, verslininkas, verslininkė, vertėja, vertėjas, viešnia, virėjas, vokietis, vokietė, vyras, šeima, šokėja, šokėjas, ūkininkas, ūkininkė, žvejys. Примеры с числами — `node tools/numeral_samples.mjs`.
 
-### 35. sk_zaidziau: Žaidžiau su {a}.
+### 36. sk_zaidziau: Žaidžiau su {a}.
 
 Подходящих слов: a: 8.
 
 Слова: berniukas, draugas, draugė, mergaitė, mergina, svečias, vaikas, vaikinas. Примеры с числами — `node tools/numeral_samples.mjs`.
 
-### 36. sk_buvau: Buvau {a}.
+### 37. sk_buvau: Buvau {a}.
 
 Подходящих слов: a: 55.
 
 Слова: aerouostas, agentūra, akademija, ambasada, autoservisas, bankas, baras, baseinas, bažnyčia, bendrabutis, biblioteka, bokštas, butas, degalinė, fakultetas, galerija, kaimas, katedra, kavinė, kepyklėlė, kirpykla, klinika, knygynas, kolegija, ligoninė, miestas, ministerija, miškas, mokykla, muziejus, namas, paplūdimys, parduotuvė, parkas, picerija, pilis, poliklinika, restoranas, sala, siuvykla, skalbykla, sodyba, sostinė, stadionas, stotis, taisykla, teatras, turgus, universitetas, vaistinė, valgykla, valykla, viešbutis, įmonė, šalis. Примеры с числами — `node tools/numeral_samples.mjs`.
 
-### 37. sk_dirbau: Dirbau {a}.
+### 38. sk_dirbau: Dirbau {a}.
 
 Подходящих слов: a: 35.
 
 Слова: agentūra, ambasada, autoservisas, bankas, baras, baseinas, biblioteka, degalinė, galerija, kavinė, kepyklėlė, kioskas, kirpykla, klinika, knygynas, kolegija, ligoninė, mokykla, muziejus, parduotuvė, paštas, picerija, restoranas, siuvykla, skalbykla, stotis, taisykla, teatras, turgus, universitetas, vaistinė, valgykla, valykla, viešbutis, įmonė. Примеры с числами — `node tools/numeral_samples.mjs`.
 
-### 38. sk_pasivaiksciojau: Pasivaikščiojau {a}.
+### 39. sk_pasivaiksciojau: Pasivaikščiojau {a}.
 
 Подходящих слов: a: 5.
 
 Слова: kaimas, miškas, paplūdimys, parkas, sodas. Примеры с числами — `node tools/numeral_samples.mjs`.
 
-### 39. pr_laukiu: Laukiu {a}.
+### 40. pr_laukiu: Laukiu {a}.
 
 Местоимения: tu, jis, ji, jūs, jie, jos. Правило: laukti ko? → Kilmininkas
 
@@ -5514,7 +7575,7 @@ ispell-lt принимает эти формы — они не предлага�
 - Laukiu jų. — Жду (их).
 - Laukiu jų. — Жду (их).
 
-### 40. pr_be: Be {a} negaliu.
+### 41. pr_be: Be {a} negaliu.
 
 Местоимения: tu, jis, ji, jūs, jie, jos. Правило: be (Ko?) + Kilmininkas — без кого?
 
@@ -5525,13 +7586,13 @@ ispell-lt принимает эти формы — они не предлага�
 - Be jų negaliu. — Без (них) не могу.
 - Be jų negaliu. — Без (них) не могу.
 
-### 41. pr_nemato: Jis nemato {a} veidrodyje.
+### 42. pr_nemato: Jis nemato {a} veidrodyje.
 
 Местоимения: savęs. Правило: nematyti ko? → Kilmininkas
 
 - Jis nemato savęs veidrodyje. — Он не видит (себя) в зеркале.
 
-### 42. pr_paskambinau: Paskambinau {a}.
+### 43. pr_paskambinau: Paskambinau {a}.
 
 Местоимения: tu, jis, ji, jūs, jie, jos. Правило: paskambinti kam? → Naudininkas
 
@@ -5542,7 +7603,7 @@ ispell-lt принимает эти формы — они не предлага�
 - Paskambinau jiems. — Я позвонил (им).
 - Paskambinau joms. — Я позвонил (им).
 
-### 43. pr_padekojau: Padėkojau {a}.
+### 44. pr_padekojau: Padėkojau {a}.
 
 Местоимения: tu, jis, ji, jūs, jie, jos. Правило: padėkoti kam? → Naudininkas
 
@@ -5553,7 +7614,7 @@ ispell-lt принимает эти формы — они не предлага�
 - Padėkojau jiems. — Я поблагодарил (их).
 - Padėkojau joms. — Я поблагодарил (их).
 
-### 44. pr_nupirko: Jis nupirko {a} dovaną.
+### 45. pr_nupirko: Jis nupirko {a} dovaną.
 
 Местоимения: aš, tu, jis, ji, mes, jūs, jie, jos, savęs. Правило: nupirkti kam? → Naudininkas
 
@@ -5567,7 +7628,7 @@ ispell-lt принимает эти формы — они не предлага�
 - Jis nupirko joms dovaną. — Он купил (им) подарок.
 - Jis nupirko sau dovaną. — Он купил (себе) подарок.
 
-### 45. pr_pas: Einu pas {a}.
+### 46. pr_pas: Einu pas {a}.
 
 Местоимения: tu, jis, ji, jūs, jie, jos. Правило: pas (Ką?) + Galininkas — к кому?
 
@@ -5578,7 +7639,7 @@ ispell-lt принимает эти формы — они не предлага�
 - Einu pas juos. — Иду к (ним).
 - Einu pas jas. — Иду к (ним).
 
-### 46. pr_apie: Galvoju apie {a}.
+### 47. pr_apie: Galvoju apie {a}.
 
 Местоимения: tu, jis, ji, jūs, jie, jos. Правило: apie (Ką?) + Galininkas — о ком?
 
@@ -5589,7 +7650,7 @@ ispell-lt принимает эти формы — они не предлага�
 - Galvoju apie juos. — Думаю о (них).
 - Galvoju apie jas. — Думаю о (них).
 
-### 47. pr_pasakoja: Ji pasakoja apie {a}.
+### 48. pr_pasakoja: Ji pasakoja apie {a}.
 
 Местоимения: tu, jis, ji, mes, jūs, jie, jos, savęs. Правило: apie (Ką?) + Galininkas — о ком?
 
@@ -5602,7 +7663,7 @@ ispell-lt принимает эти формы — они не предлага�
 - Ji pasakoja apie jas. — Она рассказывает о (них).
 - Ji pasakoja apie save. — Она рассказывает о (себе).
 
-### 48. pr_myli: Jis myli {a}.
+### 49. pr_myli: Jis myli {a}.
 
 Местоимения: aš, tu, ji, mes, jūs, jie, jos, savęs. Правило: mylėti ką? → Galininkas
 
@@ -5615,7 +7676,7 @@ ispell-lt принимает эти формы — они не предлага�
 - Jis myli jas. — Он любит (их).
 - Jis myli save. — Он любит (себя).
 
-### 49. pr_su: Kalbu su {a}.
+### 50. pr_su: Kalbu su {a}.
 
 Местоимения: tu, jis, ji, jūs, jie, jos. Правило: su (Kuo?) + Įnagininkas — с кем?
 
@@ -5626,7 +7687,7 @@ ispell-lt принимает эти формы — они не предлага�
 - Kalbu su jais. — Говорю с (ними).
 - Kalbu su jomis. — Говорю с (ними).
 
-### 50. pr_pasitikiu: Pasitikiu {a}.
+### 51. pr_pasitikiu: Pasitikiu {a}.
 
 Местоимения: tu, jis, ji, jūs, jie, jos. Правило: pasitikėti kuo? → Įnagininkas
 
@@ -5637,7 +7698,7 @@ ispell-lt принимает эти формы — они не предлага�
 - Pasitikiu jais. — Доверяю (им).
 - Pasitikiu jomis. — Доверяю (им).
 
-### 51. pr_didziuojasi: Jis didžiuojasi {a}.
+### 52. pr_didziuojasi: Jis didžiuojasi {a}.
 
 Местоимения: aš, tu, ji, mes, jūs, jie, jos, savęs. Правило: didžiuotis kuo? → Įnagininkas
 
@@ -5650,7 +7711,7 @@ ispell-lt принимает эти формы — они не предлага�
 - Jis didžiuojasi jomis. — Он гордится (ими).
 - Jis didžiuojasi savimi. — Он гордится (собой).
 
-### 52. pr_ypatingo: {a} yra kažkas ypatingo.
+### 53. pr_ypatingo: {a} yra kažkas ypatingo.
 
 Местоимения: tu, jis, ji, jūs, jie, jos. Правило: kur? → Vietininkas
 
@@ -5661,286 +7722,286 @@ ispell-lt принимает эти формы — они не предлага�
 - Juose yra kažkas ypatingo. — В (них) есть что-то особенное.
 - Jose yra kažkas ypatingo. — В (них) есть что-то особенное.
 
-### 53. pr_savyje: Ji viską laiko {a}.
+### 54. pr_savyje: Ji viską laiko {a}.
 
 Местоимения: savęs. Правило: laikyti kur? → Vietininkas
 
 - Ji viską laiko savyje. — Она всё держит в (себе).
 
-### 54. dm_patinka: Man patinka {a}.
+### 55. dm_patinka: Man patinka {a}.
 
 Указательные + сущ. Слова: knyga, dovana, gėlė, parkas, namas, miškas, koncertas, katė. Число: any. Правило: patikti: kas? → Vardininkas
 
-- Man patinka ši knyga. — Мне нравится (эта книга).
-- Man patinka šios dovanos. — Мне нравятся (эти подарки).
-- Man patinka šios gėlės. — Мне нравятся (эти цветы).
+- Man patinka ta knyga. — Мне нравится (та книга).
+- Man patinka šita dovana. — Мне нравится (этот подарок).
+- Man patinka tos gėlės. — Мне нравятся (те цветы).
 - Man patinka šis parkas. — Мне нравится (этот парк).
-- Man patinka šitie namai. — Мне нравятся (эти дома).
-- Man patinka tie miškai. — Мне нравятся (те леса).
-- Man patinka tas koncertas. — Мне нравится (тот концерт).
-- Man patinka šitos katės. — Мне нравятся (эти кошки).
+- Man patinka šis namas. — Мне нравится (этот дом).
+- Man patinka šitie miškai. — Мне нравятся (эти леса).
+- Man patinka šie koncertai. — Мне нравятся (эти концерты).
+- Man patinka šios katės. — Мне нравятся (эти кошки).
 
-### 55. dm_kainuoja: Kiek kainuoja {a}?
+### 56. dm_kainuoja: Kiek kainuoja {a}?
 
 Указательные + сущ. Слова: knyga, dovana, gėlė, lova, stalas, namas. Число: sg. Правило: kainuoti: kas? → Vardininkas
 
-- Kiek kainuoja ta knyga? — Сколько стоит (та книга)?
+- Kiek kainuoja ši knyga? — Сколько стоит (эта книга)?
 - Kiek kainuoja šita dovana? — Сколько стоит (этот подарок)?
-- Kiek kainuoja ta gėlė? — Сколько стоит (тот цветок)?
-- Kiek kainuoja ši lova? — Сколько стоит (эта кровать)?
-- Kiek kainuoja šis stalas? — Сколько стоит (этот стол)?
-- Kiek kainuoja šitas namas? — Сколько стоит (этот дом)?
+- Kiek kainuoja šita gėlė? — Сколько стоит (этот цветок)?
+- Kiek kainuoja ta lova? — Сколько стоит (та кровать)?
+- Kiek kainuoja šitas stalas? — Сколько стоит (этот стол)?
+- Kiek kainuoja šis namas? — Сколько стоит (этот дом)?
 
-### 56. dm_gyvena: {a} gyvena šalia mūsų.
+### 57. dm_gyvena: {a} gyvena šalia mūsų.
 
 Указательные + сущ. Слова: mergaitė, draugas, kolega, katė. Число: any. Правило: kas? → Vardininkas
 
 - Ši mergaitė gyvena šalia mūsų. — (Эта девочка) живёт рядом с нами.
-- Šitie draugai gyvena šalia mūsų. — (Эти друзья) живут рядом с нами.
-- Šitie kolegos gyvena šalia mūsų. — (Эти коллеги) живут рядом с нами.
-- Ta katė gyvena šalia mūsų. — (Та кошка) живёт рядом с нами.
+- Tas draugas gyvena šalia mūsų. — (Тот друг) живёт рядом с нами.
+- Šie kolegos gyvena šalia mūsų. — (Эти коллеги) живут рядом с нами.
+- Šios katės gyvena šalia mūsų. — (Эти кошки) живут рядом с нами.
 
-### 57. dm_neturiu: Neturiu {a}.
+### 58. dm_neturiu: Neturiu {a}.
 
 Указательные + сущ. Слова: knyga, dovana. Число: any. Правило: neturėti ko? → Kilmininkas
 
-- Neturiu šios knygos. — У меня нет (этой книги).
+- Neturiu tos knygos. — У меня нет (той книги).
 - Neturiu tos dovanos. — У меня нет (того подарка).
 
-### 58. dm_laukiu: Laukiu {a}.
+### 59. dm_laukiu: Laukiu {a}.
 
 Указательные + сущ. Слова: autobusas, traukinys, koncertas, draugas, kolega. Число: sg. Правило: laukti ko? → Kilmininkas
 
 - Laukiu to autobuso. — Я жду (тот автобус).
 - Laukiu to traukinio. — Я жду (тот поезд).
 - Laukiu šio koncerto. — Я жду (этот концерт).
-- Laukiu šio draugo. — Я жду (этого друга).
+- Laukiu šito draugo. — Я жду (этого друга).
 - Laukiu šio kolegos. — Я жду (этого коллегу).
 
-### 59. dm_is: Grįžau iš {a}.
+### 60. dm_is: Grįžau iš {a}.
 
 Указательные + сущ. Слова: parduotuvė, mokykla, parkas, miškas. Число: sg. Правило: iš (Ko?) + Kilmininkas — откуда?
 
-- Grįžau iš tos parduotuvės. — Я вернулся из (того магазина).
-- Grįžau iš tos mokyklos. — Я вернулся из (той школы).
+- Grįžau iš šios parduotuvės. — Я вернулся из (этого магазина).
+- Grįžau iš šios mokyklos. — Я вернулся из (этой школы).
 - Grįžau iš šio parko. — Я вернулся из (этого парка).
-- Grįžau iš šito miško. — Я вернулся из (этого леса).
+- Grįžau iš šio miško. — Я вернулся из (этого леса).
 
-### 60. dm_paskambink: Paskambink {a}.
+### 61. dm_paskambink: Paskambink {a}.
 
 Указательные + сущ. Слова: draugas, kolega, mergaitė. Число: any. Правило: paskambinti kam? → Naudininkas
 
-- Paskambink šiems draugams. — Позвони (этим друзьям).
+- Paskambink tiems draugams. — Позвони (тем друзьям).
 - Paskambink šiam kolegai. — Позвони (этому коллеге).
-- Paskambink šiai mergaitei. — Позвони (этой девочке).
+- Paskambink šioms mergaitėms. — Позвони (этим девочкам).
 
-### 61. dm_padekok: Padėkok {a}.
+### 62. dm_padekok: Padėkok {a}.
 
 Указательные + сущ. Слова: draugas, kolega, mergaitė. Число: any. Правило: padėkoti kam? → Naudininkas
 
-- Padėkok tiems draugams. — Поблагодари (тех друзей).
+- Padėkok tam draugui. — Поблагодари (того друга).
 - Padėkok šiam kolegai. — Поблагодари (этого коллегу).
-- Padėkok šioms mergaitėms. — Поблагодари (этих девочек).
+- Padėkok šitoms mergaitėms. — Поблагодари (этих девочек).
 
-### 62. dm_ruosiuosi: Ruošiuosi {a}.
+### 63. dm_ruosiuosi: Ruošiuosi {a}.
 
 Указательные + сущ. Слова: pamoka, koncertas. Число: sg. Правило: ruoštis kam? → Naudininkas
 
-- Ruošiuosi tai pamokai. — Я готовлюсь к (тому уроку).
+- Ruošiuosi šiai pamokai. — Я готовлюсь к (этому уроку).
 - Ruošiuosi šiam koncertui. — Я готовлюсь к (этому концерту).
 
-### 63. dm_matai: Ar matai {a}?
+### 64. dm_matai: Ar matai {a}?
 
 Указательные + сущ. Слова: medis, namas, katė, gėlė, mokykla, autobusas. Число: any. Правило: matyti ką? → Galininkas
 
-- Ar matai šiuos medžius? — Ты видишь (эти деревья)?
-- Ar matai šiuos namus? — Ты видишь (эти дома)?
-- Ar matai šitas kates? — Ты видишь (этих кошек)?
-- Ar matai šią gėlę? — Ты видишь (этот цветок)?
-- Ar matai tą mokyklą? — Ты видишь (ту школу)?
-- Ar matai šį autobusą? — Ты видишь (этот автобус)?
+- Ar matai tuos medžius? — Ты видишь (те деревья)?
+- Ar matai šituos namus? — Ты видишь (эти дома)?
+- Ar matai tą katę? — Ты видишь (ту кошку)?
+- Ar matai šitas gėles? — Ты видишь (эти цветы)?
+- Ar matai šitą mokyklą? — Ты видишь (эту школу)?
+- Ar matai tą autobusą? — Ты видишь (тот автобус)?
 
-### 64. dm_nupirkau: Vakar nupirkau {a}.
+### 65. dm_nupirkau: Vakar nupirkau {a}.
 
 Указательные + сущ. Слова: knyga, dovana, gėlė, lova, stalas. Число: sg. Правило: nupirkti ką? → Galininkas
 
-- Vakar nupirkau tą knygą. — Вчера я купил (ту книгу).
+- Vakar nupirkau šią knygą. — Вчера я купил (эту книгу).
 - Vakar nupirkau šitą dovaną. — Вчера я купил (этот подарок).
-- Vakar nupirkau tą gėlę. — Вчера я купил (тот цветок).
+- Vakar nupirkau šią gėlę. — Вчера я купил (этот цветок).
 - Vakar nupirkau šitą lovą. — Вчера я купил (эту кровать).
 - Vakar nupirkau šitą stalą. — Вчера я купил (этот стол).
 
-### 65. dm_pazisti: Ar pažįsti {a}?
+### 66. dm_pazisti: Ar pažįsti {a}?
 
 Указательные + сущ. Слова: mergaitė, draugas, kolega. Число: any. Правило: pažinti ką? → Galininkas
 
-- Ar pažįsti šias mergaites? — Ты знаешь (этих девочек)?
-- Ar pažįsti šituos draugus? — Ты знаешь (этих друзей)?
-- Ar pažįsti šį kolegą? — Ты знаешь (этого коллегу)?
+- Ar pažįsti šią mergaitę? — Ты знаешь (эту девочку)?
+- Ar pažįsti tuos draugus? — Ты знаешь (тех друзей)?
+- Ar pažįsti šiuos kolegas? — Ты знаешь (этих коллег)?
 
-### 66. dm_einu: Einu į {a}.
+### 67. dm_einu: Einu į {a}.
 
 Указательные + сущ. Слова: parduotuvė, mokykla, parkas, koncertas, pamoka. Число: sg. Правило: į (Ką?) + Galininkas — куда?
 
-- Einu į šią parduotuvę. — Иду в (этот магазин).
-- Einu į tą mokyklą. — Иду в (ту школу).
+- Einu į tą parduotuvę. — Иду в (тот магазин).
+- Einu į šią mokyklą. — Иду в (эту школу).
 - Einu į šį parką. — Иду в (этот парк).
-- Einu į šitą koncertą. — Иду на (этот концерт).
-- Einu į šitą pamoką. — Иду на (этот урок).
+- Einu į šį koncertą. — Иду на (этот концерт).
+- Einu į tą pamoką. — Иду на (тот урок).
 
-### 67. dm_vaziuosiu: Važiuosiu {a}.
+### 68. dm_vaziuosiu: Važiuosiu {a}.
 
 Указательные + сущ. Слова: autobusas, traukinys. Число: sg. Правило: važiuoti kuo? → Įnagininkas
 
-- Važiuosiu tuo autobusu. — Я поеду на (том автобусе).
-- Važiuosiu šiuo traukiniu. — Я поеду на (этом поезде).
+- Važiuosiu šituo autobusu. — Я поеду на (этом автобусе).
+- Važiuosiu šituo traukiniu. — Я поеду на (этом поезде).
 
-### 68. dm_kalbejau: Kalbėjau su {a}.
+### 69. dm_kalbejau: Kalbėjau su {a}.
 
 Указательные + сущ. Слова: draugas, kolega, mergaitė. Число: any. Правило: su (Kuo?) + Įnagininkas — с кем?
 
-- Kalbėjau su šitais draugais. — Я говорил с (этими друзьями).
-- Kalbėjau su šituo kolega. — Я говорил с (этим коллегой).
-- Kalbėjau su šia mergaite. — Я говорил с (этой девочкой).
+- Kalbėjau su tuo draugu. — Я говорил с (тем другом).
+- Kalbėjau su tuo kolega. — Я говорил с (тем коллегой).
+- Kalbėjau su šiomis mergaitėmis. — Я говорил с (этими девочками).
 
-### 69. dm_po: Kas yra po {a}?
+### 70. dm_po: Kas yra po {a}?
 
 Указательные + сущ. Слова: stalas, lova, medis. Число: sg. Правило: po (Kuo?) + Įnagininkas — под чем?
 
-- Kas yra po tuo stalu? — Что под (тем столом)?
-- Kas yra po ta lova? — Что под (той кроватью)?
+- Kas yra po šiuo stalu? — Что под (этим столом)?
+- Kas yra po šia lova? — Что под (этой кроватью)?
 - Kas yra po šiuo medžiu? — Что под (этим деревом)?
 
-### 70. dm_dirba: {a} dirba mano mama.
+### 71. dm_dirba: {a} dirba mano mama.
 
 Указательные + сущ. Слова: parduotuvė, mokykla. Число: sg. Правило: kur? → Vietininkas
 
-- Šioje parduotuvėje dirba mano mama. — В (этом магазине) работает моя мама.
+- Šitoje parduotuvėje dirba mano mama. — В (этом магазине) работает моя мама.
 - Šioje mokykloje dirba mano mama. — В (этой школе) работает моя мама.
 
-### 71. dm_buvai: Ar buvai {a}?
+### 72. dm_buvai: Ar buvai {a}?
 
 Указательные + сущ. Слова: parkas, miškas, namas. Число: sg. Правило: kur? → Vietininkas
 
 - Ar buvai šitame parke? — Ты был в (этом парке)?
 - Ar buvai šiame miške? — Ты был в (этом лесу)?
-- Ar buvai tame name? — Ты был в (том доме)?
+- Ar buvai šiame name? — Ты был в (этом доме)?
 
-### 72. dm_zmoniu: {a} visada daug žmonių.
+### 73. dm_zmoniu: {a} visada daug žmonių.
 
 Указательные + сущ. Слова: parkas, parduotuvė, mokykla. Число: sg. Правило: kur? → Vietininkas
 
-- Šitame parke visada daug žmonių. — В (этом парке) всегда много людей.
-- Šioje parduotuvėje visada daug žmonių. — В (этом магазине) всегда много людей.
+- Tame parke visada daug žmonių. — В (том парке) всегда много людей.
+- Šitoje parduotuvėje visada daug žmonių. — В (этом магазине) всегда много людей.
 - Šioje mokykloje visada daug žmonių. — В (этой школе) всегда много людей.
 
-### 73. q_lauki: {a} lauki?
+### 74. q_lauki: {a} lauki?
 
 Вопросительные и отрицательные: kas. Правило: laukti ko? → Kilmininkas
 
 - Ko lauki? — (Кого) ты ждёшь?
 
-### 74. q_be: Be {a} negali gyventi?
+### 75. q_be: Be {a} negali gyventi?
 
 Вопросительные и отрицательные: kas. Правило: be (Ko?) + Kilmininkas — без чего?
 
 - Be ko negali gyventi? — Без (чего) ты не можешь жить?
 
-### 75. q_nemaciau: {a} nemačiau.
+### 76. q_nemaciau: {a} nemačiau.
 
 Вопросительные и отрицательные: niekas. Правило: nematyti ko? → Kilmininkas
 
 - Nieko nemačiau. — Я (ничего) не видел.
 
-### 76. q_nelaukiu: {a} nelaukiu.
+### 77. q_nelaukiu: {a} nelaukiu.
 
 Вопросительные и отрицательные: niekas. Правило: nelaukti ko? → Kilmininkas
 
 - Nieko nelaukiu. — Я (никого) не жду.
 
-### 77. q_paskambinai: {a} paskambinai?
+### 78. q_paskambinai: {a} paskambinai?
 
 Вопросительные и отрицательные: kas. Правило: paskambinti kam? → Naudininkas
 
 - Kam paskambinai? — (Кому) ты позвонил?
 
-### 78. q_ruosiesi: {a} ruošiesi?
+### 79. q_ruosiesi: {a} ruošiesi?
 
 Вопросительные и отрицательные: kas. Правило: ruoštis kam? → Naudininkas
 
 - Kam ruošiesi? — К (чему) ты готовишься?
 
-### 79. q_nesakiau: {a} nesakiau.
+### 80. q_nesakiau: {a} nesakiau.
 
 Вопросительные и отрицательные: niekas. Правило: sakyti kam? → Naudininkas
 
 - Niekam nesakiau. — Я (никому) не сказал.
 
-### 80. q_matai: {a} matai?
+### 81. q_matai: {a} matai?
 
 Вопросительные и отрицательные: kas. Правило: matyti ką? → Galininkas
 
 - Ką matai? — (Что) ты видишь?
 
-### 81. q_galvoji: Apie {a} galvoji?
+### 82. q_galvoji: Apie {a} galvoji?
 
 Вопросительные и отрицательные: kas. Правило: apie (Ką?) + Galininkas — о чём?
 
 - Apie ką galvoji? — О (чём) ты думаешь?
 
-### 82. q_pas: Pas {a} eini?
+### 83. q_pas: Pas {a} eini?
 
 Вопросительные и отрицательные: kas. Правило: pas (Ką?) + Galininkas — к кому?
 
 - Pas ką eini? — К (кому) ты идёшь?
 
-### 83. q_negalvoju: Apie {a} negalvoju.
+### 84. q_negalvoju: Apie {a} negalvoju.
 
 Вопросительные и отрицательные: niekas. Правило: apie (Ką?) + Galininkas — о чём?
 
 - Apie nieką negalvoju. — Я (ни о чём) не думаю.
 
-### 84. q_kalbejai: Su {a} kalbėjai?
+### 85. q_kalbejai: Su {a} kalbėjai?
 
 Вопросительные и отрицательные: kas. Правило: su (Kuo?) + Įnagininkas — с кем?
 
 - Su kuo kalbėjai? — С (кем) ты говорил?
 
-### 85. q_vaziuoji: {a} važiuoji?
+### 86. q_vaziuoji: {a} važiuoji?
 
 Вопросительные и отрицательные: kas. Правило: važiuoti kuo? → Įnagininkas
 
 - Kuo važiuoji? — На (чём) ты едешь?
 
-### 86. q_nekalbejau: Su {a} nekalbėjau.
+### 87. q_nekalbejau: Su {a} nekalbėjau.
 
 Вопросительные и отрицательные: niekas. Правило: su (Kuo?) + Įnagininkas — с кем?
 
 - Su niekuo nekalbėjau. — Я (ни с кем) не говорил.
 
-### 87. q_nesidomiu: {a} nesidomiu.
+### 88. q_nesidomiu: {a} nesidomiu.
 
 Вопросительные и отрицательные: niekas. Правило: domėtis kuo? → Įnagininkas
 
 - Niekuo nesidomiu. — Я (ничем) не интересуюсь.
 
-### 88. q_kame: {a} problema?
+### 89. q_kame: {a} problema?
 
 Вопросительные и отрицательные: kas. Правило: kame? → Vietininkas
 
 - Kame problema? — В (чём) проблема?
 
-### 89. q_patinka: {a} tau patinka?
+### 90. q_patinka: {a} tau patinka?
 
 Вопросительные + сущ. (koks). Слова: knyga, gėlė, parkas, koncertas, dovana. Число: any. Правило: patikti: kas? → Vardininkas
 
 - Kokia knyga tau patinka? — (Какая книга) тебе нравится?
-- Kokia gėlė tau patinka? — (Какой цветок) тебе нравится?
-- Koks parkas tau patinka? — (Какой парк) тебе нравится?
+- Kokios gėlės tau patinka? — (Какие цветы) тебе нравятся?
+- Kokie parkai tau patinka? — (Какие парки) тебе нравятся?
 - Kokie koncertai tau patinka? — (Какие концерты) тебе нравятся?
-- Kokia dovana tau patinka? — (Какой подарок) тебе нравится?
+- Kokios dovanos tau patinka? — (Какие подарки) тебе нравятся?
 
-### 90. q_gauna: {a} gauna dovaną.
+### 91. q_gauna: {a} gauna dovaną.
 
 Вопросительные + сущ. (kiekvienas). Слова: mergaitė, draugas, kolega. Число: sg. Правило: kas? → Vardininkas
 
@@ -5948,7 +8009,7 @@ ispell-lt принимает эти формы — они не предлага�
 - Kiekvienas draugas gauna dovaną. — (Каждый друг) получает подарок.
 - Kiekvienas kolega gauna dovaną. — (Каждый коллега) получает подарок.
 
-### 91. q_ieskai: {a} ieškai?
+### 92. q_ieskai: {a} ieškai?
 
 Вопросительные + сущ. (koks). Слова: knyga, dovana, lova. Число: sg. Правило: ieškoti ko? → Kilmininkas
 
@@ -5956,24 +8017,24 @@ ispell-lt принимает эти формы — они не предлага�
 - Kokios dovanos ieškai? — (Какой подарок) ты ищешь?
 - Kokios lovos ieškai? — (Какую кровать) ты ищешь?
 
-### 92. q_is: Iš {a} grįžai?
+### 93. q_is: Iš {a} grįžai?
 
 Вопросительные + сущ. (koks, kuris). Слова: parduotuvė, mokykla, parkas, miškas. Число: sg. Правило: iš (Ko?) + Kilmininkas — откуда?
 
 - Iš kurios parduotuvės grįžai? — Из (которого магазина) ты вернулся?
-- Iš kurios mokyklos grįžai? — Из (которой школы) ты вернулся?
+- Iš kokios mokyklos grįžai? — Из (какой школы) ты вернулся?
 - Iš kokio parko grįžai? — Из (какого парка) ты вернулся?
-- Iš kokio miško grįžai? — Из (какого леса) ты вернулся?
+- Iš kurio miško grįžai? — Из (которого леса) ты вернулся?
 
-### 93. q_kuriam: {a} paskambinai?
+### 94. q_kuriam: {a} paskambinai?
 
 Вопросительные + сущ. (koks, kuris). Слова: draugas, kolega, mergaitė. Число: any. Правило: paskambinti kam? → Naudininkas
 
-- Kuriems draugams paskambinai? — (Которым друзьям) ты позвонил?
-- Kokiam kolegai paskambinai? — (Какому коллеге) ты позвонил?
+- Kokiam draugui paskambinai? — (Какому другу) ты позвонил?
+- Kuriems kolegoms paskambinai? — (Которым коллегам) ты позвонил?
 - Kokioms mergaitėms paskambinai? — (Каким девочкам) ты позвонил?
 
-### 94. q_kiekvienam: Nupirkau dovaną {a}.
+### 95. q_kiekvienam: Nupirkau dovaną {a}.
 
 Вопросительные + сущ. (kiekvienas). Слова: draugas, kolega, mergaitė. Число: sg. Правило: nupirkti kam? → Naudininkas
 
@@ -5981,15 +8042,15 @@ ispell-lt принимает эти формы — они не предлага�
 - Nupirkau dovaną kiekvienam kolegai. — Я купил подарок (каждому коллеге).
 - Nupirkau dovaną kiekvienai mergaitei. — Я купил подарок (каждой девочке).
 
-### 95. q_pirksi: {a} pirksi?
+### 96. q_pirksi: {a} pirksi?
 
 Вопросительные + сущ. (koks). Слова: knyga, dovana, gėlė. Число: any. Правило: pirkti ką? → Galininkas
 
-- Kokią knygą pirksi? — (Какую книгу) ты купишь?
-- Kokią dovaną pirksi? — (Какой подарок) ты купишь?
+- Kokias knygas pirksi? — (Какие книги) ты купишь?
+- Kokias dovanas pirksi? — (Какие подарки) ты купишь?
 - Kokią gėlę pirksi? — (Какой цветок) ты купишь?
 
-### 96. q_i: Į {a} eini?
+### 97. q_i: Į {a} eini?
 
 Вопросительные + сущ. (koks). Слова: parduotuvė, mokykla, parkas, koncertas. Число: sg. Правило: į (Ką?) + Galininkas — куда?
 
@@ -5998,112 +8059,112 @@ ispell-lt принимает эти формы — они не предлага�
 - Į kokį parką eini? — В (какой парк) ты идёшь?
 - Į kokį koncertą eini? — На (какой концерт) ты идёшь?
 
-### 97. q_diena: {a} einu į parką.
+### 98. q_diena: {a} einu į parką.
 
 Вопросительные + сущ. (kiekvienas). Слова: diena. Число: sg. Правило: kada? → Galininkas (kiekvieną dieną)
 
 - Kiekvieną dieną einu į parką. — (Каждый день) я хожу в парк.
 
-### 98. q_su: Su {a} kalbėjai?
+### 99. q_su: Su {a} kalbėjai?
 
 Вопросительные + сущ. (koks, kuris). Слова: draugas, kolega, mergaitė. Число: any. Правило: su (Kuo?) + Įnagininkas — с кем?
 
-- Su kokiais draugais kalbėjai? — С (какими друзьями) ты говорил?
-- Su kuriais kolegomis kalbėjai? — С (которыми коллегами) ты говорил?
-- Su kuria mergaite kalbėjai? — С (которой девочкой) ты говорил?
+- Su kuriais draugais kalbėjai? — С (которыми друзьями) ты говорил?
+- Su kokiu kolega kalbėjai? — С (каким коллегой) ты говорил?
+- Su kokia mergaite kalbėjai? — С (какой девочкой) ты говорил?
 
-### 99. q_kokiu: {a} važiuosi?
+### 100. q_kokiu: {a} važiuosi?
 
 Вопросительные + сущ. (koks, kuris). Слова: autobusas, traukinys. Число: sg. Правило: važiuoti kuo? → Įnagininkas
 
 - Kuriuo autobusu važiuosi? — На (котором автобусе) ты поедешь?
 - Kokiu traukiniu važiuosi? — На (каком поезде) ты поедешь?
 
-### 100. q_gyveni: {a} gyveni?
+### 101. q_gyveni: {a} gyveni?
 
 Вопросительные + сущ. (koks). Слова: namas. Число: sg. Правило: kur? → Vietininkas
 
 - Kokiame name gyveni? — В (каком доме) ты живёшь?
 
-### 101. q_mokaisi: {a} mokaisi?
+### 102. q_mokaisi: {a} mokaisi?
 
 Вопросительные + сущ. (koks). Слова: mokykla. Число: sg. Правило: kur? → Vietininkas
 
 - Kokioje mokykloje mokaisi? — В (какой школе) ты учишься?
 
-### 102. q_truksta: {a} trūksta.
+### 103. q_truksta: {a} trūksta.
 
 Вопросительные и отрицательные: kažkas. Правило: trūkti ko? → Kilmininkas
 
 - Kažko trūksta. — (Чего-то) не хватает.
 
-### 103. q_kazko_laukiu: {a} laukiu.
+### 104. q_kazko_laukiu: {a} laukiu.
 
 Вопросительные и отрицательные: kažkas. Правило: laukti ko? → Kilmininkas
 
 - Kažko laukiu. — Я (кого-то) жду.
 
-### 104. q_patiks: {a} tai patiks.
+### 105. q_patiks: {a} tai patiks.
 
 Вопросительные и отрицательные: kažkas. Правило: patikti kam? → Naudininkas
 
 - Kažkam tai patiks. — (Кому-то) это понравится.
 
-### 105. q_girdziu: {a} girdžiu.
+### 106. q_girdziu: {a} girdžiu.
 
 Вопросительные и отрицательные: kažkas. Правило: girdėti ką? → Galininkas
 
 - Kažką girdžiu. — Я (что-то) слышу.
 
-### 106. q_pamirsau: {a} pamiršau.
+### 107. q_pamirsau: {a} pamiršau.
 
 Вопросительные и отрицательные: kažkas. Правило: pamiršti ką? → Galininkas
 
 - Kažką pamiršau. — Я (что-то) забыл.
 
-### 107. q_kalbu: Su {a} kalbu.
+### 108. q_kalbu: Su {a} kalbu.
 
 Вопросительные и отрицательные: kažkas. Правило: su (Kuo?) + Įnagininkas — с кем?
 
 - Su kažkuo kalbu. — Я говорю с (кем-то).
 
-### 108. q_visko: {a} gali būti.
+### 109. q_visko: {a} gali būti.
 
 Вопросительные и отрицательные: viskas. Правило: visko gali būti — устойчивое выражение, Kilmininkas
 
 - Visko gali būti. — (Всякое) бывает.
 
-### 109. q_truputi: {a} po truputį.
+### 110. q_truputi: {a} po truputį.
 
 Вопросительные и отрицательные: viskas. Правило: po truputį ko? → Kilmininkas
 
 - Visko po truputį. — (Всего) понемногу.
 
-### 110. q_laikas: {a} savas laikas.
+### 111. q_laikas: {a} savas laikas.
 
 Вопросительные и отрицательные: viskas. Правило: laikas kam? → Naudininkas
 
 - Viskam savas laikas. — (Всему) своё время.
 
-### 111. q_supratau: {a} supratau.
+### 112. q_supratau: {a} supratau.
 
 Вопросительные и отрицательные: viskas. Правило: suprasti ką? → Galininkas
 
 - Viską supratau. — Я (всё) понял.
 
-### 112. q_aciu: Ačiū už {a}!
+### 113. q_aciu: Ačiū už {a}!
 
 Вопросительные и отрицательные: viskas. Правило: už (Ką?) + Galininkas — за что?
 
 - Ačiū už viską! — Спасибо за (всё)!
 
-### 113. q_domiuosi: Domiuosi {a}.
+### 114. q_domiuosi: Domiuosi {a}.
 
 Вопросительные и отрицательные: viskas. Правило: domėtis kuo? → Įnagininkas
 
 - Domiuosi viskuo. — Я интересуюсь (всем).
 
-### 114. q_viskame: {a} matai problemą.
+### 115. q_viskame: {a} matai problemą.
 
 Вопросительные и отрицательные: viskas. Правило: kame? → Vietininkas
 
