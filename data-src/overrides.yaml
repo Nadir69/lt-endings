@@ -1558,15 +1558,12 @@ adjective_tags:
   stebuklingas: [time, place, event]
   šventas: [time, event]
   negražus: [clothing, building, place]
-  nelaimingas: [person]
   nemadingas: [clothing]
   keistas: [person, event, document]
   nuostabus: [time, event, place]
   saugus: [place, transport]
   nesaugus: [place, transport]
   pavojingas: [animal, place, event]
-  atsargus: [person]
-  neatsargus: [person]
   atskiras: [room, building]
   neskanus: [food]
   liesas: [person]
@@ -1574,18 +1571,13 @@ adjective_tags:
   marinuotas: [food]
   sūdytas: [food]
   vėlus: [time, event]
-  ankstus: [time, event]
   vėsus: [time, room]
   tvankus: [time, room]
   drėgnas: [time, clothing]
-  giedras: [time]
-  lietingas: [time]
   snieguotas: [place]
-  vėjuotas: [time]
   slidus: [place]
   tirštas: [food]
   ryškus: [clothing, plant]
-  šiurkštus: [person]
   gėlėtas: [clothing]
   dryžuotas: [clothing]
   languotas: [clothing]
@@ -1593,7 +1585,6 @@ adjective_tags:
   pailgas: [furniture, container]
   garbanotas: [person]
   žilas: [person]
-  plikas: [man]
   strazdanotas: [person]
   dirbtinis: [plant, place]
   ąžuolinis: [furniture, opening]
@@ -1689,11 +1680,12 @@ ru_number:                     # литовские pluralia tantum со зна�
   smegenys: sg
   vargonai: sg
   įkurtuvės: sg
-  kalafioras: sg                # «много цветной капусты», «свёклы», «лаванды», «руты», «оружия»: мн. ч. по-русски нет
+  kalafioras: sg                # «много цветной капусты», «брокколи», «свёклы», «лаванды», «руты», «оружия»: мн. ч. по-русски нет
   burokas: sg
   levanda: sg
   rūta: sg
   ginklas: sg
+  brokolis: sg
   grietinėlė: pl                # «сливки», «грабли» — в русском только мн. ч.
   grėblys: pl
 ru_na:                          # русский предлог «на» (на почту, на концерт, с кухни), иначе «в»
