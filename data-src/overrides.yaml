@@ -1557,6 +1557,57 @@ adjective_tags:
   užsakytas: [food, furniture, room, document]
   stebuklingas: [time, place, event]
   šventas: [time, event]
+  negražus: [clothing, building, place]
+  nelaimingas: [person]
+  nemadingas: [clothing]
+  keistas: [person, event, document]
+  nuostabus: [time, event, place]
+  saugus: [place, transport]
+  nesaugus: [place, transport]
+  pavojingas: [animal, place, event]
+  atsargus: [person]
+  neatsargus: [person]
+  atskiras: [room, building]
+  neskanus: [food]
+  liesas: [person]
+  raugintas: [food]
+  marinuotas: [food]
+  sūdytas: [food]
+  vėlus: [time, event]
+  ankstus: [time, event]
+  vėsus: [time, room]
+  tvankus: [time, room]
+  drėgnas: [time, clothing]
+  giedras: [time]
+  lietingas: [time]
+  snieguotas: [place]
+  vėjuotas: [time]
+  slidus: [place]
+  tirštas: [food]
+  ryškus: [clothing, plant]
+  šiurkštus: [person]
+  gėlėtas: [clothing]
+  dryžuotas: [clothing]
+  languotas: [clothing]
+  raštuotas: [clothing]
+  pailgas: [furniture, container]
+  garbanotas: [person]
+  žilas: [person]
+  plikas: [man]
+  strazdanotas: [person]
+  dirbtinis: [plant, place]
+  ąžuolinis: [furniture, opening]
+  plytinis: [building]
+  blokinis: [building]
+  stiklinis: [furniture, container, opening]
+  plastikinis: [container, opening, furniture]
+  molinis: [container]
+  keraminis: [container]
+  naminis: [food, animal]
+  kambarinis: [plant]
+  kailinis: [clothing]
+  gintarinis: [clothing]
+  stalinis: [furniture, object]
 # Прилагательное только с одним числом существительного (пары проверялись в им. ед.): иначе «единственные братья»,
 # «Иду к вторым сыновьям». Касается только существительных с обоими числами: существительное только мн. ч. называет
 # один предмет и остаётся во мн. ч. (pirmieji metai, paskutinės atostogos; такие пары проверялись во мн. ч.).
@@ -1904,6 +1955,11 @@ ru_forms:                       # ручная замена форм: лемма
     f: {им: самая старшая, род: самой старшей, дат: самой старшей, вин_од: самую старшую, вин_неод: самую старшую, тв: самой старшей, пр: самой старшей}
     n: {им: самое старшее, род: самого старшего, дат: самому старшему, вин_од: самое старшее, вин_неод: самое старшее, тв: самым старшим, пр: самом старшем}
     pl: {им: самые старшие, род: самых старших, дат: самым старшим, вин_од: самых старших, вин_неод: самые старшие, тв: самыми старшими, пр: самых старших}
+  gėlėtas:   # в списке слов «в цветочек»: перед существительным не читается («в цветочек платье»)
+    m: {им: цветастый, род: цветастого, дат: цветастому, вин_од: цветастого, вин_неод: цветастый, тв: цветастым, пр: цветастом}
+    f: {им: цветастая, род: цветастой, дат: цветастой, вин_од: цветастую, вин_неод: цветастую, тв: цветастой, пр: цветастой}
+    n: {им: цветастое, род: цветастого, дат: цветастому, вин_од: цветастое, вин_неод: цветастое, тв: цветастым, пр: цветастом}
+    pl: {им: цветастые, род: цветастых, дат: цветастым, вин_од: цветастых, вин_неод: цветастые, тв: цветастыми, пр: цветастых}
   ištekėjusi:   # не разобрано; м. р. (врач, директор) — те же ж. формы, сочетание проверяет задача 6
     m: {им: замужняя, род: замужней, дат: замужней, вин_од: замужнюю, вин_неод: замужнюю, тв: замужней, пр: замужней}
     f: {им: замужняя, род: замужней, дат: замужней, вин_од: замужнюю, вин_неод: замужнюю, тв: замужней, пр: замужней}
