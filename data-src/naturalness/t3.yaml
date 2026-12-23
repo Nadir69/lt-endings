@@ -159,7 +159,7 @@ einu_su:
         turgus, knygynas, kirpykla, valykla, skalbykla, siuvykla, taisykla, degalinė, bokštas, katedra, galerija,
         paplūdimys, stotis, stotelė, aikštelė, aerouostas, autoservisas, universitetas, kalnas, sala,
         # новые слова
-        tvartas, daržas, uostas, pliažas, darželis, varpinė, gamta, pieva, čiuožykla]
+        daržas, uostas, pliažas, varpinė, gamta, pieva, čiuožykla]
     no: [sostinė, prospektas, alėja, tiltas, paminklas, skulptūra, šalis, darbovietė,
         # новые слова
         veja, tvora, fontanas, sankryža, šviesoforas, takas, takelis, bala, lyguma]
@@ -188,6 +188,8 @@ einu_su:
       - kopa       # обычно мн. ч.: «einu į kopas»; «į kopą» — только про одну известную дюну
       - tvenkinys  # то же, что ežeras: «einu į tvenkinį» = в воду; на пруд — «einu prie tvenkinio»
       - kalva  # обычно «lipu į kalvą»; ru «иду на холм» — тоже обычно «поднимаюсь»
+      - tvartas   # «иду в хлев с испанцами» — спутник случаен; в хлев идут по делу
+      - darželis  # «иду в детский сад с друзьями» — спутник случаен; естественно только с ребёнком
   b:
     ok: [mergaitė, draugas, sūnus, duktė, brolis, kolega,
         {mama: sg},    # засев: «su mamomis» — нет; «su mama» — ok

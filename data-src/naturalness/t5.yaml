@@ -239,7 +239,7 @@ esu:
          salė, bokštas, katedra, galerija, stotis, aerouostas, autoservisas, kolegija, akademija,
          universitetas, auditorija, klasė, fakultetas, agentūra, administracija,
          Lietuva, Vokietija, Prancūzija, Ispanija, Ukraina, Japonija,
-         registratūra, patalpa, palėpė, prieškambaris, tvartas, uostas, klubas, darželis,
+         registratūra, palėpė, prieškambaris, tvartas, uostas, klubas, darželis,
          gamykla, varpinė, palapinė, čiuožykla]
     no: [kioskas, darbovietė,
          tvora]
@@ -248,6 +248,7 @@ esu:
       - įmonė         # «esu įmonėje» — канцелярски; обычно «esu darbe»
       - skyrius  # без уточнения (больницы, банка, почты) неясно, какое отделение
       - pastatas  # «я в здании» без уточнения (какое?) странно
+      - patalpa  # «я в помещении» без уточнения (какое?) странно
 zaidzia:
   text: 72cd766c
   a:
