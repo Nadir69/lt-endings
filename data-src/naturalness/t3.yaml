@@ -40,7 +40,30 @@ daug:
         voras, drugelis, bitė,
         # праздники и прочее
         gitara, skulptūra, suvenyras, kūčiukai, eglė, eglutė, margutis, atvirukas, vėliava, lauktuvės, kalėdaitis,
-        verba, vainikas, papuošalas, žaisliukas, kaukė]
+        verba, vainikas, papuošalas, žaisliukas, kaukė,
+        # новые слова
+        kūdikis, turistas, gyventojas, svajotojas, bedarbis, bedarbė, dalyvis, dalyvė, pacientas, pacientė,
+        žiūrovas, dviratininkas, bėgikas, plaukikas, sportininkas, sportininkė, mokslininkas, mokslininkė,
+        darbininkas, darbininkė, policininkas, šokėjas, šokėja, virėjas, virėja, fotografas, valytoja, jūreivis,
+        jūrininkas, tarnautojas, tarnautoja, viršininkas, daktaras, daktarė, tapytojas, tapytoja, muzikas, žvejys,
+        vitaminai, tepalas, ampulė, pleistras, tvarstis, grietinėlė, karpis, paštetas, džiūvėsis, abrikosas, kivis,
+        mandarinas, persikas, mėlynės, bruknės, žemuogės, gervuogės, migdolai, razinos, alyvuogės, brokolis,
+        kalafioras, burokas, salierai, baravykas, voveraitė, pievagrybis, miltai, grikiai, čiobreliai, aguonos,
+        cinamonas, vanilė, kečupas, kremas, kakava, limonadas, barščiai, sultinys, kotletas, kukulis, troškinys,
+        virtiniai, didžkukuliai, pižama, šlepetės, kaklaraištis, skara, skrybėlė, liemenėlė, karoliai, apyrankė, segė,
+        vėrinys, pakabukas, krepšys, portfelis, muilas, šampūnas, antklodė, pagalvė, paklodė, šildytuvas,
+        ventiliatorius, šepetys, šluota, šluostė, kibiras, lemputė, skrudintuvas, keptuvė, lėkštutė, taurė, puodukas,
+        samtis, mentelė, butelis, stiklainis, dėžutė, dėžė, indelis, pakelis, maišas, spyna, gėlynas, kirvis,
+        kastuvas, grėblys, žemėlapis, lagaminas, palapinė, miegmaišis, klaviatūra, pažyma, blankas, aplankas,
+        segtuvas, segiklis, sąvaržėlė, smeigtukas, klijai, skeneris, žirklės, liniuotė, vokas, siuntinys,
+        banknotas, moneta, čekis, kalendorius, obelis, vaismedis, papartis, rūta, rožė, tulpė, levanda, narcizas,
+        lelija, krokas, kiaulpienė, ežiuolė, katinas, šuniukas, žirgas, asilas, avinas, jautis, ožys, antis, ančiukas,
+        žąsis, kalakutas, viščiukas, kiškis, elnias, stirna, briedis, liūtas, tigras, dramblys, delfinas, vėžys,
+        skorpionas, gyvatė, žiurkė, sraigė, kregždė, žvirblis, vieversys, gandras, gulbė, varna, karvelis, erkė, musė,
+        uodas, kamuolys, kamuoliukas, raketė, pačiūžos, slidės, rogutės, meškerė, žurnalas, ginklas, dvyniai, ispanas,
+        ispanė, prancūzas, prancūzė, ukrainietis, ukrainietė, vokietis, vokietė,
+        mėsmalė,
+        svarstyklės]
     no: [sūnus,        # засев: «Ten daug sūnų» — много сыновей «там» бессмысленно, как žmona, sesuo
         duktė,         # засев: то же, что sūnus
         brolis,        # засев: то же, что sūnus
@@ -53,7 +76,12 @@ daug:
         veterinaras, veterinarė, dizaineris, dizainerė, ekonomistas, ekonomistė, filologas, filologė, istorikas,
         istorikė, kioskininkas, kioskininkė, mikrochirurgas, mikrochirurgė, politologas, politologė,
         režisierius, režisierė, vaistininkas, vaistininkė, vedėjas, vedėja, vertėjas, vertėja,
-        kiaušinienė, omletas, radijas, šachmatai, šaškės, fotografija]
+        kiaušinienė, omletas, radijas, šachmatai, šaškės, fotografija,
+        # новые слова
+        jaunasis, jaunoji, nuotaka, prosenelis, prosenelė, advokatas, advokatė, ambasadorius, ambasadorė, diplomatė,
+        lakūnė, registratorius, registratorė, dantistas, alergologas, chirurgė, dermatologas, dermatologė,
+        kardiologas, kardiologė, neurologas, neurologė, oftalmologas, oftalmologė, psichiatras, psichiatrė,
+        dirigentas, dirigentė, grafikas, grafikė, skulptorius, skulptorė]
     doubt:
       - narys           # «daug narių» — членов чего? без контекста (клуб, партия) звучит пусто
       - narė            # то же, что narys
@@ -83,6 +111,40 @@ daug:
       - marškinėliai  # ru: ru_number sg («футболка») даёт «много футболки» (задача 6b)
       - šukos  # ru: ru_number sg («расчёска») даёт «много расчёски» (задача 6b)
       - sausainis  # независимая проверка: ru «много печений» — естественно «много печенья»; ru_number: sg сломал бы подсказку числа в других шаблонах — только кодом; решение порции: ok — «печений» грамматически верно
+      - turistė       # пол: ж. группа туристов нетипична, как keleivė; turistas — ok
+      - gyventoja     # пол: «много жительниц» — нетипично; gyventojas — ok, форма gyventojų та же
+      - panelė        # ирония или устаревшее «барышни»; нейтрально — daug merginų
+      - žiūrovė       # пол: «много зрительниц» — только в ж. контексте, как keleivė; žiūrovas — ok
+      - dviratininkė  # пол: ж. группа нетипична, как keleivė; dviratininkas — ok
+      - bėgikė        # пол: только на ж. забеге; bėgikas — ok
+      - plaukikė      # пол: только на ж. соревнованиях; plaukikas — ok
+      - policininkė   # пол: ж. группа полицейских нетипична, как kontrolierė; policininkas — ok
+      - fotografė     # пол: ж. группа фотографов нетипична; fotografas — ok
+      - valytojas     # пол: группа мужчин-уборщиков нетипична, как slaugytojas; valytoja — ok
+      - diplomatas    # только на приёме или в посольстве; как правило редкое
+      - jūreivė       # пол: ж. группа моряков нетипична; jūreivis — ok
+      - jūrininkė     # пол: то же, что jūreivė; jūrininkas — ok
+      - lakūnas       # только на авиабазе или авиашоу; как правило редкое
+      - viršininkė    # пол: «много начальниц» — нетипично; viršininkas — ok
+      - chirurgas     # только про большую больницу; остальные узкие врачи — no
+      - muzikė        # редкое слово, обычно muzikantė; muzikas — ok
+      - žvejė         # пол: ж. группа рыбаков нетипична; žvejys — ok
+      - šaulys        # без контекста неясно: член Союза стрелков, спортсмен или знак зодиака
+      - mikstūra      # микстура бывает во флаконе; «там много микстуры» — редкая ситуация
+      - manai         # обычно «manų kruopų»; одно «daug manų» читается и как «моих»
+      - kepalas       # обычно с уточнением: «daug duonos kepalų»; одно kepalų звучит неполно
+      - apranga       # apranga — экипировка, форма; про одежду вообще — daug drabužių
+      - pasas         # много паспортов «там» — только в паспортном столе
+      - drobė         # drobė чаще ткань (daug drobės); «холсты» — только в мастерской или галерее
+      - raganė        # редкое название; похоже на ragana (raganų), обычный носитель может не узнать цветок
+      - žąsinas       # о стае говорят daug žąsų; «много гусаков» — редкое
+      - tigrė         # обычно daug tigrų; «много тигриц» — редкое
+      - kardžuvė      # много меч-рыб — редкая тема, вне рассказа о море странно
+      - gulbinas      # о стае говорят daug gulbių; gulbinas — самец или поэтическое
+      - varnas        # форма varnų та же, что у varna: «daug varnų» поймут как «много ворон», а ru — «воронов»
+      - balandėlis    # «daug balandėlių» скорее поймут как голубцы; о птицах — daug balandžių / karvelių
+      - svajotoja  # пол: форма svajotojų та же, что у svajotojas, женский род не виден (как gyventoja)
+      - skaičiuoklė  # сегодня чаще электронная таблица; прибор — skaičiuotuvas
 einu_su:
   text: 7c8dfb92
   a:
@@ -91,8 +153,12 @@ einu_su:
         bažnyčia, muziejus, teatras, kinas, biblioteka, ligoninė, vaistinė, bankas, paštas,
         stadionas, baseinas, viešbutis, bendrabutis, sodyba, restoranas, kavinė, picerija, valgykla, kepyklėlė,
         turgus, knygynas, kirpykla, valykla, skalbykla, siuvykla, taisykla, degalinė, bokštas, katedra, galerija,
-        paplūdimys, stotis, stotelė, aikštelė, aerouostas, autoservisas, universitetas, kalnas, sala]
-    no: [sostinė, prospektas, alėja, tiltas, paminklas, skulptūra, šalis, darbovietė]
+        paplūdimys, stotis, stotelė, aikštelė, aerouostas, autoservisas, universitetas, kalnas, sala,
+        # новые слова
+        tvartas, daržas, uostas, pliažas, darželis, varpinė, gamta, pieva, čiuožykla]
+    no: [sostinė, prospektas, alėja, tiltas, paminklas, skulptūra, šalis, darbovietė,
+        # новые слова
+        veja, tvora, fontanas, sankryža, šviesoforas, takas, takelis, bala, lyguma]
     doubt:
       - gatvė           # «einu į gatvę» — скорее «išeinu į lauką»; «на улицу» в смысле «наружу» по-литовски иначе
       - kioskas         # в киоск не заходят: обычно «einu prie kiosko»; «į kioską» — разговорно
@@ -110,6 +176,14 @@ einu_su:
       - fakultetas      # то же, что kolegija
       - baras           # «Einu į barą su mergaite / su vaiku / su sūnumi (ребёнком)» — нет; со взрослыми — да
       - namas  # засев; независимая проверка: «Einu į namą su …» странно — обычно «namo / į namus»; решение порции: ok — «į namą» = войти в здание (дом)
+      - klubas     # то же, что baras: с ребёнком или бабушкой — нет, со взрослыми — да
+      - pastatas   # то же, что namas: «иду в здание» без уточнения звучит пусто
+      - gamykla    # то же, что įmonė: в быту «einu į darbą»; с дочерью или бабушкой — странно
+      - krantas    # «einu į krantą» = выхожу из воды; к берегу — «einu prie kranto / į pakrantę»
+      - pajūris    # обычно «važiuoju į pajūrį» или «einu prie jūros»; с einu — только если уже на курорте
+      - kopa       # обычно мн. ч.: «einu į kopas»; «į kopą» — только про одну известную дюну
+      - tvenkinys  # то же, что ežeras: «einu į tvenkinį» = в воду; на пруд — «einu prie tvenkinio»
+      - kalva  # обычно «lipu į kalvą»; ru «иду на холм» — тоже обычно «поднимаюсь»
   b:
     ok: [mergaitė, draugas, sūnus, duktė, brolis, kolega,
         {mama: sg},    # засев: «su mamomis» — нет; «su mama» — ok
@@ -119,7 +193,10 @@ einu_su:
         {močiutė: sg}, anūkas, {anūkė: sg}, teta, pusbrolis, {pusseserė: sg}, sūnėnas, {dukterėčia: sg}, seneliai, {mamytė: sg},
         {tėtė: sg}, sesė, {patėvis: sg}, {pamotė: sg}, įbrolis, įseserė,
         bendradarbis, bendradarbė, kolegė, mokytojas, mokytoja, mokinys, mokinė, studentas, studentė, dėstytojas,
-        dėstytoja, {vyras: pl}]
+        dėstytoja, {vyras: pl},
+        # новые слова
+        {kūdikis: sg}, {prosenelis: sg}, {prosenelė: sg}, dvyniai, ispanas, ispanė, prancūzas,
+        prancūzė, ukrainietis, ukrainietė, vokietis, vokietė]
     no: [katė,          # засев: «Einu į barą / kiną / banką su katėmis» — абсурд; кошку не выгуливают
         ponas, ponia, narys, narė, vegetaras, vegetarė, tinginys, tinginė, pensininkas, pensininkė, našlys, našlė,
         administratorius, administratorė, aktorius, aktorė, architektas, architektė, buhalteris, buhalterė,
@@ -133,18 +210,39 @@ einu_su:
         kontrolierė, mikrochirurgas, mikrochirurgė, politologas, politologė, režisierius, režisierė, ūkininkas,
         ūkininkė, vaistininkas, vaistininkė, vedėjas, vedėja, vertėjas, vertėja, ligonis, ligonė, keleivis, keleivė,
         žuvis, gyvūnas, paukštis, arklys, karvė, kiaulė, avis, ožka, višta, gaidys, pelė, vilkas, lokys, voras,
-        drugelis, bitė]
+        drugelis, bitė,
+        # новые слова
+        gyventojas, gyventoja, svajotojas, svajotoja, bedarbis, bedarbė, dalyvis, dalyvė, pacientas, pacientė,
+        žiūrovas, žiūrovė, dviratininkas, dviratininkė, bėgikas, bėgikė, plaukikas, plaukikė, jaunasis, jaunoji,
+        nuotaka, sportininkas, sportininkė, mokslininkas, mokslininkė, darbininkas, darbininkė, policininkas,
+        policininkė, šokėjas, šokėja, virėjas, virėja, fotografas, fotografė, valytojas, valytoja, advokatas,
+        advokatė, ambasadorius, ambasadorė, diplomatas, diplomatė, jūreivis, jūreivė, jūrininkas, jūrininkė, lakūnas,
+        lakūnė, tarnautojas, tarnautoja, registratorius, registratorė, dantistas, daktaras, daktarė, alergologas,
+        chirurgas, chirurgė, dermatologas, dermatologė, kardiologas, kardiologė, neurologas, neurologė, oftalmologas,
+        oftalmologė, psichiatras, psichiatrė, dirigentas, dirigentė, grafikas, grafikė, skulptorius, skulptorė,
+        tapytojas, tapytoja, muzikas, muzikė, žvejys, žvejė, karpis, katinas, žirgas, asilas, avinas, jautis, ožys,
+        antis, ančiukas, žąsis, žąsinas, kalakutas, viščiukas, kiškis, elnias, stirna, briedis, liūtas, tigras, tigrė,
+        dramblys, delfinas, kardžuvė, vėžys, skorpionas, gyvatė, žiurkė, sraigė, kregždė, žvirblis, vieversys,
+        gandras, gulbė, gulbinas, varnas, varna, karvelis, balandėlis, erkė, musė, uodas, šaulys]
     doubt:
       - žmogus          # «su žmogumi» / «su žmonėmis» без определения звучит пусто («с каким-то человеком»)
       - žmonės          # то же, что žmogus (мн. ч.)
       - šuo             # с собакой — в парк, в лес, домой; «į mokyklą / banką / kavinę su šunimis» — нет
       - viešnia         # книжное; в быту «su svečiu / su viešnia» — только официально
       - šeima  # независимая проверка: «su šeimomis» — идти с несколькими семьями неправдоподобно (мн. ч.); решение порции: ok — «su šeima» естественно; кандидат: {šeima: sg}
+      - panelė       # ирония или устаревшее; нейтрально — su mergina
+      - viršininkas  # в ресторан или кафе — да; в бассейн, общежитие, сад — странно; мн. ч. — нет
+      - viršininkė   # то же, что viršininkas
+      - šuniukas     # то же, что šuo: в парк, в лес — да; в банк, библиотеку — нет
+      - turistas  # с туристом ходит только гид; klientas, keleivis — no
+      - turistė  # то же, что turistas
 sk_neturiu:
   text: ec008afc
   a:
     ok: []
-    no: [daržovė, tunas, radijas]
+    no: [daržovė, tunas, radijas,
+        # новые слова
+        kalafioras, burokas, grėblys, ginklas]
     doubt:
       - patiekalas      # «neturiu šešių patiekalų» — только у повара/в меню, не в быту
       - kepsnys         # lt ok; ru: «нет 1 жаркого / 9 жарких» — нет; нужно «стейка / стейков» (ru_forms)
@@ -266,11 +364,99 @@ sk_neturiu:
       - papuošalas  # независимая проверка: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
       - žaisliukas  # независимая проверка: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
       - kaukė  # независимая проверка: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - tepalas         # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - ampulė          # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - pleistras       # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - tvarstis        # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - karpis          # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - džiūvėsis       # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - abrikosas       # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - kivis           # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - mandarinas      # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - persikas        # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - brokolis        # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - baravykas       # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - voveraitė       # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - pievagrybis     # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - kotletas        # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - kukulis         # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - kepalas         # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - pižama          # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - kaklaraištis    # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - skara           # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - skrybėlė        # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - liemenėlė       # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - apyrankė        # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - segė            # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - vėrinys         # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - pakabukas       # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - krepšys         # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - portfelis       # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - šampūnas        # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - antklodė        # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - pagalvė         # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - paklodė         # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - šildytuvas      # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - ventiliatorius  # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - šepetys         # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - šluota          # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - šluostė         # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - kibiras         # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - lemputė         # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - mėsmalė         # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - skrudintuvas    # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - keptuvė         # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - lėkštutė        # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - taurė           # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - puodukas        # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - samtis          # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - mentelė         # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - butelis         # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - stiklainis      # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - dėžutė          # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - dėžė            # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - indelis         # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - pakelis         # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - maišas          # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - spyna           # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - kirvis          # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - kastuvas        # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - žemėlapis       # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - lagaminas       # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - palapinė        # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - miegmaišis      # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - klaviatūra      # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - pažyma          # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - pasas           # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - blankas         # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - aplankas        # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - segtuvas        # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - segiklis        # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - sąvaržėlė       # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - smeigtukas      # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - skeneris        # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - liniuotė        # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - skaičiuoklė     # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - vokas           # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - siuntinys       # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - banknotas       # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - moneta          # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - čekis           # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - kalendorius     # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - vėžys           # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - kamuolys        # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - kamuoliukas     # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - raketė          # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - meškerė         # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - drobė           # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
+      - žurnalas        # то же, что bandelė: отрицание с точным числом — не высказывание; кандидат на переделку, напр. «trūksta…»
 sk_zaidziau:
   text: d940ee38
   a:
     ok: [mergaitė, draugas,
-        žmogus, vaikas, berniukas, vaikinas, mergina, draugė, svečias]
+        žmogus, vaikas, berniukas, vaikinas, mergina, draugė, svečias,
+        # новые слова
+        šuniukas]
     no: [ponas, ponia, narys, narė, viešnia, vegetaras, vegetarė, tinginys, tinginė, šeima, tėvas, tėtis,
         motina, žmona, dukra, sesuo, senelis, senelė, močiutė, teta, sūnėnas, dukterėčia, mamytė, tėtė, sesė, patėvis,
         pamotė, įbrolis, įseserė, našlys, našlė, administratorius, administratorė, aktorius, aktorė, architektas,
@@ -285,7 +471,20 @@ sk_zaidziau:
         istorikė, kioskininkas, kioskininkė, kontrolierius, kontrolierė, mikrochirurgas, mikrochirurgė, politologas,
         politologė, režisierius, režisierė, ūkininkas, ūkininkė, vaistininkas, vaistininkė, vedėjas, vedėja,
         vertėjas, vertėja, ligonis, ligonė, keleivis, keleivė, žuvis, gyvūnas, paukštis, arklys, karvė, kiaulė, avis,
-        ožka, višta, gaidys, pelė, vilkas, lokys, voras, drugelis, bitė]
+        ožka, višta, gaidys, pelė, vilkas, lokys, voras, drugelis, bitė,
+        # новые слова
+        gyventojas, gyventoja, svajotojas, svajotoja, panelė, bedarbis, bedarbė, pacientas, pacientė, žiūrovas,
+        žiūrovė, dviratininkas, dviratininkė, bėgikas, bėgikė, plaukikas, plaukikė, jaunasis, jaunoji, nuotaka,
+        prosenelis, prosenelė, mokslininkas, mokslininkė, darbininkas, darbininkė, policininkas, policininkė, šokėjas,
+        šokėja, virėjas, virėja, fotografas, fotografė, valytojas, valytoja, advokatas, advokatė, ambasadorius,
+        ambasadorė, diplomatas, diplomatė, jūreivis, jūreivė, jūrininkas, jūrininkė, lakūnas, lakūnė, tarnautojas,
+        tarnautoja, viršininkas, viršininkė, registratorius, registratorė, dantistas, daktaras, daktarė, alergologas,
+        chirurgas, chirurgė, dermatologas, dermatologė, kardiologas, kardiologė, neurologas, neurologė, oftalmologas,
+        oftalmologė, psichiatras, psichiatrė, dirigentas, dirigentė, grafikas, grafikė, skulptorius, skulptorė,
+        tapytojas, tapytoja, muzikas, muzikė, žvejys, žvejė, karpis, žirgas, asilas, avinas, jautis, ožys, antis,
+        žąsis, žąsinas, kalakutas, kiškis, elnias, stirna, briedis, liūtas, tigras, tigrė, dramblys, delfinas,
+        kardžuvė, vėžys, skorpionas, gyvatė, žiurkė, sraigė, kregždė, žvirblis, vieversys, gandras, gulbė, gulbinas,
+        varnas, varna, karvelis, balandėlis, erkė, musė, uodas, šaulys]
     doubt:
       - katė            # засев: «su viena kate / dviem katėmis» — ok, «su devyniomis katėmis» — нет; {sg} в месте с числительным не действует
       - šuo             # то же, что katė: с 1–3 собаками — да, с 7–9 — нет
@@ -303,3 +502,21 @@ sk_zaidziau:
       - pusseserė       # то же, что pusbrolis
       - kaimynas  # независимая проверка: играть с 9 соседями странно; решение порции: ok — с 1–2 естественно (max места 9)
       - kaimynė  # независимая проверка: играть с 9 соседями странно; решение порции: ok — с 1–2 естественно (max места 9)
+      - kūdikis       # с 1–2 младенцами — да, с 8–9 — нет
+      - turistas      # то же, что lietuvis: без контекста (матч, кемпинг) странно
+      - turistė       # то же, что turistas
+      - dalyvis       # только про игру или турнир с участниками; без контекста неполно
+      - dalyvė        # то же, что dalyvis
+      - sportininkas  # только про матч или тренировку; без контекста странно
+      - sportininkė   # то же, что sportininkas
+      - katinas       # то же, что katė: с 1–2 котами — да, с 7–9 — нет
+      - ančiukas      # ребёнок в деревне — да, но не как правило
+      - viščiukas     # то же, что ančiukas
+      - ispanas       # то же, что lietuvis: национальность без контекста — только про турнир
+      - ispanė        # то же, что lietuvis: национальность без контекста — только про турнир
+      - prancūzas     # то же, что lietuvis: национальность без контекста — только про турнир
+      - prancūzė      # то же, что lietuvis: национальность без контекста — только про турнир
+      - ukrainietis   # то же, что lietuvis: национальность без контекста — только про турнир
+      - ukrainietė    # то же, что lietuvis: национальность без контекста — только про турнир
+      - vokietis      # то же, что lietuvis: национальность без контекста — только про турнир
+      - vokietė       # то же, что lietuvis: национальность без контекста — только про турнир

@@ -8,7 +8,8 @@ sk_daviau:
     ok: [mergaitė, draugas, kolega, žmogus, vyras, moteris, vaikas, berniukas, vaikinas, mergina, draugė, kaimynas,
         kaimynė, svečias, viešnia, šeima, pensininkas, pensininkė, ligonis, ligonė, bendradarbis, bendradarbė, kolegė,
         darbuotojas, darbuotoja, klientas, klientė, mokinys, mokinė, mokytojas, mokytoja, studentas, studentė,
-        dėstytojas, dėstytoja, gydytojas, gydytoja, slaugytoja]
+        dėstytojas, dėstytoja, gydytojas, gydytoja, slaugytoja,
+        dalyvis, dalyvė, pacientas, pacientė, daktaras, daktarė]
     no: [ponas, ponia, lietuvis, lietuvė, narys, narė, vegetaras, vegetarė, tinginys, tinginė, našlys, našlė,
         keleivis, keleivė, tėvas, tėtis, motina, žmona, dukra, sesuo, senelis, senelė, močiutė, teta, pusbrolis,
         pusseserė, sūnėnas, dukterėčia, mamytė, tėtė, sesė, patėvis, pamotė, įbrolis, įseserė, administratorius,
@@ -19,7 +20,16 @@ sk_daviau:
         vairuotojas, vairuotoja, verslininkas, verslininkė, veterinaras, veterinarė, žurnalistas, žurnalistė,
         dailininkas, dailininkė, dizaineris, dizainerė, ekonomistas, ekonomistė, filologas, filologė, istorikas,
         istorikė, kioskininkas, kioskininkė, kontrolierius, kontrolierė, politologas, politologė, režisierius,
-        režisierė, ūkininkas, ūkininkė, vaistininkas, vaistininkė, vedėjas, vedėja, vertėjas, vertėja]
+        režisierė, ūkininkas, ūkininkė, vaistininkas, vaistininkė, vedėjas, vedėja, vertėjas, vertėja,
+        turistas, turistė, gyventojas, gyventoja, svajotojas, svajotoja, bedarbis, bedarbė, žiūrovas, žiūrovė,
+        dviratininkas, dviratininkė, bėgikas, bėgikė, plaukikas, plaukikė, jaunasis, jaunoji, nuotaka,
+        prosenelis, prosenelė, mokslininkas, mokslininkė, policininkas, policininkė, šokėjas, šokėja, virėjas,
+        virėja, fotografas, fotografė, advokatas, advokatė, ambasadorius, ambasadorė, diplomatas, diplomatė,
+        jūreivis, jūreivė, jūrininkas, jūrininkė, lakūnas, lakūnė, tarnautojas, tarnautoja, viršininkas,
+        viršininkė, registratorius, registratorė, alergologas, dermatologas, dermatologė, kardiologas,
+        kardiologė, neurologas, neurologė, oftalmologas, oftalmologė, psichiatras, psichiatrė, dirigentas,
+        dirigentė, grafikas, grafikė, skulptorius, skulptorė, tapytojas, tapytoja, muzikas, muzikė, žvejys,
+        žvejė, šaulys, ispanas, ispanė, prancūzas, prancūzė, ukrainietis, ukrainietė, vokietis, vokietė]
     doubt:
       - anūkas          # бабушка дарит подарки 2–5 внукам — естественно; 8–9 и 10–30 внукам — нет (max 30)
       - anūkė           # то же, что anūkas
@@ -30,6 +40,17 @@ sk_daviau:
       - slaugytojas  # независимая проверка: подарки 30 (slaugytojas) неправдоподобны; решение порции: ok — подарки персоналу / преподавателям группой бывают (max места 30)
       - profesorius  # независимая проверка: подарки 30 (profesorius) неправдоподобны; решение порции: ok — подарки персоналу / преподавателям группой бывают (max места 30)
       - profesorė  # независимая проверка: подарки 30 (profesorė) неправдоподобны; решение порции: ok — подарки персоналу / преподавателям группой бывают (max места 30)
+      - kūdikis  # младенцу дарят (крестины, роддом), но «dovanos kūdikiams» по счёту — скорее благотворительность; 30 — нет
+      - panelė  # как mergina, но слово с оттенком «барышня» (устар. / шутл.); «trisdešimčiai panelių» — странно
+      - sportininkas  # подарки спортсменам на соревнованиях — бывает, но это речь организатора, не быт
+      - sportininkė  # то же, что sportininkas
+      - darbininkas  # начальник дарит рабочим к празднику — можно; обычно скажут «darbuotojams»
+      - darbininkė  # то же, что darbininkas
+      - valytoja  # подарок уборщице к празднику — бывает; 6–9 и 30 — только от имени фирмы
+      - valytojas  # то же, что valytoja
+      - chirurgė  # как chirurgas; группа женщин-хирургов — ещё реже
+      - dantistas  # как odontologas: с 2–3 можно представить, с 6–9 и 30 — нет
+      - chirurgas  # с 2–3 можно представить, но подарки 30 хирургам неправдоподобны (max места 30)
 sk_padekojau:
   text: 8caa3e91
   a:
@@ -37,7 +58,8 @@ sk_padekojau:
         svečias, viešnia, šeima, bendradarbis, bendradarbė, kolegė, darbuotojas, darbuotoja, klientas, klientė, mokinys,
         mokinė, mokytojas, mokytoja, studentas, studentė, dėstytojas, dėstytoja, profesorius, profesorė, gydytojas,
         gydytoja, slaugytoja, aktorius, aktorė, dainininkas, dainininkė, muzikantas, muzikantė, meistras,
-        statybininkas]
+        statybininkas,
+        dalyvis, dalyvė, darbininkas, šokėjas, šokėja, daktaras, daktarė, muzikas, muzikė]
     no: [ponas, ponia, lietuvis, lietuvė, narys, narė, vegetaras, vegetarė, tinginys, tinginė, pensininkas, pensininkė,
         našlys, našlė, ligonis, ligonė, keleivis, keleivė, tėvas, tėtis, motina, žmona, dukra, sesuo, senelis, senelė,
         močiutė, anūkas, anūkė, teta, pusbrolis, pusseserė, sūnėnas, dukterėčia, mamytė, tėtė, sesė, patėvis, pamotė,
@@ -47,7 +69,15 @@ sk_padekojau:
         teisininkas, teisininkė, vadybininkas, vadybininkė, veterinaras, veterinarė, dailininkas,
         dailininkė, dizaineris, dizainerė, ekonomistas, ekonomistė, filologas, filologė, istorikas, istorikė,
         kioskininkas, kioskininkė, kontrolierius, kontrolierė, politologas, politologė, režisierius, režisierė,
-        ūkininkas, ūkininkė, vaistininkas, vaistininkė, vedėjas, vedėja, vertėjas, vertėja]
+        ūkininkas, ūkininkė, vaistininkas, vaistininkė, vedėjas, vedėja, vertėjas, vertėja,
+        kūdikis, turistas, turistė, gyventojas, gyventoja, svajotojas, svajotoja, bedarbis, bedarbė, pacientas,
+        pacientė, dviratininkas, dviratininkė, bėgikas, bėgikė, plaukikas, plaukikė, jaunasis, jaunoji, nuotaka,
+        prosenelis, prosenelė, mokslininkas, mokslininkė, advokatas, advokatė, ambasadorius, ambasadorė,
+        diplomatas, diplomatė, jūreivis, jūreivė, jūrininkas, jūrininkė, tarnautojas, tarnautoja, viršininkas,
+        viršininkė, registratorius, registratorė, alergologas, dermatologas, dermatologė, kardiologas,
+        kardiologė, neurologas, neurologė, oftalmologas, oftalmologė, psichiatras, psichiatrė, dirigentas,
+        dirigentė, grafikas, grafikė, skulptorius, skulptorė, tapytojas, tapytoja, žvejys, žvejė, šaulys,
+        ispanas, ispanė, prancūzas, prancūzė, ukrainietis, ukrainietė, vokietis, vokietė]
     doubt:
       - žmogus          # ru_count: «Я поблагодарил (8 людей)» → нужно «8 человек» (счётная форма); lt — ok
       - odontologas     # поблагодарить 2–3 стоматологов после лечения — можно; 6–9 — странно
@@ -62,6 +92,25 @@ sk_padekojau:
       - žurnalistė      # то же, что žurnalistas
       - statybininkė    # ж. форма при ok statybininkas: женщины в стройке есть (маляр, штукатур), но группа из 5–9 — редкость
       - slaugytojas  # независимая проверка: поблагодарить 30 медбратьев неправдоподобно; решение порции: ok — благодарят персонал отделения (max места 30)
+      - panelė  # как mergina, но слово с оттенком «барышня» (устар. / шутл.)
+      - žiūrovas  # «Padėkojau žiūrovams» — обычно, но всем сразу; по счёту (3 зрителям) — странно
+      - žiūrovė  # то же, что žiūrovas
+      - sportininkas  # благодарят тренер или организатор соревнований — не быт ученика
+      - sportininkė  # то же, что sportininkas
+      - darbininkė  # как statybininkė при ok statybininkas: группа из 5–9 работниц — редкость
+      - policininkė  # с 1–2 — нормально; группа из 7 женщин-полицейских — редкость
+      - valytojas  # как valytoja; группа мужчин-уборщиков — ещё реже
+      - fotografas  # благодарят фотографа праздника — обычно одного; 6–9 — странно
+      - fotografė  # то же, что fotografas
+      - lakūnas  # после полёта благодарят 1–2 пилотов; 8–9 и 30 — нет
+      - lakūnė  # то же, что lakūnas
+      - chirurgas  # как mikrochirurgas: после операции благодарят 1–3, «šešiems chirurgams» странно
+      - chirurgė  # то же, что chirurgas
+      - dantistas  # как odontologas: 2–3 после лечения — можно; 7–9 — странно
+      - policininkas  # одному-двум за помощь — обычно; 30 полицейским — нет (max места 30)
+      - valytoja  # одной-двум уборщицам — обычно; 30 — нет (max места 30)
+      - virėja  # поварам столовой — можно, но 30 — нет (max места 30)
+      - virėjas  # то же, что virėja
 sk_paskambinau:
   text: '22413204'
   a:
@@ -79,7 +128,17 @@ sk_paskambinau:
         žurnalistas, žurnalistė, dailininkas, dailininkė, dizaineris, dizainerė, ekonomistas, ekonomistė, filologas,
         filologė, istorikas, istorikė, kioskininkas, kioskininkė, kontrolierius, kontrolierė, mikrochirurgas,
         mikrochirurgė, politologas, politologė, režisierius, režisierė, ūkininkas, ūkininkė, vaistininkas, vaistininkė,
-        vedėjas, vedėja]
+        vedėjas, vedėja,
+        kūdikis, turistas, turistė, gyventojas, gyventoja, svajotojas, svajotoja, panelė, bedarbis, bedarbė,
+        žiūrovas, žiūrovė, dviratininkas, dviratininkė, bėgikas, bėgikė, plaukikas, plaukikė, jaunasis, jaunoji,
+        nuotaka, prosenelis, prosenelė, sportininkas, sportininkė, mokslininkas, mokslininkė, darbininkė,
+        policininkas, policininkė, šokėjas, šokėja, virėjas, virėja, ambasadorius, ambasadorė, diplomatas,
+        diplomatė, jūreivis, jūreivė, jūrininkas, jūrininkė, lakūnas, lakūnė, tarnautojas, tarnautoja,
+        viršininkas, viršininkė, registratorius, registratorė, dantistas, alergologas, chirurgas, chirurgė,
+        dermatologas, dermatologė, kardiologas, kardiologė, neurologas, neurologė, oftalmologas, oftalmologė,
+        psichiatras, psichiatrė, dirigentas, dirigentė, grafikas, grafikė, skulptorius, skulptorė, tapytojas,
+        tapytoja, muzikas, muzikė, žvejys, žvejė, šaulys, ispanas, ispanė, prancūzas, prancūzė, ukrainietis,
+        ukrainietė, vokietis, vokietė]
     doubt:
       - svečias         # обзвонить гостей перед праздником — бывает; но «Paskambinau septyniems svečiams» непривычно
       - viešnia         # то же, что svečias
@@ -94,6 +153,19 @@ sk_paskambinau:
       - vertėjas        # ищут переводчика, обзванивая нескольких — бывает, но не бытовая ситуация ученика
       - vertėja         # то же, что vertėjas
       - mergaitė  # засев; независимая проверка: взрослый звонит (10) девочкам — странно, естественно «merginoms»; решение порции: ok — разг. mergaitės = «девчонки, подруги»
+      - dalyvis  # как svečias: организатор обзванивает участников — бывает, но не быт ученика
+      - dalyvė  # то же, что dalyvis
+      - pacientas  # звонит врач или регистратура — речь сотрудника клиники, не ученика
+      - pacientė  # то же, что pacientas
+      - darbininkas  # звонят рабочим насчёт ремонта — бывает; чаще «meistrui», а statybininkas здесь no
+      - fotografas  # ищут фотографа на свадьбу, обзванивая нескольких — бывает; 6–10 — много
+      - fotografė  # то же, что fotografas
+      - valytoja  # ищут уборщицу по объявлениям — бывает; обычно звонят одной
+      - valytojas  # то же, что valytoja
+      - advokatas  # ищут адвоката, обзванивая нескольких — бывает, но не бытовая ситуация ученика
+      - advokatė  # то же, что advokatas
+      - daktaras  # как gydytojas: «Paskambinau daktarui» — обычно; нескольким докторам — редко
+      - daktarė  # то же, что daktaras
 sk_kalbejau:
   text: 4e5ef32f
   a:
@@ -105,13 +177,21 @@ sk_kalbejau:
         mokinys, mokinė, mokytojas, mokytoja, muzikantas, muzikantė, pardavėjas, pardavėja, profesorius, profesorė,
         sekretorius, sekretorė, slaugytojas, slaugytoja, santechnikas, statybininkas, studentas, studentė, teisininkas, teisininkė,
         vadybininkas, vadybininkė, vairuotojas, vairuotoja, verslininkas, verslininkė,
-        dailininkas, dailininkė, dizaineris, dizainerė, ūkininkas, ūkininkė, vertėjas, vertėja]
+        dailininkas, dailininkė, dizaineris, dizainerė, ūkininkas, ūkininkė, vertėjas, vertėja,
+        turistas, turistė, dalyvis, dalyvė, pacientas, pacientė, sportininkas, sportininkė, darbininkas,
+        darbininkė, policininkas, policininkė, šokėjas, šokėja, virėjas, virėja, fotografas, fotografė,
+        valytojas, valytoja, advokatas, advokatė, jūreivis, jūrininkas, viršininkas, viršininkė, daktaras,
+        daktarė, tapytojas, tapytoja, muzikas, muzikė, žvejys, ispanas, ispanė, prancūzas, prancūzė,
+        ukrainietis, ukrainietė, vokietis, vokietė]
     no: [ponas, ponia, narys, narė, vegetaras, vegetarė, tinginys, tinginė, našlys, našlė, tėvas, tėtis, motina, žmona,
         dukra, sesuo, senelis, senelė, močiutė, anūkas, anūkė, teta, pusbrolis, pusseserė, sūnėnas, dukterėčia, mamytė,
         tėtė, sesė, patėvis, pamotė, įbrolis, įseserė, kirpėjas, kirpėja, odontologas, odontologė, padavėjas, padavėja,
         prezidentas, prezidentė, santechnikė, siuvėjas, siuvėja, veterinaras, veterinarė,
         kioskininkas, kioskininkė, kontrolierius, kontrolierė, mikrochirurgas, mikrochirurgė, vaistininkas,
-        vaistininkė]
+        vaistininkė,
+        kūdikis, svajotojas, svajotoja, jaunasis, jaunoji, nuotaka, prosenelis, prosenelė, ambasadorius,
+        ambasadorė, dantistas, alergologas, dermatologas, dermatologė, kardiologas, kardiologė, neurologas,
+        neurologė, oftalmologas, oftalmologė, psichiatras, psichiatrė, grafikas, grafikė]
     doubt:
       - meistrė         # без уточнения («manikiūro meistrė») слово редко; «su aštuoniomis meistrėmis» — странно
       - ekonomistas     # с экономистами говорят на конференции / в интервью — не обычная жизнь ученика
@@ -129,3 +209,36 @@ sk_kalbejau:
       - žurnalistas     # как ekonomistas: с журналистами говорят на интервью / пресс-конференции, не в быту
       - žurnalistė      # то же, что žurnalistas
       - statybininkė    # ж. форма при ok statybininkas: женщины в стройке есть, но группа из 5–10 — редкость
+      - bedarbis  # человека называют по статусу: речь журналиста или соцработника, не быт
+      - bedarbė  # то же, что bedarbis
+      - žiūrovas  # зрителей опрашивают после спектакля — журналист; в быту — нет
+      - žiūrovė  # то же, что žiūrovas
+      - bėgikas  # разговор с бегунами — на соревнованиях; с 1–2 — нормально, с 7–10 — нет
+      - bėgikė  # то же, что bėgikas
+      - plaukikas  # то же, что bėgikas: контекст соревнований
+      - plaukikė  # то же, что plaukikas
+      - mokslininkas  # как ekonomistas: конференция или интервью, не обычная жизнь ученика
+      - mokslininkė  # то же, что mokslininkas
+      - diplomatas  # с дипломатами говорят на приёме или в интервью, не в быту
+      - diplomatė  # то же, что diplomatas
+      - jūreivė  # при ok jūreivis: женщины-моряки — редкость, «su trimis jūreivėmis» непривычно
+      - jūrininkė  # то же, что jūreivė
+      - lakūnė  # как lakūnas; группа из 3–10 лётчиц — ещё реже
+      - tarnautojas  # без уточнения («valstybės tarnautojas», «banko tarnautoja») неполно и канцелярски
+      - tarnautoja  # то же, что tarnautojas
+      - registratorius  # как registratorė; мужчины в регистратуре — редкость
+      - chirurgas  # перед операцией говорят с 1–2 хирургами — нормально; с 9–10 — нет
+      - chirurgė  # то же, что chirurgas
+      - dirigentas  # как režisierius: интервью или фестиваль; с 1 — нормально, с 7–10 — нет
+      - dirigentė  # то же, что dirigentas
+      - žvejė  # при ok žvejys: слово редкое, «su aštuoniomis žvejėmis» странно
+      - šaulys  # без контекста чаще член Союза стрелков (šauliai), а не «стрелок»; смысл перевода расходится
+      - panelė  # слово с оттенком «барышня» (устар. / шутл.)
+      - gyventojas  # без уточнения, чего житель («miesto», «namo»), неполно; речь репортёра
+      - gyventoja  # то же, что gyventojas
+      - registratorė  # с одной — обычно; с 3–10 регистраторами — не быт
+      - skulptorius  # с одним — можно; с 3–10 скульпторами — не быт
+      - skulptorė  # то же, что skulptorius
+      - lakūnas  # с одним — можно; с 3–10 лётчиками — не быт
+      - dviratininkas  # с 3–10 велосипедистами — контекст соревнований, не быт
+      - dviratininkė  # то же, что dviratininkas
