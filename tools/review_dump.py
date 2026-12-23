@@ -229,7 +229,10 @@ def main(argv=None):
     data = _load(a.data)
     templates = load_templates(ROOT / "data-src" / "templates.yaml")
     nat_path = Path(a.naturalness)
-    nat = load_naturalness(nat_path, nat_path.with_suffix(""))
+    try:
+        nat = load_naturalness(nat_path, nat_path.with_suffix(""), nat_path.parent / "picked")
+    except ValueError as e:
+        sys.exit("naturalness problems:\n- %s" % e)
     if a.templates:
         wanted = a.templates.split(",")
         unknown = [w for w in wanted if w not in {t["id"] for t in templates}]

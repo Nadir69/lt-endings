@@ -175,9 +175,10 @@ def test_country_forms():
 def test_countries_never_take_adjectives():
     """An adjective whose tags reach the countries (any, country) must have all of them in `exclude`."""
     countries = country_records()
-    nat = load_naturalness(ROOT / "data-src" / "naturalness.yaml", ROOT / "data-src" / "naturalness")
-    adjs = [{"id": "a_" + lemma, "tags": tags} for lemma, tags in OV["adjective_tags"].items()]
-    adjs += [{"id": "a_test_any", "tags": ["any"]}, {"id": "a_test_country", "tags": ["country"]}]
+    nat = load_naturalness(ROOT / "data-src" / "naturalness.yaml", ROOT / "data-src" / "naturalness",
+                           ROOT / "data-src" / "picked")
+    adjs = [{"id": "a_" + lemma, "lemma_m": lemma, "tags": tags} for lemma, tags in OV["adjective_tags"].items()]
+    adjs += [{"id": "a_" + x, "lemma_m": x, "tags": [x[5:]]} for x in ("test_any", "test_country")]
     gate_adjectives(adjs, list(countries.values()), nat)
     reached = [a for a in adjs if {"any", "country"} & set(a["tags"])]
     assert len(reached) >= 2 and all(set(a["exclude"]) == set(countries) for a in reached)

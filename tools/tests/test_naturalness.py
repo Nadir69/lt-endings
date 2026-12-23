@@ -164,6 +164,89 @@ def test_adjectives_exclude_everything_but_ok():
     assert len(geras["exclude"]) == len(NOUNS) and len(unreviewed["a_geras"]) == len(NOUNS)
 
 
+def picked(nouns=None, adjectives=None, decisions=None):
+    return {"templates": {}, "adjectives": decisions or {}, "notes": {},
+            "picked": {"nouns": nouns or {}, "adjectives": adjectives or {}}}
+
+
+def test_picked_pair_is_approved():
+    adjs = copy.deepcopy(ADJS)
+    data = picked(nouns={"mergaitė": ["geras"], "mama": []})
+    todo = dict(gate_adjectives(adjs, NOUNS, data))
+    by_id = {a["id"]: a for a in adjs}
+    assert "mergaitė" not in by_id["a_geras"]["exclude"] and "mergaitė" in by_id["a_didelis"]["exclude"]
+    assert "mama" in by_id["a_geras"]["exclude"]                  # looked, no pairs
+    assert not any("mergaitė" in left or "mama" in left for left in todo.values())
+    assert "draugas" in todo["a_geras"]
+    assert validate_naturalness(data, TEMPLATES, NOUNS, ADJS) == []
+
+
+def test_picked_adjective():
+    adjs = copy.deepcopy(ADJS)
+    data = picked(adjectives={"geras": ["draugas"]}, nouns={"mama": ["geras"]})     # either side approves
+    todo = dict(gate_adjectives(adjs, NOUNS, data))
+    geras = next(a for a in adjs if a["id"] == "a_geras")
+    assert todo["a_geras"] == []
+    assert set(geras["exclude"]) == {n["lemma"] for n in NOUNS} - {"draugas", "mama"}
+    both = picked(adjectives={"geras": ["mama"]}, nouns={"mama": ["geras"]})
+    assert validate_naturalness(both, TEMPLATES, NOUNS, ADJS) == []
+
+
+@pytest.mark.parametrize("name", ["no", "doubt"])
+def test_picked_contradicts_decision(name):
+    for data in (picked(nouns={"mergaitė": ["geras"]}, decisions={"a_geras": {name: ["mergaitė"]}}),
+                 picked(adjectives={"geras": ["mergaitė"]}, decisions={"a_geras": {name: ["mergaitė"]}})):
+        problems = validate_naturalness(data, TEMPLATES, NOUNS, ADJS)
+        assert len(problems) == 1 and all(w in problems[0] for w in ("mergaitė", "geras", name))
+
+
+def test_picked_unknown_or_not_candidate():
+    data = picked(nouns={"nerazodzio": [], "mama": ["neraadj"]}, adjectives={"pavargęs": ["knyga", "nera2"]})
+    problems = "\n".join(validate_naturalness(data, TEMPLATES, NOUNS, ADJS))
+    for word in ("nerazodzio", "neraadj", "nera2", "knyga"):
+        assert word in problems
+    assert "pavargęs" in problems and "не кандидат" in problems
+    # words of the word lists that this build did not make are skipped
+    unbuilt = picked(nouns={"kaimynė": ["naujas"], "mama": ["naujas"]}, adjectives={"naujas": ["mama"]})
+    assert validate_naturalness(unbuilt, TEMPLATES, NOUNS, ADJS, known_nouns={"kaimynė"},
+                                known_adjs={"a_naujas"}) == []
+
+
+def test_picked_load(tmp_path):
+    main, folder = tmp_path / "naturalness.yaml", tmp_path / "picked"
+    assert load_naturalness(main, picked_dir=folder)["picked"] == {"nouns": {}, "adjectives": {}}
+    folder.mkdir()
+    (folder / "p1.yaml").write_text("nouns:\n  obelis: [senas]\n  mama: []\n", encoding="utf-8")
+    (folder / "p2.yml").write_text("adjectives:\n  languotas: [skara]\n", encoding="utf-8")
+    assert load_naturalness(main, picked_dir=folder)["picked"] == {
+        "nouns": {"obelis": ["senas"], "mama": []}, "adjectives": {"languotas": ["skara"]}}
+    for bad, match in (("- a\n", "p3"), ("noun:\n  a: []\n", "noun"), ("nouns: [a]\n", "nouns"),
+                       ("nouns:\n  medis: senas\n", "medis"), ("nouns:\n  medis:\n", "medis"),
+                       ("nouns:\n  medis: [{a: sg}]\n", "medis"), ("nouns:\n  medis: [\n", "p3")):
+        (folder / "p3.yaml").write_text(bad, encoding="utf-8")
+        with pytest.raises(ValueError, match=match):
+            load_naturalness(main, picked_dir=folder)
+
+
+def test_picked_key_in_two_files(tmp_path):
+    (tmp_path / "picked").mkdir()
+    for name in ("p1.yaml", "p2.yaml"):
+        (tmp_path / "picked" / name).write_text("nouns:\n  obelis: [senas]\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="obelis"):
+        load_naturalness(tmp_path / "naturalness.yaml", picked_dir=tmp_path / "picked")
+
+
+@pytest.mark.skipif(not HAVE_NODE, reason="node not installed")
+def test_review_dump_approved_has_picked_pairs(tmp_path):
+    nat = tmp_path / "naturalness.yaml"
+    nat.write_text("{}", encoding="utf-8")
+    (tmp_path / "picked").mkdir()
+    (tmp_path / "picked" / "p1.yaml").write_text("nouns:\n  mergaitė: [geras]\n", encoding="utf-8")
+    subprocess.run([sys.executable, str(ROOT / "tools/review_dump.py"), "--approved", "--out", str(tmp_path / "o"),
+                    "--naturalness", str(nat), "--templates", "miega"], cwd=ROOT, check=True)
+    assert "- gera mergaitė — " in (tmp_path / "o" / "adjectives.md").read_text(encoding="utf-8")
+
+
 def test_load_merges_files_and_rejects_duplicates(tmp_path):
     main = tmp_path / "naturalness.yaml"
     main.write_text("miega:\n  text: abc\n  a:\n    ok: [mama]\n    no: [katė]\nadjectives:\n"

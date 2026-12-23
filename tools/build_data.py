@@ -417,7 +417,7 @@ def _naturalness_section(gate, adj_todo, doubtful):
     adj_total = sum(len(v) for _, v in adj_todo)
     L = ["", "## Непроверенные сочетания", "",
          "Кандидаты по `sem` (у прилагательных — по тегам), которых нет ни в ok, ни в no, ни в doubt "
-         "(`data-src/naturalness*.yaml`); в задания не попадают. Материал для проверки — "
+         "(`data-src/naturalness*.yaml`) и среди подобранных (`data-src/picked/`); в задания не попадают. Материал для проверки — "
          "`tools/review_dump.py`. Шаблон × место: %d; прилагательное × сущ.: %d." % (total, adj_total), ""]
     L += ["- %s: %s" % (tid, ", ".join("%s — %d" % (name, len(v)) for name, v in places.items()))
           for tid, places in todo] or ["шаблоны: нет"]
@@ -636,7 +636,7 @@ def main(argv=None):
     p.add_argument("--manual", default="data-src/manual_forms.yaml", help="hand-written declension tables")
     p.add_argument("--naturalness", default="data-src/naturalness.yaml",
                    help="reviewed pairs; *.yaml / *.yml in the folder of the same name (data-src/naturalness/) "
-                        "are added")
+                        "are added, and the hand-picked pairs of the folder picked/ next to it")
     a = p.parse_args(argv)
     if a.all == (a.only is not None):
         p.error("exactly one of --all or --only FILE is required")
@@ -821,7 +821,8 @@ def main(argv=None):
 
     # The naturalness gate: only reviewed `ok` pairs reach templates.json (`approved`) and adjectives.json (`exclude`).
     try:
-        nat = load_naturalness(a.naturalness, Path(a.naturalness).with_suffix(""))
+        nat = load_naturalness(a.naturalness, Path(a.naturalness).with_suffix(""),
+                               Path(a.naturalness).parent / "picked")
     except ValueError as e:
         sys.exit("naturalness problems:\n- %s" % e)
     problems = validate_naturalness(nat, templates, items["noun"], items["adj"], known_nouns={r.lemma for r in nouns},

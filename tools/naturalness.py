@@ -15,6 +15,13 @@ review batch; the same template or adjective in two files, or a key repeated in 
 
 `sem` (and an adjective's tags) only propose candidates; `ok` alone lets a pair through, never `no`, `doubt` or a
 candidate nobody reviewed. Places with an explicit `nouns` list and pronoun places are not gated.
+
+Hand-picked adjective pairs live in `data-src/picked/*.yaml` / `*.yml`, words by lemma (adjectives by lemma_m):
+
+    nouns: {obelis: [senas, didelis]}        # new noun -> adjectives
+    adjectives: {languotas: [skara]}         # new adjective -> nouns
+
+A picked pair counts as `ok` (listed on either side); no pair of a key word is unreviewed (`[]`: looked, none fit).
 """
 import hashlib
 import re
@@ -26,6 +33,7 @@ from templates import candidates, eligible_nouns, slot_numbers
 LISTS = ("ok", "no", "doubt")
 NUMBERS = ("sg", "pl")
 ADJECTIVES = "adjectives"
+PICKED = ("nouns", "adjectives")
 MIN_WORDS = 2           # a template whose gated place has fewer approved (regular) words is not published
 
 __all__ = ["adj_candidates", "approved", "candidates", "doubt_notes", "doubts", "gate_adjectives", "gate_templates",
@@ -130,14 +138,20 @@ def gate_templates(templates, nouns, data):
 
 
 def gate_adjectives(adjectives, nouns, data):
-    """Set every adjective's `exclude`: its tag candidates not in `ok`. Returns [(id, [unreviewed lemma])]."""
+    """Set every adjective's `exclude`: its tag candidates neither in `ok` nor picked.
+    Returns [(id, [unreviewed lemma])]."""
+    picked = data.get("picked") or {}
+    by_noun, by_adj = picked.get("nouns", {}), picked.get("adjectives", {})
     out = []
     for a in adjectives:
         decisions = data["adjectives"].get(a["id"])
         ok, seen = set(_lemmas(decisions, "ok")), _reviewed(decisions)
+        ok |= set(by_adj.get(a["lemma_m"], [])) | {noun for noun, adjs in by_noun.items() if a["lemma_m"] in adjs}
         cands = [n["lemma"] for n in adj_candidates(a, nouns)]
         a["exclude"] = [lemma for lemma in cands if lemma not in ok]
-        out.append((a["id"], [lemma for lemma in cands if lemma not in seen]))
+        looked = a["lemma_m"] in by_adj
+        out.append((a["id"], [lemma for lemma in cands
+                              if not (looked or lemma in ok or lemma in seen or lemma in by_noun)]))
     return out
 
 
@@ -175,6 +189,35 @@ def _lists_problems(where, decisions, cands, built, known_nouns, slot=None):
                 problems.append("%s: '%s': у места с числительным число не ограничивают" % (where, lemma))
             elif number is not None and number not in slot_numbers(_raw(slot), built[lemma]):
                 problems.append("%s: '%s': число %s месту не подходит" % (where, lemma, number))
+    return problems
+
+
+def _picked_problems(data, nouns, adjectives, known_nouns, known_adjs):
+    """Problems of the picked pairs: an unknown word, a pair the tags do not propose, a pair in `no` / `doubt`."""
+    picked = data.get("picked") or {}
+    adjs = {a["lemma_m"]: a for a in adjectives}
+    # section -> (built items by lemma, lemmas of the word lists); known_adjs are ids, "a_" + lemma
+    words = {"nouns": (nouns, known_nouns or set()),
+             "adjectives": (adjs, {key[len("a_"):] for key in known_adjs or ()})}
+    problems = []
+    for section, other in (PICKED, PICKED[::-1]):
+        for key, values in picked.get(section, {}).items():
+            where = "naturalness: picked, %s, %s" % (section, key)
+            for name, lemma in [(section, key)] + [(other, v) for v in values]:
+                built, known = words[name]
+                if lemma not in built and lemma not in known:
+                    problems.append("%s: неизвестное слово '%s'" % (where, lemma))
+            for value in values:
+                noun_lemma, adj_lemma = (key, value) if section == "nouns" else (value, key)
+                noun, adj = nouns.get(noun_lemma), adjs.get(adj_lemma)
+                if noun is None or adj is None:     # unknown (reported above) or not made by this build
+                    continue
+                pair = "пара '%s' + '%s'" % (adj_lemma, noun_lemma)
+                if not adj_candidates(adj, [noun]):
+                    problems.append("%s: %s не кандидат по тегам" % (where, pair))
+                decisions = data["adjectives"].get(adj["id"])
+                problems += ["%s: %s уже стоит в %s" % (where, pair, name) for name in ("no", "doubt")
+                             if isinstance(decisions, dict) and noun_lemma in _lemmas(decisions, name)]
     return problems
 
 
@@ -216,7 +259,7 @@ def validate_naturalness(data, templates, nouns, adjectives, known_nouns=None, k
                 problems.append("%s: неизвестное прилагательное (ключ — id, например a_geras)" % where)
             continue
         problems += _lists_problems(where, decisions, adj_candidates(adj, nouns), built, known_nouns)
-    return problems
+    return problems + _picked_problems(data, built, adjectives, known_nouns, known_adjs)
 
 
 class _Loader(yaml.SafeLoader):
@@ -305,23 +348,53 @@ def doubt_notes(text):
     return notes
 
 
-def load_naturalness(path, dir_path=None):
+def _yaml_files(folder):
+    if folder is None or not Path(folder).is_dir():
+        return []
+    return sorted(f for f in Path(folder).iterdir() if f.suffix in (".yaml", ".yml"))
+
+
+def _read(f):
+    """(text, mapping) of one YAML file."""
+    text = f.read_text(encoding="utf-8")
+    try:
+        raw = _yaml(text) or {}
+    except yaml.YAMLError as e:
+        raise ValueError("%s: %s" % (f, e))
+    if not isinstance(raw, dict):
+        raise ValueError("%s: нужен словарь {id шаблона: решения}" % f)
+    return text, raw
+
+
+def _load_picked(folder):
+    picked, seen = {name: {} for name in PICKED}, {}
+    for f in _yaml_files(folder):
+        for section, rec in _read(f)[1].items():
+            if section not in PICKED:
+                raise ValueError("%s: неизвестный раздел '%s' (только %s)" % (f, section, " / ".join(PICKED)))
+            if not isinstance(rec, dict):
+                raise ValueError("%s: %s — нужен словарь {слово: [слова]}" % (f, section))
+            for key, values in rec.items():
+                if not isinstance(values, list) or not all(isinstance(v, str) for v in values):
+                    raise ValueError("%s: %s, %s — нужен список слов" % (f, section, key))
+                if (section, key) in seen:
+                    raise ValueError("naturalness: picked, %s в двух файлах: %s и %s" % (key, seen[section, key], f.name))
+                seen[section, key] = f.name
+                picked[section][key] = values
+    return picked
+
+
+def load_naturalness(path, dir_path=None, picked_dir=None):
     """Decisions of `path` plus every *.yaml / *.yml in dir_path (missing files are fine). Returns
-    {"templates": {id: rec}, "adjectives": {id: rec}, "notes": {(id, place, lemma): comment}, "files": {id: file}}.
-    Raises ValueError when a template or an adjective is in two files, a key repeats inside one file, or a file is
-    not a mapping."""
+    {"templates": {id: rec}, "adjectives": {id: rec}, "notes": {(id, place, lemma): comment}, "files": {id: file},
+    "picked": {"nouns": {lemma: [lemma_m]}, "adjectives": {lemma_m: [lemma]}} (from picked_dir)}.
+    Raises ValueError when a template, an adjective or a picked word is in two files, a key repeats inside one file,
+    or a file is not of its shape."""
     files = [Path(path)] if Path(path).is_file() else []
-    if dir_path is not None and Path(dir_path).is_dir():
-        files += sorted(f for f in Path(dir_path).iterdir() if f.suffix in (".yaml", ".yml"))
-    data = {"templates": {}, "adjectives": {}, "notes": {}, "files": {}}
+    files += _yaml_files(dir_path)
+    data = {"templates": {}, "adjectives": {}, "notes": {}, "files": {}, "picked": _load_picked(picked_dir)}
     for f in files:
-        text = f.read_text(encoding="utf-8")
-        try:
-            raw = _yaml(text) or {}
-        except yaml.YAMLError as e:
-            raise ValueError("%s: %s" % (f, e))
-        if not isinstance(raw, dict):
-            raise ValueError("%s: нужен словарь {id шаблона: решения}" % f)
+        text, raw = _read(f)
         for key, rec in raw.items():
             if key == ADJECTIVES:
                 if not isinstance(rec, dict):
