@@ -294,7 +294,7 @@ def test_review_dump(tmp_path):
     assert sum("- mergaitė (%d): " % n in num for n in range(2, 9)) == 1    # a random 2-8, below the max of 9
     adj = (out / "adjectives.md").read_text(encoding="utf-8")
     pav = adj.split("## pavargęs")[1].split("\n## ")[0]
-    assert "- pavargęs draugas — уставший друг" in pav and "mama" not in pav and "katė" not in pav
+    assert "- pavargęs draugas — уставший друг" in pav and "mama" not in pav and "pavargusi katė" not in pav
     assert "- geras draugas — хороший друг" in adj
 
 

@@ -355,10 +355,7 @@ adjectives:
       - pensininkė  # «занятая пенсионерка» — с иронией
       - šeima  # «занятая семья» — можно, но редко
   a_alergiškas:
-    ok: [žmogus, vyras, moteris, vaikas, berniukas, mergaitė, vaikinas, mergina, draugas, draugė, žmonės, tėvas,
-        tėtis, motina, mama, žmona, sūnus, dukra, duktė, brolis, sesuo, senelis, senelė, močiutė, anūkas, anūkė,
-        dėdė, teta, pusbrolis, pusseserė, sūnėnas, dukterėčia, mamytė, tėtė, sesė, patėvis, pamotė, įbrolis, įseserė,
-        ligonis, ligonė]
+    ok: []
     no: [kaimynas, kaimynė, ponas, ponia, jaunimas, lietuvis, lietuvė, narys, narė, vegetaras, vegetarė, tinginys,
         tinginė, pensininkas, pensininkė, šeima, tėvai, seneliai, našlys, našlė, administratorius, administratorė,
         aktorius, aktorė, architektas, architektė, bendradarbis, bendradarbė, buhalteris, buhalterė, dainininkas,
@@ -377,6 +374,47 @@ adjectives:
       - viešnia  # в контексте ресторана/гостиницы — можно, иначе странно
       - klientas  # в контексте ресторана/гостиницы — можно, иначе странно
       - klientė  # в контексте ресторана/гостиницы — можно, иначе странно
+      - žmogus  # пара естественна, но в предложениях о людях (miega, padėkojau, einu su…) звучит странно — нужно своё предложение
+      - vyras  # пара естественна, но в предложениях о людях (miega, padėkojau, einu su…) звучит странно — нужно своё предложение
+      - moteris  # пара естественна, но в предложениях о людях (miega, padėkojau, einu su…) звучит странно — нужно своё предложение
+      - vaikas  # пара естественна, но в предложениях о людях (miega, padėkojau, einu su…) звучит странно — нужно своё предложение
+      - berniukas  # пара естественна, но в предложениях о людях (miega, padėkojau, einu su…) звучит странно — нужно своё предложение
+      - mergaitė  # пара естественна, но в предложениях о людях (miega, padėkojau, einu su…) звучит странно — нужно своё предложение
+      - vaikinas  # пара естественна, но в предложениях о людях (miega, padėkojau, einu su…) звучит странно — нужно своё предложение
+      - mergina  # пара естественна, но в предложениях о людях (miega, padėkojau, einu su…) звучит странно — нужно своё предложение
+      - draugas  # пара естественна, но в предложениях о людях (miega, padėkojau, einu su…) звучит странно — нужно своё предложение
+      - draugė  # пара естественна, но в предложениях о людях (miega, padėkojau, einu su…) звучит странно — нужно своё предложение
+      - žmonės  # пара естественна, но в предложениях о людях (miega, padėkojau, einu su…) звучит странно — нужно своё предложение
+      - tėvas  # пара естественна, но в предложениях о людях (miega, padėkojau, einu su…) звучит странно — нужно своё предложение
+      - tėtis  # пара естественна, но в предложениях о людях (miega, padėkojau, einu su…) звучит странно — нужно своё предложение
+      - motina  # пара естественна, но в предложениях о людях (miega, padėkojau, einu su…) звучит странно — нужно своё предложение
+      - mama  # пара естественна, но в предложениях о людях (miega, padėkojau, einu su…) звучит странно — нужно своё предложение
+      - žmona  # пара естественна, но в предложениях о людях (miega, padėkojau, einu su…) звучит странно — нужно своё предложение
+      - sūnus  # пара естественна, но в предложениях о людях (miega, padėkojau, einu su…) звучит странно — нужно своё предложение
+      - dukra  # пара естественна, но в предложениях о людях (miega, padėkojau, einu su…) звучит странно — нужно своё предложение
+      - duktė  # пара естественна, но в предложениях о людях (miega, padėkojau, einu su…) звучит странно — нужно своё предложение
+      - brolis  # пара естественна, но в предложениях о людях (miega, padėkojau, einu su…) звучит странно — нужно своё предложение
+      - sesuo  # пара естественна, но в предложениях о людях (miega, padėkojau, einu su…) звучит странно — нужно своё предложение
+      - senelis  # пара естественна, но в предложениях о людях (miega, padėkojau, einu su…) звучит странно — нужно своё предложение
+      - senelė  # пара естественна, но в предложениях о людях (miega, padėkojau, einu su…) звучит странно — нужно своё предложение
+      - močiutė  # пара естественна, но в предложениях о людях (miega, padėkojau, einu su…) звучит странно — нужно своё предложение
+      - anūkas  # пара естественна, но в предложениях о людях (miega, padėkojau, einu su…) звучит странно — нужно своё предложение
+      - anūkė  # пара естественна, но в предложениях о людях (miega, padėkojau, einu su…) звучит странно — нужно своё предложение
+      - dėdė  # пара естественна, но в предложениях о людях (miega, padėkojau, einu su…) звучит странно — нужно своё предложение
+      - teta  # пара естественна, но в предложениях о людях (miega, padėkojau, einu su…) звучит странно — нужно своё предложение
+      - pusbrolis  # пара естественна, но в предложениях о людях (miega, padėkojau, einu su…) звучит странно — нужно своё предложение
+      - pusseserė  # пара естественна, но в предложениях о людях (miega, padėkojau, einu su…) звучит странно — нужно своё предложение
+      - sūnėnas  # пара естественна, но в предложениях о людях (miega, padėkojau, einu su…) звучит странно — нужно своё предложение
+      - dukterėčia  # пара естественна, но в предложениях о людях (miega, padėkojau, einu su…) звучит странно — нужно своё предложение
+      - mamytė  # пара естественна, но в предложениях о людях (miega, padėkojau, einu su…) звучит странно — нужно своё предложение
+      - tėtė  # пара естественна, но в предложениях о людях (miega, padėkojau, einu su…) звучит странно — нужно своё предложение
+      - sesė  # пара естественна, но в предложениях о людях (miega, padėkojau, einu su…) звучит странно — нужно своё предложение
+      - patėvis  # пара естественна, но в предложениях о людях (miega, padėkojau, einu su…) звучит странно — нужно своё предложение
+      - pamotė  # пара естественна, но в предложениях о людях (miega, padėkojau, einu su…) звучит странно — нужно своё предложение
+      - įbrolis  # пара естественна, но в предложениях о людях (miega, padėkojau, einu su…) звучит странно — нужно своё предложение
+      - įseserė  # пара естественна, но в предложениях о людях (miega, padėkojau, einu su…) звучит странно — нужно своё предложение
+      - ligonis  # пара естественна, но в предложениях о людях (miega, padėkojau, einu su…) звучит странно — нужно своё предложение
+      - ligonė  # пара естественна, но в предложениях о людях (miega, padėkojau, einu su…) звучит странно — нужно своё предложение
   a_išsiskyręs:
     ok: [žmogus, vyras, moteris, draugas, draugė, kaimynas, kaimynė, tėvas, tėtis, motina, mama, sūnus, dukra, duktė,
         brolis, sesuo, anūkas, anūkė, dėdė, teta, pusbrolis, pusseserė, sūnėnas, dukterėčia, sesė, įbrolis, įseserė,
