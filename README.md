@@ -13,8 +13,9 @@
 ## Списки слов
 
 Источник правды — `../wordlists/` (папка `~/Downloads/lit/wordlists`, вне репозитория). В репозитории лежит
-копия нужных файлов в `data-src/wordlists/` (`01_nouns.md`, `02_adjectives.md`, `14_sekmes_a1_phrases.md`);
-сборка данных обновляет её автоматически. Править списки — только в `../wordlists/`.
+копия нужных файлов в `data-src/wordlists/` (`01_nouns.md`, `02_adjectives.md`, `14_sekmes_a1_phrases.md`,
+`15_countries.md` — из него берутся только слова из `data-src/countries.txt`); сборка данных обновляет её
+автоматически. Править списки — только в `../wordlists/`.
 
 ## Сборка данных
 
@@ -23,12 +24,19 @@ https://github.com/ispell-lt/ispell-lt/releases/download/rel-1.3.2/myspell-lt-1.
 Нужен установленный `hunspell` (`brew install hunspell`).
 
 ```bash
-.venv/bin/python tools/build_data.py --only data-src/stage1-words.txt \
+.venv/bin/python tools/build_data.py --all \
     --hunspell-dict .cache/hunspell/myspell-lt-1.3.2/lt_LT [--wordlists-src ../wordlists]
 ```
 
 Результат: `public/data/nouns.json`, `public/data/adjectives.json`, `report.md`. Без `--hunspell-dict`
 проверка орфографии пропускается (это пишется в отчёт). Ручные правки данных: `data-src/overrides.yaml`.
+
+Пробная сборка части слов — только в свою папку, иначе она заменит данные сайта:
+
+```bash
+.venv/bin/python tools/build_data.py --only data-src/stage1-words.txt \
+    --hunspell-dict .cache/hunspell/myspell-lt-1.3.2/lt_LT --out DIR --report DIR/report.md
+```
 
 ## Источники
 
