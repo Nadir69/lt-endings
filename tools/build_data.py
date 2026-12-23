@@ -20,22 +20,23 @@ from templates import (CLASSES, eligible_nouns, fixed_words, has_demonstrative, 
 from rules import CASES6, RuleResult, derive_ne, feminine_lemma, rule_adj, rule_noun, spelling_notes
 from manual_forms import as_lists, load_manual_forms, manual_distractors, validate_manual_forms
 from naturalness import doubts, gate_adjectives, gate_templates, load_naturalness, validate_naturalness
-from wordlists import parse_adjectives, parse_nouns
+from wordlists import parse_adjectives, parse_countries, parse_nouns
 
 SOURCE_LABEL = {"wiktionary": "Викисловарь", "rule": "по образцу", "derived": "производное", "manual": "вручную"}
 MANUAL_MARKER = "<!-- ручные пометки: генератор сохраняет всё ниже этой строки -->"
-WORDLIST_FILES = ("01_nouns.md", "02_adjectives.md", "14_sekmes_a1_phrases.md")
+WORDLIST_FILES = ("01_nouns.md", "02_adjectives.md", "14_sekmes_a1_phrases.md", "15_countries.md")
 
 # Default `sem` class by word-list section (spec 3.1); other sections give no class.
 TOPIC_SEM = {
     "people": ["person"], "family": ["person"], "professions": ["person"],
     "animals": ["animal"], "city": ["place"], "transport": ["transport"], "food": ["food"],
     "clothes": ["clothing"], "body": ["body"], "time": ["time"],
+    "countries": ["country"],
 }
 
 
 def sync_wordlists(src_dir, dst_dir):
-    """Copy the three word-list files; return [(name, source mtime ISO date)]. [] if src_dir is missing."""
+    """Copy the word-list files; return [(name, source mtime ISO date)]. [] if src_dir is missing."""
     src_dir, dst_dir = Path(src_dir), Path(dst_dir)
     if not src_dir.is_dir():
         return []
@@ -189,7 +190,8 @@ def build_noun(row, entry, ov):
 
 def build_rule_noun(row, result, ov, source="rule"):
     """Record of a noun whose forms come from `rules.rule_noun` (no vocative)."""
-    return _noun_record(row, result.forms, result.pattern, result.gender, result.number, True, row.lemma, ov, source)
+    return _noun_record(row, result.forms, result.pattern, result.gender, result.number, result.number != "sg_only",
+                        row.lemma, ov, source)
 
 
 def _adj_record(row, forms, pattern, ov, source, irregular=False, distractors=None):
@@ -309,6 +311,8 @@ def rule_candidate(pos, row, ov, subset):
     if pos == "noun":
         result = rule_noun(lemma, row.ru, ov)
         source = "rule"
+        if result is not None and row.topic == "countries":
+            result = result._replace(forms={"sg": result.forms["sg"]}, number="sg_only")
     else:
         result, source = None, "rule"
         base = lemma[2:] if lemma.startswith("ne") else None
@@ -623,7 +627,7 @@ def _report(synced, meta, table, missing, ambiguous, spelling, variants, hunspel
 def main(argv=None):
     p = argparse.ArgumentParser(description="Build the trainer data files")
     p.add_argument("--only", help="file with one lemma per line (exactly one of --all / --only)")
-    p.add_argument("--all", action="store_true", help="build every lemma of the word lists 01 and 02")
+    p.add_argument("--all", action="store_true", help="build every lemma of the lists 01, 02 and countries.txt")
     p.add_argument("--hunspell-dict", default=None, help="dictionary path without .aff/.dic")
     p.add_argument("--wordlists-src", default="../wordlists")
     p.add_argument("--subset", default="data-src/kaikki-subset.jsonl")
@@ -641,6 +645,8 @@ def main(argv=None):
     # Copy the source word lists only when writing the published data; a trial build to another folder keeps them.
     synced = sync_wordlists(a.wordlists_src, wl_dir) if Path(a.out) == Path("public/data") else []
     nouns = parse_nouns(wl_dir / "01_nouns.md")
+    with open("data-src/countries.txt", encoding="utf-8") as f:
+        nouns += parse_countries(wl_dir / "15_countries.md", f.read().split())
     adjs = parse_adjectives(wl_dir / "02_adjectives.md")
     check_duplicates(nouns)
     check_duplicates(adjs)

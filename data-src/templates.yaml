@@ -12,7 +12,7 @@
 - {id: tarp, lt: "Namas yra tarp {a}.", ru: "Дом стоит между {a:тв}.",
    slots: {a: {case: K, sem: [plant], number: pl, rule: "tarp (Ko?) + Kilmininkas — между чем?"}}}
 - {id: is, lt: "Grįžau iš {a}.", ru: "Я вернулся {из|с@a} {a:род}.",
-   slots: {a: {case: K, sem: [building, room], number: sg, exclude: [namas], rule: "iš (Ko?) + Kilmininkas — откуда?"}}}
+   slots: {a: {case: K, sem: [building, room, country], number: sg, exclude: [namas], rule: "iš (Ko?) + Kilmininkas — откуда?"}}}
 - {id: padekojau, lt: "Padėkojau {a}.", ru: "Я поблагодарил {a:вин}.",
    slots: {a: {case: N, sem: [person], number: any, rule: "padėkoti kam? → Naudininkas"}}}
 - {id: ruosiuosi, lt: "Ruošiuosi {a}.", ru: "Я готовлюсь к {a:дат}.",
@@ -21,6 +21,8 @@
    slots: {a: {case: G, sem: [person], number: any, rule: "pas (Ką?) + Galininkas — к кому?"}}}
 - {id: i, lt: "Einu į {a}.", ru: "Иду {в|на@a} {a:вин}.",
    slots: {a: {case: G, sem: [building, room, event], number: sg, rule: "į (Ką?) + Galininkas — куда?"}}}
+- {id: vaziuoju_i, lt: "Važiuoju į {a}.", ru: "Еду {в|на@a} {a:вин}.",
+   slots: {a: {case: G, sem: [country], number: sg, rule: "į (Ką?) + Galininkas — куда?"}}}
 - {id: po_g, lt: "Vaikščiojome po {a}.", ru: "Мы гуляли по {a:дат}.",
    slots: {a: {case: G, sem: [place], number: sg, exclude: [kelias], rule: "po (Ką?) + Galininkas — по чему? (по разным местам)"}}}
 - {id: uz_g, lt: "Ačiū už {a}.", ru: "Спасибо за {a:вин}.",
@@ -40,7 +42,7 @@
 - {id: vaziuoju, lt: "Važiuoju {a}.", ru: "Еду на {a:пр}.",
    slots: {a: {case: Į, sem: [transport], number: sg, rule: "važiuoti kuo? → Įnagininkas"}}}
 - {id: esu, lt: "Esu {a}.", ru: "Я {в|на@a} {a:мест}.",
-   slots: {a: {case: Vt, sem: [building, room], number: sg, exclude: [namas], rule: "kur? → Vietininkas"}}}
+   slots: {a: {case: Vt, sem: [building, room, country], number: sg, exclude: [namas], rule: "kur? → Vietininkas"}}}
 - {id: zaidzia, lt: "Vaikai žaidžia {a}.", ru: "Дети играют {в|на@a} {a:мест}.",
    slots: {a: {case: Vt, sem: [place], number: sg, exclude: [kelias], rule: "kur? → Vietininkas"}}}
 # Sentences with a numeral place (stage 1c): the number comes from the numeral (1, 2-9, 10+), so there is no `number`.

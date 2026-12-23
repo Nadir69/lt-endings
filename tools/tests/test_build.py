@@ -4,14 +4,18 @@ from pathlib import Path
 
 import pytest
 import yaml
-from build_data import (WORDLIST_FILES, build_adj, build_noun, check_class_overrides, check_duplicates,
-                        check_ru_overrides, main, sync_wordlists)
-from kaikki import pick_entry, read_subset
-from wordlists import AdjRow, NounRow, parse_adjectives, parse_nouns
+from build_data import (WORDLIST_FILES, build_adj, build_noun, build_rule_noun, check_class_overrides,
+                        check_duplicates, check_ru_overrides, main, rule_candidate, sync_wordlists)
+from kaikki import noun_forms, pick_entry, read_subset
+from naturalness import gate_adjectives, load_naturalness
+from rules import CASES6
+from wordlists import AdjRow, NounRow, parse_adjectives, parse_countries, parse_nouns
 
 ROOT = Path(__file__).parents[2]
 FIXTURE = read_subset(Path(__file__).parent / "fixtures" / "kaikki-sample.jsonl")
 OV = yaml.safe_load((ROOT / "data-src" / "overrides.yaml").read_text(encoding="utf-8"))
+COUNTRY_ROWS = parse_countries(ROOT / "data-src" / "wordlists" / "15_countries.md",
+                               (ROOT / "data-src" / "countries.txt").read_text(encoding="utf-8").split())
 
 
 def entry(word, pos):
@@ -103,7 +107,7 @@ def test_class_overrides_checked():
 def test_overrides_file_is_valid():
     """The real overrides: known classes and lemmas (the build stops on these problems)."""
     wl = ROOT / "data-src" / "wordlists"
-    nouns, adjs = parse_nouns(wl / "01_nouns.md"), parse_adjectives(wl / "02_adjectives.md")
+    nouns, adjs = parse_nouns(wl / "01_nouns.md") + COUNTRY_ROWS, parse_adjectives(wl / "02_adjectives.md")
     assert check_class_overrides(OV, nouns, adjs) == [] and check_ru_overrides(OV, nouns, adjs) == []
 
 
@@ -139,6 +143,51 @@ def test_sem_default_by_topic():
     assert build_noun(NounRow("naktis", "ночь", "clothes"), ENTRY_NAKTIS, ov)["sem"] == ["clothing"]
     assert build_noun(NounRow("naktis", "ночь", "home"), ENTRY_NAKTIS, ov)["sem"] == []
     assert build_noun(NounRow("naktis", "ночь", "home"), ENTRY_NAKTIS, {})["sem"] == []
+
+
+def country_records():
+    out = {}
+    for row in COUNTRY_ROWS:
+        if row.topic == "countries":
+            source, result, reasons = rule_candidate("noun", row, OV, {})
+            assert source == "rule" and reasons == []
+            out[row.lemma] = build_rule_noun(row, result, OV)
+    return out
+
+
+def test_country_forms():
+    """Singular only; the forms by rule equal the Wiktionary tables (Lietuva has none there)."""
+    records = country_records()
+    assert set(records) == {"Lietuva", "Vokietija", "Prancūzija", "Ispanija", "Ukraina", "Japonija"}
+    for n in records.values():
+        assert n["number"] == "sg_only" and n["countable"] is False and n["sem"] == ["country"]
+        assert set(n["forms"]) == {"sg"} and set(n["distractors"]) == {"sg"}
+    assert records["Lietuva"]["forms"]["sg"] == {"V": "Lietuva", "K": "Lietuvos", "N": "Lietuvai", "G": "Lietuvą",
+                                                 "Į": "Lietuva", "Vt": "Lietuvoje"}
+    tables = read_subset(Path(__file__).parent / "fixtures" / "kaikki-countries.jsonl")
+    assert {word for word, _ in tables} == set(records) - {"Lietuva"}
+    for (word, _), entries in tables.items():
+        wikt = noun_forms(pick_entry(entries)[0])
+        assert wikt.number == "sg_only"
+        assert {c: [records[word]["forms"]["sg"][c]] for c in CASES6} == {c: wikt.forms["sg"][c] for c in CASES6}
+
+
+def test_countries_never_take_adjectives():
+    """An adjective whose tags reach the countries (any, country) must have all of them in `exclude`."""
+    countries = country_records()
+    nat = load_naturalness(ROOT / "data-src" / "naturalness.yaml", ROOT / "data-src" / "naturalness")
+    adjs = [{"id": "a_" + lemma, "tags": tags} for lemma, tags in OV["adjective_tags"].items()]
+    adjs += [{"id": "a_test_any", "tags": ["any"]}, {"id": "a_test_country", "tags": ["country"]}]
+    gate_adjectives(adjs, list(countries.values()), nat)
+    reached = [a for a in adjs if {"any", "country"} & set(a["tags"])]
+    assert len(reached) >= 2 and all(set(a["exclude"]) == set(countries) for a in reached)
+
+
+def test_ispane_is_animate():
+    subset = read_subset(ROOT / "data-src" / "kaikki-subset.jsonl")
+    row = next(r for r in COUNTRY_ROWS if r.lemma == "ispanė")
+    n = build_noun(row, pick_entry(subset[("ispanė", "noun")])[0], OV)
+    assert n["ru_animate"] is True and n["ru_forms"]["pl"]["вин"] == "испанок"
 
 
 def test_countable_from_kaikki_and_override():
@@ -273,8 +322,8 @@ DICT = ".cache/hunspell/myspell-lt-1.3.2/lt_LT"
 HAVE_HUNSPELL = shutil.which("hunspell") is not None and (ROOT / (DICT + ".dic")).exists()
 # kaimynė, nepatogus: no Wiktionary table, by rule / from the base patogus; giminės: -ės with the Russian
 # «родственники» (gender unclear) and meniu (indeclinable): deferred. (tėtė and šuo, deferred in Task 2, now have
-# manual tables.)
-EXTRA = ["kaimynė", "nepatogus", "giminės", "meniu"]
+# manual tables.) Vokietija, Lietuva: countries, by rule; two words, the least a sentence place needs.
+EXTRA = ["kaimynė", "nepatogus", "giminės", "meniu", "Vokietija", "Lietuva"]
 
 
 def build_with_rules(monkeypatch, tmp_path, *extra_args):
@@ -304,6 +353,10 @@ def test_rule_words_and_deferred(monkeypatch, tmp_path):
     n = adjs["nepatogus"]
     assert n["source"] == "derived" and n["pattern"] == "a_us" and n["forms"]["m"]["sg"]["N"] == "nepatogiam"
     assert n["lemma_f"] == "nepatogi" and "Š" not in n["forms"]["f"]["sg"]
+
+    v = nouns["Vokietija"]
+    assert v["source"] == "rule" and v["number"] == "sg_only" and v["ru_forms"]["sg"]["вин"] == "Германию"
+    assert "| Vokietija | noun | n_a | sg_only | по образцу |" in section(report, "Слова")
 
     # deferred words: only in «Отложены», nowhere else
     for word in ("giminės", "meniu"):

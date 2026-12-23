@@ -51,6 +51,14 @@ def test_noun_ru_forms():
     assert noun_ru("коллега")["ru_gender"] == "m"
 
 
+def test_ru_keeps_capital():
+    sg = noun_ru("Германия")["ru_forms"]["sg"]
+    assert (sg["им"], sg["род"], sg["вин"], sg["мест"]) == ("Германия", "Германии", "Германию", "Германии")
+    night = noun_ru("ночь")["ru_forms"]
+    assert night["sg"]["тв"] == "ночью" and night["pl"]["род"] == "ночей"
+    assert noun_ru("Иванов день")["ru_forms"]["sg"]["род"] == "Иванова дня"      # word by word
+
+
 def test_noun_ru_all_cells_and_problems():
     les = noun_ru("лес")
     assert set(les["ru_forms"]) == {"sg", "pl"}

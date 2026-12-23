@@ -1,7 +1,8 @@
 import re
 from pathlib import Path
 
-from wordlists import parse_adjectives, parse_nouns
+import pytest
+from wordlists import parse_adjectives, parse_countries, parse_nouns
 
 WORDLISTS = Path(__file__).resolve().parents[2] / "data-src" / "wordlists"
 
@@ -28,3 +29,18 @@ def test_parse_adjectives():
     assert by["geras"].f_suffix == "-a"
     assert by["pavargęs"].f_suffix == "-usi"
     assert by["gražus"].ru == "красивый"
+
+
+def test_parse_countries():
+    path = WORDLISTS / "15_countries.md"
+    picked = (WORDLISTS.parent / "countries.txt").read_text(encoding="utf-8").split()
+    rows = parse_countries(path, picked)
+    by = {r.lemma: r for r in rows}
+    assert len(rows) == 14 and set(by) == set(picked)
+    assert by["Lietuva"].topic == "countries" and by["Lietuva"].ru == "Литва"
+    assert by["vokietė"].topic == "people"
+    assert [r.lemma for r in parse_countries(path, ["vokietis", "Ukraina", "Lietuva"])] == [
+        "Lietuva", "Ukraina", "vokietis"]                           # the file's order
+    for lemma in ("Atlantida", "Vilnius"):                          # renamed or removed; a city
+        with pytest.raises(ValueError, match=lemma):
+            parse_countries(path, ["Lietuva", lemma])

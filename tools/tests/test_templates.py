@@ -36,7 +36,7 @@ def lemmas(nouns):
 
 
 def test_all_templates_valid():
-    assert len(TEMPLATES) == 117
+    assert len(TEMPLATES) == 118
     assert validate_templates(TEMPLATES, NOUNS, PRONOUNS, DEMS) == []
 
 
@@ -105,6 +105,15 @@ def test_validation_catches_duplicate_id_and_empty_slot():
     problems = validate_templates([t, t, rare], NOUNS)
     assert any("повтор" in p for p in problems)
     assert any("y" in p and "слов" in p for p in problems)
+
+
+def test_class_without_words_in_the_build_is_not_a_template_problem():
+    """A slice build, or one without ispell-lt, has no countries: the gate leaves the sentence out. One word of the
+    class is still too few."""
+    t, others = template("vaziuoju_i"), [n for n in NOUNS if "country" not in n["sem"]]
+    assert validate_templates([t], others) == []
+    country = {**noun("sveikata"), "lemma": "Lietuva", "sem": ["country"]}
+    assert any("подходящих слов 1" in p for p in validate_templates([t], others + [country]))
 
 
 def test_slot_numbers():

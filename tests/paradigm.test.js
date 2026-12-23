@@ -43,6 +43,21 @@ test("pluralia tantum: one column; V task case: one row", () => {
   assert.deepEqual(paradigmTables(m, [false], D)[0].rows.map((r) => [r.caseId, r.isTaskCase]), [["V", true]]);
 });
 
+test("a country (sg_only): no plural column", () => {
+  const country = { id: "n_Vokietija", lemma: "Vokietija", gender: "f", number: "sg_only", countable: false,
+    irregular: false, sem: ["country"], stem_prefix: "Vokietij",
+    forms: { sg: { V: "Vokietija", K: "Vokietijos", N: "Vokietijai", G: "Vokietiją", "Į": "Vokietija", Vt: "Vokietijoje" } },
+    ru_forms: { sg: { "вин": "Германию" } }, ru_gender: "f", ru_animate: false, ru_number: null, ru_na: false };
+  const template = { id: "vaziuoju_i", lt: "Važiuoju į {a}.", ru: "Еду {в|на@a} {a:вин}.",
+    slots: { a: { case: "G", sem: ["country"], number: "sg", rule: "į (Ką?) + Galininkas — куда?" } } };
+  const DC = index({ nouns: [country], adjectives: [], templates: [template] });
+  const t = resolve({ key: "k", templateId: "vaziuoju_i", kind: "noun", blanks: ["a"],
+    fills: { a: { nounId: "n_Vokietija", number: "sg" } } }, DC);
+  const [tb] = paradigmTables(t, [false], DC);
+  assert.deepEqual(tb.columns, ["sg"]);
+  assert.deepEqual(tb.rows[1].cells, { sg: [{ forms: [{ stem: "Vokietij", ending: "ą" }] }] });
+});
+
 test("variants shown; only blanks with a wrong word; correct answer → no tables", () => {
   const t = resolve({ key: "k", templateId: "einu_su", kind: "noun", blanks: ["a", "b"],
     fills: { a: { nounId: "n_parkas", number: "sg" }, b: { nounId: "n_duktė", number: "sg" } } }, D);

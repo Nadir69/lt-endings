@@ -9,7 +9,8 @@ CASES6 = ("V", "K", "N", "G", "Į", "Vt")
 # only adjective tags (vedęs «женатый» → man, ištekėjusi «замужняя» → woman, vyresnis «старший» → kin), so that
 # pairs natural with a small part of the people only (*vedusi mama*, *vyresnis gydytojas*) are not even candidates.
 CLASSES = ("person", "man", "woman", "kin", "animal", "place", "building", "room", "container", "furniture", "opening",
-           "plant", "food", "drink", "clothing", "body", "transport", "object", "document", "time", "event", "topic")
+           "plant", "food", "drink", "clothing", "body", "transport", "object", "document", "time", "event", "topic",
+           "country")
 NUMBER_RULES = ("any", "sg", "pl", "daug")
 PRONOUN_CASES = ("K", "N", "G", "Į", "Vt")
 PRONOUN_RU_CASES = ("род", "дат", "вин", "тв", "пр")
@@ -338,7 +339,8 @@ def validate_templates(templates, nouns, pronouns=(), demonstratives=None):
                 problems.append("%s: пустой rule" % where)
             if ok:
                 found = len(eligible_nouns(slot, nouns))
-                if found < 2:
+                # no word of the build has the class (countries in a slice): the naturalness gate drops the template
+                if found < 2 and any(set(slot["sem"]) & set(n["sem"]) for n in nouns):
                     problems.append("%s: подходящих слов %d, нужно не меньше 2" % (where, found))
     return problems
 

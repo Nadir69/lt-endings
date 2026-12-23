@@ -22,6 +22,8 @@ TOPICS = {
     "Разное": "misc",
 }
 
+COUNTRY_TOPICS = {"Страны": "countries", "Жители": "people"}      # 15_countries.md; its cities are not used
+
 NounRow = namedtuple("NounRow", "lemma ru topic")
 AdjRow = namedtuple("AdjRow", "lemma_m f_suffix ru")
 
@@ -56,6 +58,20 @@ def parse_nouns(path):
             raise ValueError("unknown topic heading: %r" % heading)
         lemma, ru = _split_row(line)
         rows.append(NounRow(lemma, ru, TOPICS[heading]))
+    return rows
+
+
+def parse_countries(path, picked):
+    """Rows of the picked countries and residents, in the file's order; a picked lemma not there is an error."""
+    rows = []
+    for heading, line in _entries(path):
+        lemma, ru = _split_row(line)
+        if heading in COUNTRY_TOPICS and lemma in picked:
+            rows.append(NounRow(lemma, ru, COUNTRY_TOPICS[heading]))
+    missing = set(picked) - {r.lemma for r in rows}
+    if missing:
+        raise ValueError("picked words not among the countries and residents of %s: %s"
+                         % (path, ", ".join(sorted(missing))))
     return rows
 
 

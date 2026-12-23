@@ -50,7 +50,8 @@ is:
          ministerija, stadionas, baseinas, viešbutis, bendrabutis, sodyba, restoranas, kavinė, baras, picerija,
          valgykla, kepyklėlė, turgus, knygynas, kirpykla, valykla, skalbykla, siuvykla, taisykla,
          degalinė, bokštas, katedra, galerija, stotis, aerouostas, autoservisas, kolegija, akademija,
-         universitetas, fakultetas, agentūra, administracija]
+         universitetas, fakultetas, agentūra, administracija,
+         Lietuva, Vokietija, Prancūzija, Ispanija, Ukraina, Japonija]
     no: [butas, kambarys, miegamasis, svetainė, vonia, koridorius, balkonas, laiptinė, liftas, auditorija,
          klasė, darbovietė, virtuvė]   # засев: virtuvė — «вернулся из кухни» как другие комнаты квартиры (говорят atėjau iš)
     doubt:
@@ -161,6 +162,10 @@ vaziuoju:
          mikroautobusas]
     doubt:
       - keltas        # паромом обычнее «plaukiu keltu»; ru «еду на пароме» на грани
+vaziuoju_i:
+  text: e66fb5fb
+  a:
+    ok: [Lietuva, Vokietija, Prancūzija, Ispanija, Ukraina, Japonija]
 esu:
   text: a73a741d
   a:
@@ -170,7 +175,8 @@ esu:
          ministerija, stadionas, baseinas, viešbutis, bendrabutis, sodyba, restoranas, kavinė, baras, picerija,
          valgykla, kepyklėlė, turgus, knygynas, kirpykla, valykla, skalbykla, siuvykla, taisykla, degalinė,
          salė, bokštas, katedra, galerija, stotis, aerouostas, autoservisas, kolegija, akademija,
-         universitetas, auditorija, klasė, fakultetas, agentūra, administracija]
+         universitetas, auditorija, klasė, fakultetas, agentūra, administracija,
+         Lietuva, Vokietija, Prancūzija, Ispanija, Ukraina, Japonija]
     no: [kioskas, darbovietė]
     doubt:
       - biuras        # ru: «я в бюро» — biuras = офис; нужно «в офисе»

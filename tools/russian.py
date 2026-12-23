@@ -138,6 +138,8 @@ def noun_ru(word):
                     form = _inflect(p, grams | extra)
                     if form is None:
                         problems.append("нет формы %s.%s у «%s», оставлено «%s»" % (number, case, w, w))
+                    elif w[0].isupper():
+                        form = form[0].upper() + form[1:]
                 out.append(form or w)
             forms[number][case] = " ".join(out)
     if "pl" not in forms:
