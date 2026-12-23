@@ -10,7 +10,10 @@ Sentences are rendered by the app's own code (tools/render_specs.mjs, needs node
 --approved writes every approved combination instead (each approved word in each approved number, same sentences),
 for an independent check: the files say nothing about decisions, other lists or reasons.
 
-Usage (repo root): .venv/bin/python tools/review_dump.py --out DIR [--approved] [--templates id,...] [--data DIR]
+--lemmas FILE (one lemma per line) keeps only these words: in a template file the word under review is from the
+list (the other place is filled as usual); in adjectives.md the noun or the adjective (lemma_m) of a pair is.
+
+Usage (repo root): .venv/bin/python tools/review_dump.py --out DIR [--approved] [--templates id,...] [--lemmas FILE] [--data DIR]
 Use --data of an `--all` build (built into a temporary folder) to review the whole dictionary.
 """
 import argparse
@@ -158,10 +161,15 @@ def adjective_pair(adj, noun):
     return "%s — %s %s" % (lt, ru_adj, noun["ru_forms"][ru_number]["им"])
 
 
-def adjectives_file(adjectives, nouns, nat):
+def _listed(lemmas, adj, noun_lemma):
+    """--lemmas: is the noun or the adjective of the pair in the list (None: no list, every pair)."""
+    return lemmas is None or noun_lemma in lemmas or adj["lemma_m"] in lemmas
+
+
+def adjectives_file(adjectives, nouns, nat, lemmas=None):
     by_lemma = {n["lemma"]: n for n in nouns}
     todo = dict(gate_adjectives([dict(a) for a in adjectives], nouns, nat))
-    todo = {key: [lemma for lemma in left if pair_numbers(a, by_lemma[lemma])]
+    todo = {key: [lemma for lemma in left if pair_numbers(a, by_lemma[lemma]) and _listed(lemmas, a, lemma)]
             for a in adjectives for key, left in [(a["id"], todo.get(a["id"], []))]}
     L = ["# Прилагательное + существительное: непроверенные пары", "",
          "Решения: `adjectives: {<id>: {ok: [...], no: [...], doubt: [...]}}` в data-src/naturalness*.yaml "
@@ -171,6 +179,8 @@ def adjectives_file(adjectives, nouns, nat):
         if not a.get("tags"):
             continue
         left = todo.get(a["id"], [])
+        if lemmas is not None and not left:
+            continue
         total += len(left)
         L += ["## %s (%s) — %s, теги: %s; непроверенных %d / %d" % (
             a["lemma_m"], _ru_gloss(a), a["id"], ", ".join(a["tags"]), len(left), len(_possible(a, nouns))), ""]
@@ -181,7 +191,7 @@ def adjectives_file(adjectives, nouns, nat):
     return "\n".join(L).rstrip("\n") + "\n"
 
 
-def approved_adjectives_file(adjectives, nouns, nat):
+def approved_adjectives_file(adjectives, nouns, nat, lemmas=None):
     """Every approved adjective + noun pair, nominative singular; nothing about decisions."""
     by_lemma = {n["lemma"]: n for n in nouns}
     gated = [dict(a) for a in adjectives if a.get("tags")]
@@ -190,7 +200,8 @@ def approved_adjectives_file(adjectives, nouns, nat):
     total = 0
     for a in gated:
         exclude = set(a["exclude"])
-        pairs = [n["lemma"] for n in _possible(a, nouns) if n["lemma"] not in exclude]
+        pairs = [n["lemma"] for n in _possible(a, nouns)
+                 if n["lemma"] not in exclude and _listed(lemmas, a, n["lemma"])]
         if not pairs:
             continue
         total += len(pairs)
@@ -212,6 +223,7 @@ def main(argv=None):
     p.add_argument("--seed", type=int, default=1)
     p.add_argument("--approved", action="store_true",
                    help="write every approved combination instead (for an independent check)")
+    p.add_argument("--lemmas", help="file with one lemma per line: only these words")
     a = p.parse_args(argv)
 
     data = _load(a.data)
@@ -226,12 +238,20 @@ def main(argv=None):
         chosen = [t for t in templates if t["id"] in wanted]
     else:
         chosen = templates
+    lemmas = None
+    if a.lemmas:
+        lemmas = {line.strip() for line in Path(a.lemmas).read_text(encoding="utf-8").splitlines() if line.strip()}
+        unknown = lemmas - {n["lemma"] for n in data["nouns"]} - {x["lemma_m"] for x in data["adjectives"]}
+        if unknown:
+            print("unknown lemmas: %s" % ", ".join(sorted(unknown)), file=sys.stderr)
     rng = random.Random(a.seed)
     which = "approved" if a.approved else "unreviewed"
     if a.approved:          # only what the build publishes: a gated place with fewer than MIN_WORDS words drops it
         published = {t["id"] for t in gate_templates(copy.deepcopy(chosen), data["nouns"], nat)[0]}
         chosen = [t for t in chosen if t["id"] in published]
     jobs = [(t, template_specs(t, data["nouns"], nat, rng, which)) for t in chosen]
+    if lemmas is not None:
+        jobs = [(t, [r for r in rows if r[1] in lemmas]) for t, rows in jobs]
     jobs = [(t, rows) for t, rows in jobs if rows]
     sentences = render([spec for _, rows in jobs for *_, spec in rows], data, templates) if jobs else []
     out = Path(a.out)
@@ -241,7 +261,7 @@ def main(argv=None):
         (out / ("%s.md" % t["id"])).write_text(template_file(t, rows, sentences[pos:pos + len(rows)], nat, which),
                                                encoding="utf-8")
         pos += len(rows)
-    adjectives = (approved_adjectives_file if a.approved else adjectives_file)(data["adjectives"], data["nouns"], nat)
+    adjectives = (approved_adjectives_file if a.approved else adjectives_file)(data["adjectives"], data["nouns"], nat, lemmas)
     (out / "adjectives.md").write_text(adjectives, encoding="utf-8")
     print("templates with %s combinations: %d, sentences: %d, files in %s"
           % (which, len(jobs), len(sentences), out))

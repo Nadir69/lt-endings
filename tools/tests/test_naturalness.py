@@ -340,6 +340,38 @@ def test_review_dump_approved(tmp_path):
             assert word not in body, (name, word)
 
 
+@pytest.mark.skipif(not HAVE_NODE, reason="node not installed")
+def test_review_dump_lemmas(tmp_path):
+    """--lemmas: only the listed words in the template files; in adjectives.md only pairs whose noun or adjective is
+    listed. An unknown lemma is named, not fatal. Works with and without --approved."""
+    miega = template("miega")
+    nat = tmp_path / "naturalness.yaml"
+    words = tmp_path / "words.txt"
+
+    def dump(out, lemma_lines, *extra):
+        words.write_text(lemma_lines, encoding="utf-8")
+        res = subprocess.run([sys.executable, str(ROOT / "tools/review_dump.py"), "--out", str(tmp_path / out),
+                              "--naturalness", str(nat), "--templates", "miega", "--lemmas", str(words), *extra],
+                             cwd=ROOT, check=True, capture_output=True, text=True)
+        texts = [(tmp_path / out / name).read_text(encoding="utf-8") for name in ("miega.md", "adjectives.md")]
+        return [[line for line in text.split("\n") if line.startswith("- ")] for text in texts] + [res.stderr]
+
+    nat.write_text("{}", encoding="utf-8")
+    rows, pairs, err = dump("todo", "mergaitė\n\nnerazodzio\n")
+    assert rows and all(r.startswith("- mergaitė (") for r in rows)
+    assert pairs and all("mergait" in p for p in pairs) and "- gera mergaitė — хорошая девочка" in pairs
+    assert "nerazodzio" in err and "mergaitė" not in err
+
+    nat.write_text(yaml.safe_dump({
+        "miega": {"text": text_key(miega), "a": {"ok": ["mergaitė", "draugas"]}},
+        "adjectives": {"a_geras": {"ok": ["mergaitė", "draugas"]}, "a_pavargęs": {"ok": ["mama", "draugas"]}},
+    }, allow_unicode=True), encoding="utf-8")
+    rows, pairs, _ = dump("approved", "mergaitė\npavargęs\n", "--approved")
+    assert rows and all(r.startswith("- mergaitė (") for r in rows)
+    assert sorted(p.split(" — ")[0] for p in pairs) == [
+        "- gera mergaitė", "- pavargusi mama", "- pavargęs draugas"]
+
+
 def test_review_dump_adjective_pairs_respect_adjective_numbers():
     """An adjective with `numbers` (overrides.adjective_numbers) binds only nouns with both numbers: an sg-only
     adjective is shown in the singular, a plural-only noun keeps its plural (medinės durys: one door), a pl-only
