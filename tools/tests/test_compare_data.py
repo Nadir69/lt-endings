@@ -80,3 +80,33 @@ def test_cli(tmp_path):
     same, lost = run("old", "old"), run("old", "new")
     assert (same.returncode, same.stdout) == (0, "")
     assert (lost.returncode, lost.stdout) == (1, "шаблон miega исчез\n")
+
+
+def test_fields_that_decide_use():
+    """countable / irregular / number / gender of a word, number / case of a place: any change is listed."""
+    for field, value in (("countable", False), ("irregular", True), ("number", "sg_only"), ("gender", "m")):
+        new = copy.deepcopy(OLD)
+        new["nouns"][0][field] = value
+        lines = compare(OLD, new)
+        assert len(lines) == 1 and "mama (n_mama): %s:" % field in lines[0], (field, lines)
+    for field in ("number", "case"):
+        new = copy.deepcopy(OLD)
+        new["templates"][0]["slots"]["b"][field] = "sg"
+        lines = compare(OLD, new)
+        assert len(lines) == 1 and "miega, место b: %s:" % field in lines[0], (field, lines)
+    new = copy.deepcopy(OLD)
+    new["nouns"][0].update(countable=True, irregular=False)          # the defaults written out
+    assert compare(OLD, new) == []
+
+
+def test_absent_optional_fields():
+    bare = copy.deepcopy(OLD)
+    del bare["adjectives"][0]["numbers"]                             # absent: both numbers
+    assert compare(bare, OLD) == [] and compare(OLD, bare) == []
+    new = copy.deepcopy(OLD)
+    new["adjectives"][0]["numbers"] = ["sg"]
+    assert compare(bare, new) == ["geras (a_geras): numbers: пропало pl"]
+    for approved in ([], [{"lemma": "mama", "numbers": ["sg"]}, {"lemma": "namas", "numbers": ["sg"]}]):
+        new = copy.deepcopy(OLD)
+        new["templates"][0]["slots"]["b"]["approved"] = approved     # limits a place that had no limit
+        assert compare(OLD, new) == ["miega, место b: появился список approved"]

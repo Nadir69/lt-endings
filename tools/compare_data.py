@@ -7,6 +7,10 @@ import json
 import sys
 from pathlib import Path
 
+# Fields that decide whether and how the app uses a word or a place: any change is listed (value: when absent).
+WORD_FIELDS = {"number": None, "gender": None, "countable": True, "irregular": False}
+SLOT_FIELDS = {"number": None, "case": None}
+
 
 def _leaves(value, path):
     """(dotted path, value) of every cell; a list of variants is one cell."""
@@ -22,6 +26,11 @@ def _lost(where, field, old, new):
     return ["%s: %s: пропало %s" % (where, field, ", ".join(gone))] if gone else []
 
 
+def _changed(where, old, new, fields):
+    return ["%s: %s: было %s, стало %s" % (where, f, old.get(f, default), new.get(f, default))
+            for f, default in fields.items() if old.get(f, default) != new.get(f, default)]
+
+
 def _words(old, new, old_nouns):
     """Lines for the nouns or the adjectives, matched by id."""
     by_id = {w["id"]: w for w in new}
@@ -32,13 +41,14 @@ def _words(old, new, old_nouns):
         if now is None:
             out.append("%s: слово исчезло" % where)
             continue
+        out += _changed(where, w, now, WORD_FIELDS)
         for field in ("forms", "ru_forms"):
             cells = dict(_leaves(now.get(field, {}), field))
             out += ["%s: %s: было %s, стало %s" % (where, path, value, cells.get(path, "ничего"))
                     for path, value in _leaves(w.get(field, {}), field) if cells.get(path) != value]
         # the app pairs an adjective with a noun by tags × sem, minus `exclude`
-        for field in ("sem", "tags", "numbers"):
-            out += _lost(where, field, w.get(field, []), now.get(field, []))
+        for field, default in (("sem", []), ("tags", []), ("numbers", ["sg", "pl"])):
+            out += _lost(where, field, w.get(field, default), now.get(field, default))
         added = [x for x in now.get("exclude", []) if x in old_nouns and x not in w.get("exclude", [])]
         if added:
             out.append("%s: в exclude добавилось: %s" % (where, ", ".join(added)))
@@ -55,6 +65,9 @@ def _templates(old, new):
         for name, slot in t["slots"].items():
             where = "%s, место %s" % (t["id"], name)
             now = by_id[t["id"]]["slots"].get(name, {})
+            out += _changed(where, slot, now, SLOT_FIELDS)
+            if "approved" not in slot and "approved" in now:      # the app then takes these words only
+                out.append("%s: появился список approved" % where)
             numbers = {a["lemma"]: a["numbers"] for a in now.get("approved", [])}
             for a in slot.get("approved", []):
                 if a["lemma"] not in numbers:
