@@ -168,9 +168,9 @@ def _generated(item):
         return {n: {c: [base + table[n][c]] for c in cells} for n, cells in forms.items()}
     if pattern in ("n_pron", "a_pron"):
         stem = item.get("lemma_m", lemma)
-        base = stem[:-len("asis")] if stem.endswith("asis") else stem[:-len("ysis")]
+        base = next(stem[:-len(e)] for e in ("asis", "ysis", "oji") if stem.endswith(e))
         if pattern == "n_pron":
-            return _short_forms(base, ADJ_ENDINGS["a_as"]["m"], forms)
+            return _short_forms(base, ADJ_ENDINGS["a_as"][item["gender"]], forms)
         return {g: _short_forms(base, ADJ_ENDINGS["a_as"][g], forms[g]) for g in forms}
     try:
         if is_adj(item):

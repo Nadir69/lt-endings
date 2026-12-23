@@ -129,6 +129,34 @@ def test_irregular_tables():
     assert items["žmonės"]["number"] == "pl_only" and "sg" not in items["žmonės"]["forms"]
 
 
+# K sg and K pl as the source gives them (the VDU analyser's «vns. kilm.» / «dgs. kilm.»; for žvejys, obelis, pačiūžos,
+# jaunasis and jaunoji also the en.wiktionary tables).
+NEW_NOUNS_K = {
+    "alergologas": ("alergologo", "alergologų"), "dermatologė": ("dermatologės", "dermatologių"),
+    "žvejys": ("žvejo", "žvejų"), "kivis": ("kivio", "kivių"), "kečupas": ("kečupo", "kečupų"),
+    "pakelis": ("pakelio", "pakelių"), "obelis": (["obelies", "obels"], "obelų"), "ežiuolė": ("ežiuolės", "ežiuolių"),
+    "jaunasis": ("jaunojo", "jaunųjų"), "jaunoji": ("jaunosios", "jaunųjų"),
+    "kirpčiukai": (None, "kirpčiukų"), "manai": (None, "manų"), "rogutės": (None, "rogučių"),
+    "pačiūžos": (None, "pačiūžų"),
+}
+NEW_ADJS_K = {      # K sg m, sg f, pl (one form for both genders)
+    "kumpas": ("kumpo", "kumpos", "kumpų"), "apsvaigęs": ("apsvaigusio", "apsvaigusios", "apsvaigusių"),
+}
+
+
+def test_new_manual_words():
+    items = by_lemma()
+    for lemma, (sg, pl) in NEW_NOUNS_K.items():
+        forms = items[lemma]["forms"]
+        assert (forms["sg"]["K"] if "sg" in forms else None, forms["pl"]["K"]) == (sg, pl), lemma
+    for lemma, (m, f, pl) in NEW_ADJS_K.items():
+        forms = items[lemma]["forms"]
+        assert (forms["m"]["sg"]["K"], forms["f"]["sg"]["K"]) == (m, f), lemma
+        assert forms["m"]["pl"]["K"] == forms["f"]["pl"]["K"] == pl, lemma
+    irregular = {w for w in list(NEW_NOUNS_K) + list(NEW_ADJS_K) if items[w]["irregular"]}
+    assert irregular == {"jaunasis", "jaunoji", "apsvaigęs"}
+
+
 def test_manual_distractors_never_correct():
     for item in load_manual_forms(MANUAL):
         d = manual_distractors(item)
@@ -184,6 +212,8 @@ def test_uo_distractors_are_learner_errors():
 def test_pronominal_distractors_are_short_forms():
     d = manual_distractors(by_lemma()["miegamasis"])
     assert "miegamo" in d["sg"]["K"] and "miegamam" in d["sg"]["N"]
+    f = manual_distractors(by_lemma()["jaunoji"])       # the feminine: jaunos, not «jauo»
+    assert f["sg"]["K"] == ["jaunos"] and f["sg"]["Vt"] == ["jaunoje"] and f["pl"]["N"] == ["jaunoms"]
 
 
 # ---------------------------------------------------------------- build

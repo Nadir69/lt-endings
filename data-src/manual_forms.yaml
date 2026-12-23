@@ -491,3 +491,180 @@
     f:
       sg: {V: baigiamoji, K: baigiamosios, N: baigiamajai, G: baigiamąją, Į: baigiamąja, Vt: baigiamojoje}
       pl: {V: baigiamosios, K: baigiamųjų, N: baigiamosioms, G: baigiamąsias, Į: baigiamosiomis, Vt: baigiamosiose}
+
+# До rogutės (9 слов; план новых слов, задача 4, 2026-12-23): ispell-lt не знает слово, формы по tools/rules.py, каждую клетку
+# VDU читает как сущ. этого рода, числа и падежа (выдуманные и неверные формы VDU не читает).
+- lemma: alergologas
+  gender: m
+  number: both
+  pattern: n_as
+  irregular: false
+  not_distractors: [alergologių]    # VDU разбирает как настоящие формы
+  source: [tools/rules.py, https://kalbu.vdu.lt/mokymosi-priemones/kirciuoklis/]
+  forms:
+    sg: {V: alergologas, K: alergologo, N: alergologui, G: alergologą, Į: alergologu, Vt: alergologe}
+    pl: {V: alergologai, K: alergologų, N: alergologams, G: alergologus, Į: alergologais, Vt: alergologuose}
+
+- lemma: dermatologė
+  gender: f
+  number: both
+  pattern: n_e
+  irregular: false
+  source: [tools/rules.py, https://kalbu.vdu.lt/mokymosi-priemones/kirciuoklis/]
+  forms:
+    sg: {V: dermatologė, K: dermatologės, N: dermatologei, G: dermatologę, Į: dermatologe, Vt: dermatologėje}
+    pl: {V: dermatologės, K: dermatologių, N: dermatologėms, G: dermatologes, Į: dermatologėmis, Vt: dermatologėse}
+
+- lemma: kirpčiukai
+  gender: m
+  number: pl_only
+  pattern: n_as
+  irregular: false
+  source: [tools/rules.py, https://kalbu.vdu.lt/mokymosi-priemones/kirciuoklis/]
+  forms:
+    pl: {V: kirpčiukai, K: kirpčiukų, N: kirpčiukams, G: kirpčiukus, Į: kirpčiukais, Vt: kirpčiukuose}
+
+- lemma: kivis
+  gender: m
+  number: both
+  pattern: n_is
+  irregular: false
+  source: [tools/rules.py, https://kalbu.vdu.lt/mokymosi-priemones/kirciuoklis/]
+  forms:
+    sg: {V: kivis, K: kivio, N: kiviui, G: kivį, Į: kiviu, Vt: kivyje}
+    pl: {V: kiviai, K: kivių, N: kiviams, G: kivius, Į: kiviais, Vt: kiviuose}
+
+- lemma: manai
+  gender: m
+  number: pl_only
+  pattern: n_as
+  irregular: false
+  not_distractors: [manių]    # VDU разбирает как настоящие формы
+  source: [tools/rules.py, https://kalbu.vdu.lt/mokymosi-priemones/kirciuoklis/]
+  forms:
+    pl: {V: manai, K: manų, N: manams, G: manus, Į: manais, Vt: manuose}
+
+- lemma: kečupas
+  gender: m
+  number: both
+  pattern: n_as
+  irregular: false
+  source: [tools/rules.py, https://kalbu.vdu.lt/mokymosi-priemones/kirciuoklis/]
+  forms:
+    sg: {V: kečupas, K: kečupo, N: kečupui, G: kečupą, Į: kečupu, Vt: kečupe}
+    pl: {V: kečupai, K: kečupų, N: kečupams, G: kečupus, Į: kečupais, Vt: kečupuose}
+
+- lemma: pakelis
+  gender: m
+  number: both
+  pattern: n_is
+  irregular: false
+  source: [tools/rules.py, https://kalbu.vdu.lt/mokymosi-priemones/kirciuoklis/]
+  forms:
+    sg: {V: pakelis, K: pakelio, N: pakeliui, G: pakelį, Į: pakeliu, Vt: pakelyje}
+    pl: {V: pakeliai, K: pakelių, N: pakeliams, G: pakelius, Į: pakeliais, Vt: pakeliuose}
+
+- lemma: ežiuolė
+  gender: f
+  number: both
+  pattern: n_e
+  irregular: false
+  source: [tools/rules.py, https://kalbu.vdu.lt/mokymosi-priemones/kirciuoklis/]
+  forms:
+    sg: {V: ežiuolė, K: ežiuolės, N: ežiuolei, G: ežiuolę, Į: ežiuole, Vt: ežiuolėje}
+    pl: {V: ežiuolės, K: ežiuolių, N: ežiuolėms, G: ežiuoles, Į: ežiuolėmis, Vt: ežiuolėse}
+
+- lemma: rogutės
+  gender: f
+  number: pl_only
+  pattern: n_e
+  irregular: false
+  source: [tools/rules.py, https://kalbu.vdu.lt/mokymosi-priemones/kirciuoklis/]
+  forms:
+    pl: {V: rogutės, K: rogučių, N: rogutėms, G: rogutes, Į: rogutėmis, Vt: rogutėse}
+
+# мн. ч. pačiūža (en.wiktionary); VDU — каждая форма, mot. g.
+- lemma: pačiūžos
+  gender: f
+  number: pl_only
+  pattern: n_a
+  irregular: false
+  source: [https://en.wiktionary.org/wiki/pačiūža, https://kalbu.vdu.lt/mokymosi-priemones/kirciuoklis/]
+  forms:
+    pl: {V: pačiūžos, K: pačiūžų, N: pačiūžoms, G: pačiūžas, Į: pačiūžomis, Vt: pačiūžose}
+
+# en.wiktionary = de.wiktionary; VDU. После j «i» не пишется: žvejo, žvejai (по образцу было бы «žvejio» — VDU не знает)
+- lemma: žvejys
+  gender: m
+  number: both
+  pattern: n_is
+  irregular: false
+  replaces_wiktionary: "таблица верна, но сборка её не разбирает (K «žvejo» без i)"
+  source: [https://en.wiktionary.org/wiki/žvejys, https://de.wiktionary.org/wiki/žvejys, https://kalbu.vdu.lt/mokymosi-priemones/kirciuoklis/]
+  forms:
+    sg: {V: žvejys, K: žvejo, N: žvejui, G: žvejį, Į: žveju, Vt: žvejyje}
+    pl: {V: žvejai, K: žvejų, N: žvejams, G: žvejus, Į: žvejais, Vt: žvejuose}
+
+# en, lt и de.wiktionary; VDU. K ед. ч. obels — en, lt и VDU; obelių (K мн. ч.) и obelia (Į) — только en: не взяты
+- lemma: obelis
+  gender: f
+  number: both
+  pattern: n_is3
+  irregular: false
+  not_distractors: [obele, obelei, obeles, obeliais, obeliams, obeliuose, obelius, obelių, obelė, obelėje, obelėmis, obelėms, obelės, obelėse, obelę]    # VDU разбирает как настоящие формы
+  replaces_wiktionary: "таблица верна, но сборка её не разбирает (в выгрузке первой в K ед. ч. стоит «obels»)"
+  source: [https://en.wiktionary.org/wiki/obelis, https://lt.wiktionary.org/wiki/obelis, https://de.wiktionary.org/wiki/obelis, https://kalbu.vdu.lt/mokymosi-priemones/kirciuoklis/]
+  forms:
+    sg: {V: obelis, K: [obelies, obels], N: obeliai, G: obelį, Į: obelimi, Vt: obelyje}
+    pl: {V: obelys, K: obelų, N: obelims, G: obelis, Į: obelimis, Vt: obelyse}
+
+# местоименные формы jaunas (en.wiktionary); VDU — каждая форма и как сущ. (dkt.)
+- lemma: jaunasis
+  gender: m
+  number: both
+  pattern: n_pron
+  irregular: true
+  source: [https://en.wiktionary.org/wiki/jaunas, https://kalbu.vdu.lt/mokymosi-priemones/kirciuoklis/]
+  forms:
+    sg: {V: jaunasis, K: jaunojo, N: jaunajam, G: jaunąjį, Į: jaunuoju, Vt: jaunajame}
+    pl: {V: jaunieji, K: jaunųjų, N: jauniesiems, G: jaunuosius, Į: jaunaisiais, Vt: jaunuosiuose}
+
+# местоименные формы jaunas (en.wiktionary); VDU — каждая форма и как сущ. (dkt.)
+- lemma: jaunoji
+  gender: f
+  number: both
+  pattern: n_pron
+  irregular: true
+  source: [https://en.wiktionary.org/wiki/jaunas, https://kalbu.vdu.lt/mokymosi-priemones/kirciuoklis/]
+  forms:
+    sg: {V: jaunoji, K: jaunosios, N: jaunajai, G: jaunąją, Į: jaunąja, Vt: jaunojoje}
+    pl: {V: jaunosios, K: jaunųjų, N: jaunosioms, G: jaunąsias, Į: jaunosiomis, Vt: jaunosiose}
+
+# ispell-lt не знает слово; по tools/rules.py, VDU — каждая форма (bdv.)
+- lemma_m: kumpas
+  lemma_f: kumpa
+  pattern: a_as
+  irregular: false
+  not_distractors: [kumpei, kumpia, kumpiam, kumpiame, kumpią, kumpė, kumpę]    # VDU разбирает как настоящие формы
+  source: [tools/rules.py, https://kalbu.vdu.lt/mokymosi-priemones/kirciuoklis/]
+  forms:
+    m:
+      sg: {V: kumpas, K: kumpo, N: kumpam, G: kumpą, Į: kumpu, Vt: kumpame}
+      pl: {V: kumpi, K: kumpų, N: kumpiems, G: kumpus, Į: kumpais, Vt: kumpuose}
+    f:
+      sg: {V: kumpa, K: kumpos, N: kumpai, G: kumpą, Į: kumpa, Vt: kumpoje}
+      pl: {V: kumpos, K: kumpų, N: kumpoms, G: kumpas, Į: kumpomis, Vt: kumpose}
+
+# по образцу причастия miręs (en.wiktionary); каждая форма — VDU (dlv., būt. k. l., veik. r.)
+- lemma_m: apsvaigęs
+  lemma_f: apsvaigusi
+  pattern: a_part
+  irregular: true
+  source: [https://en.wiktionary.org/wiki/miręs, https://kalbu.vdu.lt/mokymosi-priemones/kirciuoklis/]
+  forms:
+    m:
+      sg: {V: apsvaigęs, K: apsvaigusio, N: apsvaigusiam, G: apsvaigusį, Į: apsvaigusiu, Vt: apsvaigusiame}
+      pl: {V: apsvaigę, K: apsvaigusių, N: apsvaigusiems, G: apsvaigusius, Į: apsvaigusiais, Vt: apsvaigusiuose}
+    f:
+      sg: {V: apsvaigusi, K: apsvaigusios, N: apsvaigusiai, G: apsvaigusią, Į: apsvaigusia, Vt: apsvaigusioje}
+      pl: {V: apsvaigusios, K: apsvaigusių, N: apsvaigusioms, G: apsvaigusias, Į: apsvaigusiomis, Vt: apsvaigusiose}
