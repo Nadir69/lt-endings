@@ -42,7 +42,7 @@ daug:
         gitara, skulptūra, suvenyras, kūčiukai, eglė, eglutė, margutis, atvirukas, vėliava, lauktuvės, kalėdaitis,
         verba, vainikas, papuošalas, žaisliukas, kaukė,
         # новые слова
-        kūdikis, turistas, gyventojas, svajotojas, bedarbis, bedarbė, dalyvis, dalyvė, pacientas, pacientė,
+        kūdikis, turistas, gyventojas, bedarbis, bedarbė, dalyvis, dalyvė, pacientas, pacientė,
         žiūrovas, dviratininkas, bėgikas, plaukikas, sportininkas, sportininkė, mokslininkas, mokslininkė,
         darbininkas, darbininkė, policininkas, šokėjas, šokėja, virėjas, virėja, fotografas, valytoja, jūreivis,
         jūrininkas, tarnautojas, tarnautoja, viršininkas, daktaras, daktarė, tapytojas, tapytoja, muzikas, žvejys,
@@ -50,9 +50,9 @@ daug:
         mandarinas, persikas, mėlynės, bruknės, žemuogės, gervuogės, migdolai, razinos, alyvuogės, brokolis,
         kalafioras, burokas, salierai, baravykas, voveraitė, pievagrybis, miltai, grikiai, čiobreliai, aguonos,
         cinamonas, vanilė, kečupas, kremas, kakava, limonadas, barščiai, sultinys, kotletas, kukulis, troškinys,
-        virtiniai, didžkukuliai, pižama, šlepetės, kaklaraištis, skara, skrybėlė, liemenėlė, karoliai, apyrankė, segė,
+        virtiniai, didžkukuliai, pižama, šlepetės, kaklaraištis, skara, skrybėlė, liemenėlė, karoliai, apyrankė,
         vėrinys, pakabukas, krepšys, portfelis, muilas, šampūnas, antklodė, pagalvė, paklodė, šildytuvas,
-        ventiliatorius, šepetys, šluota, šluostė, kibiras, lemputė, skrudintuvas, keptuvė, lėkštutė, taurė, puodukas,
+        ventiliatorius, šepetys, šluota, šluostė, kibiras, lemputė, keptuvė, lėkštutė, taurė, puodukas,
         samtis, mentelė, butelis, stiklainis, dėžutė, dėžė, indelis, pakelis, maišas, spyna, gėlynas, kirvis,
         kastuvas, grėblys, žemėlapis, lagaminas, palapinė, miegmaišis, klaviatūra, pažyma, blankas, aplankas,
         segtuvas, segiklis, sąvaržėlė, smeigtukas, klijai, skeneris, žirklės, liniuotė, vokas, siuntinys,
@@ -60,9 +60,8 @@ daug:
         lelija, krokas, kiaulpienė, ežiuolė, katinas, šuniukas, žirgas, asilas, avinas, jautis, ožys, antis, ančiukas,
         žąsis, kalakutas, viščiukas, kiškis, elnias, stirna, briedis, liūtas, tigras, dramblys, delfinas, vėžys,
         skorpionas, gyvatė, žiurkė, sraigė, kregždė, žvirblis, vieversys, gandras, gulbė, varna, karvelis, erkė, musė,
-        uodas, kamuolys, kamuoliukas, raketė, pačiūžos, slidės, rogutės, meškerė, žurnalas, ginklas, dvyniai, ispanas,
+        uodas, kamuolys, kamuoliukas, raketė, pačiūžos, slidės, rogutės, meškerė, žurnalas, ginklas, ispanas,
         ispanė, prancūzas, prancūzė, ukrainietis, ukrainietė, vokietis, vokietė,
-        mėsmalė,
         svarstyklės]
     no: [sūnus,        # засев: «Ten daug sūnų» — много сыновей «там» бессмысленно, как žmona, sesuo
         duktė,         # засев: то же, что sūnus
@@ -145,6 +144,11 @@ daug:
       - balandėlis    # «daug balandėlių» скорее поймут как голубцы; о птицах — daug balandžių / karvelių
       - svajotoja  # пол: форма svajotojų та же, что у svajotojas, женский род не виден (как gyventoja)
       - skaičiuoklė  # сегодня чаще электронная таблица; прибор — skaičiuotuvas
+      - svajotojas   # книжно, поэтично
+      - mėsmalė   # много — только в магазине или на особой встрече
+      - skrudintuvas   # много — только в магазине или на особой встрече
+      - segė   # много — только в магазине или на особой встрече
+      - dvyniai   # много — только в магазине или на особой встрече
 einu_su:
   text: 7c8dfb92
   a:
@@ -454,9 +458,8 @@ sk_zaidziau:
   text: d940ee38
   a:
     ok: [mergaitė, draugas,
-        žmogus, vaikas, berniukas, vaikinas, mergina, draugė, svečias,
+        žmogus, vaikas, berniukas, vaikinas, mergina, draugė, svečias]
         # новые слова
-        šuniukas]
     no: [ponas, ponia, narys, narė, viešnia, vegetaras, vegetarė, tinginys, tinginė, šeima, tėvas, tėtis,
         motina, žmona, dukra, sesuo, senelis, senelė, močiutė, teta, sūnėnas, dukterėčia, mamytė, tėtė, sesė, patėvis,
         pamotė, įbrolis, įseserė, našlys, našlė, administratorius, administratorė, aktorius, aktorė, architektas,
@@ -520,3 +523,4 @@ sk_zaidziau:
       - ukrainietė    # то же, что lietuvis: национальность без контекста — только про турнир
       - vokietis      # то же, что lietuvis: национальность без контекста — только про турнир
       - vokietė       # то же, что lietuvis: национальность без контекста — только про турнир
+      - šuniukas   # девять щенков — только у заводчика

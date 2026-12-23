@@ -63,7 +63,7 @@ is:
          degalinė, bokštas, katedra, galerija, stotis, aerouostas, autoservisas, kolegija, akademija,
          universitetas, fakultetas, agentūra, administracija,
          Lietuva, Vokietija, Prancūzija, Ispanija, Ukraina, Japonija,
-         registratūra, palėpė, tvartas, uostas, klubas, darželis, gamykla, varpinė, čiuožykla]
+         registratūra, tvartas, uostas, klubas, darželis, gamykla, čiuožykla]
     no: [butas, kambarys, miegamasis, svetainė, vonia, koridorius, balkonas, laiptinė, liftas, auditorija,
          klasė, darbovietė, virtuvė,
          patalpa, prieškambaris, tvora, pastatas]   # засев: virtuvė — «вернулся из кухни» как другие комнаты квартиры (говорят atėjau iš)
@@ -77,6 +77,8 @@ is:
       - kioskas  # независимая проверка: в киоск не заходят — «Grįžau iš kiosko / вернулся из киоска» странно; решение порции: ok — «iš kiosko» о походе к киоску
       - palapinė  # «вернулся из палатки» — обычно возвращаются в палатку или из похода
       - skyrius  # без уточнения (больницы, банка, почты) неясно, какое отделение
+      - palėpė   # оттуда спускаются (nulipau), а не возвращаются
+      - varpinė   # оттуда спускаются (nulipau), а не возвращаются
 ruosiuosi:
   text: 97c652c2
   a:
@@ -110,7 +112,7 @@ i:
          tenisas, opera, baletas, spektaklis, filmas, paroda, konkursas, ekskursija, žygis, šventė, gimtadienis,
          vardadienis, jubiliejus,
          registratūra, palėpė, tvartas, uostas, klubas, darželis, gamykla, varpinė, palapinė,
-         konferencija, posėdis, vakaronė, tinklinis, badmintonas, čiuožykla, žvejyba]
+         konferencija, posėdis, vakaronė, tinklinis, badmintonas, čiuožykla]
     no: [butas, koridorius, laiptinė, darbovietė, žaidimas,
          prieškambaris, tvora]
     doubt:
@@ -127,6 +129,7 @@ i:
       - patalpa  # «иду в помещение» без уточнения (какое?) странно
       - pastatas  # «иду в здание» без уточнения (какое?) странно
       - skyrius  # без уточнения (больницы, банка, почты) неясно, какое отделение
+      - žvejyba   # обычнее «einu žvejoti», «važiuoju į žvejybą»
 po_g:
   text: 708a9b8f
   a:
@@ -162,13 +165,13 @@ uz_g:
          {skulptūra: sg}, fotografija, suvenyras, margutis, atvirukas, lauktuvės, verba, vainikas, papuošalas,
          kaukė,
          vitaminai, {tepalas: sg}, pleistras, mikstūra, tvarstis, pižama, šlepetės, kaklaraištis, skara,
-         skrybėlė, liemenėlė, karoliai, apyrankė, segė, vėrinys, pakabukas, krepšys, {portfelis: sg},
+         skrybėlė, karoliai, apyrankė, segė, vėrinys, pakabukas, krepšys, {portfelis: sg},
          muilas, {šampūnas: sg}, antklodė, pagalvė, paklodė, {šildytuvas: sg}, {ventiliatorius: sg},
          šepetys, {šluota: sg}, šluostė, kibiras, lemputė, {mėsmalė: sg}, {skrudintuvas: sg}, keptuvė,
          lėkštutė, taurė, puodukas, {samtis: sg}, {mentelė: sg}, butelis, stiklainis, dėžutė, dėžė,
          indelis, maišas, {spyna: sg}, {kirvis: sg}, kastuvas, {grėblys: sg}, žemėlapis, lagaminas,
          {palapinė: sg}, miegmaišis, {klaviatūra: sg}, pažyma, blankas, aplankas, segtuvas,
-         {segiklis: sg}, sąvaržėlė, smeigtukas, klijai, {skeneris: sg}, žirklės, liniuotė, vokas,
+         {segiklis: sg}, klijai, {skeneris: sg}, žirklės, liniuotė, vokas,
          siuntinys, {čekis: sg}, kalendorius, kamuolys, kamuoliukas, raketė, pačiūžos, slidės, rogutės,
          meškerė, {drobė: sg}, žurnalas, svarstyklės]
     no: [avalynė, saga, centas,
@@ -185,11 +188,14 @@ uz_g:
       - pasas  # паспорт выдаёт учреждение или возвращают на контроле; благодарят редко
       - skaičiuoklė  # lt: skaičiuoklė сейчас чаще «электронная таблица»; калькулятор — skaičiuotuvas, kalkuliatorius
       - moneta  # как centas: за монету благодарят редко (сувенирная, коллекция)
+      - liemenėlė   # вне магазина неловко
+      - sąvaržėlė   # слишком мелкая вещь для благодарности
+      - smeigtukas   # слишком мелкая вещь для благодарности
 pro:
   text: 1bbd9917
   a:
-    ok: [langas, vartai,
-         varteliai]
+    ok: [langas, vartai]
+    no: [varteliai]
     doubt:
       - durys  # засев; независимая проверка: ru «смотрю через дверь» — как сквозь закрытую дверь, естественно «в дверь» (текст шаблона); решение порции: ok — lt «pro duris» естественно
 per:
@@ -246,7 +252,7 @@ zaidzia:
   text: 72cd766c
   a:
     ok: [parkas, miškas, kiemas, sodas, miestas, kaimas, gatvė, paplūdimys, aikštelė, sala,
-         veja, pliažas, gamta, bala, krantas, pajūris, pieva]
+         pliažas, gamta, bala, krantas, pajūris, pieva]
     no: [sostinė, senamiestis, centras, prospektas, tiltas, paminklas, stotelė, kalnas, skulptūra, šalis,
          sankryža, šviesoforas, lyguma, kalva]
     doubt:
@@ -261,6 +267,7 @@ zaidzia:
       - takelis  # естественнее «ant takelio»; «takelyje» на грани
       - kopa  # естественно «kopose» (мн. ч.); ед. ч. на грани
       - tvenkinys  # играют в воде пруда — возможно, но обычнее «prie tvenkinio»
+      - veja   # обычнее «ant vejos», «ant žolės»
 sk_nera:
   text: 9367322c
   a:
@@ -315,15 +322,15 @@ sk_ieskau:
          rankšluostis, bilietas, vadovėlis, žodynas, sąsiuvinis, pieštukas, rašiklis, trintukas, dokumentas,
          kompiuteris, spausdintuvas, telefonas, laiškas, euras, centas, kvitas, maišelis, suvenyras,
          atvirukas, vėliava, verba, vainikas, papuošalas, kaukė,
-         ampulė, pleistras, tvarstis, pižama, kaklaraištis, skara, skrybėlė, liemenėlė, apyrankė, segė,
-         vėrinys, pakabukas, krepšys, portfelis, antklodė, pagalvė, paklodė, šepetys, šluota, šluostė,
-         kibiras, lemputė, keptuvė, lėkštutė, taurė, puodukas, butelis, stiklainis, dėžutė, dėžė,
-         indelis, maišas, spyna, kirvis, kastuvas, žemėlapis, lagaminas, palapinė, miegmaišis,
-         klaviatūra, pažyma, pasas, blankas, aplankas, segtuvas, segiklis, sąvaržėlė, smeigtukas, skeneris,
-         liniuotė, vokas, siuntinys, banknotas, moneta, čekis, kalendorius, kamuolys, kamuoliukas,
-         raketė, meškerė, žurnalas]
+         pleistras, tvarstis, skara,
+         krepšys, antklodė, pagalvė, paklodė, šepetys, šluostė,
+         kibiras, lemputė, lėkštutė, taurė, puodukas, butelis, stiklainis, dėžutė, dėžė,
+         indelis, maišas, kastuvas, lagaminas, palapinė, miegmaišis,
+         pažyma, blankas, aplankas, segtuvas,
+         liniuotė, vokas, kamuolys, kamuoliukas,
+         raketė, žurnalas]
     no: [skulptūra,
-         grėblys, ginklas]
+         grėblys, ginklas, sąvaržėlė, smeigtukas]
     doubt:
       - laikrodis     # ru: «ищу 1 часы» — с числительным «часы» неверно (одни часы / 6 часов = hours)
       - radijas       # ru: «ищу 9 радио» — несклоняемое с числом неуклюже; лучше «радиоприёмник»
@@ -346,6 +353,31 @@ sk_ieskau:
       - pakelis  # pakelis без содержимого (pieno, arbatos) неясно; ru «пакетик» — скорее maišelis
       - skaičiuoklė  # lt: skaičiuoklė сейчас чаще «электронная таблица»; калькулятор — skaičiuotuvas, kalkuliatorius
       - drobė  # холсты ищет только художник — узко
+      - pižama   # 1–4 можно, 5–10 никто не ищет
+      - kaklaraištis   # 1–4 можно, 5–10 никто не ищет
+      - skrybėlė   # 1–4 можно, 5–10 никто не ищет
+      - liemenėlė   # 1–4 можно, 5–10 никто не ищет
+      - segė   # 1–4 можно, 5–10 никто не ищет
+      - vėrinys   # 1–4 можно, 5–10 никто не ищет
+      - pakabukas   # 1–4 можно, 5–10 никто не ищет
+      - apyrankė   # 1–4 можно, 5–10 никто не ищет
+      - portfelis   # 1–4 можно, 5–10 никто не ищет
+      - keptuvė   # 1–4 можно, 5–10 никто не ищет
+      - kirvis   # 1–4 можно, 5–10 никто не ищет
+      - spyna   # 1–4 можно, 5–10 никто не ищет
+      - segiklis   # 1–4 можно, 5–10 никто не ищет
+      - skeneris   # 1–4 можно, 5–10 никто не ищет
+      - klaviatūra   # 1–4 можно, 5–10 никто не ищет
+      - šluota   # 1–4 можно, 5–10 никто не ищет
+      - meškerė   # 1–4 можно, 5–10 никто не ищет
+      - pasas   # 1–4 можно, 5–10 никто не ищет
+      - banknotas   # 1–4 можно, 5–10 никто не ищет
+      - moneta   # 1–4 можно, 5–10 никто не ищет
+      - ampulė   # 1–4 можно, 5–10 никто не ищет
+      - čekis   # 1–4 можно, 5–10 никто не ищет
+      - siuntinys   # 1–4 можно, 5–10 никто не ищет
+      - kalendorius   # 1–4 можно, 5–10 никто не ищет
+      - žemėlapis   # 1–4 можно, 5–10 никто не ищет
 sk_radau:
   text: 3047b8bd
   a:
@@ -356,12 +388,12 @@ sk_radau:
          šakutė, peilis, rankšluostis, bilietas, vadovėlis, žodynas, sąsiuvinis, pieštukas, rašiklis,
          trintukas, dokumentas, telefonas, laiškas, euras, centas, kvitas,
          maišelis, lapas, suvenyras, atvirukas, vėliava, vainikas, papuošalas, kaukė,
-         ampulė, pleistras, tvarstis, baravykas, voveraitė, pievagrybis, pižama, kaklaraištis, skara,
-         skrybėlė, liemenėlė, apyrankė, segė, vėrinys, pakabukas, krepšys, portfelis, antklodė, pagalvė,
-         paklodė, šepetys, šluota, šluostė, kibiras, lemputė, keptuvė, lėkštutė, taurė, puodukas,
-         butelis, stiklainis, dėžutė, dėžė, indelis, maišas, spyna, kirvis, kastuvas, žemėlapis,
-         lagaminas, pažyma, pasas, blankas, aplankas, segtuvas, sąvaržėlė, smeigtukas, liniuotė, vokas,
-         siuntinys, banknotas, moneta, čekis, kalendorius, kamuolys, kamuoliukas, raketė, meškerė,
+         ampulė, pleistras, tvarstis, baravykas, voveraitė, pievagrybis, skara,
+         krepšys, pagalvė,
+         šepetys, šluostė, kibiras, lemputė, lėkštutė, taurė, puodukas,
+         butelis, stiklainis, dėžutė, dėžė, indelis, maišas, kastuvas,
+         pažyma, blankas, aplankas, segtuvas, sąvaržėlė, smeigtukas, liniuotė, vokas,
+         banknotas, moneta, čekis, kamuolys, kamuoliukas,
          žurnalas]
     no: [krūmas, skulptūra, eglė,
          gėlynas, grėblys, obelis, vaismedis, papartis, rūta, levanda, raganė, ginklas]
@@ -403,15 +435,37 @@ sk_radau:
       - krokas  # садовый или купленный цветок обычно не «находят»; gėlė (полевая) — другое дело
       - ežiuolė  # садовый или купленный цветок обычно не «находят»; gėlė (полевая) — другое дело
       - kiaulpienė  # одуванчики растут везде, их не «находят»; с 1 (первый весной) — ok
+      - pižama   # 1–4 можно, 5–10 не из обычной жизни
+      - kaklaraištis   # 1–4 можно, 5–10 не из обычной жизни
+      - skrybėlė   # 1–4 можно, 5–10 не из обычной жизни
+      - liemenėlė   # 1–4 можно, 5–10 не из обычной жизни
+      - segė   # 1–4 можно, 5–10 не из обычной жизни
+      - vėrinys   # 1–4 можно, 5–10 не из обычной жизни
+      - pakabukas   # 1–4 можно, 5–10 не из обычной жизни
+      - apyrankė   # 1–4 можно, 5–10 не из обычной жизни
+      - portfelis   # 1–4 можно, 5–10 не из обычной жизни
+      - keptuvė   # 1–4 можно, 5–10 не из обычной жизни
+      - kirvis   # 1–4 можно, 5–10 не из обычной жизни
+      - spyna   # 1–4 можно, 5–10 не из обычной жизни
+      - lagaminas   # 1–4 можно, 5–10 не из обычной жизни
+      - pasas   # 1–4 можно, 5–10 не из обычной жизни
+      - raketė   # 1–4 можно, 5–10 не из обычной жизни
+      - meškerė   # 1–4 можно, 5–10 не из обычной жизни
+      - šluota   # 1–4 можно, 5–10 не из обычной жизни
+      - siuntinys   # 1–4 можно, 5–10 не из обычной жизни
+      - antklodė   # 1–4 можно, 5–10 не из обычной жизни
+      - paklodė   # 1–4 можно, 5–10 не из обычной жизни
+      - kalendorius   # 1–4 можно, 5–10 не из обычной жизни
+      - žemėlapis   # 1–4 можно, 5–10 не из обычной жизни
 sk_maciau:
   text: 321a7f60
   a:
     ok: [medis, gėlė, katė, žuvis, grybas, gyvūnas, šuo, paukštis, arklys, karvė, kiaulė, avis, ožka,
          gaidys, pelė, voras, drugelis, bitė, eglė, eglutė,
-         karpis, baravykas, pievagrybis, obelis, vaismedis, rožė, tulpė, narcizas, lelija, krokas,
-         kiaulpienė, ežiuolė, katinas, šuniukas, žirgas, asilas, avinas, jautis, ožys, antis, ančiukas,
-         žąsis, kalakutas, viščiukas, kiškis, elnias, stirna, delfinas, vėžys, žiurkė, sraigė,
-         kregždė, žvirblis, vieversys, gandras, gulbė, varnas, varna, karvelis, musė, uodas]
+         karpis, baravykas, pievagrybis, obelis, vaismedis, rožė, tulpė, narcizas, lelija,
+         šuniukas, žirgas, avinas, jautis, antis, ančiukas,
+         žąsis, kalakutas, viščiukas, kiškis, elnias, stirna, delfinas, vėžys, sraigė,
+         kregždė, žvirblis, vieversys, gandras, gulbė, varna, karvelis]
     no: [lapas,
          rūta, levanda]
     doubt:
@@ -435,6 +489,16 @@ sk_maciau:
       - balandėlis  # ru: уменьшительное «голубок»; «голубь» — balandis, karvelis
       - erkė  # клеща обычно находят или вынимают, а не «видят»; 20 — странно
       - dramblys  # 20 слонов — только сафари; с 1–3 (зоопарк) ok
+      - musė   # до двадцати таких не считают
+      - uodas   # до двадцати таких не считают
+      - kiaulpienė   # до двадцати таких не считают
+      - katinas   # до двадцати таких не считают
+      - asilas   # до двадцати таких не считают
+      - ožys   # до двадцати таких не считают
+      - žiurkė   # до двадцати таких не считают
+      - varnas   # до двадцати таких не считают
+      - ežiuolė   # до двадцати таких не считают
+      - krokas   # до двадцати таких не считают
 sk_buvau:
   text: c170ba8e
   a:
@@ -443,8 +507,7 @@ sk_buvau:
          ministerija, stadionas, baseinas, viešbutis, bendrabutis, sodyba, restoranas, kavinė, baras, picerija,
          valgykla, kepyklėlė, turgus, knygynas, kirpykla, valykla, skalbykla, siuvykla, taisykla, degalinė,
          bokštas, katedra, galerija, paplūdimys, stotis, aerouostas, autoservisas, kolegija, akademija,
-         universitetas, fakultetas, įmonė, agentūra, sala, šalis,
-         uostas, pliažas, klubas, pastatas, darželis, gamykla, varpinė, čiuožykla]
+         universitetas, fakultetas, įmonė, agentūra, sala, šalis]
     no: [kiemas, garažas, centras, gatvė, prospektas, alėja, aikštė, tiltas, kioskas, paminklas, stotelė,
          aikštelė, darbovietė, jūra, upė, ežeras, kalnas, skulptūra,
          veja, tvora, fontanas, sankryža, šviesoforas, takas, takelis, bala, krantas, pajūris, kopa,
@@ -459,6 +522,14 @@ sk_buvau:
       - tvartas  # «был в 4 хлевах» — только ветеринар или экскурсия на ферму
       - daržas  # как sodas: «был в 8 огородах» возможно, на грани
       - pieva  # «был на 4 лугах» — возможно (miškas ok), но луга обычно не считают
+      - varpinė   # 5–9 — только отчёт о поездке или работе
+      - čiuožykla   # 5–9 — только отчёт о поездке или работе
+      - pastatas   # 5–9 — только отчёт о поездке или работе
+      - uostas   # 5–9 — только отчёт о поездке или работе
+      - darželis   # 5–9 — только отчёт о поездке или работе
+      - gamykla   # 5–9 — только отчёт о поездке или работе
+      - klubas   # 5–9 — только отчёт о поездке или работе
+      - pliažas   # 5–9 — только отчёт о поездке или работе
 sk_dirbau:
   text: f8b752a5
   a:
@@ -466,8 +537,7 @@ sk_dirbau:
          paštas, ambasada, baseinas, viešbutis, restoranas, kavinė, baras, picerija, valgykla,
          kepyklėlė, turgus, kioskas, knygynas, kirpykla, valykla, skalbykla, siuvykla, taisykla, degalinė,
          galerija, stotis, autoservisas, kolegija, universitetas, įmonė,
-         agentūra,
-         klubas, darželis, gamykla]
+         agentūra]
     no: [butas, garažas, pilis, bokštas, katedra, darbovietė,
          tvora, varpinė]
     doubt:
@@ -487,11 +557,13 @@ sk_dirbau:
       - uostas  # как aerouostas: работать в 8–9 портах неправдоподобно; с 1–3 ok
       - pastatas  # «работал в 7 зданиях» — только уборщик или строитель; обычно называют место работы
       - čiuožykla  # как stadionas: узко; с 9 неправдоподобно
+      - klubas   # 1–4 можно, 9 мест работы — нет
+      - darželis   # 1–4 можно, 9 мест работы — нет
+      - gamykla   # 1–4 можно, 9 мест работы — нет
 sk_pasivaiksciojau:
   text: 2d0fe6da
   a:
-    ok: [parkas, miškas, sodas, kaimas, paplūdimys,
-         pliažas]
+    ok: [parkas, miškas, sodas, kaimas, paplūdimys]
     no: [kiemas, centras, gatvė, prospektas, alėja, aikštė, tiltas, paminklas, stotelė, aikštelė, jūra, upė,
          ežeras, kalnas, skulptūra, šalis,
          veja, daržas, fontanas, sankryža, šviesoforas, takas, takelis, bala, krantas, pajūris, lyguma,
@@ -503,3 +575,4 @@ sk_pasivaiksciojau:
       - sala  # независимая проверка: одна прогулка (pasivaikščiojau) в нескольких (sala) — абсурд, они далеко друг от друга; решение порции: ok — с 1 естественно, с числом — о поездке
       - kopa  # гуляют «kopose», «po kopas»; считать дюны странно
       - pieva  # возможно (miškas ok), но луга обычно не считают
+      - pliažas   # одна прогулка по нескольким пляжам — странно

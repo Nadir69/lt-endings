@@ -9,7 +9,7 @@ sk_daviau:
         kaimynė, svečias, viešnia, šeima, pensininkas, pensininkė, ligonis, ligonė, bendradarbis, bendradarbė, kolegė,
         darbuotojas, darbuotoja, klientas, klientė, mokinys, mokinė, mokytojas, mokytoja, studentas, studentė,
         dėstytojas, dėstytoja, gydytojas, gydytoja, slaugytoja,
-        dalyvis, dalyvė, pacientas, pacientė, daktaras, daktarė]
+        dalyvis, dalyvė]
     no: [ponas, ponia, lietuvis, lietuvė, narys, narė, vegetaras, vegetarė, tinginys, tinginė, našlys, našlė,
         keleivis, keleivė, tėvas, tėtis, motina, žmona, dukra, sesuo, senelis, senelė, močiutė, teta, pusbrolis,
         pusseserė, sūnėnas, dukterėčia, mamytė, tėtė, sesė, patėvis, pamotė, įbrolis, įseserė, administratorius,
@@ -51,6 +51,10 @@ sk_daviau:
       - chirurgė  # как chirurgas; группа женщин-хирургов — ещё реже
       - dantistas  # как odontologas: с 2–3 можно представить, с 6–9 и 30 — нет
       - chirurgas  # с 2–3 можно представить, но подарки 30 хирургам неправдоподобны (max места 30)
+      - daktaras   # подарки тридцати врачам или пациентам — не обычная жизнь
+      - daktarė   # подарки тридцати врачам или пациентам — не обычная жизнь
+      - pacientas   # подарки тридцати врачам или пациентам — не обычная жизнь
+      - pacientė   # подарки тридцати врачам или пациентам — не обычная жизнь
 sk_padekojau:
   text: 8caa3e91
   a:
@@ -59,7 +63,7 @@ sk_padekojau:
         mokinė, mokytojas, mokytoja, studentas, studentė, dėstytojas, dėstytoja, profesorius, profesorė, gydytojas,
         gydytoja, slaugytoja, aktorius, aktorė, dainininkas, dainininkė, muzikantas, muzikantė, meistras,
         statybininkas,
-        dalyvis, dalyvė, darbininkas, šokėjas, šokėja, daktaras, daktarė, muzikas, muzikė]
+        dalyvis, dalyvė, darbininkas, šokėjas, šokėja, muzikas]
     no: [ponas, ponia, lietuvis, lietuvė, narys, narė, vegetaras, vegetarė, tinginys, tinginė, pensininkas, pensininkė,
         našlys, našlė, ligonis, ligonė, keleivis, keleivė, tėvas, tėtis, motina, žmona, dukra, sesuo, senelis, senelė,
         močiutė, anūkas, anūkė, teta, pusbrolis, pusseserė, sūnėnas, dukterėčia, mamytė, tėtė, sesė, patėvis, pamotė,
@@ -111,6 +115,9 @@ sk_padekojau:
       - valytoja  # одной-двум уборщицам — обычно; 30 — нет (max места 30)
       - virėja  # поварам столовой — можно, но 30 — нет (max места 30)
       - virėjas  # то же, что virėja
+      - daktaras   # благодарить тридцать по точному счёту — странно
+      - daktarė   # благодарить тридцать по точному счёту — странно
+      - muzikė   # благодарить тридцать по точному счёту — странно
 sk_paskambinau:
   text: '22413204'
   a:
@@ -179,9 +186,9 @@ sk_kalbejau:
         vadybininkas, vadybininkė, vairuotojas, vairuotoja, verslininkas, verslininkė,
         dailininkas, dailininkė, dizaineris, dizainerė, ūkininkas, ūkininkė, vertėjas, vertėja,
         turistas, turistė, dalyvis, dalyvė, pacientas, pacientė, sportininkas, sportininkė, darbininkas,
-        darbininkė, policininkas, policininkė, šokėjas, šokėja, virėjas, virėja, fotografas, fotografė,
-        valytojas, valytoja, advokatas, advokatė, jūreivis, jūrininkas, viršininkas, viršininkė, daktaras,
-        daktarė, tapytojas, tapytoja, muzikas, muzikė, žvejys, ispanas, ispanė, prancūzas, prancūzė,
+        policininkas, šokėjas, šokėja, virėjas, fotografas,
+        valytojas, valytoja, advokatas, jūreivis, jūrininkas,
+        daktarė, muzikas, žvejys, ispanas, ispanė, prancūzas, prancūzė,
         ukrainietis, ukrainietė, vokietis, vokietė]
     no: [ponas, ponia, narys, narė, vegetaras, vegetarė, tinginys, tinginė, našlys, našlė, tėvas, tėtis, motina, žmona,
         dukra, sesuo, senelis, senelė, močiutė, anūkas, anūkė, teta, pusbrolis, pusseserė, sūnėnas, dukterėčia, mamytė,
@@ -242,3 +249,14 @@ sk_kalbejau:
       - lakūnas  # с одним — можно; с 3–10 лётчиками — не быт
       - dviratininkas  # с 3–10 велосипедистами — контекст соревнований, не быт
       - dviratininkė  # то же, что dviratininkas
+      - viršininkas   # 7–10 сразу — редкость
+      - viršininkė   # 7–10 сразу — редкость
+      - daktaras   # 7–10 сразу — редкость
+      - policininkė   # 7–10 сразу — редкость
+      - advokatė   # 7–10 сразу — редкость
+      - tapytojas   # 7–10 сразу — редкость
+      - tapytoja   # 7–10 сразу — редкость
+      - virėja   # 7–10 сразу — редкость
+      - fotografė   # 7–10 сразу — редкость
+      - muzikė   # 7–10 сразу — редкость
+      - darbininkė   # 7–10 сразу — редкость

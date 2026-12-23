@@ -13,8 +13,8 @@ miega:
         kiaulė, avis, ožka, višta, gaidys, pelė, vilkas, lokys, {bitė: pl},
         kūdikis, pacientas, pacientė, daktaras, daktarė, katinas, šuniukas, žirgas, asilas, avinas, jautis,
         ožys, antis, ančiukas, žąsis, žąsinas, kalakutas, viščiukas, kiškis, elnias, stirna, briedis, liūtas,
-        tigras, tigrė, dramblys, gyvatė, žiurkė, kregždė, žvirblis, vieversys, gandras, gulbė, gulbinas,
-        varnas, varna, karvelis, dvyniai, {prosenelis: sg}, {prosenelė: sg}, {balandėlis: sg}]
+        tigras, tigrė, dramblys, gyvatė, žiurkė, žvirblis, gandras, gulbė, gulbinas,
+        varna, karvelis, dvyniai, {prosenelis: sg}, {prosenelė: sg}]
     no: [ponas, ponia, lietuvis, lietuvė, narys, narė, vegetaras, vegetarė, pensininkas, pensininkė, našlys, našlė,
         administratorius, administratorė, aktorius, aktorė, architektas, architektė, buhalteris, buhalterė,
         dainininkas, dainininkė, dėstytojas, dėstytoja, direktorius, direktorė, inžinierius, inžinierė, kirpėjas,
@@ -42,6 +42,10 @@ miega:
       - darbininkė   # как darbininkas; ru «рабочие» во мн. ч. не показывает женский род
       - delfinas   # дельфины спят, но так говорят скорее в рассказе о природе; žuvis — no
       - sraigė   # улитка спит (детская речь, зимняя спячка); vėžys, voras — no
+      - kregždė   # спящими их почти не видят
+      - vieversys   # спящими их почти не видят
+      - varnas   # спящими их почти не видят
+      - balandėlis   # ru: «голубь» теряет уменьшительность; мн. ч. — прежде всего голубцы
 padekojau:
   text: 8caa3e91
   a:
@@ -62,9 +66,9 @@ padekojau:
         dalyvis, dalyvė, sportininkas, sportininkė, mokslininkas, mokslininkė, darbininkas, darbininkė,
         policininkas, policininkė, šokėjas, šokėja, virėjas, virėja, fotografas, fotografė, valytojas,
         valytoja, advokatas, advokatė, lakūnas, lakūnė, viršininkas, viršininkė, registratorius, registratorė,
-        dirigentas, dirigentė, skulptorius, skulptorė, tapytojas, tapytoja, muzikas, žvejys, dvyniai,
-        dantistas, daktaras, daktarė, alergologas, chirurgas, chirurgė, dermatologas, dermatologė,
-        kardiologas, kardiologė, neurologas, neurologė, oftalmologas, oftalmologė, psichiatras, psichiatrė,
+        {dirigentas: sg}, {dirigentė: sg}, {skulptorius: sg}, {skulptorė: sg}, {tapytojas: sg}, {tapytoja: sg}, muzikas, žvejys, dvyniai,
+        dantistas, daktaras, daktarė, {alergologas: sg}, chirurgas, chirurgė, {dermatologas: sg}, {dermatologė: sg},
+        {kardiologas: sg}, {kardiologė: sg}, {neurologas: sg}, {neurologė: sg}, {oftalmologas: sg}, {oftalmologė: sg}, {psichiatras: sg}, {psichiatrė: sg},
         {žiūrovas: pl}, {jaunasis: sg}, {jaunoji: sg}, {nuotaka: sg}, {prosenelis: sg}, {prosenelė: sg}]
     no: [ponas, ponia, lietuvis, lietuvė, narys, narė, vegetaras, vegetarė, tinginys, tinginė, pensininkas,
         pensininkė, našlys, našlė, prezidentas, prezidentė, verslininkas, verslininkė, ekonomistas, ekonomistė,
@@ -198,7 +202,7 @@ sk_atejau:
         kaimynė, anūkas, anūkė, teta, pusbrolis, pusseserė, sūnėnas, dukterėčia,
         bendradarbis, bendradarbė, kolegė, darbuotojas, darbuotoja, studentas, studentė, mokinys,
         mokinė, mokytojas, mokytoja, klientas, klientė, statybininkas, meistras, muzikantas, muzikantė,
-        turistas, sportininkas, sportininkė, darbininkas, muzikas]
+        darbininkas, muzikas]
     no: [svečias, ponas, ponia, lietuvis, lietuvė, narys, narė, viešnia, vegetaras, vegetarė, tinginys, tinginė,
         pensininkas, pensininkė, šeima, tėvas, tėtis, motina, žmona, senelis, mamytė, tėtė, patėvis, pamotė, našlys,
         našlė, administratorius, administratorė, aktorius, aktorė, architektas, architektė, buhalteris, buhalterė,
@@ -247,3 +251,6 @@ sk_atejau:
       - ukrainietė   # как ukrainietis; группа из одних женщин ещё реже
       - vokietis   # lietuvis — no, но иностранцев в Литве называют по национальности; без контекста и с 7–9 сомнительно
       - vokietė   # как vokietis; группа из одних женщин ещё реже
+      - turistas   # так скажет только гид или тренер
+      - sportininkas   # так скажет только гид или тренер
+      - sportininkė   # так скажет только гид или тренер

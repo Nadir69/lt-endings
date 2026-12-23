@@ -10,7 +10,7 @@ padejau_ant:
          žaisliukas, kaukė,
          vitaminai, {tepalas: sg}, pleistras, tvarstis, kaklaraištis, skara, skrybėlė, karoliai, apyrankė,
          segė, vėrinys, pakabukas, krepšys, portfelis, antklodė, paklodė, dėžutė, dėžė, pakelis, spyna,
-         žemėlapis, klaviatūra, pažyma, pasas, blankas, aplankas, segtuvas, skaičiuoklė, vokas, siuntinys,
+         žemėlapis, klaviatūra, pažyma, pasas, blankas, aplankas, segtuvas, vokas, siuntinys,
          banknotas, kalendorius, raketė, žurnalas, {ginklas: sg}]
     no: [batai, avalynė, bateliai, basutės, sportbačiai, centas,
          šlepetės, šildytuvas, šluota, kibiras, kirvis, kastuvas, grėblys, pačiūžos, slidės, rogutės, meškerė]
@@ -110,6 +110,7 @@ padejau_ant:
       - miegmaišis  # только сложенный спальник; на стол/столик — странно (как palapinė)
       - pagalvė  # подушку на кровать/диван — ok, на стол/столик — странно
       - žirklės  # ножницы на стол/полку — ok, на кровать/диван — странно (как peilis)
+      - skaičiuoklė   # сегодня чаще «электронная таблица»
   b:
     ok: [stalas, lova, staliukas, kėdė, fotelis, sofa, lentyna, spintelė,
          palangė, suolas]
@@ -137,12 +138,11 @@ miega_po:
          vairuotojas, vairuotoja, verslininkas, verslininkė, veterinaras, veterinarė, žurnalistas, žurnalistė,
          dailininkas, dailininkė, dizaineris, dizainerė, kontrolierius, kontrolierė, ūkininkas, ūkininkė,
          vaistininkas, vaistininkė, vertėjas, vertėja, šuo, pelė,
-         kūdikis, turistas, turistė, svajotojas, svajotoja, dviratininkas, dviratininkė, bėgikas, bėgikė,
-         plaukikas, plaukikė, prosenelis, prosenelė, sportininkas, sportininkė, mokslininkas, mokslininkė,
-         darbininkas, darbininkė, policininkas, policininkė, šokėjas, šokėja, virėjas, virėja, fotografas,
-         fotografė, valytojas, valytoja, advokatas, advokatė, jūreivis, jūrininkas, lakūnas, lakūnė,
-         viršininkas, viršininkė, dantistas, daktaras, daktarė, chirurgas, chirurgė, skulptorius, skulptorė,
-         tapytojas, tapytoja, muzikas, muzikė, žvejys, žvejė, katinas, šuniukas]
+         kūdikis, turistas, turistė, dviratininkas, dviratininkė, bėgikas, bėgikė,
+         plaukikas, plaukikė, prosenelis, prosenelė, sportininkas, sportininkė,
+         darbininkas, darbininkė, šokėjas, šokėja,
+         jūreivis, jūrininkas,
+         muzikas, muzikė, žvejys, žvejė, katinas, šuniukas]
     no: [ponas, ponia, jaunimas, lietuvis, lietuvė, narys, narė, vegetaras, vegetarė, šeima, našlys, našlė,
          klientas, klientė, prezidentas, prezidentė, ligonis, ligonė, žuvis, keleivis, keleivė, gyvūnas, paukštis,
          arklys, karvė, kiaulė, avis, ožka, višta, gaidys, vilkas, lokys, voras, drugelis, bitė,
@@ -150,7 +150,10 @@ miega_po:
          ambasadorė, karpis, žirgas, asilas, avinas, jautis, ožys, antis, ančiukas, žąsis, žąsinas, kalakutas,
          viščiukas, dramblys, delfinas, kardžuvė, vėžys, skorpionas, sraigė, kregždė, žvirblis, vieversys,
          gandras, gulbė, gulbinas, varnas, varna, karvelis, balandėlis, erkė, musė, uodas, ispanas, ispanė,
-         prancūzas, prancūzė, ukrainietis, ukrainietė, vokietis, vokietė]
+         prancūzas, prancūzė, ukrainietis, ukrainietė, vokietis, vokietė, mokslininkas, mokslininkė, policininkas,
+         policininkė, advokatas, advokatė, chirurgas, chirurgė, daktaras, daktarė, dantistas, viršininkas, viršininkė,
+         virėjas, virėja, lakūnas, lakūnė, skulptorius, skulptorė, tapytojas, tapytoja, fotografas, fotografė,
+         valytojas, valytoja, svajotojas, svajotoja]
     doubt:
       - ekonomistas  # узкая/учёная профессия: называть спящего под деревом/столом так — не быт
       - ekonomistė  # узкая/учёная профессия: называть спящего под деревом/столом так — не быт
@@ -499,12 +502,12 @@ sk_nupirkau:
          puodas, lėkštė, puodelis, stiklinė, šaukštas, šakutė, peilis, rankšluostis,
          bilietas, vadovėlis, žodynas, sąsiuvinis, pieštukas, rašiklis, trintukas, kompiuteris, spausdintuvas,
          telefonas, maišelis, suvenyras, atvirukas, vėliava, verba, vainikas, papuošalas, kaukė,
-         pleistras, tvarstis, karpis, kivis, mandarinas, persikas, brokolis, kotletas, pižama, kaklaraištis,
-         skara, skrybėlė, liemenėlė, apyrankė, segė, vėrinys, pakabukas, krepšys, portfelis, šampūnas,
-         antklodė, pagalvė, paklodė, šepetys, šluota, šluostė, kibiras, lemputė, keptuvė, lėkštutė, taurė,
-         puodukas, mentelė, stiklainis, dėžutė, dėžė, indelis, spyna, kastuvas, žemėlapis, lagaminas,
-         palapinė, miegmaišis, klaviatūra, aplankas, segtuvas, segiklis, liniuotė, skaičiuoklė, vokas,
-         kalendorius, kamuolys, kamuoliukas, raketė, meškerė, drobė, žurnalas]
+         pleistras, tvarstis, kivis, mandarinas, persikas, kotletas,
+         skara, apyrankė, pakabukas, šampūnas,
+         antklodė, pagalvė, paklodė, šepetys, šluostė, lemputė, lėkštutė, taurė,
+         puodukas, mentelė, stiklainis, dėžutė, dėžė, indelis,
+         miegmaišis, aplankas, segtuvas, liniuotė, vokas,
+         kalendorius, kamuolys, kamuoliukas, raketė, drobė, žurnalas]
     no:
       - vaisius  # засев: «Nupirkau penkis vaisius» — обобщающее слово не считают (как daržovė, produktas)
       - tabletė
@@ -577,3 +580,25 @@ sk_nupirkau:
       - skeneris  # один сканер — ok, 7–10 частному лицу — неправдоподобно (max места 10)
       - kirvis  # 1–2 топора — ok, 10 — странно (max места 10)
       - abrikosas  # абрикосы покупают на вес, не поштучно (как slyva)
+      - pižama   # 1–4 можно, 7–10 частный человек не покупает
+      - skrybėlė   # 1–4 можно, 7–10 частный человек не покупает
+      - liemenėlė   # 1–4 можно, 7–10 частный человек не покупает
+      - lagaminas   # 1–4 можно, 7–10 частный человек не покупает
+      - palapinė   # 1–4 можно, 7–10 частный человек не покупает
+      - klaviatūra   # 1–4 можно, 7–10 частный человек не покупает
+      - segiklis   # 1–4 можно, 7–10 частный человек не покупает
+      - portfelis   # 1–4 можно, 7–10 частный человек не покупает
+      - keptuvė   # 1–4 можно, 7–10 частный человек не покупает
+      - šluota   # 1–4 можно, 7–10 частный человек не покупает
+      - spyna   # 1–4 можно, 7–10 частный человек не покупает
+      - meškerė   # 1–4 можно, 7–10 частный человек не покупает
+      - kaklaraištis   # 1–4 можно, 7–10 частный человек не покупает
+      - brokolis   # 1–4 можно, 7–10 частный человек не покупает
+      - segė   # 1–4 можно, 7–10 частный человек не покупает
+      - vėrinys   # 1–4 можно, 7–10 частный человек не покупает
+      - kibiras   # 1–4 можно, 7–10 частный человек не покупает
+      - kastuvas   # 1–4 можно, 7–10 частный человек не покупает
+      - žemėlapis   # 1–4 можно, 7–10 частный человек не покупает
+      - krepšys   # 1–4 можно, 7–10 частный человек не покупает
+      - karpis   # ru: о рыбе как покупке говорят «2 карпа», показывается «2 карпов»
+      - skaičiuoklė   # сегодня чаще «электронная таблица»
