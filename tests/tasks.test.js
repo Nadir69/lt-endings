@@ -225,10 +225,16 @@ test("numeral: standalone 20 declines in oblique cases", () => {
   assert.equal(t.parts.length, 2);
   assert.equal(t.parts[0].primary, DN.numeralByValue.get(20).forms.f.Į[0]);
   assert.deepEqual(t.tokens, ["Atėjau su ", { blank: 0 }, "."]);
-  // the undeclined variant accepted for the cell is never offered as a wrong word
-  assert.ok(isAccepted("dvidešimt", t.parts[0].accepted));
-  for (let seed = 1; seed <= 20; seed++) {
-    assert.equal(formOptions(t, DN, mulberry32(seed))[0].filter((w) => isAccepted(w, t.parts[0].accepted)).length, 1);
+  // every accepted variant can be picked, next to wrong forms
+  for (const [task, data] of [[t, DN], [neraTask("parduotuvė", 20), DNERA], [neraTask("parduotuvė", 10), DNERA]]) {
+    const accepted = task.parts[0].accepted;
+    assert.ok(accepted.length > 1);
+    for (let seed = 1; seed <= 20; seed++) {
+      const options = formOptions(task, data, mulberry32(seed))[0];
+      assert.deepEqual(options.filter((w) => isAccepted(w, accepted)).sort(), [...accepted].sort());
+      assert.equal(new Set(options).size, options.length);
+      assert.ok(options.length - accepted.length >= 3);
+    }
   }
 });
 test("numeral: a standalone ten shows its undeclined variant as placeholder, not a dash", () => {
@@ -255,7 +261,7 @@ test("numeral: choice token follows the noun (в|на)", () => {
 test("numeral: stage 1b specs still resolve", () => {
   assert.equal(resolve(KNYGA_STALAS, DN).primaryFull, "knygą … stalo");
 });
-test("numeral: every template x eligible noun x number gives 3-5 options with one accepted", () => {
+test("numeral: every template x eligible noun x number gives 2-4 wrong options and every accepted numeral variant", () => {
   const checked = [];
   for (const tpl of DN.templates.filter(hasNumeral)) {
     const slot = tpl.slots.a;
@@ -269,9 +275,11 @@ test("numeral: every template x eligible noun x number gives 3-5 options with on
         t.parts.forEach((p, i) => {
           const id = `${tpl.id} ${noun.lemma} ${num} part ${i}`;
           const o = options[i];
-          assert.ok(o.length >= 3 && o.length <= 5, `${id}: ${o}`);
+          const right = o.filter((w) => isAccepted(w, p.accepted));
+          const wrongCount = o.length - right.length;
+          assert.ok(wrongCount >= 2 && wrongCount <= 4, `${id}: ${o}`);
           assert.ok(o.every(Boolean), id);
-          assert.equal(o.filter((w) => isAccepted(w, p.accepted)).length, 1, id);
+          assert.deepEqual(right.sort(), (p.numeral ? [...p.accepted] : [p.primary]).sort(), id);
           if (p.target) {
             const mis = { one: ["pl"], few: ["sg"], many: ["pl", "sg"] }[ruleOf(num)]
               .map((n) => primaryOf(noun.forms[n][tpl.slots.a.case]));

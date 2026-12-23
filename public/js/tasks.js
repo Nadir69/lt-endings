@@ -312,13 +312,14 @@ function pronounWrongWords(part, caseId, pron, data, rng) {
 }
 
 // Whole word forms offered in the dropdown of each part: the correct one plus up to 4 wrong ones (FR-3
-// priority); no repeats, sorted alphabetically so position gives no hint.
+// priority); no repeats, sorted alphabetically so position gives no hint. A numeral offers every accepted
+// variant (dešimties and the undeclined dešimt): the learner may pick either.
 export function formOptions(task, data, rng) {
   return task.parts.map((part) => {
     const wrong = wrongWords(task, part, data, rng).slice(0, 4);
     const seen = new Set();
     const out = [];
-    for (const w of [part.primary, ...wrong]) {
+    for (const w of [...(part.numeral ? part.accepted : [part.primary]), ...wrong]) {
       const n = normalize(w);
       if (seen.has(n)) continue;
       seen.add(n);

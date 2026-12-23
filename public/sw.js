@@ -1,6 +1,6 @@
 // Network-first with cache fallback for same-origin GET requests.
 // All paths are relative: the app lives under a sub-path (/lt-endings/).
-const CACHE = "lt-endings-v3"; // bump on data or code changes; activate deletes every other cache
+const CACHE = "lt-endings-v4"; // bump on data or code changes; activate deletes every other cache
 
 // Keep in sync with the files in public/ (tests/sw.test.js checks it). Strict JSON array.
 const PRECACHE = [
