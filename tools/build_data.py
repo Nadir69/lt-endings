@@ -417,7 +417,8 @@ def _naturalness_section(gate, adj_todo, doubtful):
     adj_total = sum(len(v) for _, v in adj_todo)
     L = ["", "## Непроверенные сочетания", "",
          "Кандидаты по `sem` (у прилагательных — по тегам), которых нет ни в ok, ни в no, ни в doubt "
-         "(`data-src/naturalness*.yaml`) и среди подобранных (`data-src/picked/`); в задания не попадают. Материал для проверки — "
+         "(`data-src/naturalness*.yaml`) и среди подобранных (`data-src/picked/`); в задания не попадают. "
+         "Материал для проверки — "
          "`tools/review_dump.py`. Шаблон × место: %d; прилагательное × сущ.: %d." % (total, adj_total), ""]
     L += ["- %s: %s" % (tid, ", ".join("%s — %d" % (name, len(v)) for name, v in places.items()))
           for tid, places in todo] or ["шаблоны: нет"]

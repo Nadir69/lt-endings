@@ -196,9 +196,11 @@ def _picked_problems(data, nouns, adjectives, known_nouns, known_adjs):
     """Problems of the picked pairs: an unknown word, a pair the tags do not propose, a pair in `no` / `doubt`."""
     picked = data.get("picked") or {}
     adjs = {a["lemma_m"]: a for a in adjectives}
-    # section -> (built items by lemma, lemmas of the word lists); known_adjs are ids, "a_" + lemma
+    # section -> (built items by lemma, known lemmas this build did not make); known_adjs are ids, "a_" + list lemma,
+    # and a built adjective goes by its lemma_m only (a_ištekėjusi: ištekėjęs)
+    made = {a["id"] for a in adjectives}
     words = {"nouns": (nouns, known_nouns or set()),
-             "adjectives": (adjs, {key[len("a_"):] for key in known_adjs or ()})}
+             "adjectives": (adjs, {key[len("a_"):] for key in set(known_adjs or ()) - made})}
     problems = []
     for section, other in (PICKED, PICKED[::-1]):
         for key, values in picked.get(section, {}).items():
@@ -362,7 +364,7 @@ def _read(f):
     except yaml.YAMLError as e:
         raise ValueError("%s: %s" % (f, e))
     if not isinstance(raw, dict):
-        raise ValueError("%s: нужен словарь {id шаблона: решения}" % f)
+        raise ValueError("%s: файл должен быть словарём (ключ: значение)" % f)
     return text, raw
 
 
@@ -378,7 +380,8 @@ def _load_picked(folder):
                 if not isinstance(values, list) or not all(isinstance(v, str) for v in values):
                     raise ValueError("%s: %s, %s — нужен список слов" % (f, section, key))
                 if (section, key) in seen:
-                    raise ValueError("naturalness: picked, %s в двух файлах: %s и %s" % (key, seen[section, key], f.name))
+                    raise ValueError("naturalness: picked, %s в двух файлах: %s и %s"
+                                     % (key, seen[section, key], f.name))
                 seen[section, key] = f.name
                 picked[section][key] = values
     return picked

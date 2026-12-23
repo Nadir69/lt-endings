@@ -212,6 +212,14 @@ def test_picked_unknown_or_not_candidate():
                                 known_adjs={"a_naujas"}) == []
 
 
+def test_picked_list_lemma_of_a_built_adjective_is_unknown():
+    """A built adjective is named by its lemma_m; its word-list lemma (the id) would silently match nothing."""
+    adj = {"id": "a_ištekėjusi", "lemma_m": "ištekėjęs", "tags": ["any"]}
+    problems = validate_naturalness(picked(adjectives={"ištekėjusi": []}), TEMPLATES, NOUNS, [adj],
+                                    known_adjs={"a_ištekėjusi"})
+    assert len(problems) == 1 and "неизвестное слово 'ištekėjusi'" in problems[0]
+
+
 def test_picked_load(tmp_path):
     main, folder = tmp_path / "naturalness.yaml", tmp_path / "picked"
     assert load_naturalness(main, picked_dir=folder)["picked"] == {"nouns": {}, "adjectives": {}}
@@ -220,6 +228,10 @@ def test_picked_load(tmp_path):
     (folder / "p2.yml").write_text("adjectives:\n  languotas: [skara]\n", encoding="utf-8")
     assert load_naturalness(main, picked_dir=folder)["picked"] == {
         "nouns": {"obelis": ["senas"], "mama": []}, "adjectives": {"languotas": ["skara"]}}
+    (folder / "p3.yaml").write_text("- a\n", encoding="utf-8")
+    with pytest.raises(ValueError) as e:
+        load_naturalness(main, picked_dir=folder)
+    assert "шаблон" not in str(e.value)
     for bad, match in (("- a\n", "p3"), ("noun:\n  a: []\n", "noun"), ("nouns: [a]\n", "nouns"),
                        ("nouns:\n  medis: senas\n", "medis"), ("nouns:\n  medis:\n", "medis"),
                        ("nouns:\n  medis: [{a: sg}]\n", "medis"), ("nouns:\n  medis: [\n", "p3")):
