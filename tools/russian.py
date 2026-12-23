@@ -300,7 +300,7 @@ def render_ru(template, fills):
 # word «(…)», its capital kept. с/в → со/во before the same group of letters + consonant (с, з, ш, ж / в, ф); с, к, в →
 # со, ко, во before the whole words of _EUPHONY_WORDS only (the case matters: «ко дню», but «к дням», «в дне»,
 # «к дворцу», «с дворцом», «в сон»); о → об before а, о, у, э, и, обо before мне, всём, всех, всё. к before к/г +
-# consonant stays («к кровати»).
+# consonant stays («к кровати»). с → со also before щ and льв- («со щенком», «со львом»).
 _CONSONANTS = "бвгджзйклмнпрстфхцчшщ"
 _EUPHONY_GROUP = {"с": "сзшж", "в": "вф", "к": ""}
 _EUPHONY_WORDS = {
@@ -320,7 +320,7 @@ def _euphonic(prep, word):
         return "об" if w[0] in "аоуэи" else "о"
     if len(w) > 1 and w[0] in _EUPHONY_GROUP[p] and w[1] in _CONSONANTS:
         return p + "о"
-    if w in _EUPHONY_WORDS[p]:
+    if w in _EUPHONY_WORDS[p] or p == "с" and w.startswith(("щ", "льв")):
         return p + "о"
     return p
 

@@ -774,7 +774,7 @@ sem:
   gėlynas: [plant]
   veja: [place]
   suolas: [furniture]
-  tvora: []
+  tvora: [building]
   tvartas: [building]
   šulinys: []
   gardas: []
@@ -842,7 +842,7 @@ sem:
   kasa: []
   fontanas: [place]
   sankryža: [place]
-  šviesoforas: []
+  šviesoforas: [place]
   uostas: [building]
   pliažas: [place]
   klubas: [building]
@@ -1652,7 +1652,6 @@ ru_na:                          # русский предлог «на» (на �
   # места
    gatvė, prospektas, alėja, aikštė, tiltas, paplūdimys, kapinės, aikštelė, stotelė, jūra, upė, ežeras,
    kalnas, sala, pliažas, sankryža, veja, takas, takelis, gamta, krantas, pajūris, kopa, lyguma, pieva, kalva,
-   tvenkinys,
   # события
    koncertas, pamoka, paskaita, seminaras, egzaminas, testas, susirinkimas, susitikimas, pokalbis, vakarėlis,
    šventė, gimtadienis, vardadienis, jubiliejus, vestuvės, krikštynos, paroda, ekskursija, opera, baletas,

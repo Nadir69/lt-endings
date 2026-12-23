@@ -73,6 +73,7 @@ function renderRu(template, fills, data) {
 // word «(…)», its capital kept. с/в → со/во before с, з, ш, ж / в, ф + consonant; с, к, в → со, ко, во before the whole
 // words of EUPHONY_WORDS only (the case matters: «ко дню», but «к дням», «в дне», «к дворцу», «с дворцом», «в сон»);
 // о → об before а, о, у, э, и, обо before мне, всём, всех, всё. к before к/г + consonant stays («к кровати»).
+// с → со also before щ and льв- («со щенком», «со львом»).
 const CONSONANTS = "бвгджзйклмнпрстфхцчшщ";
 const EUPHONY_GROUP = { с: "сзшж", в: "вф", к: "" };
 const EUPHONY_WORDS = {
@@ -92,7 +93,7 @@ function euphonic(prep, word) {
     return "аоуэи".includes(w[0]) ? "об" : "о";
   }
   if (w.length > 1 && EUPHONY_GROUP[p].includes(w[0]) && CONSONANTS.includes(w[1])) return p + "о";
-  if (EUPHONY_WORDS[p].has(w)) return p + "о";
+  if (EUPHONY_WORDS[p].has(w) || (p === "с" && /^(щ|льв)/.test(w))) return p + "о";
   return p;
 }
 
