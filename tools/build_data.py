@@ -620,7 +620,7 @@ def _report(synced, meta, table, missing, ambiguous, spelling, variants, hunspel
     if gate is not None:
         L += _naturalness_section(gate, adj_todo, doubtful)
     L += ["", "## Существительные вне заданий", "",
-          "Все их сочетания проверены, но ни одно место опубликованных шаблонов их не берёт. "
+          "Непроверенных сочетаний у них нет, но ни одно место опубликованных шаблонов их не берёт. "
           "Не попали в nouns.json: %d." % len(left_out), "", ", ".join(left_out) or "нет"]
     L += _templates_section(templates, nouns, pronouns, demonstratives)
     L += _numerals_section(numerals)
