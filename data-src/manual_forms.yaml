@@ -354,6 +354,61 @@
     sg: {V: darbuotojas, K: darbuotojo, N: darbuotojui, G: darbuotoją, Į: darbuotoju, Vt: darbuotojuje}
     pl: {V: darbuotojai, K: darbuotojų, N: darbuotojams, G: darbuotojus, Į: darbuotojais, Vt: darbuotojuose}
 
+# выгрузка kaikki от 2026-12-09 с ошибкой; страница en.wiktionary (2026-12-23) уже исправлена и совпадает с tools/rules.py
+- lemma: tarnautojas
+  gender: m
+  number: both
+  pattern: n_as
+  irregular: false
+  replaces_wiktionary: "Vt ед. ч. «tarnautoje» в выгрузке; на странице «tarnautojuje»"
+  source: [tools/rules.py, https://en.wiktionary.org/wiki/tarnautojas]
+  forms:
+    sg: {V: tarnautojas, K: tarnautojo, N: tarnautojui, G: tarnautoją, Į: tarnautoju, Vt: tarnautojuje}
+    pl: {V: tarnautojai, K: tarnautojų, N: tarnautojams, G: tarnautojus, Į: tarnautojais, Vt: tarnautojuose}
+
+- lemma: valytojas
+  gender: m
+  number: both
+  pattern: n_as
+  irregular: false
+  replaces_wiktionary: "Vt ед. ч. «valytoje» в выгрузке; на странице «valytojuje»"
+  source: [tools/rules.py, https://en.wiktionary.org/wiki/valytojas]
+  forms:
+    sg: {V: valytojas, K: valytojo, N: valytojui, G: valytoją, Į: valytoju, Vt: valytojuje}
+    pl: {V: valytojai, K: valytojų, N: valytojams, G: valytojus, Į: valytojais, Vt: valytojuose}
+
+- lemma: svajotojas
+  gender: m
+  number: both
+  pattern: n_as
+  irregular: false
+  replaces_wiktionary: "Vt ед. ч. «svajotoje» в выгрузке; на странице «svajotojuje»"
+  source: [tools/rules.py, https://en.wiktionary.org/wiki/svajotojas]
+  forms:
+    sg: {V: svajotojas, K: svajotojo, N: svajotojui, G: svajotoją, Į: svajotoju, Vt: svajotojuje}
+    pl: {V: svajotojai, K: svajotojų, N: svajotojams, G: svajotojus, Į: svajotojais, Vt: svajotojuose}
+
+- lemma: žurnalas
+  gender: m
+  number: both
+  pattern: n_as
+  irregular: false
+  replaces_wiktionary: "знак ударения внутри форм выгрузки: «žurnālas»"
+  source: [tools/rules.py, https://en.wiktionary.org/wiki/žurnalas]
+  forms:
+    sg: {V: žurnalas, K: žurnalo, N: žurnalui, G: žurnalą, Į: žurnalu, Vt: žurnale}
+    pl: {V: žurnalai, K: žurnalų, N: žurnalams, G: žurnalus, Į: žurnalais, Vt: žurnaluose}
+
+# мн. ч. žuvis (таблицы en.wiktionary и lt.wiktionary); с прописной — знак зодиака
+- lemma: Žuvys
+  gender: f
+  number: pl_only
+  pattern: n_is3
+  irregular: false
+  source: [https://en.wiktionary.org/wiki/žuvis, https://lt.wiktionary.org/wiki/žuvis]
+  forms:
+    pl: {V: Žuvys, K: Žuvų, N: Žuvims, G: Žuvis, Į: Žuvimis, Vt: Žuvyse}
+
 # en.wiktionary после исправления совпала с lt.wiktionary; VDU
 - lemma: minutė
   gender: f

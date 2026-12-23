@@ -1,4 +1,4 @@
-# Прилагательные (191)
+# Прилагательные (248)
 
 Формат: `форма_м.р., -окончание_ж.р.<TAB>перевод`.
 
@@ -194,4 +194,61 @@ rezervuotas, -a	зарезервированный
 užsakytas, -a	заказанный, забронированный
 stebuklingas, -a	волшебный
 šventas, -a	святой
+negražus, -i	некрасивый
+nelaimingas, -a	несчастный
+nemadingas, -a	немодный
+keistas, -a	странный
+nuostabus, -i	чудесный, замечательный
+saugus, -i	безопасный
+nesaugus, -i	небезопасный
+pavojingas, -a	опасный
+atsargus, -i	осторожный
+neatsargus, -i	неосторожный
+atskiras, -a	отдельный
+neskanus, -i	невкусный
+liesas, -a	худой; постный, нежирный
+raugintas, -a	квашеный
+marinuotas, -a	маринованный
+sūdytas, -a	солёный (посоленный)
+vėlus, -i	поздний
+ankstus, -i	ранний
+vėsus, -i	прохладный
+tvankus, -i	душный
+drėgnas, -a	влажный
+giedras, -a	ясный (о погоде)
+lietingas, -a	дождливый
+snieguotas, -a	заснеженный, снежный
+vėjuotas, -a	ветреный
+slidus, -i	скользкий
+tirštas, -a	густой
+ryškus, -i	яркий
+šiurkštus, -i	грубый, шершавый
+gėlėtas, -a	в цветочек
+dryžuotas, -a	полосатый
+languotas, -a	клетчатый
+taškuotas, -a	в горошек
+raštuotas, -a	узорчатый
+pailgas, -a	продолговатый, вытянутый
+kampuotas, -a	угловатый
+kumpas, -a	горбатый (о носе), кривой
+riestas, -a	курносый (о носе), загнутый вверх
+banguotas, -a	волнистый
+garbanotas, -a	кудрявый
+žilas, -a	седой
+plikas, -a	лысый
+strazdanotas, -a	веснушчатый
+apsvaigęs, -usi	испытывающий головокружение, одурманенный
+dirbtinis, -ė	искусственный
+ąžuolinis, -ė	дубовый
+plytinis, -ė	кирпичный
+blokinis, -ė	блочный, панельный
+stiklinis, -ė	стеклянный
+plastikinis, -ė	пластиковый
+molinis, -ė	глиняный
+keraminis, -ė	керамический
+naminis, -ė	домашний
+kambarinis, -ė	комнатный
+kailinis, -ė	меховой
+gintarinis, -ė	янтарный
+stalinis, -ė	настольный
 ```

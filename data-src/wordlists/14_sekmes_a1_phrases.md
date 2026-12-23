@@ -1,7 +1,8 @@
-# Устойчивые сочетания — словари учебников «Sėkmės! A1» и «Langas į lietuvių kalbą» (240)
+# Устойчивые сочетания — словари учебников «Sėkmės! A1», «Langas į lietuvių kalbą» и «Nė dienos be lietuvių kalbos» (372)
 
 Формат: `литовское<TAB>перевод`. Многословные статьи из словарей учебников:
-блюда, транспорт, здоровье, учёба и т.п. Сгруппированы по темам.
+блюда, транспорт, здоровье, учёба и т.п. Сгруппированы по темам. В конце —
+пословицы и сравнения.
 
 ## Еда и напитки
 
@@ -50,6 +51,36 @@ graikiškos salotos	греческий салат
 karštieji patiekalai	горячие блюда
 šaltieji patiekalai	холодные закуски
 vaistažolių arbata	травяной чай
+graikiniai riešutai	грецкие орехи
+lazdynų riešutai	лесные орехи, фундук
+žemės riešutai	арахис
+žiedinis kopūstas	цветная капуста
+mineralinis vanduo	минеральная вода
+gėlas vanduo	пресная вода
+jūros vanduo	морская вода
+mėsos produktai	мясные продукты
+duonos gaminiai	хлебобулочные изделия
+avižiniai dribsniai	овсяные хлопья
+džiovinti vaisiai ir uogos	сушёные фрукты и ягоды
+švieži vaisiai ir uogos	свежие фрукты и ягоды
+valgymo laikas	время приёма пищи
+stalo įrankiai	столовые приборы
+įdarytas kopūstas	фаршированная капуста
+juodadėmė menkė	пикша
+bulvių traškučiai	картофельные чипсы
+pomidorų padažas	томатный соус
+riešutų sviestas	арахисовая паста
+juodieji serbentai	чёрная смородина
+juodieji pipirai	чёрный перец (специя)
+raudonoji paprika	красный сладкий перец
+žalioji paprika	зелёный сладкий перец
+žalioji citrina	лайм
+žaliosios pupelės	зелёная фасоль
+rauginti agurkai	квашеные огурцы
+obuolių pyragas	яблочный пирог
+šokoladinis tortas	шоколадный торт
+vanilinis tortas	ванильный торт
+Kijevo kotletas	котлета по-киевски
 ```
 
 ## Дом и быт
@@ -72,6 +103,18 @@ dantų šepetukas	зубная щётка
 mobilusis telefonas	мобильный телефон
 kompaktinis diskas	компакт-диск
 namų šeimininkė	домохозяйка
+vaikų kambarys	детская комната
+vonios kambarys	ванная комната
+tualetinis popierius	туалетная бумага
+dantų šepetėlis	зубная щётка
+oro kondicionierius	кондиционер
+rašomasis stalas	письменный стол
+stalinė lempa	настольная лампа
+durų rankena	дверная ручка
+naktiniai marškiniai	ночная рубашка
+apatiniai marškinėliai	майка (нижняя)
+apatinis trikotažas	нижнее бельё
+guminiai batai	резиновые сапоги
 ```
 
 ## Город и услуги
@@ -114,6 +157,14 @@ pereiti gatvę	перейти улицу
 pasukti į dešinę / į kairę	повернуть направо / налево
 eiti pėsčiomis	идти пешком
 po miestą	по городу
+kino teatras	кинотеатр
+muzikos parduotuvė	музыкальный магазин
+operos teatras	оперный театр
+televizijos bokštas	телебашня
+mokėjimo kortelė	платёжная карта
+pašto ženklas	почтовая марка
+miesto planas	план города
+kelionė su gidu	экскурсия с гидом
 ```
 
 ## Транспорт
@@ -151,6 +202,8 @@ viršyti greitį	превысить скорость
 važinėti dviračiu	кататься на велосипеде
 važiuoti į kalnus	ехать в горы
 atostogauti kalnuose	отдыхать в горах
+dviračių takas	велосипедная дорожка
+kilometrai per valandą (km/h)	километров в час (км/ч)
 ```
 
 ## Здоровье
@@ -189,6 +242,12 @@ matuoti kraujospūdį	измерять давление
 rentgeno nuotrauka	рентгеновский снимок
 nedarbingumo pažymėjimas	больничный лист
 daryti mankštą	делать зарядку
+vidaus organai	внутренние органы
+akių uždegimas	воспаление глаз
+ausų uždegimas	воспаление ушей
+odos uždegimas	воспаление кожи
+išrašyti receptą	выписать рецепт
+leisti vaistus	вводить лекарство (делать укол)
 ```
 
 ## Учёба и работа
@@ -227,6 +286,17 @@ IT (informacinių technologijų) specialistas	IT-специалист
 IT (informacinių technologijų) specialistė	IT-специалистка
 socialinis darbuotojas	социальный работник
 socialinė darbuotoja	социальная работница
+direktoriaus pavaduotojas	заместитель директора
+direktoriaus pavaduotoja	заместитель директора (ж.)
+darbo vieta	рабочее место
+dokumentų dėžė	ящик для бумаг
+gyvenimo aprašymas (CV)	резюме (CV)
+paso numeris	номер паспорта
+stalinis kalendorius	настольный календарь
+užrašų knygelė	записная книжка
+nešiojamas kompiuteris	ноутбук
+planšetinis kompiuteris	планшет
+kopijavimo aparatas	копировальный аппарат
 ```
 
 ## Время
@@ -236,6 +306,9 @@ prieš pietus	до обеда (до полудня)
 po pietų	после обеда (после полудня)
 po to	после этого, потом
 orų prognozė	прогноз погоды
+savaitės dienos	дни недели
+paros laikas	время суток
+vienu metu	одновременно
 ```
 
 ## Досуг и праздники
@@ -272,6 +345,18 @@ Lietuvos valstybės atkūrimo diena	День восстановления Лит
 Lietuvos nepriklausomybės atkūrimo diena	День восстановления независимости Литвы (11 марта)
 Nepriklausomybės diena	День независимости
 Valstybės diena	День государственности (6 июля, коронация Миндаугаса)
+statyti palapinę	ставить палатку
+išvyka į gamtą	вылазка на природу
+leisti laiką	проводить время
+lipdyti senį besmegenį	лепить снеговика
+vienu metu transliuoti per televiziją ir radiją	одновременно транслировать по телевидению и радио
+eglės šaka	еловая ветка
+eglutės papuošalai	ёлочные украшения
+Rasos šventė	праздник Росы (Иванов день, 24 июня)
+paparčio žiedas	цветок папоротника
+pinti vainiką	плести венок
+Visų Šventųjų diena	День Всех Святых
+atmintinos dienos	памятные даты
 ```
 
 ## Люди и семья
@@ -286,4 +371,62 @@ gimimo data	дата рождения
 gimimo metai	год рождения
 gimimo vieta	место рождения
 šeiminė padėtis	семейное положение
+krikšto tėvai	крёстные родители
+krikšto mama	крёстная мать
+krikšto tėvas	крёстный отец
+krikšto sūnus	крестник
+krikšto duktė	крестница
+garbanoti plaukai	кудрявые волосы
+tiesūs plaukai	прямые волосы
+banguoti plaukai	волнистые волосы
+žili plaukai	седые волосы
+žilas žmogus	седой человек
+arklio uodega	хвост (причёска)
+kumpa nosis	горбатый нос
+riesta nosis	курносый нос
+yra apsirengęs / yra apsirengusi	одет / одета
+```
+
+## Природа и животные
+
+```
+naminiai gyvuliai	домашний скот
+naminiai paukščiai	домашняя птица
+auksinė žuvelė	золотая рыбка
+jūrų žvaigždė	морская звезда
+bičių vaškas	пчелиный воск
+```
+
+## Пословицы и сравнения
+
+```
+Šaukštas deguto statinę medaus sugadina.	Ложка дёгтя портит бочку мёда.
+Saldu gardu kaip du medu.	Сладко и вкусно, как мёд.
+Šaukštai po pietų.	После обеда ложки ни к чему (поздно спохватились).
+Moki žodį – žinai kelią.	Знаешь слово — знаешь путь.
+Gera pradžia – pusė darbo.	Хорошее начало — половина дела.
+Savi marškiniai arčiau kūno.	Своя рубашка ближе к телу.
+Sutinka pagal drabužį, palydi pagal protą.	Встречают по одёжке, провожают по уму.
+Auksas ir pelenuose žiba.	Золото и в пепле блестит.
+Nekišk nosies, kur nereikia.	Не суй нос, куда не надо.
+Anksti kėlęs ir anksti vedęs nesigailėsi.	Кто рано встал и рано женился — не пожалеет.
+Raudonas kaip burokas.	Красный как свёкла.
+Baltas kaip sniegas.	Белый как снег.
+Lyja kaip iš kibiro.	Льёт как из ведра.
+Šaltas kaip ledas.	Холодный как лёд.
+Sveikas kaip ridikas.	Здоров как бык (букв. «как редька»).
+Galva kaip kopūstas.	Голова как капуста.
+Auksinė širdis.	Золотое сердце.
+Ledinė širdis.	Ледяное сердце.
+Auksinės rankos.	Золотые руки.
+Rašo kaip vištos koja.	Пишет как курица лапой.
+Dirbu kaip juodas jautis.	Работаю как вол (букв. «как чёрный бык»).
+Dirbu kaip arklys.	Работаю как лошадь.
+Užsispyręs kaip ožys.	Упрямый как козёл.
+Zyzia kaip uodas.	Зудит как комар.
+Tyli kaip pelė po šluota.	Молчит как мышь под веником.
+Darbšti kaip bitutė.	Трудолюбивая как пчёлка.
+Vyras kaip ąžuolas.	Мужчина как дуб (крепкий, статный).
+Gudrus kaip lapė.	Хитрый как лиса.
+Bailus kaip kiškis.	Трусливый как заяц.
 ```

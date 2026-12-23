@@ -1,4 +1,4 @@
-# Существительные (854)
+# Существительные (1279)
 
 Формат: `литовское<TAB>перевод`. Слова сгруппированы по темам. Для
 профессий и других «парных» слов женская форма идёт отдельной строкой.
@@ -36,6 +36,31 @@ tinginys	лентяй
 tinginė	лентяйка
 pensininkas	пенсионер
 pensininkė	пенсионерка
+kūdikis	младенец
+turistas	турист
+turistė	туристка
+gyventojas	житель
+gyventoja	жительница
+svajotojas	мечтатель
+svajotoja	мечтательница
+panelė	девушка; мисс (обращение)
+bedarbis	безработный
+bedarbė	безработная
+dalyvis	участник
+dalyvė	участница
+pacientas	пациент
+pacientė	пациентка
+žiūrovas	зритель
+žiūrovė	зрительница
+dviratininkas	велосипедист
+dviratininkė	велосипедистка
+bėgikas	бегун
+bėgikė	бегунья
+plaukikas	пловец
+plaukikė	пловчиха
+jaunasis	жених
+jaunoji	невеста (на свадьбе)
+nuotaka	невеста
 ```
 
 ## Семья
@@ -75,6 +100,8 @@ pamotė	мачеха
 įseserė	сводная сестра
 našlys	вдовец
 našlė	вдова
+prosenelis	прадедушка
+prosenelė	прабабушка
 ```
 
 ## Профессии и занятия
@@ -179,6 +206,70 @@ vedėjas	заведующий, руководитель
 vedėja	заведующая, руководительница
 vertėjas	переводчик
 vertėja	переводчица
+sportininkas	спортсмен
+sportininkė	спортсменка
+mokslininkas	учёный
+mokslininkė	учёный (ж.)
+darbininkas	рабочий
+darbininkė	рабочая, работница
+policininkas	полицейский
+policininkė	полицейский (ж.)
+šokėjas	танцор
+šokėja	танцовщица
+virėjas	повар
+virėja	повар (ж.)
+fotografas	фотограф
+fotografė	фотограф (ж.)
+valytojas	уборщик
+valytoja	уборщица
+advokatas	адвокат
+advokatė	адвокат (ж.)
+ambasadorius	посол
+ambasadorė	посол (ж.)
+diplomatas	дипломат
+diplomatė	дипломат (ж.)
+jūreivis	моряк, матрос
+jūreivė	моряк (ж.)
+jūrininkas	моряк
+jūrininkė	моряк (ж.)
+lakūnas	лётчик
+lakūnė	лётчица
+tarnautojas	служащий, чиновник
+tarnautoja	служащая, чиновница
+viršininkas	начальник
+viršininkė	начальница
+registratorius	регистратор
+registratorė	регистратор (ж.)
+dantistas	стоматолог (разг.)
+dantistė	стоматолог (ж., разг.)
+daktaras	доктор, врач
+daktarė	доктор, врач (ж.)
+alergologas	аллерголог
+alergologė	аллерголог (ж.)
+chirurgas	хирург
+chirurgė	хирург (ж.)
+dermatologas	дерматолог
+dermatologė	дерматолог (ж.)
+kardiologas	кардиолог
+kardiologė	кардиолог (ж.)
+neurologas	невролог
+neurologė	невролог (ж.)
+oftalmologas	офтальмолог
+oftalmologė	офтальмолог (ж.)
+psichiatras	психиатр
+psichiatrė	психиатр (ж.)
+dirigentas	дирижёр
+dirigentė	дирижёр (ж.)
+grafikas	график (художник)
+grafikė	график (художница)
+skulptorius	скульптор
+skulptorė	скульптор (ж.)
+tapytojas	живописец
+tapytoja	живописец (ж.)
+muzikas	музыкант (профессиональный)
+muzikė	музыкант (профессиональный, ж.)
+žvejys	рыбак
+žvejė	рыбачка
 ```
 
 ## Тело и здоровье
@@ -233,6 +324,42 @@ skiepai	прививка, вакцина
 tyrimai	анализы, обследование
 sirupas	сироп
 vaistažolės	лекарственные травы
+kaklas	шея
+krūtinė	грудь
+petys	плечо
+pėda	ступня
+kakta	лоб
+skruostas	щека
+smakras	подбородок
+antakis	бровь
+blakstiena	ресница
+lūpa	губа
+išvaizda	внешность
+figūra	фигура
+ūgis	рост (человека)
+svoris	вес
+strazdanos	веснушки
+šukuosena	причёска
+kuodas	пучок (причёска)
+barzda	борода
+kirpčiukai	чёлка
+plaučiai	лёгкие
+inkstai	почки
+kepenys	печень
+smegenys	мозг
+registratūra	регистратура
+vitaminai	витамины
+tepalas	мазь
+ampulė	ампула
+pleistras	пластырь
+mikstūra	микстура
+tvarstis	бинт, повязка
+skausmas	боль
+žaizda	рана
+operacija	операция
+alkis	голод (желание есть)
+badas	голод (бедствие)
+svaigulys	головокружение
 ```
 
 ## Еда и напитки
@@ -371,6 +498,49 @@ kisielius	кисель
 aguonpienis	маковое молоко
 degtinė	водка
 midus	медовуха
+grietinėlė	сливки
+karpis	карп
+paštetas	паштет
+džiūvėsis	сухарь
+abrikosas	абрикос
+kivis	киви
+mandarinas	мандарин
+persikas	персик
+mėlynės	черника
+bruknės	брусника
+žemuogės	земляника
+gervuogės	ежевика
+migdolai	миндаль
+razinos	изюм
+alyvuogės	оливки, маслины
+brokolis	брокколи
+kalafioras	цветная капуста (обиходное название)
+burokas	свёкла, бурак
+salierai	сельдерей
+baravykas	белый гриб
+voveraitė	лисичка (гриб)
+pievagrybis	шампиньон
+miltai	мука
+grikiai	гречка
+manai	манка, манная крупа
+čiobreliai	чабрец, тимьян
+aguonos	мак
+cinamonas	корица
+vanilė	ваниль
+kečupas	кетчуп
+kremas	крем
+kakava	какао
+limonadas	лимонад
+barščiai	борщ
+sultinys	бульон
+kotletas	котлета
+kukulis	фрикаделька, тефтеля
+troškinys	рагу
+virtiniai	вареники
+didžkukuliai	цеппелины (картофельные клёцки)
+riekė	ломоть (хлеба)
+kepalas	буханка
+plytelė	плитка (шоколада)
 ```
 
 ## Одежда, обувь, аксессуары
@@ -426,6 +596,22 @@ medvilnė	хлопок
 linas	лён
 šilkas	шёлк
 vilna	шерсть
+apranga	одежда, экипировка
+pižama	пижама
+šlepetės	тапочки
+kaklaraištis	галстук
+skara	платок (большой)
+skrybėlė	шляпа
+liemenėlė	бюстгальтер
+sintetika	синтетика
+kailis	мех; шкура
+karoliai	бусы
+apyrankė	браслет
+segė	брошь
+vėrinys	ожерелье
+pakabukas	кулон, подвеска
+krepšys	сумка; корзина
+portfelis	портфель
 ```
 
 ## Дом и быт
@@ -506,6 +692,60 @@ radiatorius	радиатор, батарея
 radijas	радио
 elektra	электричество
 šaukštelis	чайная ложка
+patalpa	помещение
+stogas	крыша
+kaminas	дымоход, труба
+palėpė	чердак, мансарда
+prieškambaris	прихожая
+palangė	подоконник
+muilas	мыло
+šampūnas	шампунь
+antklodė	одеяло
+pagalvė	подушка
+paklodė	простыня
+lovytė	детская кроватка
+kriauklė	раковина
+konteineris	контейнер
+šildytuvas	обогреватель
+ventiliatorius	вентилятор
+šepetys	щётка
+šluota	метла
+šluostė	тряпка
+kibiras	ведро
+lemputė	лампочка
+mėsmalė	мясорубка
+krosnis	печь
+skrudintuvas	тостер
+keptuvė	сковорода
+lėkštutė	блюдце, тарелочка
+taurė	бокал
+puodukas	чашка, кружка
+samtis	половник
+mentelė	лопатка (кухонная)
+butelis	бутылка
+stiklainis	стеклянная банка
+dėžutė	коробочка
+dėžė	коробка, ящик
+indelis	баночка, контейнер
+pakelis	пакетик, пачка
+maišas	мешок
+spyna	замок (на двери)
+skambutis	звонок
+tvarka	порядок
+švara	чистота
+gėlynas	клумба
+veja	газон
+suolas	скамейка
+tvora	забор
+tvartas	хлев, сарай
+šulinys	колодец
+gardas	загон
+būda	будка, конура
+varteliai	калитка
+daržas	огород
+kirvis	топор
+kastuvas	лопата
+grėblys	грабли
 ```
 
 ## Город и места
@@ -566,6 +806,16 @@ kapinės	кладбище
 paplūdimys	пляж
 bankomatas	банкомат
 kasa	касса
+fontanas	фонтан
+sankryža	перекрёсток
+šviesoforas	светофор
+uostas	порт
+pliažas	пляж
+klubas	клуб
+pastatas	здание
+darželis	детский сад
+gamykla	завод, фабрика
+varpinė	колокольня
 ```
 
 ## Транспорт и поездки
@@ -616,6 +866,19 @@ laivas	корабль, судно
 keltas	паром
 bauda	штраф
 nakvynė	ночлег
+transportas	транспорт
+motociklas	мотоцикл
+greitkelis	автомагистраль, шоссе
+takas	дорожка, тропа
+takelis	дорожка, тропинка
+valtis	лодка
+kryptis	направление
+maršrutas	маршрут
+žemėlapis	карта
+viza	виза
+lagaminas	чемодан
+palapinė	палатка
+miegmaišis	спальный мешок
 ```
 
 ## Учёба
@@ -732,6 +995,30 @@ internetas	интернет
 atidarymas	открытие
 uždarymas	закрытие
 dizainas	дизайн
+skyrius	отдел, отделение
+susitarimas	договорённость, соглашение
+konferencija	конференция
+posėdis	заседание
+klaviatūra	клавиатура
+ekranas	экран
+pažyma	справка
+draudimas	страховка; запрет
+pasas	паспорт
+prašymas	заявление; просьба
+blankas	бланк
+aplankas	папка
+segtuvas	скоросшиватель
+segiklis	степлер
+sąvaržėlė	скрепка
+smeigtukas	булавка, кнопка
+klijai	клей
+skeneris	сканер
+žirklės	ножницы
+liniuotė	линейка
+skaičiuoklė	калькулятор
+stalčius	ящик (стола)
+vokas	конверт
+siuntinys	посылка
 ```
 
 ## Покупки, деньги, услуги
@@ -754,6 +1041,13 @@ grąža	сдача
 kreditas	кредит
 garantija	гарантия
 etiketė	этикетка
+banknotas	банкнота
+moneta	монета
+čekis	чек
+paskola	кредит, ссуда
+skola	долг
+valiuta	валюта
+įpakavimas	упаковка
 ```
 
 ## Время
@@ -769,6 +1063,14 @@ mėnuo	месяц
 metai	год
 valanda	час
 minutė	минута
+sekundė	секунда
+pusvalandis	полчаса
+vidurdienis	полдень
+vidurnaktis	полночь
+pradžia	начало
+pabaiga	конец
+vidurys	середина
+kalendorius	календарь
 ```
 
 ## Природа и погода
@@ -805,6 +1107,37 @@ perkūnija	гроза
 šlapdriba	мокрый снег
 sala	остров
 gintaras	янтарь
+gamta	природа
+debesis	облако, туча
+rūkas	туман
+krituliai	осадки
+pragiedruliai	прояснения
+griaustinis	гром
+žaibas	молния
+audra	буря
+pūga	метель
+bala	лужа
+vaivorykštė	радуга
+krantas	берег
+pajūris	побережье, взморье
+kopa	дюна
+lyguma	равнина
+pieva	луг
+kalva	холм
+tvenkinys	пруд
+obelis	яблоня
+vaismedis	плодовое дерево
+papartis	папоротник
+rūta	рута
+rožė	роза
+tulpė	тюльпан
+levanda	лаванда
+narcizas	нарцисс
+lelija	лилия
+krokas	крокус
+kiaulpienė	одуванчик
+ežiuolė	эхинацея
+raganė	клематис, ломонос
 ```
 
 ## Животные
@@ -827,6 +1160,49 @@ lokys	медведь
 voras	паук
 drugelis	бабочка
 bitė	пчела
+katinas	кот
+šuniukas	щенок
+žirgas	конь (верховой)
+asilas	осёл
+avinas	баран; Овен (знак зодиака)
+jautis	бык; Телец (знак зодиака)
+ožys	козёл
+antis	утка
+ančiukas	утёнок
+žąsis	гусь
+žąsinas	гусак
+kalakutas	индюк
+viščiukas	цыплёнок
+kiškis	заяц
+elnias	олень
+stirna	косуля
+briedis	лось
+liūtas	лев; Лев (знак зодиака)
+tigras	тигр
+tigrė	тигрица
+dramblys	слон
+delfinas	дельфин
+kardžuvė	меч-рыба
+vėžys	рак; Рак (знак зодиака)
+skorpionas	скорпион; Скорпион (знак зодиака)
+gyvatė	змея
+žiurkė	крыса
+sraigė	улитка
+kregždė	ласточка
+žvirblis	воробей
+vieversys	жаворонок
+gandras	аист
+gulbė	лебедь
+gulbinas	лебедь (самец)
+varnas	ворон
+varna	ворона
+karvelis	голубь
+balandėlis	голубь, голубок (птица)
+erkė	клещ
+musė	муха
+uodas	комар
+avilys	улей
+voratinklis	паутина
 ```
 
 ## Досуг, спорт, искусство
@@ -866,6 +1242,31 @@ ekskursija	экскурсия
 žygis	поход
 baidarė	байдарка
 suvenyras	сувенир
+vakaronė	вечеринка, посиделки
+pomėgis	увлечение, хобби
+poilsis	отдых
+tinklinis	волейбол
+badmintonas	бадминтон
+varžybos	соревнования
+kamuolys	мяч
+kamuoliukas	мячик
+raketė	ракетка
+čiuožykla	каток
+pačiūžos	коньки
+slidės	лыжи
+rogutės	санки
+žvejyba	рыбалка
+meškerė	удочка
+choras	хор
+orkestras	оркестр
+vargonai	орган (музыкальный инструмент)
+vaidmuo	роль
+kūrinys	произведение
+grafika	графика
+tapyba	живопись
+drobė	холст, полотно
+eilėraštis	стихотворение
+žurnalas	журнал
 ```
 
 ## Праздники
@@ -906,6 +1307,11 @@ laužas	костёр
 kryžius	крест
 altorius	алтарь
 mišios	месса
+įkurtuvės	новоселье
+išleistuvės	проводы; выпускной
+laidotuvės	похороны
+kapas	могила
+Dievas	Бог
 ```
 
 ## Государство
@@ -950,4 +1356,23 @@ vakarai	запад
 undinėlė	русалочка
 dešinė	правая сторона
 kairė	левая сторона
+gramas	грамм
+tuzinas	дюжина
+ilgis	длина
+plotis	ширина
+plotas	площадь (размер)
+medžiaga	материал; ткань
+sidabras	серебро
+auksas	золото
+ginklas	оружие
+emocija	эмоция
+kantrybė	терпение
+vaikystė	детство
+dvyniai	близнецы; Близнецы (знак зодиака)
+svarstyklės	весы; Весы (знак зодиака)
+šaulys	стрелок; Стрелец (знак зодиака)
+Ožiaragis	Козерог (знак зодиака)
+Vandenis	Водолей (знак зодиака)
+Žuvys	Рыбы (знак зодиака)
+Mergelė	Дева (знак зодиака)
 ```
